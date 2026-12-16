@@ -13,7 +13,7 @@ import { openingEvidence } from '../cli/lib/ux.mjs';
 import { driveIdle, driveWitness, validIdleInput, validWitnessCase, witnessMatches, witnessObservation } from '../cli/lib/live-input.mjs';
 import { canvasTextSkipped, gamePlatforms, inspectCanvasSurface, isCanvasOnly, orient,
   platformSkipped, platformViewport, tabletViewports, VIEWPORTS } from '../cli/lib/presentation.mjs';
-import { saveReplay } from '../cli/lib/replay.mjs';
+import { evidencePath, saveReplay } from '../cli/lib/replay.mjs';
 import { describeTextOcclusion, textOcclusions } from '../cli/lib/art-text.mjs';
 import { templateResidue } from '../cli/lib/residue.mjs';
 import { searchWitness, structureEvidence } from '../cli/lib/structure-witness.mjs';
@@ -976,7 +976,7 @@ export async function capturePath(ctx, every = 8) {
         await wait(350);
         const f = path.join(frameDir, `path-${String(i).padStart(3, '0')}.png`);
         await page.screenshot({ path: f });
-        files.push(path.relative(ctx.pkg.evidenceRoot ?? ctx.pkg.root, f));
+        files.push(evidencePath(ctx.pkg, f));
       }
       if (i < win.trace.length) {
         const id = win.trace[i];
@@ -991,7 +991,7 @@ export async function capturePath(ctx, every = 8) {
     for (const { i, image } of swings) {
       const f = path.join(frameDir, `moment-${String(i).padStart(3, '0')}.png`);
       writeFileSync(f, image);
-      files.push(path.relative(ctx.pkg.evidenceRoot ?? ctx.pkg.root, f));
+      files.push(evidencePath(ctx.pkg, f));
     }
     const status = await page.evaluate(() => window.__GA__.status());
     if (status !== win.status) throw new Error(`path replay ended ${status}; plan ended ${win.status}`);

@@ -4,12 +4,16 @@ import { isDeepStrictEqual } from 'node:util';
 import { loadEnv } from './env.mjs';
 import { openBrowser, openGame, serve, UsageError } from '../../core/runtime.mjs';
 
+// Evidence paths are written into reports and matched there, so they always use "/".
+export const evidencePath = ({ root, evidenceRoot }, file, platform = path) =>
+  platform.relative(evidenceRoot ?? root, file).split(platform.sep).join('/');
+
 export async function saveReplay(ctx, name, replay) {
   if (!ctx.shotsDir) return null;
   const file = path.join(ctx.shotsDir, `${name}-replay.json`);
   await mkdir(ctx.shotsDir, { recursive: true });
   await writeFile(file, JSON.stringify({ version: 1, ...replay }, null, 2) + '\n', { mode: 0o600 });
-  return path.relative(ctx.pkg.evidenceRoot ?? ctx.pkg.root, file).split(path.sep).join('/');
+  return evidencePath(ctx.pkg, file);
 }
 
 function difference(a, b, prefix = '$') {
