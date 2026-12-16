@@ -1357,7 +1357,7 @@ async function main() {
     throw new UsageError('--level auto|reviewed requires --profile portfolio');
   }
   const plan = verificationPlan(pkg.manifest, { portfolio });
-  const names = selected || (cmd === 'verify' ? plan.names : GROUPS[cmd]);
+  const names = selected || (cmd === 'verify' ? [...plan.names] : GROUPS[cmd]);
   if (!GROUPS[cmd] || !names?.length || names.some((name) => !Object.hasOwn(SUITES, name))) {
     throw new UsageError(`unknown command or suite selection "${cmd}": ${names?.filter((name) => !Object.hasOwn(SUITES, name)).join(', ')}`);
   }
@@ -1367,6 +1367,8 @@ async function main() {
     throw new UsageError('--experience-device and --experience-locale require the experience suite');
   }
   const full = cmd === 'verify' && !selected && !args.milestone;
+  // Run the full report's safety check through the same progress and rerun path as other suites.
+  if (full && !names.includes('packageSafety')) names.push('packageSafety');
   const partial = cmd === 'verify' && !full;
   const partialLabel = [selected?.join('-') || 'all', args.milestone && encodeURIComponent(args.milestone),
     portfolio && 'portfolio'].filter(Boolean).join('-');
@@ -1416,10 +1418,6 @@ async function main() {
     for (const [name, summary] of Object.entries(pendingEvidence(plan, suites))) {
       suites[name] = { ...suites[name], status: 'NOT_RUN', summary };
     }
-  }
-  if (full && !suites.packageSafety) {
-    try { suites.packageSafety = SUITES.packageSafety({ pkg, portfolio }); }
-    catch (error) { suites.packageSafety = { status: 'FAIL', summary: error.message, details: {} }; }
   }
   const results = { version: 1, game: pkg.manifest.id, gameVersion: pkg.manifest.version, at: new Date().toISOString(),
     scope: full ? 'full' : partial ? 'subset' : undefined, status: overall(suites), suites, digest, evidenceDigest };

@@ -104,7 +104,7 @@ without a leading `#`. For example, `"start": ["start", "confirmIntro"]` opens a
 confirms a dialog. The verifier clicks or taps each control. On desktop it also uses
 Tab and Enter for start and reset, and Escape for pause and resume. The full live
 `state()` must stay fixed at ready and during pause, and reset must restore it.
-See [WRECK IT!](../../../games/wreck-it/ga.json) for a working declaration.
+See [WRECK IT!](https://github.com/HKUDS/Game-Anything/blob/HEAD/games/wreck-it/ga.json) for a working declaration.
 
 Run the U27 controls check with your game's directory name in place of `<id>`.
 
