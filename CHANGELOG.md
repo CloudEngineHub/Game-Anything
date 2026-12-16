@@ -6,6 +6,7 @@
 - `ga verify --only` with a mistyped suite names it and lists the valid suites, and an empty entry such as `--only launch,` says so instead of reporting a blank name.
 - The 3D starter's ramp is lit as a flat slope with two upright sides. Its faces used to share blended normals at the corners, so the slope shaded like a rounded mound and the side facing away from the light was lit as if it faced up.
 - Light the Town's Hang, Chain and fuse buttons are full 44 px touch targets at least 8 px apart on phones. They used to shrink with the scene, down to 56 by 25 px, and Chain touched Hang.
+- Light the Town's amp chips under a blown line keep adding up to the amps that blew it. A load hung on the dead line afterwards used to get a chip of its own, as if it had helped blow the fuse.
 
 ## [0.1.3](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3) — 2026-12-14
 
