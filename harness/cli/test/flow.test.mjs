@@ -702,8 +702,9 @@ test('full verify writes one Not verified block with pending suites, reasons and
     encoding: 'utf8', env: { ...process.env, GA_BROWSER_ENGINE: 'unavailable-test-browser' },
   });
   const full = verify('--details');
-  assert.equal(full.status, 1, full.stderr);
+  assert.equal(full.status, 2, full.stderr);
   const report = read(root, 'qa/verification.json');
+  assert.equal(report.status, 'ENVIRONMENT_ERROR');
   assert.equal(Object.keys(report).at(-1), 'notVerified');
   assert.ok(full.stdout.endsWith(`${report.notVerified}\n`), full.stdout);
   assert.match(report.notVerified, /^Not verified\n/);

@@ -81,6 +81,8 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-16** 🏗️ **Two new games on [GameHub][gamehub].** In [WRECK IT!][play-wreck-it], take out two columns and three walls without tipping the café, then try seven more contracts, Survival or Sandbox ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). In [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), call the next patient while lab results are pending and decide when an emergency should interrupt a visit, just as an operating system schedules processes ([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). Run cards and difficulty curves now credit wins to the right policy even when seats change order ([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). New review tests catch stale playthrough reports and unanswered feedback ([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
+
 - **2026-12-15** 🔎 **Bilingual search for [GameHub][gamehub]** is one of 12 PRs from nine contributors we merged into `main` today. Search by title or topic in English or Chinese without switching the lobby language. For example, “circuits” and “点亮小镇” both find [Light the Town][play-circuits] ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). On phones, Hang, Chain and Bigger fuse each have a tap target of at least 44 × 44 pixels, with 8 pixels or more between them ([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
 
   **Building and testing games.** The 3D starter’s ramp has a flat, evenly lit slope ([@HEOJUNFO](https://github.com/HEOJUNFO), [#54](https://github.com/HKUDS/Game-Anything/pull/54)). Mistype a suite in `ga verify --only` and the CLI lists the valid names ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#58](https://github.com/HKUDS/Game-Anything/pull/58)). New tests cover test sharding, input validation and key art prompts ([@shiwng](https://github.com/shiwng), [#45](https://github.com/HKUDS/Game-Anything/pull/45), [#46](https://github.com/HKUDS/Game-Anything/pull/46), [#48](https://github.com/HKUDS/Game-Anything/pull/48)).
@@ -146,7 +148,7 @@ Game-Anything follows a simple learning loop:
 
 This creates a continuous loop: **Learn → Build → Play → Reflect → Improve**
 
-Every game is also an environment where AI agents train under the same rules. See [AI Practice](#ai-practice).
+Games can also offer AI agents a training environment under the same rules. See [AI Practice](#ai-practice).
 
 ## AGX: Online Agent-Native Gaming for Learning
 
@@ -262,9 +264,9 @@ A request like this became **Big-O Warehouse**. To play it, install the dependen
 | 8 | **Pack.** Run `ga pack my-game` to make store media. |
 | 9 | **Publish.** Run `ga publish my-game` to register a verified game for the catalogue. [Submission requirements](CONTRIBUTING.md#submission-steps) |
 
-#### The Six Checks
+#### Verification and the six advanced checks
 
-`ga verify` runs one flow. It takes locales, platforms and orientation from the game's declaration. Rule fidelity and agent support are on by default. Set `claims.knowledge` or `claims.agents` to `false` in `ga.json` to opt out of the corresponding checks.
+`ga verify` separates package safety, playability, human review and optional capabilities. For a browser game, [describe the player actions](harness/README.md#player-verification) in `ga.json`. No agent API or training environment is required. The advanced Harness groups its diagnostics into six checks.
 
 | Check | What it looks at |
 | --- | --- |
@@ -275,7 +277,7 @@ A request like this became **Big-O Warehouse**. To play it, install the dependen
 | The domain's rules decide outcomes | Rule sources and whether removing a deciding rule changes an outcome (`groundTruth`). |
 | Replays reliably and agents can train | Seeded repeat runs, the environment API and improvement over a frozen baseline on held-out tasks (`mastery`). |
 
-Run `ga verify my-game --details` for the individual results, including the separate requirements check. The optional `ga verify my-game --profile portfolio` adds the production record (`production`), catalogue comparisons and art evidence. The catalogue requires both claims and both English and Simplified Chinese. [Verification contract](harness/README.md#default-verification)
+Run `ga verify my-game --details` for individual results. Use `--profile portfolio --level auto` for catalogue machine checks. Public listings require English, Simplified Chinese and current acceptance evidence. Agent and teaching qualifications require their own evidence. [Verification contract](harness/README.md#player-verification)
 
 </details>
 
@@ -386,7 +388,7 @@ The installer also downloads Chromium so the agent can screenshot and check what
 | `ga styles --serve` | A local preview of style packs you can play. |
 | `ga serve <dir>` | An address to open in a browser. |
 | `ga checkpoint <dir> style\|greybox` | A review page for the style or the first two minutes. |
-| `ga verify <dir>` | Six checks and a report at `qa/verification.json`. |
+| `ga verify <dir>` | Qualification results and a report at `qa/verification.json`. |
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |

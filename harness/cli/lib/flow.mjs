@@ -24,6 +24,7 @@ import { AUDIO_ROUTE } from './audio-suite.mjs';
 import { animPlanProblem } from './anim.mjs';
 import { canonicalLocale, gamePlatforms, localeConfig, platformViewport, readingUnits, tabletViewports } from './presentation.mjs';
 import { topicMatch } from './residue.mjs';
+import { nativePlayer, requestedCapabilities } from './qualifications.mjs';
 import { evidenceSetProblems, suiteApplicability, verificationDigest, verificationPlan, verificationStatus } from './registry.mjs';
 
 export const FLOW_FILE = 'production/flow.json';
@@ -53,7 +54,8 @@ const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const cardDigest = ({ id, title, card }) => createHash('sha256').update(json({ id, title, card })).digest('hex');
 const currentHandoff = (root) => read(root, FLOW_FILE)?.version >= 4;
 const sourceCards = (root) => read(root, FLOW_FILE)?.version >= 6;
-const agentSupport = (manifest) => manifest?.claims?.agents !== false;
+const agentSupport = (manifest) => manifest?.entry && nativePlayer(manifest)
+  ? requestedCapabilities(manifest).environment : manifest?.claims?.agents !== false;
 const knowledgeShapes = new Set(JSON.parse(readFileSync(new URL('../../core/schemas/structure.schema.json', import.meta.url))).$defs.shape.enum);
 const DELIVERY_MODES = ['self', 'offline-file', 'classroom-link'];
 const DEVICES = ['desktop', 'phone', 'tablet'];
@@ -942,7 +944,9 @@ function handoverKnowledge(root, context, report) {
   const rules = suite?.details?.ruleEvidence;
   const cases = rules?.details?.identity?.buildDigest === context.buildDigest && rules.details.rows;
   const replays = rules?.status === 'PASS' && Array.isArray(cases) && cases.length && cases.every((row) => row.pass === true);
-  const rulesClaimed = context.manifest.claims?.knowledge !== false;
+  const rulesClaimed = context.manifest.claims?.knowledge ??
+    Boolean(context.manifest.knowledgeGoal || knowledge?.rules?.length || contract?.ruleSources?.length ||
+      (!context.manifest.play && read(root, FLOW_FILE)));
   const review = rulesClaimed && read(root, SOURCE_REVIEW);
   const sources = review && inspectBuildSourceReview(root, contract, knowledge, review, context,
     { playable: context.manifest.entry.split('/')[0] });
@@ -1022,7 +1026,7 @@ export function verifyProblems(root, flow, { includeClassroom = true } = {}) {
     const missing = plan.names.filter((id) => !validReportSuite(manifest, id, v.suites?.[id], root));
     if (missing.length) problems.push(`the full report is missing valid results for ${missing.join(', ')}: run ga verify again`);
     const audioRoute = path.join(root, AUDIO_ROUTE);
-    if (!existsSync(audioRoute) && flow?.version >= 7) {
+    if (!existsSync(audioRoute) && flow?.version >= 7 && plan.names.includes('audio')) {
       problems.push('Author qa/audio-route.json for on-start, opt-in or quiet play and run full verification.');
     }
     if (existsSync(audioRoute)) {

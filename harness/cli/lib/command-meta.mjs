@@ -27,7 +27,7 @@ export const commands = {
   checkpoint: ['<dir> style|greybox', 'Show the art and live first move or the two-minute playtest, and record the exact review verdict.',
     'target-set= still= art-capture= device= separate-device revision= verdict= note= owner-play= owner-device= shot* json',
     'Open the frozen player link on the declared device. A host can set GA_CHECKPOINT_PREVIEW_ADAPTER to an absolute module path. Its openPreview receives one local origin, reviewPath and playPath when available, revision, device and stage. Forward both paths and their assets through the same private origin and return { origin, id, close? }, or return null if unavailable. Record actual owner play with --owner-play result|two-minutes and --owner-device for a separate device. Use --shot <image> for each revision screenshot.'],
-  verify: ['<dir>', 'Run six player-facing checks and spec. Portfolio adds catalogue requirements. A subset writes a separate report.',
+  verify: ['<dir>', 'Check package safety, playability and requested capabilities. Portfolio adds catalogue requirements. A subset writes a separate report.',
     diagnostic + ' details path-shots profile= level= standalone-root= milestone= firstlook-provider= trusted-package evidence-dir= experience-device= experience-locale=',
     'Install the browser selected by ga doctor <dir>. Use --only audio to measure an authored qa/audio-route.json with Chromium and the Python audio meter. A portfolio listing also needs play-first acceptance.'],
   trust: ['<dir>', 'Approve reviewed local policies for verification, list their hashes or revoke an approval.',

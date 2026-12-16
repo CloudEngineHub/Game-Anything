@@ -74,3 +74,32 @@ test('café gestures remove the named window and the native Restart restores the
     } finally { await page.close(); }
   }
 });
+
+test('informed search previews alternatives but commits one live physics move per turn', async t => {
+  const { openBrowser, openGame, serve } = await import('../../core/runtime.mjs');
+  const pkg = loadPackage(root);
+  const server = await serve(root);
+  t.after(() => server.close());
+  const browser = await openBrowser('chromium', { manifest: pkg.manifest });
+  t.after(() => browser.close());
+  const { page, agentReady, readinessError } = await openGame(browser, pkg, server.base, { seed: 1000 });
+  assert.ok(agentReady, readinessError);
+  const result = await page.evaluate(opts => {
+    const live = window.__GA__, rules = window.GAME_RULES;
+    const step = live.step.bind(live), apply = rules.apply.bind(rules);
+    let previews = 0, commits = 0;
+    live.step = action => {
+      if (++commits > 1) throw Error('speculation ran on the live building');
+      return step(action);
+    };
+    rules.apply = (...args) => { previews++; return apply(...args); };
+    const rec = window.__GA_AGENTS__.episode('informed', 1000, { ...opts, keepTrace: true, maxSteps: 1 });
+    return { rec, previews, commits, out: live.state().out, status: live.status() };
+  }, pkg.playtest);
+  assert.equal(result.rec.error, null);
+  assert.ok(result.previews > 1);
+  assert.equal(result.commits, 1);
+  assert.equal(result.rec.status, result.status);
+  assert.match(result.rec.trace[0], /^remove-\d+$/);
+  assert.ok(result.out.includes(Number(result.rec.trace[0].slice(7))));
+});

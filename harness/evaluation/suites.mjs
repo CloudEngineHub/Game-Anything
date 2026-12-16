@@ -19,7 +19,7 @@ import { templateResidue } from '../cli/lib/residue.mjs';
 import { searchWitness, structureEvidence } from '../cli/lib/structure-witness.mjs';
 import { reviewedLearning, ruleEvidence } from '../cli/lib/rule-evidence.mjs';
 import { audio } from '../cli/lib/audio-suite.mjs';
-import { actionTarget, activate, finishTouch, hasPauseControls, inputFrame, inputProfiles, observeInput, pauseTouch, startInput } from '../cli/lib/cold-input.mjs';
+import { actionTarget, activate, finishTouch, hasPauseControls, inputFrame, inputProfiles, observeInput, pauseTouch, startInput, tapVisibleTarget } from '../cli/lib/cold-input.mjs';
 import { campaignOutcomes, gameplayStructure } from '../cli/lib/gameplay-structure.mjs';
 import { runtimeDigest } from '../cli/lib/preview-runtime.mjs';
 import { guidedExperience } from '../cli/lib/experience-gate.mjs';
@@ -82,7 +82,10 @@ async function runs(ctx, keys) {
   const workers = Array.from({ length: Math.min(ctx.policyConcurrency ?? 1, jobs.length) }, async () => {
     while (next < jobs.length) {
       const [key, ...args] = jobs[next++];
+      const started = performance.now();
       corpus[key] = await episodes(ctx, ...args);
+      const { completed, requested } = corpus[key];
+      ctx.progress?.(`browser episodes ${key}: ${completed}/${requested} in ${Math.round(performance.now() - started)} ms`);
     }
   });
   await Promise.all(workers);
@@ -476,8 +479,19 @@ async function controlsProfile(ctx, profile, viewport) {
     deviceScaleFactor: viewport.dpr ?? 1 }, async ({ page, agentReady, readinessError, errors, url, httpStatus }) => {
     if (!agentReady) return result(NOT_RUN, 'Game API is missing. Run ga verify <dir> --only launch.',
       { readinessError, errors, url, httpStatus });
-    const read = () => page.evaluate(() => {
+    const native = ctx.pkg.manifest.controlWitness;
+    const read = () => page.evaluate(route => {
       const G = window.__GA__;
+      if (route) {
+        const matches = ['ready', 'playing', 'paused'].filter(key => {
+          const node = document.querySelector(route[key]);
+          return node && node.getClientRects().length && getComputedStyle(node).visibility === 'visible';
+        });
+        if (matches.length !== 1) throw Error('Expected one visible control state, found ' + matches.join(', '));
+        const declared = document.documentElement.dataset.gaState;
+        if (declared && declared !== matches[0]) throw Error('Control witness disagrees with data-ga-state');
+        return { state: matches[0], meters: G.state(), status: G.status() };
+      }
       const at = (path) => path.split('.').reduce((value, key) => value?.[key], G.state());
       const meters = [...document.querySelectorAll('[data-ga-meter]')]
         .map((el) => [el.dataset.gaMeter, at(el.dataset.gaMeter)]);
@@ -488,7 +502,7 @@ async function controlsProfile(ctx, profile, viewport) {
         turn: turnEl ? at(turnEl.dataset.gaTurn) : null,
         status: G.status(),
       };
-    });
+    }, native);
     const first = await read();
     if (!first.state) {
       return result(NOT_RUN, 'No data-ga-state on <html>; see ux-contract.md "Start, pause and reset".',
@@ -501,9 +515,19 @@ async function controlsProfile(ctx, profile, viewport) {
     const idle = await read();
     if (!same(first, idle)) problems.push('state advanced during ready (2 s without input)');
     const click = async (name) => {
-      const control = page.locator(`[data-ga-ui="${name}"]`).filter({ visible: true }).first();
-      if (!(await control.count())) throw new Error(`no visible [data-ga-ui="${name}"]`);
-      await activate(control, touch);
+      const path = native ? native[name] : [name];
+      if (!Array.isArray(path) || !path.length || path.length > 8) throw Error('Invalid control path: ' + name);
+      for (const id of path) {
+        if (typeof id !== 'string' || !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(id)) throw Error('Invalid control ID');
+        const selector = native ? '#' + id : `[data-ga-ui="${name}"]`;
+        const control = page.locator(selector).filter({ visible: true }).first();
+        if (!(await control.count())) throw new Error('no visible ' + selector);
+        if (native && touch) {
+          const tap = { id };
+          (details.taps ??= []).push(tap);
+          Object.assign(tap, await tapVisibleTarget(page, control));
+        } else await activate(control, touch);
+      }
       await wait(200);
       return read();
     };
@@ -513,7 +537,7 @@ async function controlsProfile(ctx, profile, viewport) {
       if (details.started.state !== 'playing') problems.push(`start left the game in ${details.started.state}`);
       details.paused = await click('pause');
       if (details.paused.state !== 'paused') problems.push(`pause left the game in ${details.paused.state}`);
-      if (details.paused.status === 'playing') {
+      if (native || details.paused.status === 'playing') {
         await wait(2000);
         const held = await read();
         if (!same(details.paused, held)) problems.push('state advanced while paused (2 s)');
@@ -526,8 +550,18 @@ async function controlsProfile(ctx, profile, viewport) {
       if (details.reset.state !== 'ready') problems.push(`reset left the game in ${details.reset.state}`);
       if (!same(first, details.reset)) problems.push('reset did not restore the starting state');
       if (!touch) {
-        // Keyboard: Enter starts, Escape toggles, R resets.
-        await page.keyboard.press('Enter');
+        // Native menus must also be reachable without a pointer or scripted focus.
+        const keyboardPath = async name => {
+          for (const id of native[name]) {
+            for (let tabs = 0; !await page.evaluate(id => document.activeElement.id === id, id); tabs++) {
+              if (tabs >= 32) throw Error('Cannot reach #' + id + ' by keyboard');
+              await page.keyboard.press('Tab');
+            }
+            await page.keyboard.press('Enter');
+          }
+        };
+        if (native) await keyboardPath('start');
+        else await page.keyboard.press('Enter');
         await wait(200);
         details.keyStart = await read();
         if (details.keyStart.state !== 'playing') problems.push('Enter did not start the game');
@@ -539,10 +573,12 @@ async function controlsProfile(ctx, profile, viewport) {
         await wait(200);
         await page.keyboard.press('Escape');
         await wait(200);
-        await page.keyboard.press('r');
+        if (native) await keyboardPath('reset');
+        else await page.keyboard.press('r');
         await wait(200);
         details.keyReset = await read();
-        if (details.keyReset.state !== 'ready') problems.push('R did not reset to ready');
+        if (native && !same(first, details.keyReset)) problems.push('Keyboard reset did not restore the starting state');
+        if (details.keyReset.state !== 'ready') problems.push(native ? 'Keyboard reset did not return to ready' : 'R did not reset to ready');
       }
     } catch (error) {
       problems.push(error.message.split('\n')[0]);

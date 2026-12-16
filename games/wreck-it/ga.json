@@ -37,6 +37,7 @@
     "idleEpisodes": 4,
     "maxSteps": 48,
     "minWinSteps": 6,
+    "planningModel": "rules",
     "rollouts": 2,
     "rolloutDepth": 2
   },
@@ -344,6 +345,15 @@
     "loss": "event"
   },
   "cover": "game/assets/cover.webp",
+  "controlWitness": {
+    "ready": "body[data-screen=home]:not(:has(dialog[open]))",
+    "playing": "body[data-screen=play]:not(:has(dialog[open]))",
+    "paused": "body[data-screen=pause] #pauseMenu[open]",
+    "start": ["start", "confirmIntro"],
+    "pause": ["pause"],
+    "resume": ["resume"],
+    "reset": ["backHome"]
+  },
   "inputWitness": {
     "version": 2,
     "cases": [
