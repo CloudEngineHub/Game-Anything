@@ -92,6 +92,7 @@ class YardScene extends Phaser.Scene {
     this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
       byId('locate').parentElement.inert = false;
       stage.dataset.detail = 'base';
+      window.__GA_READY__ = true;
       this.game.events.once(Phaser.Core.Events.PRE_STEP, () => {
         this.decorateSites = true;
         this.site.finish();
