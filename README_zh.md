@@ -81,6 +81,8 @@
 
 ## 📰 近况
 
+- **2026-12-16** 🏗️ **[GameHub][gamehub] 新增两款游戏。** 在[《WRECK IT!》][play-wreck-it]里，拆掉两根柱子、三面墙，还得让街角咖啡馆稳稳站住。过关后还有七份改造委托、限时生存和自由沙盒等你挑战（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#65](https://github.com/HKUDS/Game-Anything/pull/65)）。在[《门诊调度室》](https://os-clinic.gameanything.cc/game/index.html?lang=zh-CN)里，趁病人等化验结果时叫下一位，急诊来了再决定要不要暂停普通问诊，亲手试一遍操作系统的进程调度（[@Wait-Again](https://github.com/Wait-Again)，[#55](https://github.com/HKUDS/Game-Anything/pull/55)）。智能体评测也修正了胜场归属，即使结算时座位顺序变化，运行卡和难度曲线仍按开局分配的策略计分（[@Chen17-sq](https://github.com/Chen17-sq)，[#66](https://github.com/HKUDS/Game-Anything/pull/66)）。试玩评审新增回归测试，覆盖报告过期和评审意见漏答两种情况（[@shiwng](https://github.com/shiwng)，[#47](https://github.com/HKUDS/Game-Anything/pull/47)）。
+
 - **2026-12-15** 🔎 **[GameHub][gamehub] 中英文搜索已合入 `main`。** 这是今天合并的 12 个 PR 之一，感谢 9 位社区贡献者。无论大厅用哪种语言，都能用中文或英文搜游戏名和主题。比如，搜「circuits」或「点亮小镇」都能找到[《点亮小镇》][play-circuits]（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#57](https://github.com/HKUDS/Game-Anything/pull/57)）。在手机上，「并联挂上」「串联接上」「换大保险丝」三个按钮的点击区域都至少有 44 × 44 像素，间距至少 8 像素（[@SrCortez](https://github.com/SrCortez)，[#52](https://github.com/HKUDS/Game-Anything/pull/52)）。
 
   **制作和测试游戏。** 3D 起步项目里的斜坡现在受光均匀，看起来不再像个圆丘（[@HEOJUNFO](https://github.com/HEOJUNFO)，[#54](https://github.com/HKUDS/Game-Anything/pull/54)）。`ga verify --only` 的检查项名称输错时，命令行会列出可用名称（[@XAE-A-Xii](https://github.com/XAE-A-Xii)，[#58](https://github.com/HKUDS/Game-Anything/pull/58)）。测试分片、输入校验和主视觉提示词生成也有了专门的测试（[@shiwng](https://github.com/shiwng)，[#45](https://github.com/HKUDS/Game-Anything/pull/45)，[#46](https://github.com/HKUDS/Game-Anything/pull/46)，[#48](https://github.com/HKUDS/Game-Anything/pull/48)）。
@@ -146,7 +148,7 @@ Game-Anything 是一个简单的学习循环：
 
 这样就形成一个循环：**学 → 做 → 玩 → 反思 → 改进**
 
-每款游戏同时也是 AI 智能体的训练环境，规则完全相同，见[AI 练习场](#ai-练习场)。
+游戏还可以提供同一套规则的 AI 训练环境，见[AI 练习场](#ai-练习场)。
 
 ## AGX：在线的智能体游戏学习平台
 
@@ -262,9 +264,9 @@ Game-Anything 装在你的 AI 编程助手里，[快速上手](#快速上手)列
 | 8 | **打包。** 用 `ga pack my-game` 做商店素材。 |
 | 9 | **上架。** 用 `ga publish my-game` 登记验收过的游戏。[投稿要求](CONTRIBUTING.md#提交流程) |
 
-#### ga verify 的六项检查
+#### 游戏验收与六项高级检查
 
-一条 `ga verify` 走完这套流程，语言、设备和横竖屏按游戏声明来。知识规则和智能体检查默认开启。在 `ga.json` 里把 `claims.knowledge` 或 `claims.agents` 设为 `false`，可以退出对应的检查。
+`ga verify` 分别报告包安全、可玩性、人工评审和可选能力。普通浏览器游戏可在 `ga.json` 中[描述玩家操作](harness/README.md#player-verification)，无需提供智能体 API 或训练环境。高级 Harness 的诊断仍按下表分为六项。
 
 | 检查 | 看什么 |
 | --- | --- |
@@ -275,7 +277,7 @@ Game-Anything 装在你的 AI 编程助手里，[快速上手](#快速上手)列
 | 结果由领域里的规则决定 | 规则有没有出处，去掉一条决定结果的规则后，结局会不会变（`groundTruth`）。 |
 | 能复现，智能体能训练 | 同一种子能否复跑、环境接口能否使用，以及在留出的任务上能否超过固定基线（`mastery`）。 |
 
-用 `ga verify my-game --details` 看各项记录和单独的需求检查。给作品目录用的 `ga verify my-game --profile portfolio` 还查制作记录（`production`）、与目录其他作品的区分和美术证据。入目录需要同时开启两项能力，并提供简体中文和英文。[验收约定](harness/README.md#default-verification)
+用 `ga verify my-game --details` 查看各项记录。加上 `--profile portfolio --level auto` 可执行目录机器检查。公开登记需要简体中文、英文和当前构建的验收记录。智能体与教学复用分别核验证据。[验收约定](harness/README.md#player-verification)
 
 </details>
 
@@ -386,7 +388,7 @@ Windows 上请在 Git Bash 或 WSL 里运行。每个工具都能做游戏；有
 | `ga styles --serve` | 能亲手试玩的风格包预览。 |
 | `ga serve <dir>` | 一个能在浏览器里打开的试玩地址。 |
 | `ga checkpoint <dir> style\|greybox` | 定风格或玩前两分钟的评审页。 |
-| `ga verify <dir>` | 六项结果和 `qa/verification.json` 报告。 |
+| `ga verify <dir>` | 分项资格和 `qa/verification.json` 报告。 |
 | `ga pack <dir>` | 商店封面。加 `--gif` 可做实机片段。 |
 | `ga publish <dir>` | 游戏满足发布条件时，写入目录登记。 |
 | `ga hub --root .` | 本地游戏大厅。 |

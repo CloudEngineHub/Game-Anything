@@ -36,9 +36,13 @@ test('quiet full verification streams suite completions to stderr and keeps stdo
   const run = spawnSync(process.execPath, [path.join(repo, 'harness/cli', 'ga.mjs'), 'verify', pkg.root, '--json'], {
     encoding: 'utf8', env: { ...process.env, GA_BROWSER_ENGINE: 'unavailable-test-browser' },
   });
-  assert.equal(run.status, 1, run.error?.message || run.stderr);
+  assert.equal(run.status, 2, run.error?.message || run.stderr);
   const report = read(pkg.path('qa', 'verification.json'));
   assert.equal(report.scope, 'full');
+  assert.equal(report.status, 'ENVIRONMENT_ERROR');
+  assert.equal(report.environmentError.reason, 'unknown_engine');
+  assert.equal(report.suites.launch.status, 'NOT_RUN');
+  assert.equal(report.suites.packageSafety.status, 'PASS');
   assert.equal(run.stdout, `${JSON.stringify(report, null, 1)}\n`);
   const progress = run.stderr.trim().split('\n');
   const starts = progress.filter((line) => line.includes('started (suite timeout '));

@@ -70,8 +70,17 @@ jobs:
           cp -R modes "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
-          docker build --tag ga-game-verifier \
+          docker build --platform linux/amd64 --tag ga-game-verifier \
             --file .github/game-verifier.Dockerfile "$RUNNER_TEMP/ga-build"
+      - name: Inventory browser channels (each package requires its own channel)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ga-evidence"
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 768 --shm-size 1g \
+            --tmpfs /tmp:exec,size=2g --user "$(id -u):$(id -g)" \
+            ga-game-verifier node .github/check-verifier-environment.mjs --inventory \
+            | tee "$RUNNER_TEMP/ga-evidence/environment.json"
       - name: Verify registry and changed games
         working-directory: verifier
         env:

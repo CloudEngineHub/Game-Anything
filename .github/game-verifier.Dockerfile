@@ -19,4 +19,6 @@ COPY harness/feedback/ ./harness/feedback/
 COPY harness/evaluation/ ./harness/evaluation/
 COPY gamehub/ ./gamehub/
 COPY .github/verify-games.mjs ./.github/verify-games.mjs
-RUN node harness/cli/ga.mjs help
+COPY .github/check-verifier-environment.mjs ./.github/check-verifier-environment.mjs
+RUN if [ "$(dpkg --print-architecture)" = amd64 ]; then test -x /opt/google/chrome/chrome; fi \
+    && node harness/cli/ga.mjs help

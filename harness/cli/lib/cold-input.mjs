@@ -29,6 +29,21 @@ export const actionTarget = (page, id) => page.locator(`[data-ga-action=${JSON.s
 export const activate = (target, touch, timeout = BROWSER_READY_MS) =>
   touch ? target.tap({ timeout }) : target.click({ timeout });
 
+// Use real touch input without waiting for consecutive animation frames on
+// clock-controlled pages or software-rendered native menus.
+export async function tapVisibleTarget(page, locator) {
+  const point = await locator.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    if (element.matches(':disabled') || element.closest('[inert], [aria-disabled="true"]') ||
+        !hit || !element.contains(hit)) throw new Error('planned touch target is unavailable');
+    return { x, y };
+  }, undefined, { timeout: BROWSER_READY_MS });
+  await page.touchscreen.tap(point.x, point.y);
+  return point;
+}
+
 export function observeInput() {
   const api = window.__GA__;
   const feedback = [...document.querySelectorAll(
@@ -207,16 +222,7 @@ export async function finishTouch(ctx, page, cold, options, required) {
       const before = JSON.stringify(view.state);
       route.actions.push(id);
       if (clocked) {
-        const target = await actionTarget(page, id).evaluate((element) => {
-          const box = element.getBoundingClientRect();
-          const x = box.left + box.width / 2, y = box.top + box.height / 2;
-          const hit = document.elementFromPoint(x, y);
-          if (element.matches(':disabled') || element.closest('[inert]') || !hit || !element.contains(hit)) {
-            throw new Error('planned touch target is unavailable');
-          }
-          return { x, y };
-        });
-        await page.touchscreen.tap(target.x, target.y);
+        await tapVisibleTarget(page, actionTarget(page, id));
         await page.clock.runFor(48);
       } else await activate(actionTarget(page, id), true);
       const handle = await page.waitForFunction((before) => JSON.stringify(window.__GA__.state()) !== before,

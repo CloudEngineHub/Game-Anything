@@ -64,6 +64,8 @@ test('nested ledger keys are platform-independent, claims control the loader, an
   const file = path.join(root, 'ga.json');
   const manifest = { id: 'chips', title: 'Chips', genre: 'Puzzle', entry: 'game/index.html', version: '1.0.0' };
   save(file, manifest);
+  assert.equal(loadPackage(root).playerCapability, undefined);
+  save(file, { ...manifest, claims: { knowledge: true } });
   assert.throws(() => loadPackage(root), /knowledgeGoal/);
   save(file, { ...manifest, claims: { knowledge: false } });
   const pkg = loadPackage(root);

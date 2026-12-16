@@ -1,8 +1,8 @@
 # Game-Anything community conduct
 
-Turn any knowledge into a game. Share an original browser game that people can play and AI agents can train in.
+Turn any knowledge into a game. Share an original browser game. You can also provide a training environment for AI agents.
 
-把任何知识变成游戏。欢迎分享原创游戏，让玩家在浏览器里玩、让 AI 智能体用同一套规则训练。
+把任何知识变成游戏。欢迎分享原创浏览器游戏。作者也可以选择提供 AI 训练环境。
 
 ## Code of conduct
 

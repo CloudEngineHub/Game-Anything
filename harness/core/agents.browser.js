@@ -1,4 +1,4 @@
-// Injected into the game page by `ga`. Plays episodes through window.__GA__ only.
+// Injected by `ga`. Only the live window.__GA__ can advance or score an episode.
 // Kept dependency-free and deterministic: every agent takes its own seeded RNG.
 (() => {
   const GA = () => window.__GA__;
@@ -23,8 +23,8 @@
     return (h >>> 0).toString(16);
   }
 
-  function tagsOf(a) {
-    try { return GA().actionTags(a) || []; } catch { return []; }
+  function tagsOf(a, api = GA()) {
+    try { return api.actionTags(a) || []; } catch { return []; }
   }
 
   function badNumbers(obj, path = 's', out = [], depth = 0) {
@@ -37,53 +37,72 @@
   }
 
   const pick = (arr, r) => arr[Math.floor(r() * arr.length)];
-  const violates = (a) => tagsOf(a).some((t) => t.endsWith(':violate'));
+  const violates = (a, api) => tagsOf(a, api).some((t) => t.endsWith(':violate'));
   const violatesRule = (a, k) => tagsOf(a).includes(`${k}:violate`);
 
   // Value of the current position for search: terminal states dominate progress.
-  function value() {
-    const st = GA().status();
+  function value(api) {
+    const st = api.status();
     if (st === 'won') return 2;
     if (st === 'lost') return -1;
-    const p = Number(GA().progress());
+    const p = Number(api.progress());
     return Number.isFinite(p) ? Math.max(0, Math.min(1, p)) : 0;
   }
 
   // One-step greedy on the game's own progress heuristic.
   // Passes (the idle action) only when every other action would make things worse.
-  function greedy(acts) {
-    const snap = GA().snapshot();
-    const here = value();
+  function greedy(api, acts) {
+    const snap = api.snapshot();
+    const here = value(api);
     let best = null, bestV = -Infinity;
     for (const a of acts) {
       if (a.idle) continue;
-      GA().restore(snap); GA().step(a);
-      const v = value();
+      api.restore(snap); api.step(a);
+      const v = value(api);
       if (v > bestV) { bestV = v; best = a; }
     }
-    GA().restore(snap);
+    api.restore(snap);
     if (!best || bestV < here - 1e-9) return acts.find((a) => a.idle) || best || acts[0];
     return best;
   }
 
   // Rollout policy: epsilon-greedy on progress, avoiding actions that act out a misconception.
-  function rollout(r, depth, avoid, eps) {
-    for (let d = 0; d < depth && GA().status() === 'playing'; d++) {
-      let acts = GA().legalActions();
-      if (avoid) { const ok = acts.filter((a) => !violates(a)); if (ok.length) acts = ok; }
+  function rollout(api, r, depth, avoid, eps) {
+    for (let d = 0; d < depth && api.status() === 'playing'; d++) {
+      let acts = api.legalActions();
+      if (avoid) { const ok = acts.filter((a) => !violates(a, api)); if (ok.length) acts = ok; }
       // Players rarely pass while there is something else to do: a random move picks the idle
       // action only 15% of the time when alternatives exist.
       const busy = acts.filter((a) => !a.idle);
       const randomMove = busy.length && r() > 0.15 ? pick(busy, r) : pick(acts, r);
-      GA().step(r() < eps ? randomMove : greedy(acts));
+      api.step(r() < eps ? randomMove : greedy(api, acts));
     }
-    return value();
+    return value(api);
+  }
+
+  // An opt-in rules model is only a search heuristic. Fork from the current
+  // observation on every decision. The episode always commits to the live API.
+  function rulesModel(live) {
+    const rules = window.GAME_RULES;
+    let state = structuredClone(live.state());
+    return {
+      snapshot: () => structuredClone(state),
+      restore: snap => { state = structuredClone(snap); },
+      status: () => rules.status(state),
+      progress: () => rules.progress(state),
+      legalActions: () => rules.actions(state),
+      actionTags: action => rules.tags?.(state, action) ?? [],
+      step(action) {
+        rules.apply(state, structuredClone(action));
+        state.turn++;
+      },
+    };
   }
 
   // Flat Monte Carlo choice among candidates.
   function searchChoose(candidates, r, opts) {
     if (candidates.length === 1) return candidates[0];
-    const api = GA();
+    const api = opts.planningModel === 'rules' ? rulesModel(GA()) : GA();
     const snap = api.snapshot();
     const search = () => {
       let best = candidates[0], bestV = -Infinity;
@@ -95,7 +114,7 @@
           for (let i = 0; i < opts.rollouts; i++) {
             api.restore(snap);
             api.step(a);
-            const v = rollout(r, opts.rolloutDepth, true, i % 2 ? 1 : 0.35);
+            const v = rollout(api, r, opts.rolloutDepth, true, i % 2 ? 1 : 0.35);
             total += v; if (v > top) top = v;
           }
           const v = 0.5 * (total / opts.rollouts) + 0.5 * top + r() * 1e-6;

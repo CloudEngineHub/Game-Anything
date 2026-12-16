@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { captureViewport, localeConfig, manifestOptionsProblems } from '../cli/lib/presentation.mjs';
 import { externalEvidenceDirectory, isPackageBodyPath } from '../cli/lib/package-layout.mjs';
 
+import { nativePlayer } from '../cli/lib/qualifications.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const AGENT_SCRIPT = readFileSync(path.join(HERE, 'agents.browser.js'), 'utf8');
 export const BROWSER_READY_MS = 8000;
@@ -78,7 +80,8 @@ export function loadPackage(dir, { evidenceDir } = {}) {
   const options = manifestOptionsProblems(manifest);
   if (options.length) throw new UsageError(options.join('; '));
   const { knowledgeGoal } = manifest;
-  if ((knowledgeGoal !== undefined || manifest.claims?.knowledge !== false) &&
+  if ((knowledgeGoal !== undefined || manifest.claims?.knowledge === true ||
+      (!nativePlayer(manifest) && manifest.claims?.knowledge !== false && (manifest.env || manifest.playtest))) &&
       (typeof knowledgeGoal !== 'string' || !knowledgeGoal.trim())) {
     throw new UsageError('ga.json is missing "knowledgeGoal"');
   }

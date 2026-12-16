@@ -96,6 +96,16 @@ marker is present when the game first publishes `window.__GA__`, the kernel skip
 control set. Your game supplies the tagged controls and shortcuts, updates `data-ga-state` on
 `<html>`, and keeps the simulation frozen in `ready` and `paused`.
 
+**Native menus.** Games with an existing menu can declare `controlWitness` in `ga.json`
+for the controls check. Set `ready`, `playing` and `paused` to CSS selectors so that
+exactly one state is visible at a time. If present, `data-ga-state` must agree.
+Set `start`, `pause`, `resume` and `reset` to ordered lists of one to eight button IDs
+without a leading `#`. For example, `"start": ["start", "confirmIntro"]` opens and
+confirms a dialog. The verifier clicks or taps each control. On desktop it also uses
+Tab and Enter for start and reset, and Escape for pause and resume. The full live
+`state()` must stay fixed at ready and during pause, and reset must restore it.
+See [WRECK IT!](https://github.com/HKUDS/Game-Anything/blob/HEAD/games/wreck-it/ga.json) for a working declaration.
+
 Run the U27 controls check with your game's directory name in place of `<id>`.
 
 ```sh

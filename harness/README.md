@@ -100,9 +100,70 @@ and existing files in `design/` and `production/`, and fills in the playable man
 any reported file collision before retrying. Greybox needs an HTML entry and serves a snapshot
 in the shipped languages.
 
+## Player verification
+
+Use `ga verify <dir>` on a web game. Add an interaction route in `ga.json`.
+For example, an open-ended switch puzzle can expose two visible changes.
+
+```json
+{
+  "play": {
+    "mode": "open",
+    "steps": [
+      { "click": "#left", "expect": "One light" },
+      { "click": "#right", "expect": "Both lights" }
+    ]
+  }
+}
+```
+
+The browser clicks or taps each selector on each declared platform. A desktop route
+can use `key` in place of `click`. Each `expect` is exact visible text that must
+appear after the action. The verifier compares screenshots, repeats from a fresh
+page and checks an idle control. For `finite`, include the result and a final retry
+that restores opening text. Use at least two steps for open play or three for finite
+play (maximum 32). No game API, policy, training card, victory condition, learning
+goal or sound is required for the open example. A game without a route receives
+a pending interaction check. Canvas games can use the existing live input witness
+through the advanced Harness. The verifier cannot judge subjective quality.
+
+The full report has `qualifications.safety` (package and asset checks),
+`playability`, `review` and `capabilities`. The CI scanner, public metadata,
+licences, bilingual catalogue, detached approvals and digest validation are additional
+release requirements. The top-level status describes the requested run. It cannot
+grant review or reuse. `FAIL` means a check failed, `ENVIRONMENT_ERROR` means the
+runtime was unavailable, `NOT_RUN` means evidence is missing, `NOT_APPLICABLE`
+marks an unrequested capability and `PENDING` awaits review or a play route.
+
+The trusted Linux amd64 CI image installs both Chromium and Google Chrome.
+The `game-verification` artifact includes `environment.json` with the platform,
+browser versions and a WebGL2 pixel readback for the 3D channel. Run
+`node .github/check-verifier-environment.mjs` inside the verifier image to
+repeat the probe. It exits with code 2 if either channel is unavailable.
+CI uses `--inventory` to report both channels before processing submissions.
+Each worker still needs its selected browser to run the game's checks.
+Only changed packages and listings need fresh runs unless the peer catalogue
+configuration changes. Every listing still undergoes registry and evidence checks.
+
+With a player route, set only the boolean `claims` needed for the package.
+`agents` runs a browser agent over three seeds. `determinism` replays state.
+`environment` runs the headless environment gate, also required by an actual
+`env` declaration. `training` adds coverage and policy mastery. `harness` checks
+the advanced API loop. `knowledge` requests rule and requirements evidence for
+teaching. `audio` requests the audio probe. Gameplay never implies these results.
+
+For public entries use the existing [submission process](../CONTRIBUTING.md#automated-and-human-evidence).
+Consume `registryAdmission(...).accepted[].qualifications` for a public listing.
+Only keys in that object's `capabilities` are approved for reuse. Missing keys,
+subsets, previews and local diagnostic reports grant no certification.
+`verification.targets` takes names from `agents`, `environment`, `determinism`,
+`training`, `harness`, `teaching` and `audio`. Only a reviewed admission grants
+`review: PASS`. For open play the independent blind record must attest
+`completedLoop: true`. A finite game still needs `reachedEnding: true`.
+
 ## Default verification
 
-Run `ga verify <dir>` for a single game. Its six categories cover playability, newcomer
+For existing advanced Harness packages without a player route, the six categories cover playability, newcomer
 comprehension, visual quality, fairness, rule fidelity and reproducible training.
 The contract check `spec` verifies the owner's requirements. It flags retained starter fields,
 copy and rule files by path. Request wording can highlight a topic for review. Play and visual
@@ -121,7 +182,7 @@ At the verify step of `ga next`, a `NOT_RUN` check blocks, except `blind`,
 | Real rules decide the outcome | `groundTruth` checks the cited rules and their boundaries. Learning claims also need measured play, ablation and transfer. |
 | Replays reliably and agents can train | `determinism`, `env` and `mastery`. Reproduce the build from its seed and actions and compare frozen policies on the same held-out tasks. |
 
-Rules and agent checks apply by default. `claims.knowledge: false` makes `groundTruth`
+In the advanced workflow, rules and agent checks apply by default. `claims.knowledge: false` makes `groundTruth`
 and rule coverage inapplicable. `claims.agents: false` makes `determinism`,
 `mastery` and headless `coverage` inapplicable. It also makes `env` inapplicable
 for packages without an `env` declaration. Every declared environment is verified.
@@ -130,7 +191,7 @@ and the UX signals that apply to its mechanics. Declared exemptions report `NOT_
 with a reason. Missing evidence for an applicable check stays pending or fails.
 [Game API and suite declarations](core/schemas/game-api.md#default-suite-declarations)
 
-Browser verification still uses the lightweight Game API to inspect play and reset the game.
+Advanced browser verification uses the lightweight Game API to inspect play and reset the game.
 Complete runs write `qa/verification.json`. Diagnostic `--only` runs write reports under
 `qa/subsets/`. Use `--evidence-dir <dir>` to keep verification and its evidence outside
 the distributable package. Use `--json` to print the complete report.
@@ -163,8 +224,11 @@ another setting. Capture desktop 1280×800 and phone 390×844 openings in Englis
 Simplified Chinese plus mid-play and result for the visual review.
 
 
-Run `ga verify <dir> --profile portfolio` when curating games for a catalogue. This also
-requires both claims and both `en` and `zh-CN`. It checks `production` when the package
+Use `ga verify <dir> --profile portfolio --level auto` for public machine checks.
+Both `en` and `zh-CN` are required for public admission. Reviewed player releases
+need independent requirements, visual, blind play and maintainer evidence. Bind
+the review and art sessions and the maintainer record to the current `buildDigest`.
+The advanced Harness profile checks `production` when the package
 declares a workflow or supplies its production milestone table. It also checks the working art record,
 including at least ten references, five polish rounds and
 an independent verdict. It compares the game with the workspace's Hub launch entries and
@@ -231,7 +295,7 @@ ablation and the transfer result. The domain reviewer checks the cited rules and
 
 ## Contracts and release checks
 
-- Browser play exposes [the Game API](core/schemas/game-api.md). The template supplies the
+- Advanced Harness play exposes [the Game API](core/schemas/game-api.md). The template supplies the
   headless interface. Both use the same deterministic rules. Adapt the capability card,
   tasks, difficulty, train and held-out splits, observations and terminal outcome checks to
   the domain. Keep hidden state and solutions out of policy inputs. Record the legal

@@ -41,11 +41,11 @@ npx --no-install playwright install chromium
 游戏还在制作时，请用 `ga next <dir>` 查看[当前步骤](modes/guided/skills/game-anything/SKILL.md#what-i-need-now)。
 游戏准备好加入目录后，再按下面的步骤提交。
 
-1. 用 `node harness/cli/ga.mjs serve "$GAME"` 打印试玩地址，其中 `GAME` 是游戏包路径。打开后玩到结算，再开一局。分别试 `?lang=zh-CN` 和 `?lang=en`。HTML 入口在 `game/` 下，随包带上脚本、图片、音频和所用的开源库。
-2. 核对包内的 `ga.json`、双语表、授权文件和 `game/assets/manifest.json`。用 `env-card.md` 说明智能体练什么。让命令行环境使用同一套游戏规则，提供难度、训练和留出任务，以及判定结果的代码。 [游戏接口](harness/core/schemas/game-api.md)
+1. 用 `node harness/cli/ga.mjs serve "$GAME"` 打印试玩地址，其中 `GAME` 是游戏包路径。开放式游戏完成一轮操作，有结算的游戏玩到结算后重试。分别试 `?lang=zh-CN` 和 `?lang=en`。HTML 入口在 `game/` 下，随包带上脚本、图片、音频和所用的开源库。
+2. 核对包内的 `ga.json`、双语表、授权文件和 `game/assets/manifest.json`。普通游戏按[玩家操作](harness/README.md#player-verification)验收。仅提供训练环境时，用 `env-card.md` 说明智能体练什么。让命令行环境使用同一套游戏规则，提供难度、训练和留出任务，以及判定结果的代码。 [游戏接口](harness/core/schemas/game-api.md)
 3. 把当前构建的 `qa/acceptance.json`、评审和制作证据放在游戏目录外，默认使用 `.ga-tmp/release-evidence/<id>/`。设置 `EVIDENCE` 指向该目录，再运行 `node harness/cli/ga.mjs verify "$GAME" --profile portfolio --level auto --evidence-dir "$EVIDENCE"`。仓库内游戏可用 `node harness/cli/ga.mjs publish "$GAME" --level auto` 登记。Reviewed 使用 `--level reviewed`，并提供独立需求、美术、首次试玩和维护者证据。
 4. 按下方字段核对 `registry.json`，运行 `node harness/cli/ga.mjs registry check --registry registry.json`。外部版本只在游戏仓库提交游戏本体，然后把完整提交 SHA 写进投稿 PR。CI 会重新检出该版本并运行验证。
-5. 在 PR 写试玩方式和一次实测结算。把首屏四张图（1280×800 和 390×844，各含简体中文和英语）、局中及结算画面交给维护者。请将构建对应的证据目录一并交接，便于维护者在包外复验。
+5. 在 PR 写试玩方式和一次操作循环或结算与重试。把首屏四张图（1280×800 和 390×844，各含简体中文和英语）、局中及操作结果画面交给维护者。请将构建对应的证据目录一并交接，便于维护者在包外复验。
 
 整包上限为 256 MiB，`game/` 上限为 128 MiB，单文件上限为 64 MiB。用 SPDX 许可标识，在 `game/assets/manifest.json` 逐项写素材作者、来源和许可。游戏包允许的文件见包布局。制作计划、参考图、目标图、构建工具及所有 QA 材料保存在包外。 [包布局](harness/core/schemas/package-layout.json) · [社区规范](gamehub/docs/COMMUNITY.md)
 
@@ -100,11 +100,11 @@ For a game still in development, use `ga next <dir>` and the current
 [workflow stage](modes/guided/skills/game-anything/SKILL.md#what-i-need-now). Follow the
 steps below when the game is ready for catalogue submission.
 
-1. Run `node harness/cli/ga.mjs serve "$GAME"`, with `GAME` set to the package path. Open the printed URL, play to a result and retry. Try `?lang=zh-CN` and `?lang=en`. Put the HTML entry under `game/` and ship the scripts, images, audio and open-source libraries it uses.
-2. Check `ga.json`, both locale tables, license files and `game/assets/manifest.json`. Use `env-card.md` to describe the skill agents practise. Give the headless environment the same rules as the browser game, tasks at different difficulties, train and held-out splits, and a rules-based verifier. [Game API](harness/core/schemas/game-api.md)
+1. Run `node harness/cli/ga.mjs serve "$GAME"`, with `GAME` set to the package path. Open the printed URL. Complete a loop for open play or reach a result and retry for finite play. Try `?lang=zh-CN` and `?lang=en`. Put the HTML entry under `game/` and ship the scripts, images, audio and open-source libraries it uses.
+2. Check `ga.json`, both locale tables, license files and `game/assets/manifest.json`. For a player game follow [player verification](harness/README.md#player-verification). Only for a training environment, use `env-card.md` to describe the skill agents practise. Give the headless environment the same rules as the browser game, tasks at different difficulties, train and held-out splits, and a rules-based verifier. [Game API](harness/core/schemas/game-api.md)
 3. Save play-first acceptance as `qa/acceptance.json` in a directory outside the game, by default `.ga-tmp/release-evidence/<id>/`. Set `EVIDENCE` to that directory and run `node harness/cli/ga.mjs verify "$GAME" --profile portfolio --level auto --evidence-dir "$EVIDENCE"`. For an in-repo game, `node harness/cli/ga.mjs publish "$GAME" --level auto` uses that default directory. For Reviewed, use `--level reviewed` in both commands and provide the independent requirements, art, blind play and maintainer evidence.
 4. Check the listing in the root `registry.json` using the fields below, then run `node harness/cli/ga.mjs registry check --registry registry.json`. For a standalone release, commit the game body in its source repository and use that full commit SHA. CI checks out the pinned version and reruns verification.
-5. Give the maintainer play instructions and an observed run to a result. Share opening screenshots at 1280×800 and 390×844 in each language, a mid-play screenshot and a result screenshot. Hand off the matching evidence directory separately.
+5. Give the maintainer play instructions and an observed play loop or a result and retry. Share opening screenshots at 1280×800 and 390×844 in each language, a mid-play screenshot and a screenshot of the consequences. Hand off the matching evidence directory separately.
 
 The limits are 256 MiB per package, 128 MiB under `game/`, and 64 MiB per file. Use SPDX license identifiers and record each asset's author, source and license in `game/assets/manifest.json`. Keep briefs, references, production records, and QA files outside the game directory. Put bundled primary rule sources under `game/data/`. [Package layout](harness/core/schemas/package-layout.json) · [Community standards](gamehub/docs/COMMUNITY.md)
 
@@ -157,8 +157,11 @@ must stay inside its directory. For a custom preview file, use
 ## Automated and human evidence
 
 Both Auto and Reviewed require the full `portfolio` report bound to the current package
-digest and playable build. Auto applies the machine portions of the six checks and
-requirements. Reviewed also requires the independent suites and review records.
+digest and playable build. Auto checks player interactions and package safety for ordinary games. Use
+`capabilities: []` when there is no training environment. The advanced Harness
+path retains its machine checks. Nonempty registry capability IDs require environment,
+determinism, coverage and mastery. Additional `verification.targets` require their
+own passing evidence. CI compares existing targets and review level against its trusted base. Reviewed also requires the independent suites and review records.
 A subset report is diagnostic. Both public levels require genuine
 [play-first acceptance](modes/guided/skills/game-anything/references/acceptance.md#save-the-publication-decision)
 with the current build digest, four grades at B or above and named visual and owner approvals.
@@ -216,14 +219,14 @@ Start a new file with `{"version":1,"games":[]}`. Add one entry to `games`. Repl
   "contributors": [{ "name": "Your name" }],
   "license": { "code": "MIT", "file": "LICENSE" },
   "source": { "kind": "in-repo", "path": "games/your-game" },
-  "capabilities": ["choose-bait-by-habitat"],
+  "capabilities": [],
   "verification": { "report": "qa/verification.json", "level": "auto" },
   "contentRating": "everyone",
   "original": true
 }
 ```
 
-Set `domain` to the domain name. Match the ID, title, entry, cover and version in `ga.json`. Copy the capability IDs from `ga.json` → `env.capabilities`. `domain` 填领域名。ID、标题、入口、封面和版本与 `ga.json` 保持一致，能力 ID 取自 `env.capabilities`。
+Set `domain` to the domain name. Match the ID, title, entry, cover and version in `ga.json`. Only for a training environment, copy capability IDs from `ga.json` → `env.capabilities`. `domain` 填领域名。ID、标题、入口、封面和版本与 `ga.json` 保持一致，普通游戏填空数组，训练环境的能力 ID 取自 `env.capabilities`。
 
 `verification.report` is relative to the detached evidence directory for the game ID.
 `verification.report` 相对于该游戏 ID 的包外证据目录。

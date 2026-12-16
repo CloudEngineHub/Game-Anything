@@ -1,6 +1,6 @@
 # Game API (`window.__GA__`, version 1)
 
-Every Game-Anything game exposes this object as soon as its rules and initial state are ready.
+Games opting into browser agent checks expose this object when their rules and initial state are ready.
 The view can finish drawing after the API is available. Browser rules checks use this API.
 Rendering and input checks also inspect or operate the live page. Inputs and returned data are
 plain JSON.
@@ -39,6 +39,20 @@ Use requirement source `domain` when a result depends on a real
 rule. Older contracts may use `learning`. In the internal rule map, use `player` for the
 intended player. Existing maps may use `learner`. Keep rule IDs, requirements, owner words,
 and replays intact when changing metadata.
+
+## Optional search model
+
+By default, browser search tries moves through the live API and restores snapshots.
+For costly simulations, set `playtest.planningModel` to `"rules"` in `ga.json` to
+evaluate hypothetical moves on a fresh clone of the current observation at each decision.
+Supply pure `window.GAME_RULES` functions `actions(state)`, `status(state)`,
+`progress(state)` and optionally `tags(state, action)`. The model's `apply(state, action)`
+mutates only the copied state. The planner increments its numeric `turn` after each move.
+
+The model can approximate physics. Only live legal actions can be selected, and
+`window.__GA__.step` commits the chosen move. Episode results, tags and subsequent
+observations come from the live API. The model does not change the episode count,
+rollout budget or checks for invalid states.
 
 ## Rules
 
@@ -354,12 +368,15 @@ and receives any rules reward for the final transition.
 
 Verification reports record `evidenceSet: {id, version, buildDigest}`. The harness
 chooses applicable live-input and replay evidence from manifest capabilities.
-Missing required evidence is pending. All packages use the six-check flow plus `spec`.
-Claims default to true. `claims.knowledge: false` permits omitting `knowledgeGoal` and makes `groundTruth` inapplicable.
+Missing required evidence is pending. Ordinary games can use the
+[player path](../../README.md#player-verification) without this API or a training contract.
+The following defaults describe the advanced Harness path without a player route.
 An enabled knowledge claim requires a nonempty `knowledgeGoal`.
-
-`claims.agents: false` makes `determinism` and `env` inapplicable. Portfolio release
-verification requires both claims and both English and Simplified Chinese.
+`claims.knowledge: false` disables teaching checks while retaining held-out task
+coverage for a training environment. A declared environment needs evidence even
+when the browser agent is optional. Published training capability IDs require
+environment, determinism and training evidence. Public catalogue entries need
+both English and Simplified Chinese.
 [Verification and manifest settings](../../README.md#default-verification)
 
 The default verification browser is selected by `GA_BROWSER_ENGINE=chromium`. Set `GA_BROWSER_ENGINE` to `firefox`

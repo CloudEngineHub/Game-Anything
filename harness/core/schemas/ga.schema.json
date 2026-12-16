@@ -6,10 +6,10 @@
   "if": {
     "required": ["claims"],
     "properties": {
-      "claims": { "required": ["knowledge"], "properties": { "knowledge": { "const": false } } }
+      "claims": { "required": ["knowledge"], "properties": { "knowledge": { "const": true } } }
     }
   },
-  "else": { "required": ["knowledgeGoal"] },
+  "then": { "required": ["knowledgeGoal"] },
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "title": {
@@ -42,12 +42,37 @@
         "html": { "$ref": "#/$defs/offlineClaim" }
       }
     },
+    "play": {
+      "type": "object", "required": ["mode", "steps"],
+      "properties": {
+        "mode": { "enum": ["open", "finite"] },
+        "steps": {
+          "type": "array", "minItems": 2, "maxItems": 32,
+          "items": {
+            "type": "object", "required": ["expect"],
+            "oneOf": [{ "required": ["click"] }, { "required": ["key"] }],
+            "properties": {
+              "click": { "type": "string", "minLength": 1 },
+              "key": { "type": "string", "minLength": 1 },
+              "expect": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "mode": { "const": "finite" } } },
+      "then": { "properties": { "steps": { "minItems": 3 } } }
+    },
     "claims": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "knowledge": { "type": "boolean", "default": true, "description": "Check deciding-rule fidelity and coverage of declared knowledge rules. Portfolio requires true." },
-        "agents": { "type": "boolean", "default": true, "description": "Check determinism, the agent environment, held-out coverage and policy mastery. Portfolio requires true." }
+        "knowledge": { "type": "boolean" },
+        "agents": { "type": "boolean" },
+        "environment": { "type": "boolean" },
+        "determinism": { "type": "boolean" },
+        "training": { "type": "boolean" },
+        "harness": { "type": "boolean" },
+        "audio": { "type": "boolean" }
       }
     },
     "platforms": {
@@ -294,6 +319,21 @@
         "maxSteps": { "required": ["version"], "properties": { "version": { "const": 2 } } }
       }
     },
+    "controlWitness": {
+      "type": "object",
+      "description": "Native menus: mutually exclusive CSS state selectors and ordered button IDs for real pointer, touch and keyboard checks.",
+      "additionalProperties": false,
+      "required": ["ready", "playing", "paused", "start", "pause", "resume", "reset"],
+      "properties": {
+        "ready": { "type": "string", "minLength": 1 },
+        "playing": { "type": "string", "minLength": 1 },
+        "paused": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/controlPath" },
+        "pause": { "$ref": "#/$defs/controlPath" },
+        "resume": { "$ref": "#/$defs/controlPath" },
+        "reset": { "$ref": "#/$defs/controlPath" }
+      }
+    },
     "inputWitness": {
       "type": "object",
       "required": ["version", "cases"],
@@ -427,6 +467,7 @@
         "episodes": { "type": "integer" },
         "maxSteps": { "type": "integer" },
         "minWinSteps": { "type": "integer" },
+        "planningModel": { "const": "rules", "description": "Use the pure GAME_RULES model for speculative search only. Committed actions and results use the live browser." },
         "rollouts": { "type": "integer" },
         "rolloutDepth": { "type": "integer" }
       }
@@ -468,6 +509,10 @@
     "version": { "type": "string" }
   },
   "$defs": {
+    "controlPath": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$" }
+    },
     "offlineClaim": {
       "type": "object",
       "required": ["artifact", "receipt"],

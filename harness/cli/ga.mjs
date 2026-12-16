@@ -40,7 +40,9 @@ import { generateMedia, mediaReadiness } from './lib/media-gen.mjs';
 import { detectTier } from './lib/art-tiers.mjs';
 import { videoProviders } from './lib/video-gen.mjs';
 
-import { checkAssetLicenses, checkPreviewEntry, checkRegistry, detachedEvidenceDigest, machinePortions, packageInventory, portfolioGateProblems, registryAdmission, evidenceSet, evidenceSetProblems, pendingEvidence, portfolioPeers, readRegistry, playerCheckResults, suiteApplicability, verificationDigest, verificationPlan, verificationStatus } from './lib/registry.mjs';
+import { nativePlayer, qualifications, downgradeProblems, verdict } from './lib/qualifications.mjs';
+import { player, agent } from './lib/player.mjs';
+import { reviewEvidence, licenseProblems, checkAssetLicenses, checkPreviewEntry, checkRegistry, detachedEvidenceDigest, machinePortions, packageInventory, portfolioGateProblems, registryAdmission, evidenceSet, evidenceSetProblems, pendingEvidence, portfolioPeers, readRegistry, playerCheckResults, suiteApplicability, verificationDigest, verificationPlan, verificationStatus } from './lib/registry.mjs';
 import { externalEvidenceDirectory, packageLayoutProblems, releaseEvidenceDirectory } from './lib/package-layout.mjs';
 import { readCommand, renderHelp } from './lib/command-meta.mjs';
 import * as envCmds from './lib/commands-env.mjs';
@@ -59,6 +61,25 @@ SUITES.assets = async (ctx) => {
     return { status: 'NOT_RUN', summary: `Asset ledger passed; pixel checks pending. ${ctx.browserUnavailable.message}`, details: r };
   }
   return { status: problems.length ? 'FAIL' : 'PASS', summary: problems.length ? problems.slice(0, 3).join('; ') : r.notes.join('; '), details: { problems, notes: r.notes, stats: r.stats } };
+};
+SUITES.player = player;
+SUITES.agent = agent;
+SUITES.packageSafety = ({ pkg, portfolio }) => {
+  const { files } = packageInventory(pkg.root);
+  const { entry, license } = pkg.manifest;
+  const problems = [];
+  if (!/^game\/(?:[a-zA-Z0-9._ -]+\/)*[a-zA-Z0-9._ -]+\.html$/.test(entry) || !files.has(entry)) {
+    problems.push('Entry must be a regular HTML file inside game/');
+  }
+  if (portfolio) {
+    problems.push(...licenseProblems(license));
+    if (!license?.code || !files.has(license.file) || !readFileSync(files.get(license.file), 'utf8').trim()) {
+      problems.push('Missing code licence');
+    }
+    problems.push(...packageLayoutProblems(pkg.root, pkg.manifest).map(file => 'Process path: ' + file));
+  }
+  return { status: problems.length ? 'FAIL' : 'PASS',
+    summary: problems.join('; ') || 'Package inventory and entry checked', details: { problems, portfolio } };
 };
 SUITES.world = async (ctx) => worldSuite({ ...ctx, agentScript: AGENT_SCRIPT });
 SUITES.ux = ux;
@@ -208,9 +229,15 @@ function printNextActions(results, context, log = console.log) {
 }
 
 function printSuites(results, { json, details }, nextActions) {
+  if (!json && results.qualifications) {
+    for (const problem of results.admissionProblems ?? []) console.log(problem);
+    const { safety, playability, review, capabilities } = results.qualifications;
+    console.log('Package ' + safety + ' | Playability ' + playability + ' | Human review ' + review);
+    console.log(Object.entries(capabilities).map(([key, status]) => key + ' ' + status).join(' | '));
+  }
   const printDisclosure = () => { if (results.notVerified) console.log(`\n${results.notVerified}`); };
   if (results.checks && !json && !details) {
-    const labels = { NOT_APPLICABLE: 'Not applicable / 不适用', PASS: 'Pass / 通过', FAIL: 'Fail / 未通过', NOT_RUN: 'Pending / 待验证',
+    const labels = { ENVIRONMENT_ERROR: 'Environment error / 环境故障', NOT_APPLICABLE: 'Not applicable / 不适用', PASS: 'Pass / 通过', FAIL: 'Fail / 未通过', NOT_RUN: 'Pending / 待验证',
       PENDING: 'Awaiting review / 等待评审' };
     for (const { en, zh, status } of results.checks) console.log(`${en} / ${zh}  [${labels[status]}]`);
     if (results.infrastructureError) {
@@ -270,11 +297,11 @@ async function runSuites(pkg, names, options) {
     portfolio: options.portfolio, trustedPackage: options.trustedPackage,
     standaloneRoot: options.standaloneRoot, experienceProfile: options.experienceProfile,
     guided: existsSync(pkg.path('production', 'flow.json')) };
-  const staticSuites = new Set(['production', 'blind', 'mastery', 'coverage', 'audio', 'experience']);
+  const staticSuites = new Set(['packageSafety', 'production', 'blind', 'mastery', 'coverage', 'audio', 'experience']);
   let server, startup;
   async function startRuntime() {
     const { browser, ...availability } = await launchBrowser(undefined, { manifest: pkg.manifest });
-    if (!browser) throw Object.assign(new Error(availability.message), availability);
+    if (!browser) { ctx.environmentError = availability; throw Object.assign(new Error(availability.message), availability); }
     ctx.browser = browser;
     ctx.browserChannel = availability.channel;
     progress(`browser started: ${availability.engine}${availability.channel ? ` (channel: ${availability.channel})` : ''}`);
@@ -1294,15 +1321,21 @@ async function main() {
       entry = { id: m.id, title: m.title, domain: pkg.domain, genre: m.genre, engine: m.engine,
         version: m.version, digest: v?.digest, entry: m.entry, cover: m.cover, contributors: m.contributors,
         license: m.license, source: { kind: 'in-repo', path: relative }, contentRating: m.contentRating,
-        original: m.original, capabilities: m.env?.capabilities?.map(({ id }) => id),
+        original: m.original, capabilities: m.env?.capabilities?.map(({ id }) => id) ?? [],
         verification: { report: 'qa/verification.json', level } };
     }
+    const previous = reg.games.find(game => game.id === m.id);
+    if (!preview && previous?.verification.targets) entry.verification.targets = previous.verification.targets;
     reg.games = [...reg.games.filter((game) => game?.id !== m.id), entry];
     const checked = preview ? checkPreviewEntry(entry, root) : registryAdmission(root, { registry: reg, name, standaloneRoot, evidenceRoot });
     if (!checked.ok) {
       console.log(checked.problems.map((problem) => `✗ ${problem}`).join('\n'));
       if (!preview) console.log(`After fixing the reported issue, run: ${rerun}`);
       return 1;
+    }
+    if (!preview) {
+      const problems = downgradeProblems(previous, entry);
+      if (problems.length) { console.log(problems.join('; ')); return 1; }
     }
     writeFileSync(regPath, JSON.stringify(reg, null, 2));
     console.log(`✓ ${m.id} → ${regPath}${preview ? ' (preview)' : ''}`);
@@ -1324,7 +1357,7 @@ async function main() {
     throw new UsageError('--level auto|reviewed requires --profile portfolio');
   }
   const plan = verificationPlan(pkg.manifest, { portfolio });
-  const names = selected || (cmd === 'verify' ? plan.names : GROUPS[cmd]);
+  const names = selected || (cmd === 'verify' ? [...plan.names] : GROUPS[cmd]);
   if (!GROUPS[cmd] || !names?.length || names.some((name) => !Object.hasOwn(SUITES, name))) {
     throw new UsageError(`unknown command or suite selection "${cmd}": ${names?.filter((name) => !Object.hasOwn(SUITES, name)).join(', ')}`);
   }
@@ -1334,6 +1367,8 @@ async function main() {
     throw new UsageError('--experience-device and --experience-locale require the experience suite');
   }
   const full = cmd === 'verify' && !selected && !args.milestone;
+  // Run the full report's safety check through the same progress and rerun path as other suites.
+  if (full && !names.includes('packageSafety')) names.push('packageSafety');
   const partial = cmd === 'verify' && !full;
   const partialLabel = [selected?.join('-') || 'all', args.milestone && encodeURIComponent(args.milestone),
     portfolio && 'portfolio'].filter(Boolean).join('-');
@@ -1359,7 +1394,7 @@ async function main() {
   }
   const { suites, ctx } = await runSuites(pkg, names, {
     shotsDir: partial ? pkg.path('qa', 'subsets', partialLabel, 'shots') : pkg.path('qa', 'shots'),
-    pathShots: full || !!args['path-shots'], policyConcurrency: concurrency, milestone: args.milestone,
+    pathShots: (full && !nativePlayer(pkg.manifest)) || !!args['path-shots'], policyConcurrency: concurrency, milestone: args.milestone,
     quiet: full && !args.details,
     firstlookProvider: args['firstlook-provider'], fullVerification: full, portfolio,
     audioRequested: selected?.includes('audio'), experienceProfile,
@@ -1430,11 +1465,14 @@ async function main() {
     }
     // The full art and spec suites include their machine checks.
     if (full) {
-      results.checks = playerCheckResults(suites);
+      if (!nativePlayer(pkg.manifest)) results.checks = playerCheckResults(suites);
+      results.qualifications = qualifications(pkg.manifest, results);
+      if (ctx.environmentError) results.environmentError = ctx.environmentError;
       if (portfolio) {
         results.level = level;
-        results.community = machinePortions(suites, pkg.requirements ?? {});
-        results.admissionProblems = portfolioGateProblems(pkg.manifest, plan, suites, results.community, level);
+        if (!nativePlayer(pkg.manifest)) results.community = machinePortions(suites, pkg.requirements ?? {});
+        results.admissionProblems = portfolioGateProblems(pkg.manifest, plan, suites, results.community, level, pkg.root);
+        if (suites.packageSafety.status !== 'PASS') results.admissionProblems.push('Package safety failed');
         if (!results.infrastructureError) {
           if (!results.admissionProblems.length) results.status = 'PASS';
           else if (results.status === 'PASS') results.status = 'FAIL';
@@ -1446,6 +1484,19 @@ async function main() {
       }
     }
 
+    if (full && !results.infrastructureError) {
+      if (nativePlayer(pkg.manifest)) {
+        results.status = verdict(suites, plan.names.filter(name => name !== 'art'));
+        if (results.status === 'PASS' && results.admissionProblems?.length) results.status = 'FAIL';
+      }
+      if (portfolio && level === 'reviewed') {
+        const review = reviewEvidence(pkg, results.buildDigest);
+        results.qualifications.review = review.status;
+        results.admissionProblems.push(...review.problems);
+        if (review.status !== 'PASS' && results.status === 'PASS') results.status = review.status;
+      }
+      if (ctx.environmentError) results.status = 'ENVIRONMENT_ERROR';
+    }
     const base = ['verify', quoteWord(pkg.root)];
     if (portfolio) base.push('--profile', 'portfolio', '--level', level);
     if (standaloneRoot) base.push('--standalone-root', quoteWord(standaloneRoot));
@@ -1498,6 +1549,7 @@ async function main() {
   printSuites(results, args, nextActions);
   const flowReviewOnly = full && !portfolio && ctx.guided && !results.infrastructureError && results.status === 'NOT_RUN' &&
     Object.entries(suites).every(([name, { status }]) => status !== 'NOT_RUN' || ['firstlook', 'blind', 'mastery'].includes(name));
+  if (results.status === 'ENVIRONMENT_ERROR') return 2;
   return results.status === 'PASS' || flowReviewOnly ? 0 : 1;
 }
 

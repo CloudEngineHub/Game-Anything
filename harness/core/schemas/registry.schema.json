@@ -173,7 +173,7 @@
           "items": {
             "$ref": "#/$defs/id"
           },
-          "minItems": 1,
+          "minItems": 0,
           "uniqueItems": true
         },
         "verification": {
@@ -187,6 +187,10 @@
           "properties": {
             "report": {
               "const": "qa/verification.json"
+            },
+            "targets": {
+              "type": "array", "uniqueItems": true,
+              "items": { "enum": ["agents", "environment", "determinism", "training", "harness", "teaching", "audio"] }
             },
             "level": {
               "enum": [

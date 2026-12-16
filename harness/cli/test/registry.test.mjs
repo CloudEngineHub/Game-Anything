@@ -273,13 +273,16 @@ test('the CLI rejects the retired verification flag with a migration message', (
   assert.match(result.stderr, /--legacy has been removed.*--profile portfolio/);
 });
 
-test('catalogue rejects each claim opt-out and a single-language submission', (t) => {
+test('published training still needs agent evidence but does not imply teaching', (t) => {
   const { root, entry, manifest, put, refresh } = setup(t);
-  for (const claim of ['knowledge', 'agents']) {
-    put('ga.json', { ...manifest, claims: { [claim]: false } });
-    refresh();
-    assert.match(errors(entry, root), new RegExp(`catalogue requires claims[.]${claim} to be true`));
-  }
+  put('ga.json', { ...manifest, claims: { knowledge: false } });
+  refresh();
+  assert.equal(errors(entry, root), '');
+  assert.match(errors({ ...entry, verification: { ...entry.verification, targets: ['teaching'] } }, root),
+    /required capability did not pass: teaching/);
+  put('ga.json', { ...manifest, claims: { agents: false } });
+  refresh();
+  assert.match(errors(entry, root), /published training capabilities require/);
   put('ga.json', { ...manifest, i18n: { default: 'en', locales: ['en'] } });
   refresh();
   assert.match(errors(entry, root), /portfolio requires both en and zh-CN/);
