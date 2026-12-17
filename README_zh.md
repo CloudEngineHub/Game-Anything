@@ -95,6 +95,9 @@
 
   **智能体评测。** `ga arena` 按座位 ID 计分，即使对局结果的返回顺序变了，分数也能记到正确的玩家名下（[@ZiyanZhuang](https://github.com/ZiyanZhuang)，[#59](https://github.com/HKUDS/Game-Anything/pull/59)）。A/B 评测平局时，分差精确为零（[@Egbertjing](https://github.com/Egbertjing)，[#63](https://github.com/HKUDS/Game-Anything/pull/63)）。PettingZoo 每回合只从合法动作中采样（[@Bortlesboat](https://github.com/Bortlesboat)，[#56](https://github.com/HKUDS/Game-Anything/pull/56)）。VecEnv 在执行前会检查同一批次是否重复指定了同一个环境。任务初始化超时，也不会再把上一个任务的模型调用次数算进来（[@Chen17-sq](https://github.com/Chen17-sq)，[#60](https://github.com/HKUDS/Game-Anything/pull/60)，[#61](https://github.com/HKUDS/Game-Anything/pull/61)）。
 
+<details>
+<summary>更早的近况</summary>
+
 - **2026-12-14** 🎮 **[GameHub 新增五款游戏](#gamehub-上已有的游戏)，现在有 21 款了。** 在[《飞进梵高的画》][play-brushwalk]里，跟着格里格和萨蒂的乐曲飞过十二幅画。想考考自己的耳朵？打开[《章鱼唱给你听》][play-reef]，弹一小段旋律，听听小章鱼唱回来时有没有改掉一个音。
 
   **[v0.1.3 已上线 npm](https://www.npmjs.com/package/game-anything) — 一条命令，两种游戏创作方式。** 在新目录运行 `npx --yes game-anything@latest init`，再用编程助手打开这个目录。安装器会配好 Chromium、独立的 Python 环境、音频检查和 FFmpeg，并保留已有的工作区指令。[快速上手](#快速上手) · [v0.1.3 发布说明](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
@@ -107,9 +110,6 @@
 
 - **2026-12-13** 🎨 **用 84 个离线素材搭出第一个可玩场景** — [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio) 可以浏览 13 类素材，包括角色动画、3D 道具和音效。用 `ga art plan` 列出玩家第一次操作需要的素材，再用 `ga art assemble` 把素材接进游戏，查看场景截图。
   还可以导出每帧位置固定的动画图集，或用 FFmpeg 把视频转成精灵图。可选服务包括用 Nano Banana 3 生成图片、用 HappyWan 和 Seedance 生成视频，以及用 MiniMax M4 评审画面。
-
-<details>
-<summary>更早的近况</summary>
 
 - **2026-12-12** 🛠️ **八位贡献者的十一个社区修复** — Street Band 点「再玩一次」不再留着上一局的结果，Twelve Months at the Bank 和 Auntie Chen's Pills 切换语言后每一行都换成新语言，病人名字也一样（[@XAE-A-Xii](https://github.com/XAE-A-Xii)，[#38](https://github.com/HKUDS/Game-Anything/pull/38)、[#39](https://github.com/HKUDS/Game-Anything/pull/39)、[#40](https://github.com/HKUDS/Game-Anything/pull/40)、[#41](https://github.com/HKUDS/Game-Anything/pull/41)；其中 [#41](https://github.com/HKUDS/Game-Anything/pull/41) 让 `ga init` 拒绝不是小写短名的游戏 id）。智能体在一批操作里跨进下一个工地时，Truss Me! 的画面照常绘制（[@StAr1e](https://github.com/StAr1e)，[#32](https://github.com/HKUDS/Game-Anything/pull/32)；[@Komorebi-GZM](https://github.com/Komorebi-GZM)，[#37](https://github.com/HKUDS/Game-Anything/pull/37)）；3D 起步模板里跑者的影子平贴在坡面上（[@HEOJUNFO](https://github.com/HEOJUNFO)，[#49](https://github.com/HKUDS/Game-Anything/pull/49)）。
   智能体与检查方面：`VecEnv.step_selected` 先核对所有下标再推进（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#50](https://github.com/HKUDS/Game-Anything/pull/50)），Verifiers 适配器报告已经拿到的奖励（[@hccccc01333](https://github.com/hccccc01333)，[#36](https://github.com/HKUDS/Game-Anything/pull/36)），`ga arena` 拒绝会把同一局开两次的固定种子（[@ZiyanZhuang](https://github.com/ZiyanZhuang)，[#43](https://github.com/HKUDS/Game-Anything/pull/43)），`ga verify` 不再把模板里的读数误报为被遮挡，回放录制的一局时也不再让游戏时钟走动（[@xblover](https://github.com/xblover)，[#35](https://github.com/HKUDS/Game-Anything/pull/35)）。

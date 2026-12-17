@@ -95,6 +95,9 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
   **Avaliação de agentes.** Corrigimos a pontuação por assento, os empates A/B, as ações do PettingZoo e a execução de tarefas no VecEnv. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
+<details>
+<summary>Novidades anteriores</summary>
+
 - **2026-12-14** 🎮 Com [cinco novos jogos](#jogos-que-já-estão-no-gamehub), chegamos a **21**. Voe por pinturas em [A Flight Through Van Gogh][play-brushwalk] ou invente uma melodia em [Pip Sings][play-reef].
 
   **[v0.1.3 no npm](https://www.npmjs.com/package/game-anything)**. Execute `npx --yes game-anything@latest init` em uma pasta nova e abra a pasta no assistente de programação. [Notas da versão](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
@@ -107,9 +110,6 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 - **2026-12-13** 🎨 **84 recursos offline.** Explore 13 categorias com [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio). Use `ga art plan` e `ga art assemble` para preparar a primeira jogada.
   Também é possível exportar quadros de animação, converter vídeos em folhas de sprites e usar serviços opcionais de imagem e vídeo.
-
-<details>
-<summary>Novidades anteriores</summary>
 
 - **2026-12-12** 🛠️ **Onze correções de oito colaboradores.** Corrigimos o reinício, a troca de idioma, os identificadores dos jogos, o desenho da ponte e a sombra em 3D. [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#38](https://github.com/HKUDS/Game-Anything/pull/38) · [#39](https://github.com/HKUDS/Game-Anything/pull/39) · [#40](https://github.com/HKUDS/Game-Anything/pull/40) · [#41](https://github.com/HKUDS/Game-Anything/pull/41) · [@StAr1e](https://github.com/StAr1e) · [#32](https://github.com/HKUDS/Game-Anything/pull/32) · [@Komorebi-GZM](https://github.com/Komorebi-GZM) · [#37](https://github.com/HKUDS/Game-Anything/pull/37) · [@HEOJUNFO](https://github.com/HEOJUNFO) · [#49](https://github.com/HKUDS/Game-Anything/pull/49)
   Também atualizamos as verificações do VecEnv, Verifiers, `ga arena` e `ga verify`. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#50](https://github.com/HKUDS/Game-Anything/pull/50) · [@hccccc01333](https://github.com/hccccc01333) · [#36](https://github.com/HKUDS/Game-Anything/pull/36) · [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#43](https://github.com/HKUDS/Game-Anything/pull/43) · [@xblover](https://github.com/xblover) · [#35](https://github.com/HKUDS/Game-Anything/pull/35)

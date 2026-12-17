@@ -95,6 +95,9 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
   **Ajan değerlendirmesi.** Koltuk puanları, eşit A/B sonuçları, PettingZoo hamleleri ve VecEnv görevleri düzeltildi. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
+<details>
+<summary>Önceki haberler</summary>
+
 - **2026-12-14** 🎮 [Beş yeni oyunla](#gamehubda-zaten-olan-oyunlar) toplam sayı **21** oldu. [A Flight Through Van Gogh][play-brushwalk] ile tablolar arasında uçun ya da [Pip Sings][play-reef] ile ezgiler çalın.
 
   **[v0.1.3 npm’de](https://www.npmjs.com/package/game-anything)**. Yeni bir klasörde `npx --yes game-anything@latest init` çalıştırıp klasörü kodlama asistanınızda açın. [Sürüm notları](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
@@ -107,9 +110,6 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
 - **2026-12-13** 🎨 **84 çevrimdışı varlık.** [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio) ile 13 kategoriyi inceleyin. İlk hamle için `ga art plan` ve `ga art assemble` kullanın.
   Animasyon karelerini dışa aktarabilir, videolardan sprite sayfaları oluşturabilir ve isteğe bağlı görsel hizmetlerini kullanabilirsiniz.
-
-<details>
-<summary>Önceki haberler</summary>
 
 - **2026-12-12** 🛠️ **Sekiz kişiden on bir düzeltme.** Yeniden oynama, dil değiştirme, oyun kimlikleri, köprü çizimi ve 3B gölgeler düzeltildi. [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#38](https://github.com/HKUDS/Game-Anything/pull/38) · [#39](https://github.com/HKUDS/Game-Anything/pull/39) · [#40](https://github.com/HKUDS/Game-Anything/pull/40) · [#41](https://github.com/HKUDS/Game-Anything/pull/41) · [@StAr1e](https://github.com/StAr1e) · [#32](https://github.com/HKUDS/Game-Anything/pull/32) · [@Komorebi-GZM](https://github.com/Komorebi-GZM) · [#37](https://github.com/HKUDS/Game-Anything/pull/37) · [@HEOJUNFO](https://github.com/HEOJUNFO) · [#49](https://github.com/HKUDS/Game-Anything/pull/49)
   VecEnv, Verifiers, `ga arena` ve `ga verify` kontrolleri de güncellendi. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#50](https://github.com/HKUDS/Game-Anything/pull/50) · [@hccccc01333](https://github.com/hccccc01333) · [#36](https://github.com/HKUDS/Game-Anything/pull/36) · [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#43](https://github.com/HKUDS/Game-Anything/pull/43) · [@xblover](https://github.com/xblover) · [#35](https://github.com/HKUDS/Game-Anything/pull/35)
