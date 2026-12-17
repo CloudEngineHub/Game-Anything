@@ -7,12 +7,23 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkManifest } from '../../tools/assets.mjs';
 import { playableIdentity } from '../lib/blind.mjs';
-import { verificationDigest } from '../lib/registry.mjs';
+import { checkAssetLicenses, licenseProblems, readCatalogConfig, verificationDigest } from '../lib/registry.mjs';
 import { loadPackage } from '../../core/runtime.mjs';
 import { listStylePacks } from '../lib/styles.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
 const cli = path.join(repo, 'harness/cli', 'ga.mjs');
+
+test('launch games with training environments ship a code licence and licensed assets', () => {
+  for (const id of readCatalogConfig(repo).firstParty) {
+    const dir = path.join(repo, 'games', id);
+    const { manifest } = loadPackage(dir);
+    if (!manifest.env) continue;
+    assert.deepEqual(licenseProblems(manifest.license), [], id);
+    assert.ok(readFileSync(path.join(dir, manifest.license.file), 'utf8').trim(), id);
+    assert.deepEqual(checkAssetLicenses(dir, manifest), [], id);
+  }
+});
 
 function temp(t) {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'ga-package-integrity-'));

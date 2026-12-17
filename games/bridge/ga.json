@@ -1,5 +1,6 @@
 {
   "id": "bridge",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Truss Me!",
   "subtitle": "Build the bridge. Send the truck.",
   "pipeline": 2,

@@ -1,5 +1,6 @@
 {
   "id": "circuits",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Light the Town",
   "pipeline": 2,
   "tagline": "Wire a night-time town so every shop lights up without blowing a fuse.",
