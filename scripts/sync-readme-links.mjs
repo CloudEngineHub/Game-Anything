@@ -3,7 +3,10 @@ import { posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const readmes = { 'README.md': 'en', 'README_zh.md': 'zh-CN', 'README_tr.md': 'tr' };
+const readmes = { 'README.md': 'en', 'README_zh.md': 'zh-CN', 'README_tr.md': 'tr', 'README_pt-BR.md': 'pt-BR' };
+// GameHub and the launch games ship English and Simplified Chinese only. A locale without its own
+// strings links with ?lang=en so a reader is not sent to a silent fallback.
+const gamehubLocales = new Set(['en', 'zh-CN']);
 const workflow = '.github/workflows/test.yml';
 const block = /<!-- BEGIN SITE LINKS -->[\s\S]*?<!-- END SITE LINKS -->/;
 const badgeBlock = /<!-- BEGIN SITE BADGES -->[\s\S]*?<!-- END SITE BADGES -->/;
@@ -57,10 +60,10 @@ export function syncReadme(source, { hub, lobby = '', play = '', entries = {}, g
   const badgeSection = badgeBlock.test(source) ? badgeBlock : legacyBadges;
   if (!badgeSection.test(source)) throw new Error('Missing the README site badges block.');
   const body = source.replace(badgeSection, '');
-  const labels = [...body.matchAll(/\[(?:Play|试玩|Oyna)\]\[play-([a-z0-9]+(?:-[a-z0-9]+)*)\]/g)];
+  const labels = [...body.matchAll(/\[(?:Play|试玩|Oyna|Jogar)\]\[play-([a-z0-9]+(?:-[a-z0-9]+)*)\]/g)];
   const ids = [...new Set(labels.map(([, id]) => id))].sort();
   if (ids.length === 0 || ids.length !== labels.length ||
-      ids.length !== [...body.matchAll(/\[(?:Play|试玩|Oyna)\](?=[[(])/g)].length) {
+      ids.length !== [...body.matchAll(/\[(?:Play|试玩|Oyna|Jogar)\](?=[[(])/g)].length) {
     throw new Error('Each game must have one Play link using its play-<id> reference.');
   }
 
@@ -68,8 +71,8 @@ export function syncReadme(source, { hub, lobby = '', play = '', entries = {}, g
   const ciImage = github
     ? flat(`https://img.shields.io/github/actions/workflow/status/${github.replace('https://github.com/', '')}/${posix.basename(workflow)}`, 'githubactions') + '&label=CI'
     : flat(badge('CI', 'GitHub Actions', '2088FF'), 'githubactions');
-  const ciLabel = locale === 'zh-CN' ? '自动检查' : locale === 'tr' ? 'CI iş akışı' : 'CI workflow';
-  const licenseLabel = locale === 'zh-CN' ? 'MIT 许可证' : locale === 'tr' ? 'MIT Lisansı' : 'MIT License';
+  const ciLabel = { 'zh-CN': '自动检查', tr: 'CI iş akışı', 'pt-BR': 'Fluxo de CI' }[locale] ?? 'CI workflow';
+  const licenseLabel = { 'zh-CN': 'MIT 许可证', tr: 'MIT Lisansı', 'pt-BR': 'Licença MIT' }[locale] ?? 'MIT License';
   const tech = [
     `[![Node.js ${minimum(node).slice(0, -1)} or later](${flat(badge('Node.js', minimum(node), '339933'), 'nodedotjs')})][node-requirement]`,
     ...(python ? [`[![Python ${minimum(python).slice(0, -1)} or later](${flat(badge('Python', minimum(python), '3776AB'), 'python')})][python-requirement]`] : []),
@@ -91,8 +94,8 @@ export function syncReadme(source, { hub, lobby = '', play = '', entries = {}, g
     '', '<!-- END SITE BADGES -->',
   ];
 
-  const lang = locale === 'tr' ? 'en' : locale; // GameHub has no Turkish yet, so Turkish pages link in English.
-  const hubLink = (page, fallback) => hub ? `${hub}/${page}?lang=${lang}` : fallback;
+  const linkLocale = gamehubLocales.has(locale) ? locale : 'en';
+  const hubLink = (page, fallback) => hub ? `${hub}/${page}?lang=${linkLocale}` : fallback;
   const lines = [
     '<!-- BEGIN SITE LINKS -->', '',
     `[license-badge]: ${badge('License', 'MIT', 'green')}`,
@@ -100,7 +103,7 @@ export function syncReadme(source, { hub, lobby = '', play = '', entries = {}, g
     ...(python ? [`[python-badge]: ${badge('Python', python, '3776ab')}`] : []),
     `[ci-workflow]: ${ciWorkflow}`,
     `[gamehub]: ${lobby || hubLink('', 'games/')}`,
-    ...ids.map((id) => `[play-${id}]: ${play ? `${play.replace('{id}', id).replace('{entry}', entries[id] ?? 'game/index.html')}?lang=${lang}` : hubLink(`play/${id}/`, `games/${id}/`)}`),
+    ...ids.map((id) => `[play-${id}]: ${play ? `${play.replace('{id}', id).replace('{entry}', entries[id] ?? 'game/index.html')}?lang=${linkLocale}` : hubLink(`play/${id}/`, `games/${id}/`)}`),
     '', '<!-- END SITE LINKS -->',
   ];
   return source.replace(badgeSection, () => badges.join('\n')).replace(block, () => lines.join('\n'));
@@ -189,7 +192,7 @@ async function main(args) {
   }
   if (pack) {
     await stageReadmes(args[1]);
-    console.log('Wrote README copies for the package.');
+    console.log('Wrote the README copies for the package.');
     return;
   }
 
