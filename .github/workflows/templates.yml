@@ -9,6 +9,10 @@ on:
     branches: [main]
     paths: ['harness/**', 'modes/**', 'scripts/check-template-verify*.mjs', 'scripts/check-pack-materials.mjs', '.github/workflows/templates.yml']
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
