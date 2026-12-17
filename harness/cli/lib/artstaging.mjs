@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import { artViewport } from './art.mjs';
 import { gamePlatforms, orient, platformSkipped, platformViewport, tabletViewports, VIEWPORTS } from './presentation.mjs';
-import { openGame } from './runtime.mjs';
+import { openGame } from '../../core/runtime.mjs';
 
 const LIMITS = {
   faceShare: .5, actorShare: .3, targetShare: .35,
@@ -444,7 +444,8 @@ export async function artStagingChecks({ pkg, browser, base }) {
     const where = { viewport, width, height, locale: lang ?? 'default' };
     const game = await openGame(browser, pkg, base, {
       seed: plan?.[0]?.seed ?? pkg.manifest.shots?.seeds?.[0] ?? 1001,
-      fast: false, viewport: { width, height }, lang,
+      // Trace replay must not let the game clock run: see notext.mjs endEvidence.
+      fast: true, viewport: { width, height }, lang,
     });
     try {
       if (!game.agentReady) {

@@ -6,8 +6,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { contributorProblems, readCatalogConfig } from '../harness/cli/lib/registry.mjs';
 import { playableIdentity } from '../harness/cli/lib/blind.mjs';
 import { localeConfig as packageLocales, shippedLocale } from '../harness/cli/lib/presentation.mjs';
-import { gameReady, openPackageFile } from '../harness/cli/lib/runtime.mjs';
-import { ruleSourceProblems } from '../harness/skills/ga-domain/rule-sources.mjs';
+import { gameReady, openPackageFile } from '../harness/core/runtime.mjs';
+import { ruleSourceProblems } from '../modes/guided/skills/ga-domain/rule-sources.mjs';
 import { entryPattern, gameHeaders, listing, localeConfig, statsOrigin } from './policy.mjs';
 import copy from './launch-copy.mjs';
 import { buildDigestPattern, matchesDownloadReceipt } from './strings.mjs';
@@ -99,7 +99,9 @@ function credits(manifest, registration, repo) {
   if (manifest.contributors === undefined) return [{ name: 'Game-Anything Team', url: repo }];
   const problems = contributorProblems(manifest.contributors);
   if (problems.length) throw new Error(problems.join('; '));
-  return manifest.contributors;
+  const github = copy[manifest.id]?.github;
+  return manifest.contributors.map(person => github && person.name === github && !person.url
+    ? { ...person, url: `https://github.com/${github}` } : person);
 }
 
 function gameGenre(manifest, languages) {
@@ -129,6 +131,7 @@ export function catalogCard(manifest, table, languages, { entry = manifest, regi
     community: Boolean(registration),
     updated,
     genre: gameGenre(manifest, languages),
+    ...(Number.isFinite(manifest.minutes) && manifest.minutes > 0 && { minutes: manifest.minutes }),
   };
 }
 
@@ -193,10 +196,12 @@ async function media(directory, id, discovered) {
     return null;
   }
 
-  // Cards show the untitled key art and the page sets the title. Packed covers stay for store listings.
+  // Prefer key art. A localized store cover already includes its title.
   async function cover(locale, ratio) {
     const art = await pick([`keyart-${ratio}.webp`, `keyart-${ratio}.png`, `keyart-${ratio}.jpg`]);
-    return art ? { url: art, titled: false } : null;
+    if (art) return { url: art, titled: false };
+    const packed = await pick(['webp', 'png', 'jpg'].map(ext => `cover-${ratio}.${locale}.${ext}`));
+    return packed ? { url: packed, titled: true } : null;
   }
 
   const covers = Object.fromEntries(await Promise.all(locales.map(async (locale) => [locale, {
@@ -335,7 +340,24 @@ export function bindLaunchReadiness(html, headers, { id, buildDigest, hubOrigin 
   poll();
 })();`;
   const tag = `<script>${script}</script>`;
-  const csp = headers['Content-Security-Policy'].replace(/(script-src [^;]+)/, `$1 ${digest(script)}`);
+  // Rapier compiles its bundled WebAssembly on this isolated game origin.
+  // Re-review the playable bytes before allowing a new version to compile Wasm.
+  // The author's launch document includes one inline ES module. Pin its
+  // exact bytes too, so no other inline script can execute in this origin.
+  const moduleHash = "'sha256-GxEQ7+8TMOXr6gG1N2c4gY8Grm9GhQ2RCc7m5ekiERY='";
+  const rapier = id === 'wreck-it' && buildDigest === 'sha256:f714a6c586b27fd0b7ed82365cc87db84ee3efda63fb02bd88ccf2f168e3b672';
+  let policy = headers['Content-Security-Policy'];
+  if (rapier && policy.includes('style-src-attr ')) {
+    // Only the literal SVG position and the finite grid/atlas choices emitted
+    // by the reviewed menu. Hashing template source does not authorize its output.
+    const menu = ['position:absolute', 'width:0', '--columns:3', '--columns:4', '--columns:5'];
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 5; col++) menu.push(`background-position:${col * 25}% ${row * 100 / 3}%`);
+    }
+    policy = policy.replace(/style-src-attr [^;]+/, directive => directive + ' ' + menu.map(digest).join(' '));
+  }
+  const csp = policy.replace(/(script-src [^;]+)/,
+    `$1 ${digest(script)}${rapier ? " 'wasm-unsafe-eval' " + moduleHash : ''}`);
   const bodyEnd = html.lastIndexOf('</body>');
   return {
     html: bodyEnd === -1 ? html + tag : html.slice(0, bodyEnd) + tag + html.slice(bodyEnd),

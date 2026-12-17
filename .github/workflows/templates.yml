@@ -4,10 +4,10 @@ name: Templates
 on:
   push:
     branches: [main]
-    paths: ['harness/**', 'scripts/check-template-verify*.mjs', 'scripts/check-pack-materials.mjs', '.github/workflows/templates.yml']
+    paths: ['harness/**', 'modes/**', 'scripts/check-template-verify*.mjs', 'scripts/check-pack-materials.mjs', '.github/workflows/templates.yml']
   pull_request:
     branches: [main]
-    paths: ['harness/**', 'scripts/check-template-verify*.mjs', 'scripts/check-pack-materials.mjs', '.github/workflows/templates.yml']
+    paths: ['harness/**', 'modes/**', 'scripts/check-template-verify*.mjs', 'scripts/check-pack-materials.mjs', '.github/workflows/templates.yml']
 
 permissions:
   contents: read
@@ -44,7 +44,13 @@ jobs:
           cache: npm
           cache-dependency-path: npm-shrinkwrap.json
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: bash .github/install-chromium.sh
+      - if: matrix.template == 'card-duel'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - if: matrix.template == 'card-duel'
+        run: python -m pip install ./harness/py
       # Templates are starting materials: a full verify here is a report, not a gate.
       # The finished game a user makes still has to pass ga verify in its own flow.
       - continue-on-error: true
@@ -79,7 +85,7 @@ jobs:
           cache: npm
           cache-dependency-path: npm-shrinkwrap.json
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: bash .github/install-chromium.sh
       - env:
           PACK: ${{ matrix.pack }}
         run: node scripts/check-pack-materials.mjs --pack "$PACK" --smoke
@@ -98,6 +104,6 @@ jobs:
           cache: npm
           cache-dependency-path: npm-shrinkwrap.json
       - run: npm ci
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: bash .github/install-chromium.sh
       - run: node --test harness/cli/test/pack-materials.test.mjs scripts/check-template-verify.test.mjs
       - run: node scripts/check-pack-materials.mjs

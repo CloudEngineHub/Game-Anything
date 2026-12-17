@@ -1,4 +1,4 @@
-import { UsageError } from './runtime.mjs';
+import { UsageError } from '../../core/runtime.mjs';
 
 // Flags ending in "=" take a value, and those ending in "*" take a value each time they repeat.
 // The two optional-value flags keep the published "yes" spelling and also work as switches.
@@ -9,7 +9,7 @@ const judge = 'judge-plan= judge-host= judge-model= judge-ballots= judge-timeout
 export const commands = {
   help: ['', 'Show commands and usage.', 'all'],
   where: ['', 'Print the installed harness directory.', ''],
-  start: ['<dir> "<request>"', 'Start a game from the person\'s exact words, or polish an existing game in a folder with ga.json.', 'lang= again polish-scope= polish-from= json',
+  start: ['<dir> "<request>"', 'Use --mode native|guided|auto and optional --model. Start a game from the person\'s exact words, or polish an existing game in a folder with ga.json.', 'mode= model= lang= again polish-scope= polish-from= json',
     'Run npx --no-install ga next <dir> after each step. For polish, use --polish-scope specified|clarify and override the first affected stage with --polish-from concept|style|slice. Use --again for a second game on the same topic.'],
   next: ['<dir>', 'Check the current step of a game started with ga start and print what to do next.', 'json preview delivered= classroom-export= classroom-link=',
     'For the classroom first play, use --classroom-export zip|html or --classroom-link <student-url> with the route described by ga export --help. After hand-over, use --delivered <package-relative JSON receipt> to record the verified file or link and current build.'],
@@ -27,7 +27,7 @@ export const commands = {
   checkpoint: ['<dir> style|greybox', 'Show the art and live first move or the two-minute playtest, and record the exact review verdict.',
     'target-set= still= art-capture= device= separate-device revision= verdict= note= owner-play= owner-device= shot* json',
     'Open the frozen player link on the declared device. A host can set GA_CHECKPOINT_PREVIEW_ADAPTER to an absolute module path. Its openPreview receives one local origin, reviewPath and playPath when available, revision, device and stage. Forward both paths and their assets through the same private origin and return { origin, id, close? }, or return null if unavailable. Record actual owner play with --owner-play result|two-minutes and --owner-device for a separate device. Use --shot <image> for each revision screenshot.'],
-  verify: ['<dir>', 'Run six player-facing checks and spec. Portfolio adds catalogue requirements. A subset writes a separate report.',
+  verify: ['<dir>', 'Check package safety, playability and requested capabilities. Portfolio adds catalogue requirements. A subset writes a separate report.',
     diagnostic + ' details path-shots profile= level= standalone-root= milestone= firstlook-provider= trusted-package evidence-dir= experience-device= experience-locale=',
     'Install the browser selected by ga doctor <dir>. Use --only audio to measure an authored qa/audio-route.json with Chromium and the Python audio meter. A portfolio listing also needs play-first acceptance.'],
   trust: ['<dir>', 'Approve reviewed local policies for verification, list their hashes or revoke an approval.',
@@ -37,6 +37,8 @@ export const commands = {
   'playtest-summary': ['<session.json>', 'Summarize a first-play diagnostic session.', ''],
   'spec-check': ['<dir>', 'Check the requirements contract. --lint only reads the contract.', diagnostic + ' lint'],
   shots: ['<dir>', 'Capture a winning path or fallback losing run. --opening takes a first screen. --art drives the live art review cases in design/art-play.json.', 'opening art', 'Install the package’s browser.'],
+  build: ['<dir>', 'Export a trusted local Godot or Unity project to game/web, retaining the previous build.', ''],
+  'assets blender': ['<dir> <recipe>', 'Build an original model with Blender and import its GLB.', 'author= json'],
   'build-id': ['<dir>', 'Print playable identity for an evidence record.', ''],
   replay: ['<dir> <file>', 'Replay an evaluator-only browser or parity divergence file.', '', 'Install the package’s browser.'],
   env: ['<dir>', 'Serve the environment over JSON Lines or loopback HTTP. --http 0 picks a port.', 'http=', '`Node.js` and headless game rules.'],
@@ -79,16 +81,21 @@ export const commands = {
   'assets providers': ['', 'List the generation providers, the media each makes, its key and its parameters.', 'json',
     'Add a provider by putting its file in a GA_PROVIDER_PATH folder.'],
   'art cues': ['<plan>', 'Capture a live cue review or score current visual ballots.', 'ballots= owner='],
+  'art studio': ['', 'List offline assets for data-ga-studio slots, optionally by group.', 'group= json'],
   'art recipes': ['', 'List the generated-art recipes (cast, props, backdrop, keyart …).', ''],
   'art bible': ['[<dir>]', 'Write or check the game’s art bible: its own look, specific and not a repeat.', ''],
   'art prompt': ['<dir> <recipe>', 'Build an image-generation prompt from the art bible and a recipe.', 'items= item= scene= zone= cols= rows= name='],
   'art gen': ['<dir>', 'Generate one image from a saved prompt with the person’s own key (for hosts without an image tool).', 'as= provider= yes?'],
+  'art critique': ['<dir>', 'Ask MiniMax M4 for art direction or a critique of selected PNG screenshots (paid).', 'provider= image* prompt= yes? json'],
+  'art assemble': ['<dir>', 'Bind planned assets and a scene to game slots. Recapture the scene and keep better framing and exposure.', 'json?'],
+  'art process': ['<dir> <video>', 'Extract a PNG sprite sheet or compress a clip to MP4 with ffmpeg.', 'out= fps= frames= width='],
+  'art plan': ['<dir>', 'Plan the assets for this game. Preview a fresh plan with --json without changing the saved plan.', 'json?'],
   'art tier': ['<dir>', 'Show which art, 3D and audio routes this machine can run: code only, open assets, local models or paid keys.', 'json?'],
   'art search': ['<dir> "<query>"', 'Search open-licence assets (images, textures, HDRIs, models, sounds) before generating anything.', 'kind= limit='],
   'art use': ['<dir> <id>', 'Download a searched asset, record it in the ledger and credit it in THIRD_PARTY_NOTICES.md.', 'out= kind='],
   'art family': ['[<dir>] [<id>]', 'List curated open asset families (whole CC0 packs drawn by one hand), or import one into a game with its ledger and credit.', 'only= list?'],
-  'art make': ['<dir> <kind>', 'Cut out an image here; make images, 3D models, sound, voice or music with a local model or tool, or with the person’s own Meshy, Tripo or ElevenLabs key.', 'as= image= prompt= text= voice= seconds= rig= animations= provider= yes?'],
-  'art add': ['<dir> <image>', 'Add a generated image: key and cut a sheet into sprites, record its prompt and link it to the key art.', 'as= provider= grid= names='],
+  'art make': ['<dir> <kind>', 'Cut out an image here; make images, video, 3D models, sound, voice or music with a local model or tool, or with an approved provider key. Video accepts happywan or seedance.', 'as= image= prompt= text= voice= seconds= rig= animations= provider= yes?'],
+  'art add': ['<dir> <image>', 'Add a generated image: key and cut a sheet into sprites, record its prompt and link it to the key art.', 'as= provider= grid= names= fixed'],
   'art-shots': ['<dir>', 'Capture a fixed art-review shot set.', 'round= all'],
   'art-board': ['<dir>', 'Build the local art review board.', ''],
   'art-check': ['<dir>', 'Check asset provenance and visual evidence.', diagnostic],
@@ -122,8 +129,8 @@ const maxPositionals = (usage) => usage.split(' ').filter(Boolean).length;
 // ga help lists these first; everything else is grouped by the step that uses it.
 const MAIN = ['start', 'next', 'serve', 'verify', 'doctor'];
 const HELP_GROUPS = [
-  ['Look and art', ['styles', 'style refresh', 'art cues', 'art bible', 'art tier', 'art family', 'art search', 'art use', 'art prompt', 'art gen', 'art add', 'art make', 'art recipes', 'assets lines', 'assets check', 'assets fetch', 'assets import', 'assets gen', 'assets providers']],
-  ['Build', ['init', 'team', 'edit', 'content check', 'shots', 'record', 'build-id', 'where']],
+  ['Look and art', ['styles', 'style refresh', 'art cues', 'art bible', 'art tier', 'art studio', 'art plan', 'art assemble', 'art critique', 'art process', 'art family', 'art search', 'art use', 'art prompt', 'art gen', 'art add', 'art make', 'art recipes', 'assets lines', 'assets check', 'assets fetch', 'assets blender', 'assets import', 'assets gen', 'assets providers']],
+  ['Build', ['init', 'team', 'edit', 'content check', 'shots', 'record', 'build', 'build-id', 'where']],
   ['Check and review', ['checkpoint', 'validate', 'playtest', 'playtest-summary', 'spec-check', 'replay', 'art-shots', 'art-board', 'art-check', 'judge', 'judge calibrate', 'blind-pack', 'blind-import', 'session review', 'session art-review', 'session blind', 'trust']],
   ['Agents and training', ['env', 'arena', 'window', 'evolve', 'runcard', 'wrap']],
   ['Share and publish', ['export', 'pack', 'showcase', 'publish', 'hub', 'registry check']],

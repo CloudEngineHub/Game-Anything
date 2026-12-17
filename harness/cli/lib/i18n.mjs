@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { frameMetrics, artViewport } from './art.mjs';
 import { canvasTextSkipped, declaredLocaleProblems, gamePlatforms, inspectCanvasSurface, isCanvasOnly,
   localeConfig, orient, platformSkipped, platformViewport, portfolioLocaleProblems, tabletViewports, VIEWPORTS, wordSegments } from './presentation.mjs';
-import { gameReady, openGame } from './runtime.mjs';
+import { gameReady, openGame } from '../../core/runtime.mjs';
 
 export const PSEUDO_LOCALE = 'en-XA';
 class ReplayError extends Error {}
@@ -372,7 +372,7 @@ function layoutEvidence(allowedLabels = []) {
   // Text is paint even when clicks pass through it. Sample within the clipped line
   // boxes with pointer transparency disabled, as the art text occlusion probe does.
   const forceHitTest = document.createElement('style');
-  forceHitTest.textContent = '* { pointer-events: auto !important }';
+  forceHitTest.textContent = '* { pointer-events: auto !important } #stage > :is(#scenery, #objects) { pointer-events: none !important }';
   document.head.append(forceHitTest);
   try {
     for (const { el, words, rect } of lines) {
@@ -460,7 +460,7 @@ async function termEvidence(page, terms) {
     }
     // As in the layout probe, make painted text hit-testable even on pointer-transparent HUDs.
     const hitTest = document.createElement('style');
-    hitTest.textContent = '* { pointer-events: auto !important }';
+    hitTest.textContent = '* { pointer-events: auto !important } #stage > :is(#scenery, #objects) { pointer-events: none !important }';
     document.head.append(hitTest);
     try {
       return nodes.flatMap((el, index) => {

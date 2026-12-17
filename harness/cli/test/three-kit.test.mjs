@@ -5,13 +5,15 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import * as THREE from '../../kits/engine-templates/3d/game/assets/three/three.module.js';
-import { boxEntry, makeCameraRig } from '../../skills/ga-build/kit/three/camera.js';
+import * as THREE from '../../../modes/guided/starters/3d/game/assets/three/three.module.js';
+import { boxEntry, makeCameraRig } from '../../../modes/guided/skills/ga-build/kit/three/camera.js';
+import { makeCharacter } from '../../../modes/guided/skills/ga-build/kit/three/character.js';
+import { makeWorkshop } from '../../../modes/guided/skills/ga-build/kit/three/workshop.js';
 import { loadEnv } from '../lib/env.mjs';
-import { AGENT_SCRIPT, openBrowser, pressStart, serve } from '../lib/runtime.mjs';
+import { AGENT_SCRIPT, openBrowser, pressStart, serve } from '../../core/runtime.mjs';
 
-const kit = new URL('../../skills/ga-build/kit/three/', import.meta.url);
-const starter = fileURLToPath(new URL('../../kits/engine-templates/3d/', import.meta.url));
+const kit = new URL('../../../modes/guided/skills/ga-build/kit/three/', import.meta.url);
+const starter = fileURLToPath(new URL('../../../modes/guided/starters/3d/', import.meta.url));
 const spread = (id, count) => Array(count).fill(id);
 
 test('3D starter ships the synchronized kit and fixed-step controller resolves a hatch and ramp', async () => {
@@ -25,6 +27,50 @@ test('3D starter ships the synchronized kit and fixed-step controller resolves a
   assert.equal(rise.y, layout.ramp.rise);
   assert.ok(layout.move(rise, 3, 0).x <= layout.ramp.x + layout.ramp.w / 2);
   assert.ok(layout.move(rise, 0, 4.6).y < 0.01);
+});
+
+test('the character shadow lies on the floor under it, on the ramp and off it, at any heading', async () => {
+  const { ramp, floor } = vm.runInNewContext(await readFile(new URL('room-rules.js', kit), 'utf8') + '\nRoom3D');
+  const rim = new THREE.Vector3();
+  for (const [place, x, z] of [['ramp', ramp.x, (ramp.near + ramp.top) / 2], ['hall floor', 0, 2]]) {
+    // The slope sample the starter's scene takes under the runner.
+    const inclination = Math.atan2(floor(x, z - 0.04) - floor(x, z + 0.04), 0.08);
+    for (const heading of [0, 0.7, Math.PI / 2, Math.PI, 4]) {
+      const character = makeCharacter(THREE);
+      character.draw({ x, y: floor(x, z), z, heading }, { state: 'idle', age: 0 },
+        { time: 0, dt: 0, snap: true, inclination });
+      character.root.updateMatrixWorld(true);
+      const shadow = character.root.children.find((part) => part.geometry?.type === 'CircleGeometry');
+      for (const quarter of [0, 1, 2, 3]) {
+        rim.set(0.47 * Math.cos(quarter * Math.PI / 2), 0.47 * Math.sin(quarter * Math.PI / 2), 0)
+          .applyMatrix4(shadow.matrixWorld);
+        const lift = rim.y - floor(rim.x, rim.z);
+        assert.ok(Math.abs(lift - shadow.position.y) < 1e-9,
+          `${place}, heading ${heading}: the shadow's rim is ${lift.toFixed(3)} m above the floor`);
+      }
+    }
+  }
+});
+
+test('the ramp wedge is lit as flat faces: a slope and two upright cheeks', async () => {
+  const layout = vm.runInNewContext(await readFile(new URL('room-rules.js', kit), 'utf8') + '\nRoom3D');
+  const scene = new THREE.Scene();
+  makeWorkshop(THREE, scene, layout);
+  const wedge = scene.children.find((part) => part.geometry?.type === 'BufferGeometry').geometry;
+  const position = wedge.getAttribute('position');
+  const normal = wedge.getAttribute('normal');
+  const corners = wedge.index ? [...wedge.index.array] : [...Array(position.count).keys()];
+  assert.equal(corners.length, 12);
+  const triangle = new THREE.Triangle();
+  const face = new THREE.Vector3();
+  const lit = new THREE.Vector3();
+  for (let i = 0; i < corners.length; i += 3) {
+    triangle.setFromAttributeAndIndices(position, ...corners.slice(i, i + 3)).getNormal(face);
+    for (const corner of corners.slice(i, i + 3)) {
+      const tilt = THREE.MathUtils.radToDeg(lit.fromBufferAttribute(normal, corner).angleTo(face));
+      assert.ok(tilt < 0.1, `face ${i / 3}: a corner is lit ${tilt.toFixed(1)} degrees off the face`);
+    }
+  }
 });
 
 test('camera retracts in front of solid cover and eases across both orthographic presets', () => {

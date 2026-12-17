@@ -1,7 +1,7 @@
 // Judge the rendered game using the public Game API and the screen pixels.
 import { setTimeout as delay } from 'node:timers/promises';
 import sharp from 'sharp';
-import { AGENT_SCRIPT, BROWSER_READY_MS, gameReady, openGame, pressStart } from './runtime.mjs';
+import { AGENT_SCRIPT, BROWSER_READY_MS, gameReady, openGame, pressStart } from '../../core/runtime.mjs';
 import { gamePlatforms, platformViewport } from './presentation.mjs';
 import { playerCopy } from './ux.mjs';
 
@@ -396,7 +396,9 @@ async function endEvidence(views, win, loss) {
         return true;
       }, id);
       if (!replayed) return { agent, seed, rule, missing: id };
-      await page.clock.runFor(16);
+      // The trace was recorded with no simulation time between moves. Advancing the game
+      // clock here adds ticks the trace never had, so the run ends early and the last
+      // recorded move is rejected. The clock is advanced once, after the replay.
     }
     await page.clock.runFor(SETTLE_MS);
     return { agent, seed, rule, steps: trace.length, status: await page.evaluate(() => window.__GA__.status()),
