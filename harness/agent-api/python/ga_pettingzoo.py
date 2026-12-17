@@ -35,9 +35,7 @@ class _Seats:
         if seed is not None or self._rng is None:
             self._rng, _ = np_random(seed)
         params = _reset_params(self.description, self._rng, seed, self.defaults, options)
-        view = self.client.request("reset", **params)
-        self.agents = self.client.request("seats")
-        return view
+        return self.client.request("reset", **params)
 
     def action_space(self, agent):
         return self._spaces[agent].action_space
@@ -81,6 +79,7 @@ class AECEnv(_Seats, PettingZooAECEnv):
 
     def reset(self, seed=None, options=None):
         view = self._reset(seed, options)
+        self.agents = self.client.request("seats")
         self._skip_agent_selection = None
         self.agent_selection = view["active"][0] if view["active"] else self.agents[0]
         self.rewards = dict.fromkeys(self.agents, 0.0)
@@ -114,8 +113,8 @@ class ParallelEnv(_Seats, PettingZooParallelEnv):
 
     def reset(self, seed=None, options=None):
         view = self._reset(seed, options)
-        if not view["active"]:
-            self.agents = []
+        # A simultaneous round needs one move per active seat, even on the first turn.
+        self.agents = view["active"]
         return self._observations(view, self.agents), self._infos(view)
 
     def step(self, actions):

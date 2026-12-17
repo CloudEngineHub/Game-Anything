@@ -256,6 +256,38 @@ class PettingZooTests(unittest.TestCase):
             finally:
                 env.close()
 
+    def test_simultaneous_reset_skips_seats_already_finished(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp)
+            limit_fixture(package, simultaneous=True)
+            with (package / "game/rules.js").open("a") as rules:
+                rules.write("""
+window.GAME_RULES.env.seatStatus = (s, seat) =>
+  seat === 'left' && s.seed === 17 ? 'lost' : window.GAME_RULES.status(s);
+""")
+
+            for adapter in (parallel_env, aec_env):
+                with self.subTest(adapter=adapter.__name__):
+                    env = adapter(package)
+                    try:
+                        result = env.reset(seed=17)
+                        self.assertEqual(env.agents, ["right"])
+                        move = env.action_space("right").sample()
+                        if adapter is parallel_env:
+                            observations, infos = result
+                            self.assertEqual(set(observations), {"right"})
+                            self.assertEqual(set(infos), {"right"})
+                            _, rewards, _, _, _ = env.step({"right": move})
+                            self.assertEqual(set(rewards), {"right"})
+                        else:
+                            self.assertEqual(env.agent_selection, "right")
+                            env.step(move)
+
+                        env.reset(seed=18)
+                        self.assertEqual(env.agents, ["left", "right"])
+                    finally:
+                        env.close()
+
     def test_pettingzoo_keeps_surviving_seat_until_cutoff(self):
         for simultaneous in (False, True):
             with self.subTest(simultaneous=simultaneous), tempfile.TemporaryDirectory() as tmp:
