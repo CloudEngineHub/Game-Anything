@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ten Winters warns that the herd ate the meadow down only when it did. The meadow trampled at a hay drop used to trigger the same warning, and replanting could hide real overgrazing.
 - `ga verify --evidence-dir` inside the game package, `ga publish` of a package whose id is not a lowercase slug, and `ga styles --match` with a missing or malformed file print a one-line `ga:` message instead of a stack trace.
 - `ga verify --only` with a mistyped suite names it and lists the valid suites, and an empty entry such as `--only launch,` says so instead of reporting a blank name.
 - The 3D starter's ramp is lit as a flat slope with two upright sides. Its faces used to share blended normals at the corners, so the slope shaded like a rounded mound and the side facing away from the light was lit as if it faced up.
