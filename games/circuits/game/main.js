@@ -751,7 +751,7 @@
   // run) or has just blown, every load on it shows its own amps on the street wall below it, the
   // meter shows their sum against the fuse, and the coach names the load that tipped it.
   // Pure view maths from the same Ohm's-law helpers the rules use.
-  const blowNotes = new Map();   // line id -> {amps, fuse, tick, heater}
+  const blowNotes = new Map();   // line id -> {amps, fuse, tick, heater, then}; then is the town as it was at the bang
   let tripNote = null;           // {amps, max, tick, heater}
   let freshBlows = [];           // lines that blew in the half hour that just ran
   const low = (s) => (I.lang === 'en' ? s.toLowerCase() : s);
@@ -802,13 +802,15 @@
     for (const ev of st.events) {
       if (ev.kind === 'blow') {
         freshBlows.push(ev.line);
-        blowNotes.set(ev.line, { amps: ev.amps, fuse: st.lines.find((l) => l.id === ev.line).fuse, tick, heater });
+        blowNotes.set(ev.line, { amps: ev.amps, fuse: st.lines.find((l) => l.id === ev.line).fuse, tick, heater, then: K.api.state() });
       } else if (ev.kind === 'trip') tripNote = { amps: ev.amps, max: st.main, tick, heater };
     }
   }
+  // The loads that blew the line. Loads hung on it since then had no part in it.
+  const blowTerms = (id, n) => lineTerms(n.then, n.then.lines.find((l) => l.id === id), n.tick, n.heater);
   function blowText(id, first) {
     const n = blowNotes.get(id);
-    const terms = lineTerms(S(), S().lines.find((l) => l.id === id), n.tick, n.heater);
+    const terms = blowTerms(id, n);
     const head = t('trip.blew', { line: t(`line.${id}`), amps: fmt(n.amps), fuse: n.fuse });
     return [first ? t('trip.bang') : '', head, whyText(terms, n.amps, n.fuse)].filter(Boolean).join(GAP());
   }
@@ -833,7 +835,7 @@
     for (const line of overLines(st)) shown.push({ line, terms: lineTerms(st, line, Math.min(st.tick, st.T - 1)) });
     for (const [id, n] of blowNotes) {
       const line = st.lines.find((l) => l.id === id);
-      if (line && line.blown) shown.push({ line, terms: lineTerms(st, line, n.tick, n.heater) });
+      if (line && line.blown) shown.push({ line, terms: blowTerms(id, n) });
     }
     if (!shown.length) return;
     g.save();
