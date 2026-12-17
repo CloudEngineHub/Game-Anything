@@ -4,8 +4,8 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadPackage, openBrowser, serve } from '../lib/runtime.mjs';
-import { difficulty } from '../lib/suites.mjs';
+import { loadPackage, openBrowser, serve } from '../../core/runtime.mjs';
+import { difficulty } from '../../evaluation/suites.mjs';
 
 const source = fileURLToPath(new URL('./fixtures/diff-pressure/', import.meta.url));
 
@@ -66,4 +66,8 @@ test('difficulty measures campaign upkeep on a matched cohort', async (t) => {
   invalid.turnPressure.checkpoints[2].turn = 2;
   await writeFile(levelsPath, JSON.stringify(invalid));
   assert.match((await run()).summary, /invalid turnPressure plan/);
+  invalid.turnPressure.turnPath = 'turn';
+  invalid.turnPressure.pressurePath = 'pressure';
+  await writeFile(levelsPath, JSON.stringify(invalid));
+  assert.match((await run()).summary, /turnPath and pressurePath must be nonempty arrays/);
 });

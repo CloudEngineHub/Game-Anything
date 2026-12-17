@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { launchBrowser } from '../lib/runtime.mjs';
+import { launchBrowser } from '../../core/runtime.mjs';
 
 test('doctor reports failed browser independently of headless readiness', { timeout: 60_000 }, () => {
   const cli = fileURLToPath(new URL('../ga.mjs', import.meta.url));
@@ -14,7 +14,8 @@ test('doctor reports failed browser independently of headless readiness', { time
   });
   assert.equal(status, 0, stderr);
   assert.match(stdout, /Headless runtime: PASS/);
-  assert.match(stdout, /Playwright Chromium \(ga-test-channel-does-not-exist\): .*ga-test-channel-does-not-exist/);
+  assert.match(stdout, /^Browser: FAIL \(Playwright Chromium \(ga-test-channel-does-not-exist\)\)$/m);
+  assert.match(stdout, /Unsupported chromium channel "ga-test-channel-does-not-exist"/);
 });
 test('alternate engines launch or return a structured unsupported reason', { timeout: 45_000 }, async () => {
   for (const engine of ['firefox', 'webkit']) {

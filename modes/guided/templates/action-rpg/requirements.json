@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "frozen": true,
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "template",
+      "text": "Strike from the opening contact and release the first latch.",
+      "check": { "kind": "state", "seed": 1, "script": ["strike"], "expect": "st === 'playing' && s.relay === 1 && s.guide === 1" }
+    },
+    {
+      "id": "R2",
+      "source": "template",
+      "text": "Dodge the marked opening sweep with no stamina loss.",
+      "check": { "kind": "state", "seed": 1, "script": ["strike", "dodge"], "expect": "s.guide === 2 && s.hp === s.hpMax && s.events.includes('slipped')" }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "text": "A closer contact with unchanged input does not clear the opening boundary.",
+      "check": { "kind": "state", "seed": 1, "script": ["move-n", "strike"], "expect": "s.relay === 0 && s.notice === 'glanced'" }
+    },
+    {
+      "id": "R4",
+      "source": "template",
+      "text": "Play to a result, read the cause and retry.",
+      "check": { "kind": "play" }
+    }
+  ]
+}

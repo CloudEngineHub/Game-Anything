@@ -4,9 +4,12 @@
 //   T1  plus the internet: open-licence search (Openverse, Poly Haven, ambientCG, Freesound)
 //   T2  plus a strong local GPU or a local generator (ComfyUI, a configured GA_LOCAL_*_CMD)
 //   T3  plus paid mainstream APIs with the person's own key (OpenAI images, Meshy, Tripo, ElevenLabs)
-// The tier is the highest that applies; perMedia names the best way to make each kind right now and
-// the alternatives with what would enable them.
+// The tier is the highest tier with a route that is ready now (a strong GPU alone is not a route: a local
+// image model still has to be running or configured). perMedia names the best ready way to make each kind
+// and the alternatives with what would enable them; ready maps each kind to that best route's name.
 import os from 'node:os';
+import { detectBlender } from './capabilities.mjs';
+import { videoProviders } from './video-gen.mjs';
 import { loadProviders } from './providers/index.mjs';
 import { searchSources } from './art-search.mjs';
 import { findOnPath, mediaReadiness, runTool } from './media-gen.mjs';
@@ -63,6 +66,16 @@ async function probeComfy(fetch, env) {
 
 const option = (name, tier, ready, how) => ({ option: name, tier, ready: Boolean(ready), how });
 
+export function hostImageCapability(env = process.env) {
+  const declaration = env.GA_HOST_IMAGE_TOOL?.trim();
+  if (!declaration) return { status: 'unknown', why: 'ask the active host which image tools it can use' };
+  if (declaration === 'none') return { status: 'unavailable', why: 'the active host reported no image tool' };
+  if (!/^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$/.test(declaration)) {
+    return { status: 'unknown', why: 'GA_HOST_IMAGE_TOOL expects a tool identifier or none' };
+  }
+  return { status: 'available', tool: declaration, why: 'reported by the active host; generate there and import the result' };
+}
+
 /**
  * Detects what this machine can make.
  *
@@ -71,7 +84,9 @@ const option = (name, tier, ready, how) => ({ option: name, tier, ready: Boolean
  *   probes: injectable { fetch, which, exec, platform, arch, totalmem } for tests.
  *
  * Returns:
- *   { tier, tiers, facts: { keys, network, gpu, servers, clis, localCommands }, perMedia: { kind: { best, alternatives } } }
+ *   { tier, tiers, ready: { kind: option }, notes, facts: { keys, network, gpu, servers, clis, localCommands },
+ *     perMedia: { kind: { best, alternatives } } }. tier is the highest tier with a ready route; gpu.strong
+ *   says whether the GPU could run local models, which alone does not make a route ready.
  */
 export async function detectTier(env = process.env, probes = {}) {
   const {
@@ -84,12 +99,11 @@ export async function detectTier(env = process.env, probes = {}) {
   const keys = Object.fromEntries([...paidKeys].sort().map((k) => [k, Boolean(env[k]?.trim())]));
   const [network, gpu, comfyui] = await Promise.all([probeNetwork(fetch), probeGpu({ which, exec, platform, arch, totalmem }), probeComfy(fetch, env)]);
   const clis = Object.fromEntries(CLIS.map((name) => [name, which(name)]));
+  if (!probes.which && (env.GA_BLENDER || (!clis.blender && platform === 'darwin'))) {
+    clis.blender = (await detectBlender({ env, platform })).command ?? null;
+  }
   const localCommands = Object.fromEntries(['image', 'model', 'sound', 'voice', 'music'].map((k) => [k, Boolean(env[`GA_LOCAL_${k.toUpperCase()}_CMD`]?.trim())]));
   const strongGpu = Boolean(gpu && gpu.memoryGB >= (GPU_MIN_GB[gpu.vendor] ?? Infinity));
-  const tiers = ['T0'];
-  if (network) tiers.push('T1');
-  if (strongGpu || comfyui.up || Object.values(localCommands).some(Boolean)) tiers.push('T2');
-  if (Object.values(keys).some(Boolean)) tiers.push('T3');
 
   const has = (kind, provider) => media[kind].configured.includes(provider);
   const source = Object.fromEntries(searchSources(env).map((s) => [s.source, network && s.ok]));
@@ -97,23 +111,30 @@ export async function detectTier(env = process.env, probes = {}) {
   const plan = {
     image: [
       option('openai', 'T3', keys.OPENAI_API_KEY, 'ga art gen with OPENAI_API_KEY'),
+      option('nano-banana-3', 'T3', keys.GEMINI_API_KEY, 'ga art gen <dir> --provider nano-banana-3 with GEMINI_API_KEY'),
       option('comfyui', 'T2', comfyReady, comfyui.up ? 'set GA_COMFYUI_WORKFLOW to an API-format workflow with {prompt}' : `start ComfyUI (${comfyui.url}) and set GA_COMFYUI_WORKFLOW`),
       option('local', 'T2', has('image', 'local'), 'set GA_LOCAL_IMAGE_CMD to a command that writes {out}'),
-      option('openverse', 'T1', source.openverse, 'ga art search for open-licence images'),
+      option('family', 'T1', network, 'ga art family: one coherent CC0 pack (cast, props, ground, UI by one hand)'),
+      option('openverse', 'T1', source.openverse, 'ga art search for single open-licence images'),
       option('code', 'T0', true, 'draw it in code (canvas, SVG, the diorama kit)'),
+    ],
+    video: [
+      ...videoProviders(env).map((v) => option(v.id, 'T3', v.ready,
+        'ga art make <dir> video --provider ' + v.id + ' with ' + v.env + (v.id === 'happywan' ? ' and DASHSCOPE_WORKSPACE_ID' : ''))),
+      option('engine', 'T0', true, 'stage a skippable in-engine shot with a still for reduced motion'),
     ],
     cutout: [option('local', 'T0', true, 'ga art make cutout: flat, magenta or transparent backgrounds')],
     texture: [
       option('polyhaven', 'T1', source.polyhaven, 'ga art search for CC0 textures'),
       option('ambientcg', 'T1', source.ambientcg, 'ga art search for CC0 textures'),
-      option('procedural', 'T0', true, 'harness/kits/art-kits/textures (seeded, tileable, follows the palette)'),
+      option('procedural', 'T0', true, 'harness/tools/art-kits/textures (seeded, tileable, follows the palette)'),
     ],
     model: [
       option('meshy', 'T3', has('model', 'meshy'), 'set MESHY_API_KEY'),
       option('tripo', 'T3', has('model', 'tripo'), 'set TRIPO_API_KEY'),
       option('local', 'T2', has('model', 'local'), 'set GA_LOCAL_MODEL_CMD (an image-to-3D model on this GPU)'),
       option('polyhaven', 'T1', source.polyhaven, 'ga art search for CC0 models'),
-      option('code', 'T0', true, `build it from primitives with the diorama kit${clis.blender ? ', or script Blender (found on PATH)' : ''}`),
+      option('code', 'T0', true, `build it from primitives with the diorama kit${clis.blender ? ', or run ga assets blender <dir> <recipe> --author <name>' : ''}`),
     ],
     sound: [
       option('elevenlabs', 'T3', has('sound', 'elevenlabs'), 'set ELEVENLABS_API_KEY'),
@@ -140,5 +161,17 @@ export async function detectTier(env = process.env, probes = {}) {
     const best = options.find((o) => o.ready);
     return [kind, { best, alternatives: options.filter((o) => o !== best) }];
   }));
-  return { tier: tiers.at(-1), tiers, facts: { keys, network, gpu, servers: { comfyui }, clis, localCommands }, perMedia };
+  const ready = Object.fromEntries(Object.entries(perMedia).map(([kind, m]) => [kind, m.best.option]));
+  // Tiers that have at least one ready route, so the headline never promises what nothing here can make.
+  const tiers = TIERS.filter((t) => Object.values(plan).some((options) => options.some((o) => o.ready && o.tier === t)));
+  const hostImage = hostImageCapability(env);
+  const notes = hostImage.status === 'unknown' ? [] : [
+    hostImage.tool ? `host image tool: ${hostImage.tool} (${hostImage.why})` : `host image tool: ${hostImage.why}`,
+  ];
+  if (strongGpu && !['comfyui', 'local'].includes(ready.image)) {
+    notes.push(`${gpu.name} (${gpu.memoryGB} GB) could run a local image model, but none is ready: ${comfyui.up ? 'set GA_COMFYUI_WORKFLOW' : `start ComfyUI (${comfyui.url}) with GA_COMFYUI_WORKFLOW`}, or set GA_LOCAL_IMAGE_CMD`);
+  }
+  return { tier: tiers.at(-1), tiers, ready, notes,
+    review: { model: 'MiniMax-M4', configured: Boolean(env.MINIMAX_API_KEY?.trim()) },
+    facts: { keys, network, gpu: gpu && { ...gpu, strong: strongGpu }, servers: { comfyui }, clis, localCommands, hostImage }, perMedia };
 }

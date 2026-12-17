@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../kits/art-recipes');
+const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../tools/art-recipes');
 const load = (name) => JSON.parse(readFileSync(path.join(KIT, name), 'utf8'));
 export const RECIPES = load('recipes.json');
 export const STYLE_SPACE = load('style-space.json');
@@ -35,6 +35,11 @@ export function bibleTemplate({ title = '', about = '' } = {}) {
 }
 
 const words = (s) => String(s ?? '').toLowerCase().match(/[\p{L}\p{N}'-]+/gu) ?? [];
+const chinese = new Intl.Segmenter('zh', { granularity: 'word' });
+const bibleWords = (value) => /\p{Script=Han}/u.test(value)
+  ? [...new Set([...chinese.segment(value)].filter(({ isWordLike, segment }) =>
+    isWordLike && !/^(?:的|了|和|是|在|很|有|做|用|与|好|漂亮|好看|风格|艺术)$/u.test(segment)).map(({ segment }) => segment.toLowerCase()))]
+  : words(value);
 const PLACEHOLDER = new Set(Object.values(bibleTemplate()).flatMap((v) => typeof v === 'string' ? [v] : typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v));
 
 function lab(hex) {
@@ -69,11 +74,11 @@ export function checkBible(bible, { others = [], house = HOUSE.looks } = {}) {
   }
   if (!bible?.light?.key || PLACEHOLDER.has(bible.light.key)) problems.push('light.key: missing');
   if (!Array.isArray(bible?.avoid) || !bible.avoid.filter((a) => a && !PLACEHOLDER.has(a)).length) problems.push('avoid: list at least one drift to avoid');
-  const specific = (s) => words(s).filter((w) => !STYLE_SPACE.generic.includes(w));
+  const specific = (s) => bibleWords(s).filter((w) => !STYLE_SPACE.generic.includes(w));
   if (bible?.medium && specific(bible.medium).length < 4) {
     problems.push(`medium: "${bible.medium}" is generic; name the actual medium and the marks it leaves`);
   }
-  if (bible?.source && words(bible.source).length < 8) problems.push('source: say which part of the subject\'s own world the look comes from, and why');
+  if (bible?.source && bibleWords(bible.source).length < 8) problems.push('source: say which part of the subject\'s own world the look comes from, and why');
   const text = need.map((k) => bible?.[k] ?? '').join(' ');
   if (/\bin the style of\b|\bstyle of [A-Z]/i.test(text)) problems.push('name no studio, film, game or artist: describe the look itself');
   const palette = Object.values(bible?.palette ?? {});
@@ -119,6 +124,7 @@ export function buildPrompt(bible, recipeId, { items = [], scene = '', zone = 't
     const [maxCols, maxRows] = r.grid;
     const c = cols ?? Math.min(maxCols, Math.ceil(Math.sqrt(items.length * 1.5)));
     const rr = rows ?? Math.ceil(items.length / c);
+    if (![c, rr].every(n => Number.isSafeInteger(n) && n > 0)) throw new Error("invalid grid dimensions");
     if (c * rr < items.length || c * rr > maxCols * maxRows) throw new Error(`${recipeId}: ${items.length} items do not fit ${maxCols}×${maxRows}; split into more sheets`);
     grid = { cols: c, rows: rr };
   }
@@ -135,7 +141,7 @@ export function buildPrompt(bible, recipeId, { items = [], scene = '', zone = 't
     const lines = items.map((it, i) => grid ? `Row ${Math.floor(i / grid.cols) + 1}, ${i % grid.cols + 1}: ${it}` : `- ${it}`);
     parts.push(lines.join('\n'));
   }
-  return { prompt: parts.join('\n\n'), grid, size: r.size, keyed: r.keyed };
+  return { fixed: Boolean(r.fixed), prompt: parts.join('\n\n'), grid, size: r.size, keyed: r.keyed };
 }
 
 /**
@@ -143,7 +149,7 @@ export function buildPrompt(bible, recipeId, { items = [], scene = '', zone = 't
  * `rows`×`cols` sprites by finding the figures themselves, not by dividing the canvas evenly.
  * Writes <out>/<name>.png for each and returns their rectangles plus any problems seen.
  */
-export async function cutSheet(file, { rows, cols, names, out, pad = 6, sharp }) {
+export async function cutSheet(file, { rows, cols, names, out, pad = 6, sharp, fixed = false }) {
   const img = sharp(file).ensureAlpha();
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info;
@@ -163,6 +169,26 @@ export async function cutSheet(file, { rows, cols, names, out, pad = 6, sharp })
         px[i] = Math.min(r, g + 60); px[i + 2] = Math.min(b, g + 60);
       }
     }
+  }
+  // Animation cells share a pivot. Preserve disconnected particles and empty holds.
+  if (fixed) {
+    const count = rows * cols;
+    if (![rows, cols].every(n => Number.isSafeInteger(n) && n > 0) || count > 1024 || rows > H || cols > W)
+      throw new Error('Invalid animation grid, expected 1 to 1024 nonempty cells');
+    const list = names ?? Array.from({ length: count }, (_, i) => 'frame-' + String(i + 1).padStart(2, '0'));
+    if (list.length !== count || new Set(list).size !== count || list.some(n => !n || /[\\/]/.test(n)))
+      throw new Error('Provide a unique file name for every animation cell');
+    mkdirSync(out, { recursive: true });
+    const raw = { width: W, height: H, channels: 4 };
+    const width = Math.floor(W / cols), height = Math.floor(H / rows);
+    const results = [];
+    for (const [i, name] of list.entries()) {
+      const rect = { left: Math.round(i % cols * W / cols), top: Math.round(Math.floor(i / cols) * H / rows), width, height };
+      const target = path.join(out, name + '.png');
+      await sharp(Buffer.from(px.buffer), { raw }).extract(rect).png().toFile(target);
+      results.push({ name, file: target, rect });
+    }
+    return { keyed, results, problems: [] };
   }
   // Connected regions on a quarter-size mask.
   const S = 4, w = Math.ceil(W / S), h = Math.ceil(H / S);

@@ -1,0 +1,64 @@
+{
+  "id": "racing",
+  "family": {
+    "en": "Racing",
+    "zh-CN": "竞速"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "kiln",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "night",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Racing",
+    "Brake to charge boost and race the clock over two laps.",
+    "Three circuits with distinct surface conditions."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      1100,
+      1050,
+      280,
+      650
+    ],
+    "phone": [
+      2400,
+      700,
+      650,
+      200,
+      450
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "racingFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

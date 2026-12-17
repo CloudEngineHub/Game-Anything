@@ -1,0 +1,26 @@
+{
+  "id": "before-the-runoff",
+  "world": "Hillside road drainage",
+  "pack": "flat-vector",
+  "art": {
+    "site": "pass"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX", "subtitle": "XXX",
+      "goal": "Keep {target} crossings dry through three surges."
+    },
+    "zh-CN": {
+      "title": "XXX", "subtitle": "XXX",
+      "goal": "三次洪峰内，保住{target}处路口。"
+    }
+  },
+  "firstlook": {
+    "en": {
+      "about": "Dispatch a road crew to keep two hillside road crossings dry before each flood surge."
+    },
+    "zh-CN": {
+      "about": "调度养路车队，在每次洪峰到来前保住山路上的两处路口不被水淹。"
+    }
+  }
+}

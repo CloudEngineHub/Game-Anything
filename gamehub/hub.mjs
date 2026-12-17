@@ -1,4 +1,4 @@
-import { element, lang, localized, setLanguage, t } from './strings.mjs';
+import { element, lang, localized, matchesDownloadReceipt, setLanguage, t } from './strings.mjs';
 
 setLanguage();
 document.title = t.docTitle;
@@ -279,16 +279,25 @@ function actions(game, title, featured) {
   }
   row.append(play);
 
-  const download = game.download && safeUrl(game.download.url);
-  if (download) {
+  const downloadNotes = [];
+  for (const [format, download, label] of [
+    ['zip', game.download, t.downloadZip],
+    ['html', game.downloadHtml, t.downloadHtml],
+  ]) {
+    const url = safeUrl(download?.url);
+    if (!url) continue;
+    const receipt = download.receipt;
+    const verified = matchesDownloadReceipt(receipt, format, game);
+    // Older catalogues shipped a desktop ZIP with just a URL and size.
+    if ((format === 'html' || receipt != null) && !verified) continue;
     const link = element('a', null, 'button quiet download');
-    const bytes = Number(game.download.bytes);
+    const bytes = Number(receipt?.bytes ?? download.bytes);
     const size = Number.isFinite(bytes) && bytes > 0 ? megabytes(bytes) : null;
-    link.append(icon('download'), element('span', t.download, 'download-word'));
+    link.append(icon('download'), element('span', label));
     if (size) link.append(element('span', size, 'size'));
-    link.href = download;
+    link.href = url;
     link.setAttribute('download', '');
-    link.setAttribute('aria-label', size ? t.downloadLabel(title, size) : `${t.download} · ${title}`);
+    link.setAttribute('aria-label', t.downloadLabel(label, title));
     link.addEventListener('click', () => {
       const base = data?.meta?.stats;
       if (typeof base !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(game.id)) return;
@@ -303,6 +312,12 @@ function actions(game, title, featured) {
       } catch {}
     });
     row.append(link);
+    if (format === 'zip') downloadNotes.push(t.unzip);
+    else {
+      const devices = [...new Set(receipt.tested.map(({ device }) =>
+        Object.hasOwn(t.downloadDevices, device) ? t.downloadDevices[device] : device))];
+      downloadNotes.push(t.openHtml(new Intl.ListFormat(lang).format(devices)));
+    }
   }
 
   if (featured) {
@@ -315,7 +330,10 @@ function actions(game, title, featured) {
       row.append(link);
     }
   }
-  return row;
+  if (!downloadNotes.length) downloadNotes.push(playable ? t.browserOnly : t.noDownload);
+  const group = element('div', null, 'game-actions');
+  group.append(row, ...downloadNotes.map((note) => element('p', note, 'download-note')));
+  return group;
 }
 
 function card(game, featured = false) {
@@ -349,7 +367,7 @@ function card(game, featured = false) {
   return article;
 }
 
-// ---------- shelf: sorting and genre filter ----------
+// ---------- shelf: sorting, search and genre filter ----------
 
 const collator = new Intl.Collator(lang);
 const sorters = {
@@ -358,6 +376,15 @@ const sorters = {
   updated: (a, b) => String(b.updated ?? '').localeCompare(String(a.updated ?? '')),
   title: (a, b) => collator.compare(titleOf(a), titleOf(b)),
 };
+
+const normalizeSearch = (text) => text.normalize('NFKC').toLowerCase();
+
+function matchesSearch(game, query) {
+  return [game.titles, game.domain].some((field) => {
+    const values = typeof field === 'string' ? [field] : Object.values(field ?? {});
+    return values.some((value) => typeof value === 'string' && normalizeSearch(value).includes(query));
+  });
+}
 
 function pressedGroup(container, items, current, onPick) {
   container.replaceChildren(...items.map(([key, text]) => {
@@ -374,6 +401,7 @@ function pressedGroup(container, items, current, onPick) {
 
 function renderShelf(games) {
   const grid = byId('catalog');
+  const query = normalizeSearch(byId('game-search').value).trim();
   const order = games.map((game, index) => ({ game, index }))
     .sort((a, b) => sorters[sortKey](a.game, b.game) || a.index - b.index)
     .map(({ game }) => game);
@@ -381,15 +409,21 @@ function renderShelf(games) {
   let shown = 0;
   for (const game of order) {
     const entry = shelfCards.find((item) => item.game === game);
-    const visible = !genreKey || localText(game.genre) === genreKey;
+    const visible = (!genreKey || localText(game.genre) === genreKey) && (!query || matchesSearch(game, query));
     entry.article.hidden = !visible;
     if (visible) shown++;
     grid.append(entry.article);
   }
   byId('game-count').textContent = shown === games.length ? t.count(games.length) : t.filtered(shown, games.length);
+  byId('status').hidden = shown > 0;
 }
 
 function setupShelf(games) {
+  const search = byId('game-search');
+  search.placeholder = t.searchPlaceholder;
+  search.addEventListener('input', () => renderShelf(games));
+  byId('status').textContent = t.noSearchResults;
+
   const renderSorts = () => {
     const keys = ['picks', ...(stats ? ['plays'] : []), 'updated', 'title'];
     if (!keys.includes(sortKey)) sortKey = 'picks';
@@ -399,6 +433,7 @@ function setupShelf(games) {
     });
   };
   byId('sorter').setAttribute('aria-label', t.sortLabel);
+  byId('sorter').hidden = games.length < 2;
   renderSorts();
 
   const tally = new Map();
@@ -416,7 +451,7 @@ function setupShelf(games) {
     });
     filter.hidden = false;
   }
-  byId('shelf-tools').hidden = games.length < 2;
+  byId('shelf-tools').hidden = false;
   renderShelf(games);
   return renderSorts;
 }

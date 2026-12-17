@@ -1,19 +1,23 @@
 // Launch the independent sessions the harness relies on (spec review, art review, blind play)
 // on whichever coding agent the person uses. Prints the exact command; --run executes it.
+import { requirementPins } from '../../evaluation/review-binding.mjs';
+import { sha256 } from './encoding.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createWriteStream, renameSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, renameSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { realpath } from 'node:fs/promises';
-import { loadPackage, serve, UsageError } from './runtime.mjs';
+import { loadPackage, serve, UsageError } from '../../core/runtime.mjs';
 import { readTeamPlan, studioRoleReview } from './team.mjs';
-import { importBlindPack, packageBytes, packageJSON, playableIdentity } from './blind.mjs';
+import { importBlindPack, makeBlindPack, packageBytes, packageJSON, playableIdentity } from './blind.mjs';
 import { verificationDigest } from './registry.mjs';
 import { visualEvidenceProblems } from './art.mjs';
 import { adapterEnvironment, AUTH, isCommandHost, modelAttempt, modelHostAdapter } from './review-host.mjs';
 import { findHost, hostCommands, REVIEW_HOSTS } from './hosts.mjs';
+import { assessPlayExperience, experienceFrames, experienceHash, experienceIdentity, localExperienceFrame, PLAY_EXPERIENCE_REPORT } from './play-experience.mjs';
+import { gamePlatforms, platformViewport, shippedLocale } from './presentation.mjs';
 
 export const WORKBUDDY_BIN = hostCommands(findHost('workbuddy'))[0];
 export const WORKBUDDY_ENV = findHost('workbuddy').cliEnv;
@@ -43,7 +47,7 @@ const SOUND = 'Use the audio probes and recording spectrogram to assess loudness
 const KINDS = {
   review: {
     cwd: (ctx) => ctx.pkg.root, out: 'qa/review.json',
-    prompt: (ctx, { file, stale } = {}) => `You are the INDEPENDENT REQUIREMENTS REVIEWER. Follow "${path.join(ctx.repo, 'harness/skills', 'ga-review', 'SKILL.md')}" for the rubric.
+    prompt: (ctx, { file, stale } = {}) => `You are the INDEPENDENT REQUIREMENTS REVIEWER. Follow "${path.join(ctx.repo, 'modes/guided/skills', 'ga-review', 'SKILL.md')}" for the rubric.
 Allowed materials: brief.md, requirements.json, design/knowledge.json, the playable preview, matching qa/shots and qa/video, and qa/audio.json. Read additional evidence below when the frozen requirement calls for it.
 - production/milestones.json, production/STATE.md and the milestone plans under production/. Check that the plan covers the frozen scope and that playable increments have deliverables and exit criteria. Check actual play separately from planned work.
 - RUN.md for requirements about launch instructions, content boundaries or safety disclosures. Check the required wording in the actual shipped instructions.
@@ -55,7 +59,7 @@ ${SOUND}`,
   },
   'art-review': {
     cwd: (ctx) => ctx.pkg.root, out: 'qa/art-review.json',
-    prompt: (ctx) => `Review the current build as described in "${path.join(ctx.repo, 'harness/skills', 'ga-art-review', 'SKILL.md')}". Get the visual reviewer's actual decision on the listed screenshots. Record visualReviewerDecided, visualEvidence, verdict and summary. If there is no decision, report it as pending.`,
+    prompt: (ctx) => `Review the current build as described in "${path.join(ctx.repo, 'modes/guided/skills', 'ga-art-review', 'SKILL.md')}". Get the visual reviewer's actual decision on the listed screenshots. Record visualReviewerDecided, visualEvidence, verdict and summary. If there is no decision, report it as pending.`,
   },
   blind: {
     cwd: (ctx) => ctx.pack, out: 'playtest.json',
@@ -82,7 +86,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
     const dirs = browserDirectories();
     if (studio) dirs.push(readRoot);
     dirs.push(path.join(repo, 'harness/cli', 'lib'));
-    if (kind !== 'blind') dirs.push(path.join(repo, 'harness/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
     const tools = 'Bash,Read,Write,Edit,Glob,Grep';
     bin = host === 'claude' ? 'claude' : WORKBUDDY_BIN;
     args = ['-p', '--allowedTools', tools, '--add-dir', ...dirs];
@@ -94,7 +98,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
   } else if (host === 'gemini') {
     const dirs = [...browserDirectories(), path.join(repo, 'harness/cli', 'lib')];
     if (studio) dirs.push(readRoot);
-    if (kind !== 'blind') dirs.push(path.join(repo, 'harness/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
     // Headless mode cannot ask for approval, so the session may run its tools; `-p` takes the prompt last.
     args = ['--approval-mode', 'yolo', '--skip-trust', '--include-directories', dirs.join(',')];
     if (model) args.push('-m', model);
@@ -103,7 +107,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
   } else if (host === 'agy') {
     const dirs = [...browserDirectories(), path.join(repo, 'harness/cli', 'lib')];
     if (studio) dirs.push(readRoot);
-    if (kind !== 'blind') dirs.push(path.join(repo, 'harness/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
     // Headless mode soft-denies any tool it cannot ask about, so the session approves its own tools; `-p` takes the prompt last.
     args = ['--dangerously-skip-permissions', ...dirs.flatMap((dir) => ['--add-dir', dir])];
     if (model) args.push('--model', model);
@@ -199,6 +203,83 @@ function stageReviewEnvironment(root, outputDir, build) {
   return { file: path.relative(root, staged).split(path.sep).join('/') };
 }
 
+export const EXPERIENCE_TICKET = 'experience-ticket.json';
+const experienceFile = 'play-experience.json';
+
+export function prepareExperienceSession(pkg, repo, directory, {
+  device = gamePlatforms(pkg.manifest)[0], locale = pkg.languages.default, seed,
+  builder = 'builder session', sessionId = randomUUID(),
+} = {}) {
+  const lang = shippedLocale(pkg.languages, locale);
+  if (!lang || !gamePlatforms(pkg.manifest).includes(device)) {
+    throw new UsageError('choose a device and locale declared by the playable build');
+  }
+  if (seed !== undefined && !Number.isSafeInteger(seed)) throw new UsageError('experience seed must be an integer');
+  const root = path.resolve(directory);
+  const relative = path.relative(pkg.root, root);
+  if (relative === '' || relative.split(path.sep)[0] === pkg.manifest.entry.split('/')[0]) {
+    throw new UsageError('experience evidence must be outside the playable tree');
+  }
+  mkdirSync(root, { recursive: true });
+  if (!lstatSync(root).isDirectory()) throw new UsageError('experience evidence needs a real directory');
+  makeBlindPack(pkg, repo, path.join(root, 'frozen'));
+  const ticket = { sessionId, ...experienceIdentity(pkg), builder,
+    profile: { device, locale: lang, touch: device !== 'desktop', ...platformViewport(pkg.manifest, device) },
+    ...(seed !== undefined && { seed }) };
+  const file = path.join(root, EXPERIENCE_TICKET);
+  writeFileSync(file, JSON.stringify(ticket, null, 2) + '\n', { flag: 'wx' });
+  return file;
+}
+
+export async function finishExperienceSession(pkg, root, { sessionId, builder } = {}) {
+  let ticket, receipt;
+  const stagedReceipt = path.join(root, experienceFile);
+  try {
+    ticket = await packageJSON(root, EXPERIENCE_TICKET);
+    receipt = await packageJSON(root, experienceFile);
+  } catch (error) {
+    return { status: 'NOT_RUN', summary: `experience evidence is missing or unreadable: ${error.message}`, report: stagedReceipt };
+  }
+  const expected = { ...experienceIdentity({ ...pkg, manifest: await packageJSON(pkg.root, 'ga.json') }),
+    sessionId: sessionId ?? ticket.sessionId, builder: builder ?? ticket.builder, profile: ticket.profile };
+  const result = await assessPlayExperience(receipt, root, expected);
+  // Keep an authenticated partial attempt so the flow can name the remaining moments.
+  if (!result.details.sessionId) return { ...result, report: stagedReceipt };
+  const evidenceRoot = pkg.evidenceRoot ?? pkg.root;
+  if (!existsSync(evidenceRoot)) mkdirSync(evidenceRoot, { recursive: true });
+  if (!lstatSync(evidenceRoot).isDirectory()) throw new UsageError('expected an experience evidence directory');
+  for (const parts of [['qa'], ['qa', 'experience']]) {
+    const folder = path.join(evidenceRoot, ...parts);
+    try { mkdirSync(folder); } catch (error) { if (error.code !== 'EEXIST') throw error; }
+    if (!lstatSync(folder).isDirectory()) throw new UsageError('expected an experience evidence directory');
+  }
+  const saved = mkdtempSync(path.join(evidenceRoot, 'qa/experience/review-'));
+  mkdirSync(path.join(saved, 'frames'));
+  const copied = new Map();
+  for (const frame of experienceFrames(receipt, { allScene: true })) {
+    if (!localExperienceFrame.test(frame.file)) continue;
+    if (!copied.has(frame.file)) {
+      const destination = path.join(saved, frame.file);
+      const bytes = await packageBytes(root, frame.file);
+      if (experienceHash(bytes) !== frame.sha256) throw new UsageError(`experience frame changed during import: ${frame.file}`);
+      writeFileSync(destination, bytes, { flag: 'wx' });
+      copied.set(frame.file, path.relative(evidenceRoot, destination).split(path.sep).join('/'));
+    }
+    frame.file = copied.get(frame.file);
+  }
+  const current = experienceIdentity({ ...pkg, manifest: await packageJSON(pkg.root, 'ga.json') });
+  if (current.buildDigest !== expected.buildDigest || current.runtimeDigest !== expected.runtimeDigest ||
+      current.endingMode !== expected.endingMode) throw new UsageError('experience build changed during import');
+  const report = path.join(evidenceRoot, PLAY_EXPERIENCE_REPORT);
+  const staged = path.join(saved, experienceFile);
+  receipt.verdicts = result.details.verdicts;
+  receipt.sceneVerdicts = result.details.sceneVerdicts;
+  receipt.builder = expected.builder;
+  writeFileSync(staged, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' });
+  renameSync(staged, report);
+  return { ...result, report };
+}
+
 export function prepareSession(kind, ctx, host, { model } = {}) {
   if (!Object.hasOwn(KINDS, kind)) {
     throw new Error(`unknown session kind ${kind}; known: ${Object.keys(KINDS).join(', ')}`);
@@ -221,7 +302,23 @@ export function prepareSession(kind, ctx, host, { model } = {}) {
   const out = path.join(outputDir, path.basename(K.out));
   const id = randomUUID();
   const build = playableIdentity(ctx.pkg.root, ctx.pkg.manifest);
-  const identity = { id, buildDigest: build.digest };
+  const identity = { id, buildDigest: build.digest,
+    ...(kind === 'review' && { requirements: requirementPins(ctx.pkg.requirements) }) };
+  let experienceOptions;
+  if (kind === 'blind') {
+    const optionalJSON = (name) => {
+      const file = path.join(ctx.pkg.root, name);
+      return lstatSync(file, { throwIfNoEntry: false })?.isFile() ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
+    };
+    const flow = optionalJSON('production/flow.json');
+    if (flow?.version >= 4) {
+      experienceOptions = { device: optionalJSON('design/kickoff.json')?.chosen?.primaryDevice,
+        seed: optionalJSON('design/art-play.json')?.seed };
+    }
+  }
+  const experience = kind === 'blind' && (ctx.pkg.languages?.default)
+    ? prepareExperienceSession(ctx.pkg, ctx.repo, path.join(outputDir, 'experience'), { ...experienceOptions, builder: ctx.builder, sessionId: id })
+    : null;
   const envEvidence = kind === 'review' ? stageReviewEnvironment(ctx.pkg.root, outputDir, build) : undefined;
   const preview = ctx.entryURL
     ? `Open exactly ${ctx.entryURL}. First run the browser preflight in this session:
@@ -230,7 +327,8 @@ If this fails, stop and report the error as a blocker. A browser-less judgment i
     : kind === 'blind' ? `Start a loopback preview of this isolated folder with python3 -m http.server 0 --bind 127.0.0.1 and open /${build.entry} at its printed address.`
       : `Start a loopback preview with node ${shellQuote(path.join(ctx.repo, 'harness/cli', 'ga.mjs'))} serve . and use its printed URL for /${build.entry}.`;
   const pack = kind === 'blind' ? JSON.parse(readFileSync(path.join(cwd, '.ga-blind.json'), 'utf8')) : null;
-  const prompt = `${K.prompt(ctx, envEvidence)}\n${preview}\n${PLAYWRIGHT_HINT(ctx.repo)}
+  const experiencePrompt = experience ? `For the independent Opening, Middle and Ending receipt, use the experience browser first so the first opening is still blind. Follow the play-experience instructions in PLAYTEST.md. Run node ${shellQuote(path.join(ctx.repo, 'harness/cli/lib/session-browser.mjs'))} --experience ${shellQuote(experience)}. The driver prints the normal frozen URL and first frame. Play using the ticket’s device. At the fork, try both options from the same state, then capture a win and a loss. Use the retry operation on a visible Retry control. In review.middle.unguided record the route (a or b), its option as written at the fork, and your observation of what led you to choose it without an indicated next move. Finish that receipt even when you find a blocker. Use that first run to answer the playtest questions below.\n` : '';
+  const prompt = `${K.prompt(ctx, envEvidence)}\n${experiencePrompt}${preview}\n${PLAYWRIGHT_HINT(ctx.repo)}
 ${isCommandHost(host) ? 'Return the verdict as a JSON object on stdout and save the referenced evidence files.' : `Write the verdict to ${out} instead of the rubric's default path.`}
 Include the top-level property "session": ${JSON.stringify(identity)}.
 ${pack ? `Include "packId": ${JSON.stringify(pack.packId)}.` : `Set "builder" to ${JSON.stringify(ctx.builder)} and "reviewer" to your own distinct session identity.`}
@@ -275,7 +373,15 @@ export async function finishSession(s) {
     }
   }
   if (s.kind === 'blind') {
-    return importBlindPack(s.pkg, s.cwd, { reportPath: relative(s.out), session: s.identity });
+    const experienceDir = path.join(path.dirname(s.out), 'experience');
+    const capture = path.join(experienceDir, experienceFile);
+    let experience;
+    if (lstatSync(capture, { throwIfNoEntry: false })?.isFile()) {
+      const marker = await packageJSON(s.cwd, relative(path.join(experienceDir, EXPERIENCE_TICKET)));
+      experience = await finishExperienceSession(s.pkg, experienceDir, { sessionId: s.identity.id, builder: marker.builder });
+    }
+    const result = await importBlindPack(s.pkg, s.cwd, { reportPath: relative(s.out), session: s.identity });
+    return { ...result, ...(experience && { experience }) };
   }
   if (typeof report.reviewer !== 'string' || !report.reviewer.trim() || report.builder !== s.builder ||
     report.reviewer.trim().toLowerCase() === s.builder.trim().toLowerCase()) throw new Error('independent reviewer identity required');
@@ -287,7 +393,17 @@ export async function finishSession(s) {
       report.verdicts.some(({ status }) => !['built', 'broken', 'missing', 'not_assessed'].includes(status))) {
       throw new Error('missing or malformed requirement verdicts');
     }
-    for (const row of report.verdicts.filter(({ status }) => status === 'built')) await packageBytes(s.cwd, row.evidence);
+    const pins = requirementPins(await packageJSON(s.pkg.root, 'requirements.json'));
+    if (JSON.stringify(pins) !== JSON.stringify(s.identity.requirements)) throw new Error('requirements changed during review');
+    report.session = s.identity;
+    for (const row of report.verdicts) {
+      if (!pins[row.id]) throw new Error('unknown requirement in review');
+      if (row.status === 'built') {
+        const bytes = await packageBytes(s.cwd, row.evidence);
+        if (!bytes.length) throw new Error('empty review evidence');
+        row.evidenceDigest = sha256(bytes);
+      }
+    }
     failed = report.verdicts.some(({ status }) => status === 'broken' || status === 'missing');
     if (!failed && report.verdicts.some(({ status }) => status === 'not_assessed')) {
       return { status: 'NOT_RUN', summary: 'some requirements are pending assessment', report: s.out };
@@ -300,6 +416,7 @@ export async function finishSession(s) {
     failed = report.verdict === 'fail';
   }
   const destination = path.join(s.cwd, KINDS[s.kind].out);
+  if (s.kind === 'review') writeFileSync(s.out, JSON.stringify(report, null, 2) + '\n');
   renameSync(s.out, destination);
   return { status: failed ? 'FAIL' : 'PASS', report: destination };
 }

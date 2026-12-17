@@ -1,0 +1,66 @@
+{
+  "id": "stage-crew",
+  "world": "stage",
+  "pack": "monochrome-dither",
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "names": [
+        "Buzzing mic",
+        "Dark spot",
+        "Loose flat",
+        "Cable jam"
+      ],
+      "objects": [
+        "Swap cable",
+        "Follow spot",
+        "Clamp set",
+        "Free cable"
+      ],
+      "goal": "Fix {target} show stops before curtain call.",
+      "first": "Swap the noisy mic cable.",
+      "confirm": "The mic is clear.",
+      "next": "Check the next fault."
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "names": [
+        "杂音",
+        "暗角",
+        "布景松",
+        "缠线"
+      ],
+      "objects": [
+        "换线",
+        "打追光",
+        "夹布景",
+        "理线"
+      ],
+      "goal": "谢幕前排除 {target} 次故障。",
+      "first": "先换掉有杂音的话筒线。",
+      "confirm": "话筒清楚了。",
+      "next": "看看下一处故障。"
+    }
+  },
+  "art": {
+    "symbols": [
+      "∿",
+      "◉",
+      "⊐",
+      "∞"
+    ],
+    "scenery": "curtains",
+    "actor": "worker",
+    "obstacle": "stage-rack"
+  },
+  "firstlook": {
+    "en": {
+      "about": "A card game where a stage crew fixes faults before the show stops."
+    },
+    "zh-CN": {
+      "about": "用卡牌在演出中抢修后台故障的游戏"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "tower-defense",
+  "family": {
+    "en": "Tower defense",
+    "zh-CN": "塔防"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "parcel",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "quarry",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Tower defense (`tower-defense`)",
+    "Place fans and screens along two belts to keep debris out of a grain silo.",
+    "Grain, parcel and quarry examples. Cozy Pixel, Ink and Paper and Bold Comic looks."
+  ],
+  "perf": {
+    "laptop": [
+      1400,
+      700,
+      650,
+      250,
+      500
+    ],
+    "phone": [
+      2100,
+      600,
+      575,
+      250,
+      500
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "towerDefenseFiles",
+    "args": [
+      "root",
+      "config",
+      "theme",
+      "options"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

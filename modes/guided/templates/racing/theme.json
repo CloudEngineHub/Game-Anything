@@ -1,0 +1,25 @@
+{
+  "id": "orchard-apex",
+  "world": "Electric kart time trials at an inland orchard club",
+  "pack": "flat-vector",
+  "art": {
+    "setting": "orchard",
+    "course": 0,
+    "car": "#b43626",
+    "mark": "#ffdc72"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "surfaceDry": "Dry tarmac",
+      "surfaceWet": "Wet tarmac",
+      "subtitle": "XXX"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "surfaceDry": "干燥柏油",
+      "surfaceWet": "湿滑柏油",
+      "subtitle": "XXX"
+    }
+  }
+}

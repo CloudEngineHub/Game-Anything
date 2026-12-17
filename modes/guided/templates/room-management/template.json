@@ -1,0 +1,73 @@
+{
+  "id": "room-management",
+  "family": {
+    "en": "Room management",
+    "zh-CN": "房间经营"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": null
+    },
+    {
+      "id": "bicycle",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "textured-wash"
+    },
+    {
+      "id": "print",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    }
+  ],
+  "readme": [
+    "Room management",
+    "Run three workstations in ticket order as customers wait.",
+    "Bicycle repair and screen printing examples. Cozy Pixel, Ink & Paper, and Bold Comic looks."
+  ],
+  "perf": {
+    "laptop": [
+      1550,
+      2600,
+      2450,
+      850,
+      3500
+    ],
+    "phone": [
+      2600,
+      1850,
+      1750,
+      700,
+      2500
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "roomManagementFiles",
+    "args": [
+      "name",
+      "root",
+      "options",
+      "theme",
+      "config",
+      "styleFiles",
+      "dependencies"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

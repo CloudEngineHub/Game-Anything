@@ -1,0 +1,64 @@
+{
+  "id": "story-rpg",
+  "family": {
+    "en": "Story RPG",
+    "zh-CN": "剧情角色扮演"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "echo-archive",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "zenith",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    }
+  ],
+  "readme": [
+    "Story RPG (`story-rpg`)",
+    "Make a promise, answer objections with a small party, and restore quorum before the last vote.",
+    "Council, archive and observatory content examples."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      2200,
+      2050,
+      700,
+      2700
+    ],
+    "phone": [
+      2300,
+      1450,
+      1350,
+      550,
+      1900
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "packageFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

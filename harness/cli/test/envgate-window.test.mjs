@@ -3,8 +3,8 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promi
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { envSuite } from '../lib/envgate.mjs';
-import { loadPackage } from '../lib/runtime.mjs';
+import { baselineCompetence, envSuite } from '../../evaluation/envgate.mjs';
+import { loadPackage } from '../../core/runtime.mjs';
 
 const shape = new URL('fixtures/envw-shape/', import.meta.url);
 
@@ -35,7 +35,7 @@ async function measure(t, thresholds, { multiplayer = false, secondScenario, ...
   await Promise.all([
     writeFile(path.join(dir, 'ga.json'), JSON.stringify({ ...manifest, ...manifestOverrides })),
     writeFile(path.join(game, 'rules.js'), rules),
-    copyFile(new URL('../../kits/engine-templates/browser/game/ga-kernel.js', import.meta.url), path.join(game, 'ga-kernel.js')),
+    copyFile(new URL('../../../modes/guided/starters/browser/game/ga-kernel.js', import.meta.url), path.join(game, 'ga-kernel.js')),
   ]);
   return envSuite({ pkg: loadPackage(dir) });
 }
@@ -44,8 +44,10 @@ for (const rate of [0, 1]) {
   test(`rejects a flat ${rate * 100}% window even with effective task input changes`, async (t) => {
     const { status, details } = await measure(t, [rate, rate, rate]);
     assert.equal(status, 'FAIL');
-    assert.equal(details.problems.length, 1);
-    assert.match(details.problems[0], /20–80% win tier/);
+    const windowProblems = details.problems.filter((problem) => problem.startsWith('window:'));
+    assert.equal(windowProblems.length, 1);
+    assert.match(windowProblems[0], /20–80% win tier/);
+    assert.equal(details.window.pass, false);
     assert.equal(details.tasks.length, 12);
     assert.deepEqual(details.window.witnesses, []);
     for (const curve of Object.values(details.window.curves)) {
@@ -73,7 +75,10 @@ test('accepts overlapping noise and simultaneous structured moves without loadin
     multiplayer: true,
     baselines: { informed: 'absent.mjs' },
   });
-  assert.equal(status, 'PASS', summary);
+  // The one-action fixture isolates the window. It cannot pass the separate opening replay check.
+  assert.equal(details.window.pass, true, summary);
+  assert.equal(status, 'FAIL');
+  assert.match(summary, /opening-only replay/);
   assert.deepEqual(details.window.seats, ['left', 'right']);
   assert.deepEqual(details.window.curves.random[0].bySeat.left.n, 8);
   assert.deepEqual(details.window.curves.random[0].bySeat.right.n, 8);
@@ -88,7 +93,9 @@ test('accepts overlapping noise and simultaneous structured moves without loadin
 
 test('samples each declared scenario and rejects a flat second curve', async (t) => {
   const good = await measure(t, [0.65, 0.35, 0], { secondScenario: [0.6, 0.7, 0], multiplayer: true });
-  assert.equal(good.status, 'PASS', good.summary);
+  assert.equal(good.status, 'FAIL');
+  assert.match(good.summary, /opening-only replay/);
+  assert.ok(good.details.windows.every(({ pass }) => pass), good.summary);
   assert.deepEqual(good.details.windows.map(({ scenario }) => scenario), ['normal', 'variant']);
   for (const { curves } of good.details.windows) {
     assert.deepEqual(curves.random[0].bySeat.left.n, 8);
@@ -106,7 +113,7 @@ test('the trained baselines read the observation: a light that must be obeyed is
   // on them cannot tell the states apart. Random play rarely gets enough right.
   const { loadEnv } = await import('../lib/env.mjs');
   const { sampleTasks } = await import('../lib/arena.mjs');
-  const { trainWindowPolicies } = await import('../lib/envgate.mjs');
+  const { trainWindowPolicies } = await import('../../evaluation/envgate.mjs');
   const { randomMove } = await import('../../agent-api/baselines/policy.mjs');
   const { seededRandom } = await import('../lib/env.mjs');
   const dir = await mkdtemp(path.join(os.tmpdir(), 'ga-envw-light-'));
@@ -116,7 +123,7 @@ test('the trained baselines read the observation: a light that must be obeyed is
     await Promise.all([
       copyFile(new URL('ga.json', fixture), path.join(dir, 'ga.json')),
       copyFile(new URL('rules.js', fixture), path.join(dir, 'game', 'rules.js')),
-      copyFile(new URL('../../kits/engine-templates/browser/game/ga-kernel.js', import.meta.url), path.join(dir, 'game', 'ga-kernel.js')),
+      copyFile(new URL('../../../modes/guided/starters/browser/game/ga-kernel.js', import.meta.url), path.join(dir, 'game', 'ga-kernel.js')),
     ]);
     const env = await loadEnv(dir);
     try {
@@ -139,8 +146,16 @@ test('the trained baselines read the observation: a light that must be obeyed is
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-for (const [label, body, competent] of [
-  ['reads the light', "export const act = ({ observation }) => observation.light === 'green' ? 'go' : 'stop';", true],
+test('competence drops seeds tied on total wins even when different tiers were won', () => {
+  const informed = [[true, true, false], [false, false, false], [false, true, false]];
+  const random = [[false, false, true], [true, false, false], [false, true, false]];
+  assert.deepEqual(baselineCompetence(informed, random), { informedOnly: 1, randomOnly: 1, pValue: 1 });
+});
+
+const readLight = "export const act = ({ observation }) => observation.light === 'green' ? 'go' : 'stop';";
+for (const [label, body, competent, smallSample] of [
+  ['reads the light', readLight, true],
+  ['wins three tiers on just two seeds', readLight, false, true],
   ['ignores the light', "export const act = () => 'go';", false],
 ]) {
   test(`a declared informed policy that ${label} ${competent ? 'passes' : 'fails'} the competence check`, async (t) => {
@@ -150,15 +165,22 @@ for (const [label, body, competent] of [
     await mkdir(path.join(dir, 'game')); await mkdir(path.join(dir, 'agents'));
     const manifest = JSON.parse(await readFile(new URL('ga.json', fixture), 'utf8'));
     manifest.baselines = { informed: 'agents/informed.mjs' };
+    if (smallSample) manifest.env.tasks.splits.heldout.to = manifest.env.tasks.splits.heldout.from + 1;
     await Promise.all([
       writeFile(path.join(dir, 'ga.json'), JSON.stringify(manifest)),
       writeFile(path.join(dir, 'agents', 'informed.mjs'), `${body}\nexport const reset = () => null;\n`),
       copyFile(new URL('rules.js', fixture), path.join(dir, 'game', 'rules.js')),
-      copyFile(new URL('../../kits/engine-templates/browser/game/ga-kernel.js', import.meta.url), path.join(dir, 'game', 'ga-kernel.js')),
+      copyFile(new URL('../../../modes/guided/starters/browser/game/ga-kernel.js', import.meta.url), path.join(dir, 'game', 'ga-kernel.js')),
     ]);
     const { details } = await envSuite({ pkg: loadPackage(dir), trustedPackage: true });
     const flagged = (details.problems ?? []).some((p) => p.startsWith('baseline: the declared informed policy does not beat random'));
     assert.equal(flagged, !competent, JSON.stringify(details.window?.competence ?? details.problems));
-    assert.ok(details.window?.competence, 'competence is reported');
+    const { competence, curves } = details.window;
+    assert.ok(competence.informedOnly + competence.randomOnly <= curves.random[0].n);
+    if (smallSample) {
+      assert.deepEqual(curves.informed.map(({ wins }) => wins), [2, 2, 2]);
+      assert.deepEqual(curves.random.map(({ wins }) => wins), [0, 0, 0]);
+      assert.deepEqual(competence, { informedOnly: 2, randomOnly: 0, pValue: 0.5 });
+    }
   });
 }

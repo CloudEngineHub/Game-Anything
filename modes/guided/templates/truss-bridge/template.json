@@ -1,0 +1,69 @@
+{
+  "id": "truss-bridge",
+  "family": {
+    "en": "Bridge-building physics puzzle",
+    "zh-CN": "桥梁建造物理谜题"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "glasshouse",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "relay",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Bridge-building physics puzzle (`truss-bridge`)",
+    "Fit members for tension and compression, then test the span with a moving two-axle load.",
+    "Includes ceramics workshop, greenhouse and relay equipment examples."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      192,
+      176,
+      128,
+      96
+    ],
+    "phone": [
+      2400,
+      144,
+      128,
+      112,
+      72
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "trussBridgeFiles",
+    "args": [
+      "config",
+      "theme",
+      "options"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

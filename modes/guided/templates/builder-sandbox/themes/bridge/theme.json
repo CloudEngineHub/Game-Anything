@@ -1,0 +1,55 @@
+{
+  "id": "ridge-bridges",
+  "world": "bridge",
+  "pack": "bold-comic",
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "about": "A building game about laying planks and beams across ridge gaps",
+      "names": [
+        "Trail",
+        "Lookout"
+      ],
+      "objects": [
+        "Plank",
+        "Beam"
+      ],
+      "goal": "Open {target} paths to the lookouts.",
+      "first": "Lay a plank on the middle span.",
+      "confirm": "First plank laid.",
+      "next": "Use a beam on the wide gap.",
+      "tip": "Wide gaps need stronger beams.",
+      "firstSpot": "middle span",
+      "nextSpot": "wide gap"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "about": "在山径上铺木板和横梁搭桥的建造游戏",
+      "names": [
+        "山径",
+        "观景台"
+      ],
+      "objects": [
+        "木板",
+        "横梁"
+      ],
+      "goal": "开通 {target} 条山路。",
+      "first": "中间桥跨铺木板。",
+      "confirm": "第一块木板铺好了。",
+      "next": "宽桥跨要用横梁。",
+      "tip": "跨度越大，梁要越结实。",
+      "firstSpot": "中间桥跨",
+      "nextSpot": "宽桥跨"
+    }
+  },
+  "art": {
+    "symbols": [
+      "▰",
+      "▣"
+    ],
+    "terrain": "ridge",
+    "pieces": "beam"
+  }
+}

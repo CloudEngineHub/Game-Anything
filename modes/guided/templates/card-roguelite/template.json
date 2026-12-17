@@ -1,0 +1,74 @@
+{
+  "id": "card-roguelite",
+  "family": {
+    "en": "Card roguelite",
+    "zh-CN": "卡牌肉鸽"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": null
+    },
+    {
+      "id": "derby",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "stage",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Card roguelite",
+    "Counter hazards, pick a route, and upgrade your gear.",
+    "Mountain, racing and backstage material examples."
+  ],
+  "perf": {
+    "laptop": [
+      1350,
+      1900,
+      1800,
+      600,
+      2500
+    ],
+    "phone": [
+      2100,
+      1250,
+      1200,
+      450,
+      1600
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "cardRogueliteFiles",
+    "args": [
+      "name",
+      "root",
+      "options",
+      "theme",
+      "config",
+      "styleFiles",
+      "dependencies",
+      "repo"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "policy-turns",
+  "family": {
+    "en": "Turn-based policy management",
+    "zh-CN": "回合制政策管理"
+  },
+  "looks": ["cozy-pixel", "ink-and-paper", "bold-comic"],
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "kiln",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "observatory",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    }
+  ],
+  "readme": [
+    "Turn-based policy management (`policy-turns`)",
+    "**Flat Vector.** Queue ventilation orders and guide the crew toward a stable handover.",
+    "Ceramic firing in Ink & Paper. Dome acoustics in Cozy Pixel."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      400,
+      370,
+      200,
+      550
+    ],
+    "phone": [
+      2400,
+      280,
+      255,
+      160,
+      350
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "policyFiles"
+  }
+}

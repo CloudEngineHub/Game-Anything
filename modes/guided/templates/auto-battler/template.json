@@ -1,0 +1,64 @@
+{
+  "id": "auto-battler",
+  "family": {
+    "en": "Auto-battler",
+    "zh-CN": "自动战斗"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "mill",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "press",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Auto-battler (`auto-battler`)",
+    "Hire and place a crew, then race a rival line.",
+    "Defaults: depot in Ink & Paper, mill in Flat Vector, print shop in Bold Comic."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      2500,
+      2400,
+      750,
+      3000
+    ],
+    "phone": [
+      2400,
+      1750,
+      1650,
+      600,
+      2200
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "autoBattlerFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

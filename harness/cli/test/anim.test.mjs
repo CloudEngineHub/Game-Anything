@@ -6,14 +6,14 @@ import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { anim } from '../lib/anim.mjs';
 import { verificationPlan } from '../lib/registry.mjs';
-import { loadPackage, openBrowser, serve } from '../lib/runtime.mjs';
-import { spriteAt, lookAngle, twoBone } from '../../skills/ga-animation/kit/character.js';
-import { keyAt, motionPreference } from '../../skills/ga-animation/kit/motion.js';
-import { bursts, Particles } from '../../skills/ga-animation/kit/particles.js';
-import { timeline } from '../../skills/ga-animation/kit/timeline.js';
+import { loadPackage, openBrowser, serve } from '../../core/runtime.mjs';
+import { spriteAt, lookAngle, twoBone } from '../../../modes/guided/skills/ga-animation/kit/character.js';
+import { keyAt, motionPreference } from '../../../modes/guided/skills/ga-animation/kit/motion.js';
+import { bursts, Particles } from '../../../modes/guided/skills/ga-animation/kit/particles.js';
+import { timeline } from '../../../modes/guided/skills/ga-animation/kit/timeline.js';
 
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
-const skills = fileURLToPath(new URL('../../skills/', import.meta.url));
+const skills = fileURLToPath(new URL('../../../modes/guided/skills/', import.meta.url));
 
 test('elapsed-time keys and sprite atlas support holds, loops, and a reduced pose', () => {
   const rest = [0, 0, 32, 32, 16, 31];
@@ -103,12 +103,18 @@ describe('real the verification browser animation cases', () => {
   before(async () => { browser = await openBrowser(); });
   after(async () => { await browser?.close(); });
 
-  async function run(t, variant = 'good', { cssMotion = false, cases } = {}) {
+  async function run(t, variant = 'good', { cssMotion = false, cases, terminalIdle = false } = {}) {
     const root = mkdtempSync(path.join(os.tmpdir(), 'ga-anim-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     cpSync(path.join(fixtures, 'anim-good'), root, { recursive: true });
     cpSync(path.join(skills, 'ga-animation', 'kit'), path.join(root, 'game/animation'), { recursive: true });
     cpSync(path.join(skills, 'ga-build', 'kit', 'life'), path.join(root, 'game/life'), { recursive: true });
+    if (terminalIdle) {
+      const scene = path.join(root, 'game/scene.js');
+      writeFileSync(scene, readFileSync(scene, 'utf8').replace(
+        "[{ id: ['lower', 'raise'][turn] }, { id: 'wait', idle: true }]",
+        "[{ id: ['lower', 'raise'][turn], idle: turn === 1 }, ...(turn === 1 ? [] : [{ id: 'wait', idle: true }])]"));
+    }
     const file = path.join(root, 'game/index.html');
     if (variant !== 'good') {
       const fixture = JSON.parse(readFileSync(path.join(fixtures, `anim-${variant}`, 'variant.json'), 'utf8'));
@@ -208,8 +214,17 @@ describe('real the verification browser animation cases', () => {
     ] });
     assert.equal(evidence.status, 'FAIL');
     assert.match(evidence.details.evidence[0].problems[0],
-      /action "wait": it is the idle action in this phase; anim cases need a non-idle action/);
+      /action "wait" is idle; give terminal/);
     assert.match(evidence.details.evidence[1].problems[0], /action "lower" is unavailable/);
+  });
+
+  test('a terminal idle click must trigger the named ending in the acted run', async (t) => {
+    const first = { id: 'lower', seed: 7, prefix: [], action: 'lower' };
+    const ceremony = { id: 'raise', seed: 7, prefix: ['lower'], action: 'raise', terminal: 'won' };
+    const good = await run(t, 'good', { terminalIdle: true, cases: [first, ceremony] });
+    assert.equal(good.status, 'PASS', good.summary);
+    const bad = await run(t, 'good', { terminalIdle: true, cases: [{ ...ceremony, terminal: 'lost' }] });
+    assert.match(bad.details.evidence[0].problems[0], /live click must trigger "lost".*got "won"/);
   });
 
   test('a game that ignores the system setting fails', async (t) => {

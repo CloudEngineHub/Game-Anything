@@ -1,0 +1,144 @@
+:root { font-size: var(--ga-type-readable); --tutorial-top: 100px; }
+#mast h1 { font-size: var(--ga-type-fluid-display); }
+#mast .subtitle { margin-top: var(--ga-space-xs); font-size: var(--ga-type-readable); }
+#mast .goal { font-size: var(--ga-type-readable); margin-top: var(--ga-space-sm); }
+#mast .measure { padding-inline: var(--ga-space-sm); border-radius: var(--ga-radius-action); }
+#mast #stats { gap: var(--ga-space-xs); }
+#mast .measure.weather { background: transparent; }
+#mast .measure[data-ga-level="danger"] { color: var(--ga-on-accent); }
+#settings .setting { padding: var(--ga-space-xs) var(--ga-space-sm); }
+.target { white-space: nowrap; padding: var(--ga-space-xs) var(--ga-space-md); }
+.target.cast-action { padding-block: var(--ga-space-sm); font-size: var(--ga-type-label); }
+.target.idle { padding-inline: var(--ga-space-sm); }
+.target.move-action .action-sub { font-size: var(--ga-type-readable); }
+.annotation { border-radius: var(--ga-radius-edge); white-space: nowrap; }
+.annotation.site-name { background: var(--ga-surface); font-size: var(--ga-type-label); }
+.annotation.site-cue, .annotation.distance { font-size: var(--ga-type-readable); }
+.annotation.rig { border: var(--ga-border) solid var(--ga-ink); }
+.annotation.tug { font-size: var(--ga-type-label); }
+.annotation.tug.surge, .annotation.line-gauge[data-ga-level="danger"] { color: var(--ga-on-accent); background: var(--ga-danger); }
+.annotation.line-gauge { border: var(--ga-border) solid var(--ga-ink); padding-inline: var(--ga-space-md); }
+#news { padding: var(--ga-space-xs) var(--ga-space-sm); inset: auto; translate: -50% 0; width: max-content; max-width: min(84vw, 440px); line-height: 1.15; text-align: center; text-wrap: balance; }
+#stage:not([data-status="playing"]) :is(#stats, #mast h1, #mast .subtitle, #mast .goal) { visibility: hidden; }
+#end { width: min(320px, calc(100% - 28px)); max-height: 88dvh; overflow: auto; padding: var(--ga-space-sm); }
+#end #restart { display: block; width: 100%; }
+#end #end-reset { display: block; width: 100%; margin-top: var(--ga-space-sm); }
+#end #specimen { display: block; width: 100%; height: clamp(96px, 15vh, 120px); margin-block: var(--ga-space-sm); }
+#catch-log { padding: 0; margin-block: var(--ga-space-xs); list-style: none; }
+#catch-log li { padding-block: 0; border-top: var(--ga-border) solid var(--ga-ink); }
+.ga-tutorial__prompt, .ga-tutorial__confirmed {
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  border: var(--ga-border) solid var(--ga-ink);
+  border-radius: var(--ga-radius-edge);
+  padding: var(--ga-space-xs) var(--ga-space-sm);
+  font-size: var(--ga-type-readable);
+}
+.ga-tutorial__controls { display: none; }
+[data-pack="cozy-pixel"] #stage > canvas { image-rendering: pixelated; }
+@media (max-width: 679px) {
+  #mast { inset-inline: max(var(--ga-space-sm), 14px); top: 68px; }
+  #mast h1 { font-size: var(--ga-type-title); }
+  #mast .subtitle { display: none; }
+  #news { max-width: 62vw; padding: var(--ga-space-xs); line-height: 1.1; }
+  #mast .measure { font-size: var(--ga-type-readable); }
+  #mast .measure.weather { flex-basis: 100%; padding: 0; }
+  #settings { top: -56px; }
+  .target { padding-inline: var(--ga-space-xs); }
+  .target.tackle .symbol { display: none; }
+  .target.move-action .action-sub { font-size: var(--ga-type-body); }
+}
+@media (max-height: 500px) and (min-width: 680px) {
+  #mast { top: var(--ga-space-sm); }
+  #mast h1 { font-size: var(--ga-type-title); }
+  .annotation.site-name { font-size: var(--ga-type-body); }
+}
+
+/* Use compact opaque backing for copy on the moving water and sky. */
+#mast [data-look-role="fishing-mast"],
+#mast .measure.weather {
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  border-radius: var(--ga-radius-edge);
+  padding-inline: 6px;
+  width: fit-content;
+}
+#mast h1[data-look-role="fishing-mast"] {
+  font-size: var(--ga-type-title);
+  padding-block: 3px;
+}
+#mast .measure.weather {
+  flex-basis: auto;
+  width: fit-content;
+}
+[data-look-role="fishing-tension"] { font-variant-numeric: tabular-nums; }
+[data-look-role="fishing-action"]:focus-visible { outline-offset: 2px; }
+[data-look-role="fishing-dialog"] { max-width: min(300px, calc(100% - 32px)); }
+[data-look-role="fishing-dialog"]::before { display: none; }
+html[data-ga-state="ready"] :is(#objects, #scenery, #mast [data-look-role="fishing-mast"], #stats) { visibility: hidden; }
+#ready [data-ga-goal] { margin-inline: auto; }
+#end[data-look-role="fishing-dialog"] {
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+}
+@media (min-width: 680px) {
+  #end[data-look-role="fishing-dialog"] {
+    left: var(--safe);
+    translate: 0 0;
+  }
+}
+@media (max-width: 679px) {
+  #end[data-look-role="fishing-dialog"] {
+    min-inline-size: 0;
+    width: min(238px, calc(100% - 32px));
+  }
+}
+
+.ga-tutorial__prompt, .ga-tutorial__confirmed { padding: 3px 6px; }
+@media (max-width: 679px) {
+  #mast { top: 58px; }
+  #settings { top: -48px; }
+  #mast h1[data-look-role="fishing-mast"] {
+    position: absolute;
+    top: -42px;
+    font-size: var(--ga-type-readable);
+  }
+  #mast .goal { line-height: 1.16; margin: 0; padding-block: 2px; }
+  #mast #stats { gap: 3px 4px; }
+  #mast .measure { padding: 2px 5px; line-height: 1.16; }
+  #mast .measure.weather { padding: 2px 5px; }
+  .annotation.site-name, .annotation.tug { font-size: var(--ga-type-readable); }
+  .annotation { padding: 3px 6px; }
+  #end[data-look-role="fishing-dialog"] {
+    max-height: 68dvh;
+  }
+  #end h2 { font-size: var(--ga-type-readable); letter-spacing: -.03em; margin-block: 0 4px; }
+  #end #specimen { height: 63px; margin-block: 3px; }
+  #end [data-ga-cause], #catch-log { margin-block: 3px; }
+  #catch-log { gap: 0; }
+  #end-records { line-height: 1.14; }
+  #end-history summary { margin-block: 1px; }
+  #end-actions {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  #end-actions #end-reset { margin: 0; min-width: 0; }
+  #end-actions button {
+    white-space: normal;
+    padding: 3px 4px;
+    font: 600 15px/1.15 system-ui, sans-serif;
+  }
+}
+
+@media (max-width: 679px) {
+  [data-pack="cozy-pixel"] :is(#mast .goal, #mast .measure, #end-records, #news, .ga-tutorial__prompt, .ga-tutorial__confirmed) {
+    font-family: system-ui, sans-serif;
+  }
+}
+
+#end-history:not(:has(li)) { display: none; }
+#end-history summary { cursor: pointer; }

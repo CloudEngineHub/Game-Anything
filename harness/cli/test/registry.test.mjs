@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, truncateSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +8,7 @@ import test from 'node:test';
 import { playableIdentity } from '../lib/blind.mjs';
 import { checkEntry, checkEntryShape, checkRegistry, detachedEvidenceDigest, evidenceSet, pendingEvidence, PORTFOLIO_SUITES, packageDigest,
   playerCheckResults, suiteApplicability, verificationPlan, verificationProblems } from '../lib/registry.mjs';
-import { changedPackages, machinePortions } from '../../../.github/verify-games.mjs';
+import { changedPackages, gameShard, machinePortions } from '../../../.github/verify-games.mjs';
 
 const profiles = JSON.parse(readFileSync(new URL('./fixtures/diff-catalogue/manifests.json', import.meta.url), 'utf8'));
 
@@ -90,7 +91,7 @@ const errors = (entry, root) => checkEntry(entry, root).problems.join('\n');
 
 test('one plan folds the general suites into six headlines and keeps production in portfolio', () => {
   const plan = verificationPlan({});
-  for (const id of ['onboarding', 'copy', 'firstlook', 'anim', 'art', 'env', 'spec']) {
+  for (const id of ['onboarding', 'copy', 'firstlook', 'anim', 'art', 'env', 'spec', 'audio']) {
     assert.ok(plan.names.includes(id), id);
   }
   const suites = Object.fromEntries(plan.names.map((id) => [id, { status: 'PASS' }]));
@@ -119,12 +120,48 @@ test('only declared suite exemptions can count as portfolio evidence', (t) => {
   assert.deepEqual(problems(manifest).filter((p) => p.includes('did not pass')).sort(),
     ['verification: dominance did not pass', 'verification: notext did not pass', 'verification: world did not pass']);
   assert.deepEqual(problems(textGame), ['verification: dominance did not pass']);
+  // The retired "scripted" declaration no longer exempts dominance, whatever the episode count.
   report.suites.dominance.details = { episodes: 52 };
-  assert.deepEqual(problems(textGame), []);
-  assert.deepEqual(problems({ ...textGame, workflow: 'puzzle' }), ['verification: production did not pass']);
+  assert.deepEqual(problems(textGame), ['verification: dominance did not pass']);
+  assert.deepEqual(problems({ ...textGame, workflow: 'puzzle' }),
+    ['verification: dominance did not pass', 'verification: production did not pass']);
   assert.equal(suiteApplicability({ claims: { agents: false } }, 'mastery').status, 'NOT_APPLICABLE');
   assert.equal(suiteApplicability({ claims: { knowledge: false } }, 'coverage').status, 'NOT_APPLICABLE');
   assert.equal(suiteApplicability({ claims: { knowledge: false }, coverage: { content: ['door'] } }, 'coverage'), undefined);
+});
+
+test('an explicit agent opt-out stays valid for a package with no environment', () => {
+  assert.equal(suiteApplicability({ claims: { agents: false } }, 'env').status, 'NOT_APPLICABLE');
+});
+
+test('a declared environment cannot use the agent opt-out to skip verification', () => {
+  const declared = { claims: { agents: false }, env: { version: 2 } };
+  assert.equal(suiteApplicability(declared, 'env'), undefined);
+  assert.ok(verificationPlan(declared).capabilities.includes('environment-replay'));
+  assert.equal(suiteApplicability(declared, 'env', { portfolio: true }).status, 'FAIL');
+});
+
+test('a structured release needs current routes and scheduled rule cases from all three checks', async (t) => {
+  const { dir, entry, manifest, put, report, refresh } = setup(t, { level: 'reviewed' });
+  const plan = verificationPlan(manifest, { portfolio: true });
+  const structure = { id: 'pond', version: 2, sha256: 'a'.repeat(64) };
+  put('design/levels.json', { structure, beats: [{ id: 'contact', rules: ['K1'] }] });
+  refresh();
+  const hash = (file) => 'sha256:' + createHash('sha256').update(readFileSync(path.join(dir, file))).digest('hex');
+  const evidence = { version: 1, structure, buildDigest: report.buildDigest,
+    planDigest: hash('design/levels.json'), manifestDigest: hash('ga.json'),
+    routes: [{ seed: 17, completed: true, status: 'won', phases: ['contact'] }],
+    introduced: [{ seed: 17, phase: 'contact', passed: true }],
+    cases: [{ seed: 17, phase: 'contact', id: 'K1', passed: true }] };
+  for (const suite of ['difficulty', 'groundTruth', 'coverage']) report.suites[suite].details = { structure: structuredClone(evidence) };
+  const problems = () => verificationProblems(entry, report, report.buildDigest, plan, manifest, dir);
+  await t.test('accepts current receipts for the three checks', () => {
+    assert.deepEqual(problems(), []);
+  });
+  await t.test('rejects coverage with a substituted case seed', () => {
+    report.suites.coverage.details.structure.cases[0].seed = 18;
+    assert.deepEqual(problems(), ['verification: coverage lacks a current structure replay']);
+  });
 });
 
 test('capability evidence is current and cannot replace a required release gate', (t) => {
@@ -184,6 +221,17 @@ test('checks an in-repo entry and its whole registry', (t) => {
 
 test('registry check requires a named file and validates a custom preview explicitly', (t) => {
   const { root, dir } = setup(t, { writeRegistry: false });
+  const explicit = path.join(root, 'registry.json');
+  const absent = ga('registry', 'check', '--registry', explicit);
+  assert.equal(absent.status, 1, absent.stdout + absent.stderr);
+  assert.match(absent.stdout, /Registry file does not exist/);
+  assert.doesNotMatch(absent.stdout, /registry ok/);
+  assert.equal(ga('registry', 'check', root).status, 0);
+  writeFileSync(explicit, JSON.stringify({ version: 1, games: [] }));
+  const empty = ga('registry', 'check', '--registry', explicit);
+  assert.equal(empty.status, 0, empty.stdout + empty.stderr);
+  assert.match(empty.stdout, /registry ok \(0 entries checked\)/);
+
   const file = path.join(root, 'custom-preview.json');
   const check = (...flags) => ga('registry', 'check', root, '--registry', file, '--json', ...flags);
   const missing = check('--preview');
@@ -191,8 +239,6 @@ test('registry check requires a named file and validates a custom preview explic
   const report = JSON.parse(missing.stdout);
   assert.equal(report.ok, false);
   assert.ok(report.problems.some((message) => message.includes(file)));
-  assert.equal(ga('registry', 'check', root).status, 0);
-
   const published = ga('publish', dir, '--preview', '--registry', file);
   assert.equal(published.status, 0, published.stdout + published.stderr);
   const preview = check('--preview');
@@ -227,13 +273,16 @@ test('the CLI rejects the retired verification flag with a migration message', (
   assert.match(result.stderr, /--legacy has been removed.*--profile portfolio/);
 });
 
-test('catalogue rejects each claim opt-out and a single-language submission', (t) => {
+test('published training still needs agent evidence but does not imply teaching', (t) => {
   const { root, entry, manifest, put, refresh } = setup(t);
-  for (const claim of ['knowledge', 'agents']) {
-    put('ga.json', { ...manifest, claims: { [claim]: false } });
-    refresh();
-    assert.match(errors(entry, root), new RegExp(`catalogue requires claims[.]${claim} to be true`));
-  }
+  put('ga.json', { ...manifest, claims: { knowledge: false } });
+  refresh();
+  assert.equal(errors(entry, root), '');
+  assert.match(errors({ ...entry, verification: { ...entry.verification, targets: ['teaching'] } }, root),
+    /required capability did not pass: teaching/);
+  put('ga.json', { ...manifest, claims: { agents: false } });
+  refresh();
+  assert.match(errors(entry, root), /published training capabilities require/);
   put('ga.json', { ...manifest, i18n: { default: 'en', locales: ['en'] } });
   refresh();
   assert.match(errors(entry, root), /portfolio requires both en and zh-CN/);
@@ -507,7 +556,36 @@ test('identifies changed package files and registry-only pin changes', () => {
   const targets = changedPackages(before, after, ['registry.json', 'games/pond/game/scene.mjs', 'games/city/ga.json'], () => true);
   assert.deepEqual([...targets.packages], [['games/pond', game], ['games/city', null]]);
   assert.deepEqual(targets.standalone, [added]);
+  const tooling = ['harness/cli/lib/arena.mjs', '.github/verify-games.mjs'];
+  const unchanged = changedPackages(before, before, tooling, () => true);
+  assert.equal(unchanged.packages.size, 0);
+  assert.deepEqual(unchanged.standalone, []);
+  const mixed = changedPackages(before, after, [...tooling, 'registry.json', 'games/pond/game/scene.mjs'], () => true);
+  assert.deepEqual([...mixed.packages], [['games/pond', game]]);
+  assert.deepEqual(mixed.standalone, [added]);
+  const peers = changedPackages(before, before, ['gamehub/catalog.config.json'], () => true);
+  assert.deepEqual([...peers.packages], [['games/pond', game]]);
+  assert.deepEqual(peers.standalone, [ext]);
   assert.deepEqual(changedPackages(before, before, ['README.md'], () => true).standalone, []);
+});
+
+test('verification shards cover every unlisted game once and keep registry checks together', () => {
+  const listed = { id: 'pond' };
+  const paths = Array.from({ length: 16 }, (_, i) => 'games/demo-' + i);
+  const games = new Map(paths.map(name => [name, null]));
+  games.set('games/pond', listed);
+  assert.deepEqual(gameShard(games, 0, 1), games);
+  const seen = [];
+  for (let i = 0; i < 8; i++) {
+    const shard = gameShard(games, i, 8);
+    assert.equal(shard.get('games/pond'), listed);
+    assert.equal(shard.size, 3);
+    for (const [dir, entry] of shard) if (!entry) seen.push(dir);
+  }
+  assert.deepEqual(seen.sort(), paths.sort());
+  for (const [index, count] of [[0, 0], [-1, 2], [2, 2], [0, 1.5], [NaN, 2]]) {
+    assert.throws(() => gameShard(games, index, count), /Invalid game verification shard/);
+  }
 });
 
 test('separates hybrid review requirements without relaxing their automated checks', () => {
@@ -552,6 +630,79 @@ test('registry refuses a template sample even with a full profile and current ev
   fixture.report.buildDigest = playableIdentity(fixture.dir, fixture.manifest).digest;
   fixture.refresh();
   assert.match(errors(fixture.entry, fixture.root), /^template sample is still present/);
+});
+
+test('community admission keeps legacy listings and reserves materials and placeholder titles for preview', (t) => {
+  const { root, dir, entry, manifest, put, refresh } = setup(t);
+  const preview = () => {
+    const result = ga('publish', dir, '--preview', '--registry', path.join(root, 'registry.preview.json'));
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+  };
+  assert.equal(checkRegistry(root).ok, true);
+  assert.equal(entry.subject, manifest.subject);
+
+  put('ga.json', { ...manifest, material: { version: 1, kind: 'template' } });
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /template materials/);
+  preview();
+
+  entry.title = ' ＸｘＸ ';
+  put('ga.json', { ...manifest, title: entry.title });
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /placeholder title/);
+  preview();
+});
+
+test('community admission checks localized display titles', (t) => {
+  const { root, dir, manifest, report, decision, put, refresh } = setup(t);
+  function writeTitle(title) {
+    put('game/i18n/zh-CN.json', { ui: { title } });
+    decision.buildDigest = report.buildDigest = playableIdentity(dir, manifest).digest;
+    report.evidenceSet.buildDigest = report.buildDigest;
+    put('qa/acceptance.json', decision);
+    refresh();
+  }
+  writeTitle('池塘');
+  assert.equal(checkRegistry(root).ok, true);
+  writeTitle('xxx');
+  assert.match(checkRegistry(root).problems.join('\n'), /placeholder title/);
+});
+
+test('community offline claims require the actual current artifact and its verification receipt', (t) => {
+  const { root, entry, manifest, report, put, refresh } = setup(t);
+  const claim = { artifact: 'offline/game.html', receipt: 'offline/html-receipt.json' };
+  const artifact = '<!doctype html><title>Offline fixture</title>';
+  const receipt = {
+    game: entry.id, gameVersion: entry.version, format: 'html', buildDigest: report.buildDigest,
+    bytes: Buffer.byteLength(artifact), sha256: createHash('sha256').update(artifact).digest('hex'),
+    tested: [{ device: 'desktop', locale: 'en' }, { device: 'desktop', locale: 'zh-CN' }],
+  };
+  put('ga.json', { ...manifest, offline: { html: claim } });
+  put(claim.artifact, artifact);
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /offline html.*html-receipt\.json/);
+
+  put(claim.receipt, receipt);
+  refresh();
+  assert.deepEqual(checkRegistry(root), { ok: true, problems: [], count: 1 });
+
+  put('offline/notes.json', {});
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /offline\/notes\.json.*not declared/);
+  unlinkSync(path.join(root, entry.source.path, 'offline/notes.json'));
+
+  put(claim.artifact, artifact.replace('Offline', 'Changed'));
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /offline html.*hash differs/);
+
+  put(claim.artifact, artifact);
+  put(claim.receipt, { ...receipt, buildDigest: 'sha256:' + 'a'.repeat(64) });
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /offline html.*current build/);
+
+  put(claim.receipt, { ...receipt, tested: [receipt.tested[0]] });
+  refresh();
+  assert.match(checkRegistry(root).problems.join('\n'), /offline html.*zh-CN/);
 });
 
 test('publish and registry check share an explicit staging root for existing standalone listings', (t) => {

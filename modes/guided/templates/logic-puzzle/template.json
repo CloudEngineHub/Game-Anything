@@ -1,0 +1,73 @@
+{
+  "id": "logic-puzzle",
+  "family": {
+    "en": "Logic puzzle",
+    "zh-CN": "逻辑谜题"
+  },
+  "defaultTheme": "default",
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ],
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "curtain",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "snowline",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    }
+  ],
+  "readme": [
+    "Logic puzzle (`logic-puzzle`)",
+    "**Flat Vector.** Route three signals through a workbench of crossed plugs.",
+    "Backstage cue lights in Ink & Paper. Ridge beacons in Cozy Pixel."
+  ],
+  "perf": {
+    "laptop": [
+      1300,
+      1024,
+      960,
+      350,
+      1000
+    ],
+    "phone": [
+      2100,
+      800,
+      720,
+      280,
+      800
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "logicFiles",
+    "args": [
+      "family",
+      "root",
+      "config",
+      "theme",
+      "options",
+      "styleFiles",
+      "dependencies"
+    ]
+  }
+}

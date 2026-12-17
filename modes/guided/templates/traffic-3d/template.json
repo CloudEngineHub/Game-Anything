@@ -1,0 +1,65 @@
+{
+  "id": "traffic-3d",
+  "family": {
+    "en": "Traffic management, 3D signal timing",
+    "zh-CN": "三维交通调度"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": null
+    },
+    {
+      "id": "glasshouse",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "low-poly-diorama"
+    },
+    {
+      "id": "parade",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "toon-3d"
+    }
+  ],
+  "readme": [
+    "Traffic management, 3D signal timing (`traffic-3d`)",
+    "Time release gates along a three-junction traffic corridor.",
+    "Four native 3D looks, with alternate rule fills available as themes."
+  ],
+  "perf": {
+    "laptop": [
+      2200,
+      900,
+      800,
+      1100,
+      2100
+    ],
+    "phone": [
+      3800,
+      800,
+      720,
+      1000,
+      1600
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "trafficPackageFiles"
+  },
+  "looks": [
+    "clay-stopmotion",
+    "low-poly-diorama",
+    "toon-3d",
+    "voxel-workshop"
+  ]
+}

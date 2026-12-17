@@ -1,0 +1,69 @@
+{
+  "id": "branching-story",
+  "family": {
+    "en": "Branching story",
+    "zh-CN": "分支叙事"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "cinema",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "radio",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Branching story (`branching-story`)",
+    "Clear a release while keeping a promise.",
+    "Print, radio and cinema settings."
+  ],
+  "perf": {
+    "laptop": [
+      1350,
+      500,
+      450,
+      200,
+      450
+    ],
+    "phone": [
+      2100,
+      450,
+      400,
+      180,
+      420
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "branchingStoryFiles",
+    "args": [
+      "rules",
+      "theme",
+      "options"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

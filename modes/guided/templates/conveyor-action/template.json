@@ -1,0 +1,66 @@
+{
+  "id": "conveyor-action",
+  "family": {
+    "en": "Conveyor sorting, realtime threshold sort",
+    "zh-CN": "传送带分拣"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "airport",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "cider",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "mail",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Conveyor sorting, realtime threshold sort (`conveyor-action`)",
+    "Sort measured objects into three bins before they cross the cutoff stripe.",
+    "Cider, mail and baggage data. Three selectable looks."
+  ],
+  "perf": null,
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "conveyorFiles",
+    "args": [
+      "family",
+      "root",
+      "config",
+      "theme",
+      "options",
+      "styleFiles",
+      "dependencies"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "fishing",
+  "family": {
+    "en": "Fishing",
+    "zh-CN": "钓鱼"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "textured-wash"
+    },
+    {
+      "id": "lantern",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "spillway",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    }
+  ],
+  "readme": [
+    "Fishing (`fishing`)",
+    "Match the rig to the water and land a mixed-species survey.",
+    "Reed bank, spillway and lantern themes."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      2500,
+      2400,
+      750,
+      3000
+    ],
+    "phone": [
+      2400,
+      1750,
+      1650,
+      600,
+      2200
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "filesForFishing"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

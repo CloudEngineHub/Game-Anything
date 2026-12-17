@@ -1,0 +1,12 @@
+{
+  "id": "orchard-spillway",
+  "world": "Orchard access and runoff",
+  "pack": "textured-wash",
+  "art": { "site": "orchard" },
+  "locales": {
+    "en": { "title": "XXX", "subtitle": "XXX", "goal": "Keep {target} orchard crossings dry over three surges.",
+      "win": "Harvest road open", "loss": "Harvest road flooded" },
+    "zh-CN": { "title": "XXX", "subtitle": "XXX", "goal": "守住{target}处果园路口。",
+      "win": "果园路通了", "loss": "果园路淹了" }
+  }
+}

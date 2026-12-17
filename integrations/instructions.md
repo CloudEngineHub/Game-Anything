@@ -1,8 +1,10 @@
 # Game-Anything
 
-When someone describes a game, start with the `ga-start` skill. If it is not loaded, read
-`harness/skills/ga-start/SKILL.md` in the Game-Anything root: `node_modules/game-anything` in an
-installed workspace, or the source checkout.
-Use one short round of questions to choose a playable genre template, a look and a team.
-Ask the owner to approve the style from a game screen mock-up, then share a short playable round for review.
-For browser, image and fresh-session instructions, use your row in `integrations/HOSTS.md` under the same root.
+Start a new game with `npx --no-install ga start <dir> "<the request>" --mode auto`.
+Pass the actual active model through --model when known. An explicit --mode native or
+--mode guided takes priority. Resume with `npx --no-install ga next <dir>`.
+
+Resolve paths from `npx --no-install ga where`. Follow the printed mode and current step.
+For Native, read only modes/native/SKILL.md and its shared interfaces. Create directly
+from the request. For Guided use ga-start at modes/guided/skills/ga-start/SKILL.md.
+Host-specific setup is in integrations/HOSTS.md.

@@ -1,0 +1,60 @@
+{
+  "id": "rts-lite",
+  "family": {
+    "en": "Real-time strategy, lite",
+    "zh-CN": "轻量即时战略"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "mill",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "orchard",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "textured-wash"
+    }
+  ],
+  "readme": [
+    "Real-time strategy, lite (`rts-lite`)",
+    "Gather parts, build culverts and dispatch pumps before three surges.",
+    "Includes hillside, orchard and mill settings."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      900,
+      850,
+      250,
+      750
+    ],
+    "phone": [
+      2400,
+      640,
+      600,
+      185,
+      500
+    ]
+  },
+  "looks": ["cozy-pixel", "ink-and-paper", "bold-comic"],
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "rtsFiles"
+  }
+}

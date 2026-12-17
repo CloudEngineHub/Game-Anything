@@ -1,0 +1,204 @@
+{
+  "id": "zenith-relay",
+  "world": "observatory-charter",
+  "pack": "flat-vector",
+  "art": {
+    "scene": "dome"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "goal": "Win the last vote and share the ridge telescope.",
+      "first": "Unfold the star chart on the stand.",
+      "confirm": "The chart is unfolded.",
+      "next": "Invite the ridge guide to speak or escort the night operator to the dome.",
+      "roles": [
+        [
+          "Surveyor",
+          "Surveyor",
+          "Show the site map"
+        ],
+        [
+          "Optician",
+          "Optician",
+          "Vouch for the lens"
+        ],
+        [
+          "Scheduler",
+          "Scheduler",
+          "Offer a time slot"
+        ]
+      ],
+      "chapter": [
+        "The Chart",
+        "The Dome",
+        "First Light"
+      ],
+      "people": [
+        "Ridge guide",
+        "Night operator",
+        "Convenor"
+      ],
+      "choices": [
+        "Unfold the chart",
+        "Ask the ridge guide to speak",
+        "Escort the night operator to the dome",
+        "Open the vote",
+        "Recall the observers",
+        "Wait"
+      ],
+      "concerns": [
+        "Site",
+        "Optics",
+        "Telescope time"
+      ],
+      "lines": [
+        [
+          "Does the ridge hide the horizon?",
+          "How steep is the path to the dome?",
+          "Show me where the wind hits."
+        ],
+        [
+          "Can the lens take the cold?",
+          "Did anyone check the mount?",
+          "Who is on call if we lose tracking?"
+        ],
+        [
+          "Can the northern crews get a slot?",
+          "Give the late shift one dark hour.",
+          "Who gets first light if the clouds clear?"
+        ]
+      ],
+      "went": [
+        "The ridge guide will speak. If the dome approves, his vote carries to first light.",
+        "The night operator needs an escort. She can bring back both observers.",
+        "The crew heads to the dome without a promise.",
+        "One observer signs the schedule.",
+        "The observer is unconvinced.",
+        "The dome bell called two abstaining observers outside.",
+        "The ridge guide has put the ridge survey on record.",
+        "The ridge guide’s survey was accepted. His vote carries.",
+        "The night operator has taken her place by the dome door.",
+        "One observer came back inside.",
+        "The night operator returned with both observers.",
+        "The dome accepted your plan.",
+        "The dome rejected the plan. First light is still in reach."
+      ],
+      "result": [
+        "First light is shared",
+        "The dome goes dark",
+        "The relay passed. The crews take turns at the eyepiece.",
+        "The observers fell below quorum. No vote could go ahead.",
+        "Too few of those present backed the relay."
+      ],
+      "props": [
+        "Star chart",
+        "Ridge observatory",
+        "Vote terminal"
+      ],
+      "names": [
+        "Surveyor",
+        "Optician",
+        "Scheduler"
+      ],
+      "subtitle": "XXX"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "goal": "赢得最终表决，让山脊上的望远镜轮流开放。",
+      "first": "在观测台上展开星图。",
+      "confirm": "星图展开了。",
+      "next": "请山脊向导发言，或护送夜班操作员去穹顶。",
+      "roles": [
+        [
+          "测绘员",
+          "测绘员",
+          "出示测绘图"
+        ],
+        [
+          "光学师",
+          "光学师",
+          "为镜头担保"
+        ],
+        [
+          "排班员",
+          "排班员",
+          "让出观测时段"
+        ]
+      ],
+      "chapter": [
+        "星图",
+        "穹顶",
+        "初光"
+      ],
+      "people": [
+        "山脊向导",
+        "夜班操作员",
+        "召集人"
+      ],
+      "choices": [
+        "展开星图",
+        "请山脊向导发言",
+        "护送夜班操作员去穹顶",
+        "开始表决",
+        "请观测员回来",
+        "等一等"
+      ],
+      "concerns": [
+        "选址",
+        "仪器",
+        "观测时间"
+      ],
+      "lines": [
+        [
+          "山脊会挡住地平线吗？",
+          "上穹顶的那条路有多陡？",
+          "图上哪一带风最猛？"
+        ],
+        [
+          "镜头扛得住低温吗？",
+          "支架有人查过吗？",
+          "追踪信号丢了找谁？"
+        ],
+        [
+          "给北坡的人也留个时段吧。",
+          "给夜班的人留一小时。",
+          "云一散，第一眼该让谁看？"
+        ]
+      ],
+      "went": [
+        "山脊向导愿意发言。穹顶同意方案，他会继续投赞成票。",
+        "夜班操作员需要人护送。她能请回两位观测员。",
+        "小队没许下承诺，直接去了穹顶。",
+        "一位观测员同意排班。",
+        "观测员还没被说服。",
+        "穹顶的钟响了。两位弃权的观测员走到外面。",
+        "山脊向导交上了山脊测绘图。",
+        "测绘图获准存档。山脊向导继续支持你们。",
+        "夜班操作员已经等在穹顶门边。",
+        "一位观测员回到了室内。",
+        "夜班操作员请回了两位观测员。",
+        "穹顶同意了你们的计划。",
+        "计划没通过。但初光这一票还没投。"
+      ],
+      "result": [
+        "山脊共迎初光",
+        "穹顶熄灯",
+        "轮值提案通过了。几支观测队轮流走上目镜台。",
+        "在场观测员不足，无法表决。",
+        "在场观测员投出的赞成票不足。"
+      ],
+      "props": [
+        "星图",
+        "山脊观测站",
+        "表决终端"
+      ],
+      "names": [
+        "测绘员",
+        "光学师",
+        "排班员"
+      ],
+      "subtitle": "XXX"
+    }
+  }
+}

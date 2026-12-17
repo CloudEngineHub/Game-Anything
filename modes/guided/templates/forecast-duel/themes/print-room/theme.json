@@ -1,0 +1,115 @@
+{
+  "id": "night-press",
+  "world": "Inland letterpress shop",
+  "pack": "monochrome-dither",
+  "art": {
+    "scene": "print-room",
+    "symbols": [
+      "■",
+      "⊡",
+      "▦",
+      "✕",
+      "◫"
+    ]
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "Clean pull",
+        "Light ink",
+        "Ink bleed",
+        "Smear",
+        "Ghost print"
+      ],
+      "clues": [
+        [
+          "Ragged type",
+          "Solid type",
+          "Double edge",
+          "Pale type",
+          "Dragged line"
+        ],
+        [
+          "Dragging roller",
+          "Slack roller",
+          "Repeating bite",
+          "Steady roller",
+          "Heavy roller"
+        ],
+        [
+          "Clean proof",
+          "Smeared proof",
+          "Offset proof",
+          "Pale proof",
+          "Bleeding proof"
+        ]
+      ],
+      "channels": [
+        "Proof strip",
+        "Roller",
+        "Feeder desk"
+      ],
+      "measure": "Roller pressure",
+      "rivalName": "Rival",
+      "events": [
+        "Theatre bills",
+        "Rail handbills",
+        "Poetry sheets",
+        "Sunday edition"
+      ],
+      "bark": "“Same pull as the last batch. That’s my call.”"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "清印",
+        "淡墨",
+        "洇墨",
+        "拖墨",
+        "重影"
+      ],
+      "clues": [
+        [
+          "毛边",
+          "字实",
+          "双边",
+          "字浅",
+          "拖线"
+        ],
+        [
+          "辊滞",
+          "辊松",
+          "复咬",
+          "辊匀",
+          "辊重"
+        ],
+        [
+          "清样",
+          "拖样",
+          "错位",
+          "淡样",
+          "洇样"
+        ]
+      ],
+      "channels": [
+        "试印条",
+        "墨辊",
+        "供纸台"
+      ],
+      "measure": "辊压",
+      "rivalName": "对手",
+      "events": [
+        "剧院海报",
+        "车站传单",
+        "诗页",
+        "周日特刊"
+      ],
+      "bark": "「我照上一批报。」"
+    }
+  }
+}

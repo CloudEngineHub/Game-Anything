@@ -5,13 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkManifest, generationReadiness } from '../lib/assets.mjs';
+import { checkManifest, generationReadiness } from '../../tools/assets.mjs';
 import { blindSuite, importBlindPack, makeBlindPack, playableIdentity } from '../lib/blind.mjs';
 import { skillInventory } from '../lib/doctor.mjs';
-import { envSuite } from '../lib/envgate.mjs';
+import { envSuite } from '../../evaluation/envgate.mjs';
 import { tableProblems } from '../lib/i18n.mjs';
+import { runtimeDigest } from '../lib/preview-runtime.mjs';
 import { packageDigest, verificationDigest } from '../lib/registry.mjs';
-import { loadPackage, serve } from '../lib/runtime.mjs';
+import { loadPackage, serve } from '../../core/runtime.mjs';
 import { finishPreparedSession, finishSession, prepareSession } from '../lib/session.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
@@ -35,17 +36,25 @@ test('quiet full verification streams suite completions to stderr and keeps stdo
   const run = spawnSync(process.execPath, [path.join(repo, 'harness/cli', 'ga.mjs'), 'verify', pkg.root, '--json'], {
     encoding: 'utf8', env: { ...process.env, GA_BROWSER_ENGINE: 'unavailable-test-browser' },
   });
-  assert.equal(run.status, 1, run.error?.message || run.stderr);
+  assert.equal(run.status, 2, run.error?.message || run.stderr);
   const report = read(pkg.path('qa', 'verification.json'));
   assert.equal(report.scope, 'full');
+  assert.equal(report.status, 'ENVIRONMENT_ERROR');
+  assert.equal(report.environmentError.reason, 'unknown_engine');
+  assert.equal(report.suites.launch.status, 'NOT_RUN');
+  assert.equal(report.suites.packageSafety.status, 'PASS');
   assert.equal(run.stdout, `${JSON.stringify(report, null, 1)}\n`);
-  const lines = run.stderr.trim().split('\n');
+  const progress = run.stderr.trim().split('\n');
+  const starts = progress.filter((line) => line.includes('started (suite timeout '));
+  const lines = progress.filter((line) => !starts.includes(line));
   const suites = Object.entries(report.suites);
+  assert.equal(starts.length, suites.length);
+  assert.match(starts[0], /launch started \(suite timeout \d+ ms\)/);
   assert.equal(lines.slice(0, suites.length).length, suites.length, run.stderr);
   assert.equal(lines[suites.length], `Report: ${pkg.path('qa', 'verification.json')}`);
   assert.match(lines.slice(suites.length).join('\n'), /Rerun: node .*cli\/ga.mjs.* verify .* --only launch/);
   for (const [index, [name, suite]] of suites.entries()) {
-    const line = /^\[ga\] (\w+) (PASS|FAIL|NOT_RUN) in \d+ ms$/.exec(lines[index]);
+    const line = /^\[ga\] (\w+) (PASS|FAIL|NOT_RUN|NOT_APPLICABLE) in \d+ ms$/.exec(lines[index]);
     assert.deepEqual(line?.slice(1), [name, suite.status], lines[index]);
   }
 });
@@ -55,7 +64,9 @@ test('blind pack hides RUN instructions, imports relative evidence, and rejects 
   writeFileSync(pkg.path('RUN.md'), 'Use the yellow switch first. This is the answer.');
   const pack = makeBlindPack(pkg, repo, pkg.path('..', 'pack'));
   const manifest = read(path.join(pack, 'ga.json'));
-  assert.deepEqual(Object.keys(manifest).sort(), ['entry', 'id', 'version']);
+  const { entry, id, title, version } = pkg.manifest;
+  assert.deepEqual(manifest, { entry, id, title, version });
+  assert.equal(read(path.join(pack, '.ga-blind.json')).runtimeDigest, runtimeDigest(pkg.manifest));
   assert.doesNotMatch(readFileSync(path.join(pack, 'RUN.md'), 'utf8'), /yellow switch/);
   assert.equal(existsSync(path.join(pack, 'design')), false);
   const dir = path.join(pack, 'shots');
@@ -99,6 +110,7 @@ test('blind pack hides RUN instructions, imports relative evidence, and rejects 
   assert.equal(read(passed.report).shotPathsRelativeTo, 'game package root');
   assert.deepEqual(readFileSync(pkg.path(read(passed.report).firstPlay.startShot)), png);
   assert.equal((await blindSuite({ pkg })).status, 'PASS');
+  assert.equal((await blindSuite({ pkg: { ...pkg, manifest: { ...pkg.manifest, title: 'Changed title' } } })).status, 'NOT_RUN');
   writeFileSync(pkg.path(pkg.manifest.entry), '<body>Changed build</body>');
   await assert.rejects(importBlindPack(pkg, pack), /current playable build/);
   assert.equal((await blindSuite({ pkg })).status, 'NOT_RUN');
@@ -106,6 +118,10 @@ test('blind pack hides RUN instructions, imports relative evidence, and rejects 
 
 test('review rejects canonical leftovers, malformed or blocked output and preserves an authentic failure', async (t) => {
   const pkg = game(t);
+  const req = read(pkg.path('requirements.json'));
+  req.requirements[0].check = { kind: 'play' };
+  write(pkg.path('requirements.json'), req);
+  pkg.requirements = req;
   const context = { pkg, repo, builder: 'builder', entryURL: 'http://127.0.0.1:7443/game/index.html' };
   const session = prepareSession('review', context, 'manual');
   write(pkg.path('qa', 'review.json'), { verdicts: [] });
@@ -124,9 +140,12 @@ test('review rejects canonical leftovers, malformed or blocked output and preser
   write(session.out, report);
   await assert.rejects(finishSession(session), /ENOENT/);
   write(session.receipt, { id: session.identity.id, url: context.entryURL, httpStatus: 200 });
+  await assert.rejects(finishPreparedSession('review', pkg, session.ticket), /missing or malformed/);
+  report.verdicts[0].id = 'R1';
+  write(session.out, report);
   assert.equal((await finishPreparedSession('review', pkg, session.ticket)).status, 'FAIL');
   const next = prepareSession('review', { ...context, entryURL: undefined }, 'manual');
-  write(next.out, { ...report, session: next.identity, verdicts: [] });
+  write(next.out, { ...report, session: next.identity, verdicts: [{ id: 'R1', status: 'built', evidence: 'game/index.html' }] });
   assert.equal((await finishSession(next)).status, 'PASS');
 });
 
@@ -149,9 +168,12 @@ test('environment difficulty needs distinct setup inputs, even when both generat
   // compares their profits, so its window does not isolate this setup check.
   pkg.manifest.env.tasks.scenarios = ['solo'];
   write(pkg.path('ga.json'), pkg.manifest);
-  const healthy = await envSuite({ pkg });
-  assert.equal(healthy.status, 'PASS', healthy.summary);
-  assert.equal(healthy.details.tasks.length, 28);
+  const original = await envSuite({ pkg });
+  assert.equal(original.details.window.pass, true, original.summary);
+  assert.equal(original.details.tasks.length, 28);
+  assert.ok(original.details.problems.every((problem) => !problem.includes('identical effective scenario inputs')));
+  assert.equal(original.status, 'FAIL');
+  assert.match(original.summary, /opening-only replay/);
   const rules = pkg.path('game', 'rules.js');
   const source = readFileSync(rules, 'utf8');
   assert.match(source, /s.rent = spec.rent/);
@@ -244,9 +266,9 @@ test('generation provider readiness and repository skill count are distinct from
 
 test('API reference uses the public env command and a package-relative informed baseline', (t) => {
   const pkg = game(t, 'env-market');
-  const doc = readFileSync(path.join(repo, 'harness/kits/schemas', 'game-api.md'), 'utf8');
+  const doc = readFileSync(path.join(repo, 'harness/core/schemas', 'game-api.md'), 'utf8');
   assert.match(doc, /Headless environment for agent support/);
-  assert.match(doc, /npx ga env <package>/);
+  assert.match(doc, /npx --no-install ga env <package>/);
   const manifest = JSON.parse(doc.match(/```json\n([\s\S]*?)\n```/)[1]);
   assert.ok(existsSync(pkg.path(manifest.baselines.informed)));
   assert.match(doc, /self-contained|filesystem loader/);
@@ -274,7 +296,7 @@ test('RPG preproduction remains usable and explicit vertical-slice exit checks t
   const manifest = { ...pkg.manifest, workflow: 'rpg' };
   cpSync(path.join(repo, 'harness/cli/test/fixtures/toy/game/index.html'), pkg.path(manifest.entry));
   write(pkg.path('ga.json'), manifest);
-  const spec = read(path.join(repo, 'harness/skills', 'ga-production', 'workflows', 'rpg.json'));
+  const spec = read(path.join(repo, 'modes/guided/skills', 'ga-production', 'workflows', 'rpg.json'));
   writeFileSync(pkg.path('design', 'rpg.md'), Object.keys(spec.documents['design/rpg.md']).map((header) =>
     '## ' + header + '\nThe port council grants access through signed commitments held by recurring allies. Each promise exposes a different route, oath and fallback through the charter.\n').join('\n'));
   write(pkg.path('game/data/archetypes.json'), ['broker', 'scout'].map((id) =>
@@ -313,7 +335,7 @@ test('RPG preproduction remains usable and explicit vertical-slice exit checks t
 });
 
 test('genre index routes settlement and freight to the corresponding cards', () => {
-  const folder = path.join(repo, 'harness/skills/ga-game-design/genres');
+  const folder = path.join(repo, 'modes/guided/skills/ga-game-design/genres');
   const index = readFileSync(path.join(folder, 'README.md'), 'utf8');
   assert.match(index, /^\| Domain \| Strongest genres/m);
   assert.match(index, /Physical and human geography.*city-builder\.md/);
@@ -321,7 +343,7 @@ test('genre index routes settlement and freight to the corresponding cards', () 
   assert.match(index, /Economics and industrial engineering.*builder-route\.md/);
   assert.match(readFileSync(path.join(folder, 'city-builder.md'), 'utf8'), /^# City builder/);
   assert.match(readFileSync(path.join(folder, 'builder-route.md'), 'utf8'), /held-out layouts/);
-  const workflows = readFileSync(path.join(repo, 'harness/skills/ga-production/workflows/README.md'), 'utf8');
+  const workflows = readFileSync(path.join(repo, 'modes/guided/skills/ga-production/workflows/README.md'), 'utf8');
   assert.match(workflows, /\[(?:City builder|城市建造|流域建造)\]\([^)]*\/city-builder\.md\)/);
   assert.doesNotMatch(workflows, /\[(?:City builder|城市建造|流域建造)\]\([^)]*\/builder-route\.md\)/);
 });
@@ -397,11 +419,16 @@ test('a hung suite is cut by the per-suite watchdog and the next suite still run
   const root = mkdtempSync(path.join(os.tmpdir(), 'ga-watchdog-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   cpSync(path.join(here, 'fixtures', 'i18n-good'), root, { recursive: true });
-  const run = spawnSync('node', [path.join(here, '..', 'ga.mjs'), 'verify', root, '--only', 'launch,determinism', '--json'],
+  const run = spawnSync('node', [path.join(here, '..', 'ga.mjs'), 'verify', root, '--only', 'production,launch,determinism', '--json'],
     { encoding: 'utf8', env: { ...process.env, GA_SUITE_TIMEOUT_MIN: '0.0005' } });
   const suites = JSON.parse(run.stdout).suites;
+  assert.equal(run.status, 1, run.stderr);
+  assert.equal(suites.production.status, 'NOT_APPLICABLE');
   assert.equal(suites.launch.status, 'FAIL');
+  assert.equal(suites.launch.details.reason, 'suite_timeout');
   assert.match(suites.launch.summary, /^suite timed out after/);
   assert.equal(suites.determinism.status, 'FAIL');
   assert.match(suites.determinism.summary, /timed out/);
+  const saved = JSON.parse(readFileSync(path.join(root, 'qa/subsets/production-launch-determinism/verification.json'), 'utf8'));
+  assert.deepEqual(saved.suites, suites);
 });

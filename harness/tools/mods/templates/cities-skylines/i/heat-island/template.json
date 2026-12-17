@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "heat-island",
+  "gameId": "cities-skylines",
+  "edition": "i",
+  "stage": "candidate",
+  "objectiveTags": { "en": ["heat island", "urban heat", "city cooling", "land cover"], "zh-CN": ["热岛", "城市降温", "地表温度", "地表覆盖"] },
+  "aliases": { "en": ["heatwave", "heat wave", "urban planning", "tree shade", "air conditioning", "surface temperature"], "zh-CN": ["热浪", "城市规划", "树荫", "空调", "高温"] },
+  "actions": { "en": ["plant trees and make parks near hot blocks"], "zh-CN": ["在高温街区附近种树、建公园"] },
+  "card": {
+    "en": { "title": "Heat Island", "objective": "Asphalt and dense buildings trap heat, trees and parks cool the block, and heat waves send more residents to clinics and drive up electricity use.",
+      "role": "Mayors planning cooler neighborhoods.", "firstAction": "Open Heat Island on your city map.",
+      "success": "Trees and parks cool nearby blocks, easing the strain on clinics and the grid.",
+      "replay": "Hot spells make different neighborhoods vulnerable on different maps.",
+      "feedback": "Surface heat overlay, Electricity and Healthcare views.", "minutes": 1 },
+    "zh-CN": { "title": "城市热岛", "objective": "柏油路和密集楼房让街区变热，树和公园能降温，热浪来时有人中暑，空调用电也会上升。",
+      "role": "想给街区降温的市长。", "firstAction": "在城市地图上打开「城市热岛」。",
+      "success": "树荫和公园给周边街区降温，减轻诊所和电网的负担。",
+      "replay": "热浪来时，各张地图上最热的街区各不相同。",
+      "feedback": "地表温度图层、原版电力与医疗信息视图。", "minutes": 1 }
+  },
+  "parameters": {
+    "parkReachMeters": { "type": "integer", "min": 128, "max": 256 },
+    "heatWaves": { "type": "enum", "values": ["on", "off"] },
+    "heatSickness": { "type": "enum", "values": ["on", "off"] },
+    "airConditioning": { "type": "enum", "values": ["on", "off"] }
+  },
+  "defaults": { "parkReachMeters": 192, "heatWaves": "on", "heatSickness": "on", "airConditioning": "on" },
+  "bindings": [
+    { "ruleId": "K1", "action": "Build roads or zone dense development", "stateChange": "Pavement, building mass and industrial activity raise surface heat, with local shade relief", "feedback": "Previously cooler ground warms on the surface heat overlay", "counterexample": "Compare the block with a nearby low-density street in the same weather" },
+    { "ruleId": "K2", "action": "Plant trees or build a neighborhood park", "stateChange": "The local surface cools, with the park benefit fading over distance", "feedback": "Cooler colors extend to adjoining cells", "counterexample": "An otherwise similar unshaded block remains hotter" },
+    { "ruleId": "K3", "action": "Cool residential blocks before a hot spell", "stateChange": "Lower exposure reduces new sickness on locally hot days, with seniors affected first", "feedback": "Native medical care responds to new sick residents", "counterexample": "Leaving senior households in hot blocks raises sickness risk" },
+    { "ruleId": "K4", "action": "Cool built-up blocks where power is scarce", "stateChange": "Buildings ask the grid for less air-conditioning electricity", "feedback": "There is more power available to other buildings", "counterexample": "An equally dense unshaded block adds demand during hot weather" }
+  ],
+  "hostCheck": {
+    "en": {
+      "install": "Enable Heat Island in Content Manager and load an existing city without a compiler error.",
+      "start": "On a copied city, open the overlay and record the baseline cell, complete dates, air peaks and local threshold after the warmup.",
+      "decision": "Branch from the same save before the hot period. Add trees to the target cell in one branch and leave the same lot untouched in the other. Compare surface, requested and delivered power, and new cases over the same hot dates.",
+      "counterexample": "Keep the control lot unchanged under the same weather. Record the matching dates and the control overlay and callback values before and after.",
+      "replay": "Reload the warmed save and record the retained threshold and callback values before and through a comparable hot date.",
+      "transfer": "Repeat the paired shade and unchanged-lot runs on a different ordinary city after its own warmup."
+    },
+    "zh-CN": {
+      "install": "在内容管理器启用「城市热岛」，读取现有城市，确认无编译错误。",
+      "start": "读取城市副本并打开图层。预热后记录对照地块、完整日期、气温峰值和当地高温阈值。",
+      "decision": "在高温期开始前从同一存档分出两份，在一份的目标地块种树，另一份保留原状。对比同一批高温日的地表温差、申请和实际供电量及新增病例。",
+      "counterexample": "在相同天气中保持对照地块原状。记录匹配日期，以及前后的图层和模拟回调数据。",
+      "replay": "重读已预热的存档，在可比高温日到来前和当天记录保留的阈值及模拟回调数据。",
+      "transfer": "换一座普通城市，等当地天气样本预热后，重复种树和保留原状的配对测试。"
+    }
+  },
+  "hostCheckSpec": {
+    "pairedCases": ["decision", "transfer"],
+    "baselineCases": ["start", "counterexample", "replay"],
+    "context": ["cell", "peak", "threshold", "rain"],
+    "activeField": "hot",
+    "activeAbove": ["peak", "threshold"],
+    "samplingField": "warmedDays",
+    "requireActive": ["replay"],
+    "primary": "surface",
+    "atMost": [["delivered", "requested"]],
+    "messages": {
+      "baseline": "needs a map ID and dated callback observations after warmup",
+      "context": "needs treatment and unchanged control on the same dates, cell and weather",
+      "active": "needs at least one matched hot date",
+      "primary": "the treated surface did not cool on matched hot dates",
+      "effect": "no enabled native effect fell on matched hot dates"
+    },
+    "effects": { "airConditioning": ["requested"], "heatSickness": ["newCases"] },
+    "effectFields": ["requested", "delivered", "newCases"]
+  },
+  "automation": [],
+  "automationReason": { "en": "The desktop game must render the overlay and run citizen and grid simulation.", "zh-CN": "需要桌面游戏渲染图层并模拟市民和电网。" }
+}

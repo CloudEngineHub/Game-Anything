@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { fetchAsset } from '../lib/assets-fetch.mjs';
 import { loadEnv } from '../lib/env.mjs';
-import { loadPackage, serve } from '../lib/runtime.mjs';
+import { loadPackage, serve } from '../../core/runtime.mjs';
 import { prepareSession, runSession } from '../lib/session.mjs';
 
 async function scratch(t) {
@@ -89,7 +89,7 @@ test('ga serve --raw serves a plain directory and refuses links outside it', { t
   assert.equal(await denied.text(), 'not found');
 });
 
-const kernel = new URL('../../kits/engine-templates/browser/game/ga-kernel.js', import.meta.url);
+const kernel = new URL('../../../modes/guided/starters/browser/game/ga-kernel.js', import.meta.url);
 const manifest = { id: 'security-fixture', title: 'Security fixture', knowledgeGoal: 'x', genre: 'x',
   entry: 'game/index.html', version: '1' };
 
@@ -197,7 +197,7 @@ test('asset imports refuse nonpublic addresses by default and check redirected d
   const port = server.address().port;
   const run = (url, options = {}) => fetchAsset(pkg, { url, out: 'reference.txt', license: 'CC0', author: 'Fixture', ...options });
   const base = `http://127.0.0.1:${port}`;
-  for (const address of ['127.0.0.1', 'localhost', '10.0.0.1', '[::1]', '[::ffff:127.0.0.1]', '[fc00::1]']) {
+  for (const address of ['127.0.0.1', 'localhost', '10.0.0.1', '198.18.0.43', '[::1]', '[::ffff:127.0.0.1]', '[fc00::1]']) {
     await assert.rejects(run(`http://${address}:${port}/reference.txt`), /must resolve to a public address/);
   }
   await assert.rejects(run(base + '/reference.txt', { maxBytes: 64 * 1024 * 1024 + 1 }), /64 MiB/);
@@ -224,4 +224,13 @@ test('review sessions reject output links and keep existing logs intact', async 
   const cmd = { bin: process.execPath, args: ['--version'], cwd: dir };
   await assert.rejects(runSession({ promptFile, cmd }), { code: 'EEXIST' });
   assert.equal(await readFile(log, 'utf8'), 'Prior review');
+});
+
+test('a domain answered by a fake-IP proxy is allowed; the same address named directly is not', async () => {
+  const { checkAddress } = await import('../lib/assets-fetch.mjs');
+  assert.doesNotThrow(() => checkAddress('198.18.0.43', 4, false, true));
+  assert.throws(() => checkAddress('198.18.0.43', 4, false, false), /public address/);
+  for (const address of ['10.0.0.1', '192.168.1.1', '127.0.0.1', '169.254.1.1']) {
+    assert.throws(() => checkAddress(address, 4, false, true), /public address/, address);
+  }
 });

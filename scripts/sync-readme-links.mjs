@@ -52,7 +52,7 @@ export function readSite({ hubBaseUrl, lobbyUrl = '', playUrl = '', repo, npm = 
   return { hub: base.endsWith('/hub') ? base : `${base}/hub`, ...settings };
 }
 
-export function syncReadme(source, { hub, lobby = '', play = '', github, locale, node, python, npm = '', pypi = '', community = [] }) {
+export function syncReadme(source, { hub, lobby = '', play = '', entries = {}, github, locale, node, python, npm = '', pypi = '', community = [] }) {
   if (!block.test(source)) throw new Error('Missing the README site links block.');
   const badgeSection = badgeBlock.test(source) ? badgeBlock : legacyBadges;
   if (!badgeSection.test(source)) throw new Error('Missing the README site badges block.');
@@ -99,7 +99,7 @@ export function syncReadme(source, { hub, lobby = '', play = '', github, locale,
     ...(python ? [`[python-badge]: ${badge('Python', python, '3776ab')}`] : []),
     `[ci-workflow]: ${ciWorkflow}`,
     `[gamehub]: ${lobby || hubLink('', 'games/')}`,
-    ...ids.map((id) => `[play-${id}]: ${play ? `${play.replace('{id}', id)}?lang=${locale}` : hubLink(`play/${id}/`, `games/${id}/`)}`),
+    ...ids.map((id) => `[play-${id}]: ${play ? `${play.replace('{id}', id).replace('{entry}', entries[id] ?? 'game/index.html')}?lang=${locale}` : hubLink(`play/${id}/`, `games/${id}/`)}`),
     '', '<!-- END SITE LINKS -->',
   ];
   return source.replace(badgeSection, () => badges.join('\n')).replace(block, () => lines.join('\n'));
@@ -150,7 +150,18 @@ async function readSettings(source, siteConfig) {
   const site = readSite(siteConfig ?? JSON.parse(await read('site.json')));
   const node = JSON.parse(await read('package.json')).engines.node;
   const python = (await read('harness/agent-api/python/pyproject.toml')).match(/^requires-python\s*=\s*["']([^"']+)["']/m)?.[1];
-  return { ...site, node, python };
+  const entries = {};
+  if (site.play?.includes('{entry}')) {
+    // The npm staging tree excludes the public game catalog and game packages.
+    const readLaunch = file => readFile(resolve(root, file), 'utf8');
+    for (const id of JSON.parse(await readLaunch('gamehub/catalog.config.json')).firstParty) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error('Invalid game ID');
+      const { entry } = JSON.parse(await readLaunch(`games/${id}/ga.json`));
+      if (!/^game\/[a-zA-Z0-9_-]+\.html$/.test(entry)) throw new Error(`Invalid play entry for ${id}`);
+      entries[id] = entry;
+    }
+  }
+  return { ...site, node, python, entries };
 }
 
 export async function stageReadmes(stage, { source = root, localFiles, siteConfig } = {}) {

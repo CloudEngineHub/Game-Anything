@@ -1,0 +1,89 @@
+{
+  "id": "city-builder",
+  "family": {
+    "en": "City builder",
+    "zh-CN": "城市建造"
+  },
+  "defaultTheme": "default",
+  "contentBinding": {
+    "version": 1,
+    "roles": ["city-building","city-crossing"],
+    "slots": {
+      "K1": {"operators":["scaled-amount"],"units":["water-volume unit","solids-mass unit"]},
+      "K2": {"operators":["overflow"],"units":["water-volume unit","solids-mass unit"]},
+      "K3": {"operators":["upstream-path"],"units":["1"]},
+      "K4": {"operators":["rate-exceeds"],"units":["water-volume unit/model time unit","solids-mass unit/model time unit"]}
+    }
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ],
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "silt-gate",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "thawlight",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "settling",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    }
+  ],
+  "readme": [
+    "City builder (`city-builder`)",
+    "Ten districts of road building, zoning and peak service planning.",
+    "Cozy Pixel, Ink & Paper, or Bold Comic. Replace the knowledge fill to change the load network."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      2200,
+      2050,
+      700,
+      2700
+    ],
+    "phone": [
+      2300,
+      1450,
+      1350,
+      550,
+      1900
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "cityBuilderFiles",
+    "args": [
+      "root",
+      "theme",
+      "options",
+      "styleFiles",
+      "dependencies"
+    ]
+  }
+}

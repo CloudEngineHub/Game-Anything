@@ -1,0 +1,38 @@
+{
+  "id": "action-rpg-bold-comic",
+  "pack": "bold-comic",
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "rooms": [
+        "Contact bay",
+        "Aim gallery",
+        "Rehearsal floor",
+        "Load chamber",
+        "Shutter hall",
+        "Fitting station",
+        "Service bridge",
+        "Rotating table",
+        "Return passage",
+        "Final relay"
+      ]
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "rooms": [
+        "接触工位",
+        "瞄准走廊",
+        "练习台",
+        "负载舱",
+        "闸门厅",
+        "装配站",
+        "检修桥",
+        "转台",
+        "回流通道",
+        "终点中继"
+      ]
+    }
+  }
+}

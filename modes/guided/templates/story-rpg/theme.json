@@ -1,0 +1,204 @@
+{
+  "id": "last-lantern",
+  "world": "ward-council",
+  "pack": "ink-and-paper",
+  "art": {
+    "scene": "ward"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "goal": "Win the last vote and keep the ward lit.",
+      "first": "Open the petition on the lectern.",
+      "confirm": "The petition is open.",
+      "next": "Ask the shopkeeper to testify, or walk the porter home.",
+      "roles": [
+        [
+          "Keeper",
+          "Keeper",
+          "Show the ledger"
+        ],
+        [
+          "Lamplighter",
+          "Lamplighter",
+          "Vouch for us"
+        ],
+        [
+          "Steward",
+          "Steward",
+          "Offer a deal"
+        ]
+      ],
+      "chapter": [
+        "The Petition",
+        "The Hearing",
+        "The Last Vote"
+      ],
+      "people": [
+        "Shopkeeper",
+        "Night porter",
+        "Chair"
+      ],
+      "choices": [
+        "Read petition",
+        "Bring the shopkeeper as witness",
+        "Escort the porter home",
+        "Call the vote",
+        "Recall the delegates",
+        "Wait"
+      ],
+      "concerns": [
+        "Costs",
+        "Trust",
+        "Access"
+      ],
+      "lines": [
+        [
+          "Who pays for the new oil?",
+          "Let me see last winter’s spending.",
+          "How much is left in the repair fund?"
+        ],
+        [
+          "Who will make the nightly rounds?",
+          "Can you get a crew out in the cold?",
+          "The last crew never came back. Will you?"
+        ],
+        [
+          "The west steps need a lamp too.",
+          "Can the late shift have a share of the oil?",
+          "Give our alley a place on the rota."
+        ]
+      ],
+      "went": [
+        "The shopkeeper will testify: +1 vote at the hearing.",
+        "The porter will bring two delegates back at the bell.",
+        "No promise made.",
+        "Answered. One delegate signs on.",
+        "The objection stands.",
+        "The shift bell rang. Two delegates left.",
+        "The shopkeeper brought her signed testimony.",
+        "The shopkeeper kept her word. Her vote stays.",
+        "The porter waits by the door.",
+        "The runner brought one delegate back.",
+        "The porter brought both delegates back.",
+        "The motion passed.",
+        "The motion failed. The next vote still counts."
+      ],
+      "result": [
+        "The lamps stay lit",
+        "A dark ward",
+        "The ward approved the night rota. Your crew can light the west steps.",
+        "The chamber fell below quorum. The chair could not put the motion to a vote.",
+        "The motion fell short of the votes it needed."
+      ],
+      "props": [
+        "Petition",
+        "Council hall",
+        "Ballot box"
+      ],
+      "names": [
+        "Keeper",
+        "Lamplighter",
+        "Steward"
+      ],
+      "subtitle": "XXX"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "goal": "赢下最后一票，留住街灯。",
+      "first": "打开讲台上的请愿书。",
+      "confirm": "请愿书打开了。",
+      "next": "邀请店主作证，或答应送搬运工回家。",
+      "roles": [
+        [
+          "账房",
+          "账房",
+          "出示账本"
+        ],
+        [
+          "点灯人",
+          "点灯人",
+          "为灯队担保"
+        ],
+        [
+          "管事",
+          "管事",
+          "答应让步"
+        ]
+      ],
+      "chapter": [
+        "请愿",
+        "听证",
+        "最后表决"
+      ],
+      "people": [
+        "店主",
+        "夜班搬运工",
+        "主席"
+      ],
+      "choices": [
+        "打开请愿书",
+        "请店主作证",
+        "护送搬运工回家",
+        "开始表决",
+        "请代表回来",
+        "等一等"
+      ],
+      "concerns": [
+        "开支",
+        "信用",
+        "分配"
+      ],
+      "lines": [
+        [
+          "添灯油的钱谁出？",
+          "给我看看去年冬天的账。",
+          "维修经费还剩多少？"
+        ],
+        [
+          "谁来晚上巡街？",
+          "天这么冷，你们还能派人来吗？",
+          "上一班人说来就没来了。你们呢？"
+        ],
+        [
+          "西边台阶也得有盏灯。",
+          "能给上晚班的人留点灯油吗？",
+          "把我们巷子也排进巡灯班吧。"
+        ]
+      ],
+      "went": [
+        "店主会作证：听证会上 +1 票。",
+        "钟响后，搬运工能请回两位代表。",
+        "没有许诺。",
+        "答上了，一位代表投赞成。",
+        "异议没解开。",
+        "换班钟响，两位代表离场。",
+        "店主带来了证词。",
+        "店主守约，继续投赞成。",
+        "搬运工在门边等着。",
+        "请回了一位代表。",
+        "搬运工请回了两位代表。",
+        "动议通过。",
+        "动议没通过，下一场还能争取。"
+      ],
+      "result": [
+        "灯火长明",
+        "街坊熄灯",
+        "议事会通过夜间巡灯方案。你们可以点亮西边的台阶了。",
+        "在场代表不足，主席无法把动议交付表决。",
+        "赞成票没达到门槛。"
+      ],
+      "props": [
+        "请愿书",
+        "议事厅",
+        "票箱"
+      ],
+      "names": [
+        "账房",
+        "点灯人",
+        "管事"
+      ],
+      "subtitle": "XXX"
+    }
+  }
+}

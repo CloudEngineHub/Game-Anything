@@ -1,0 +1,66 @@
+{
+  "id": "last-bell-alder",
+  "world": "Clock reconciliation and source provenance in a bell-tower incident inquiry",
+  "pack": "monochrome-dither",
+  "art": {
+    "setting": "belfry"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "about": "Check the clock logs to find why the bell rang.",
+      "goal": "Solve {target} cases.",
+      "objects": [
+        "Bell strip",
+        "Log A",
+        "Log B",
+        "Clock check"
+      ],
+      "names": [
+        "Hand pull",
+        "Test relay",
+        "Timer arm"
+      ],
+      "locations": [
+        "Clock loft",
+        "West stair",
+        "Foundry arch",
+        "Square gate",
+        "North cupola",
+        "Market loft"
+      ],
+      "first": "Open the bell strip.",
+      "confirm": "Bell time pinned.",
+      "next": "Open Log A."
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "about": "核对证物上的时间，查明钟楼为何在宵禁后响起。",
+      "goal": "查明 {target} 案起因。",
+      "objects": [
+        "钟声纸带",
+        "档案甲",
+        "档案乙",
+        "校钟记录"
+      ],
+      "names": [
+        "拉绳",
+        "测试继电器",
+        "定时开关"
+      ],
+      "locations": [
+        "钟楼阁",
+        "西楼梯",
+        "铸钟拱门",
+        "广场门",
+        "北塔亭",
+        "集市阁"
+      ],
+      "first": "打开钟声纸带。",
+      "confirm": "钟响时间已钉上。",
+      "next": "打开档案甲。"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "production-chain",
+  "family": {
+    "en": "Production chain",
+    "zh-CN": "生产链"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "alder-press",
+      "title": {
+        "en": "Alder Press",
+        "zh-CN": "桤木果坊"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "night-edition",
+      "title": {
+        "en": "Night Edition",
+        "zh-CN": "夜版赶印"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Production chain (`production-chain`)",
+    "Link a loader, screen and dock through three pickups.",
+    "Limestone, orchard and print examples."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      2200,
+      2050,
+      700,
+      2700
+    ],
+    "phone": [
+      2300,
+      1450,
+      1350,
+      550,
+      1900
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "productionChainFiles",
+    "args": [
+      "root",
+      "config",
+      "theme",
+      "options",
+      "styleFiles",
+      "dependencies"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

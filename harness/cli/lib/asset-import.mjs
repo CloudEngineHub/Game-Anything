@@ -7,16 +7,17 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { ART_LINES, OPEN_ASSET_LICENSE, assetAttribution, checkManifest, loadManifest, manifestPath } from './assets.mjs';
+import { ART_LINES, OPEN_ASSET_LICENSE, assetAttribution, checkManifest, loadManifest, manifestPath } from '../../tools/assets.mjs';
 import { escapeHTML, sha256 as digest } from './encoding.mjs';
-import { openBrowser } from './runtime.mjs';
+import { engineSource } from './package-layout.mjs';
+import { openBrowser } from '../../core/runtime.mjs';
 
 const exec = promisify(execFile);
 const MAX_BYTES = 64 * 1024 * 1024;
 const IMAGES = { '.png': 'png', '.webp': 'webp' };
 const AUDIO = { '.wav': 'wav', '.ogg': 'ogg', '.oga': 'ogg', '.opus': 'ogg', '.mp3': 'mp3',
   '.flac': 'flac', '.m4a': 'mov', '.aac': 'aac' };
-const artKit = readFileSync(new URL('../../skills/ga-art-direction/kit/unify.js', import.meta.url));
+const artKit = readFileSync(new URL('../../../modes/guided/skills/ga-art-direction/kit/unify.js', import.meta.url));
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const text = (value) => typeof value === 'string' && !!value.trim();
@@ -479,11 +480,11 @@ function modelMetrics(root, textures) {
 async function renderModelPreviews(body, previewClips) {
   const repo = new URL('../../../', import.meta.url);
   const modules = new Map([
-    ['/preview.mjs', 'harness/skills/ga-assets/kit/model-preview.mjs'],
+    ['/preview.mjs', 'modes/guided/skills/ga-assets/kit/model-preview.mjs'],
     ...['three.module.js', 'three.core.js'].map((name) =>
-      [`/three/${name}`, `harness/kits/engine-templates/3d/game/assets/three/${name}`]),
+      [`/three/${name}`, `modes/guided/starters/3d/game/assets/three/${name}`]),
     ...['loaders/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js'].map((name) =>
-      [`/addons/${name}`, `harness/kits/engine-templates/3d/game/vendor/three/addons/${name}`]),
+      [`/addons/${name}`, `modes/guided/starters/3d/game/vendor/three/addons/${name}`]),
   ]);
   const browser = await openBrowser();
   try {
@@ -711,6 +712,25 @@ async function loopAudio(staging, input, spec, target, ceiling) {
   }] };
 }
 
+async function compressAudioDelivery(staging, result) {
+  const wav = path.join(staging, '.audio.wav');
+  const delivery = path.join(staging, '.delivery.flac');
+  const decoded = path.join(staging, '.decoded.wav');
+  await ffmpeg(['-c:a', 'flac', '-compression_level', '8', '-map_metadata', '-1', '-y', delivery],
+    audioInput(wav, 'wav'));
+  await ffmpeg(['-c:a', 'pcm_s16le', '-map_metadata', '-1', '-y', decoded], audioInput(delivery, 'flac'));
+  const output = result.outputs[0];
+  const sourcePcm = pcmWave(output.body);
+  const decodedBytes = regularFile(decoded);
+  const deliveryPcm = pcmWave(decodedBytes);
+  const payload = (body, pcm) => body.subarray(pcm.dataOffset, pcm.dataOffset + pcm.dataBytes);
+  if (sourcePcm.frames !== deliveryPcm.frames || sourcePcm.size.channels !== deliveryPcm.size.channels ||
+      !payload(output.body, sourcePcm).equals(payload(decodedBytes, deliveryPcm))) {
+    throw new Error('compressed delivery changed the decoded PCM or loop seam');
+  }
+  return { ...result, outputs: [{ ...output, filename: 'audio.flac', body: regularFile(delivery) }] };
+}
+
 async function importAudio(staging, body, format, recipe) {
   const target = recipe.lufs ?? -18;
   const ceiling = recipe.truePeak ?? -2;
@@ -727,7 +747,7 @@ async function importAudio(staging, body, format, recipe) {
   if (recipe.loop !== undefined) {
     const result = await loopAudio(staging, input, recipe.loop, target, ceiling);
     result.parent.format = format;
-    return result;
+    return compressAudioDelivery(staging, result);
   }
   const layout = 'aformat=channel_layouts=mono|stereo';
   const signal = await ffmpeg(['-af', `${layout},silencedetect=n=${threshold}dB:d=0.015`,
@@ -761,14 +781,14 @@ async function importAudio(staging, body, format, recipe) {
     throw new Error('normalized audio exceeded the measured true-peak ceiling after resampling');
   }
   const wav = regularFile(output);
-  return {
+  return compressAudioDelivery(staging, {
     parent: { duration, format },
     outputs: [{ filename: 'audio.wav', kind: 'audio', body: wav,
       size: pcmWave(wav).size,
       trim: { start, end, thresholdDb: threshold },
       loudness: { lufs: actual.lufs, truePeakDb: actual.truePeak, inputLufs: initial.lufs,
         targetLufs: target, ceilingDb: ceiling, mode: shortCue ? 'true-peak' : 'integrated' } }],
-  };
+  });
 }
 
 function stable(value) {
@@ -828,7 +848,7 @@ function auditBudgets({ outputs, metrics }, profiles) {
       measured.textureEdge = Math.max(measured.textureEdge, size.w, size.h);
       measured.texturePixels += size.w * size.h;
     }
-    if (kind === 'audio') measured.decodedAudioBytes += pcmWave(body).frames * size.channels * 4;
+    if (kind === 'audio') measured.decodedAudioBytes += Math.round(size.duration * size.sampleRate) * size.channels * 4;
   }
   const violations = Object.entries(profiles ?? {}).flatMap(([platform, limits]) =>
     Object.entries(limits).filter(([field, max]) => measured[field] > max)
@@ -882,9 +902,9 @@ function modelDiagram(doc, bounds) {
     '<path fill="none" stroke="#805737" stroke-width="1.25" d="' + paths.join('') + '"/></svg>';
 }
 
-function previewSheet(manifest) {
+function previewSheet(manifest, base) {
   const entries = new Map(manifest.assets.map((entry) => [entry.path, entry]));
-  const url = (entry) => '../../game/assets/' + entry.path.split('/').map(encodeURIComponent).join('/');
+  const url = (entry) => base + '/' + entry.path.split('/').map(encodeURIComponent).join('/');
   const card = (entry) => {
     const href = escapeHTML(url(entry));
     let media = '', details = '';
@@ -1033,7 +1053,9 @@ function publish(pkg, work) {
     const stagedPreview = path.join(staging, '.preview');
     const backup = path.join(staging, '.previous-preview');
     writeFileSync(stagedManifest, json(next));
-    writeFileSync(stagedPreview, previewSheet(next));
+    const relative = path.relative(path.dirname(preview), assetsDir);
+    const base = relative.split(path.sep).map(encodeURIComponent).join('/');
+    writeFileSync(stagedPreview, previewSheet(next, base));
     const previousPreview = present(preview);
     if (previousPreview) {
       if (!previousPreview.isFile()) throw new Error('asset preview must be a regular file');
@@ -1072,7 +1094,7 @@ function publish(pkg, work) {
 }
 
 /**
- * Convert a local source into runtime assets. See harness/skills/ga-assets for recipes and provenance.
+ * Convert a local source into runtime assets. See modes/guided/skills/ga-assets for recipes and provenance.
  * Identical input bytes, provenance and recipe reuse the owned bundle.
  */
 export async function importAsset(pkg, options = {}) {
@@ -1116,11 +1138,15 @@ export async function importAsset(pkg, options = {}) {
   const parent = { name, kind, file: basename, bytes: body.length, sha256: digest(body), recipe,
     ...(raster && recipe.art ? { artKitSha256: digest(artKit) } : {}) };
   const id = `${name}-${digest(json(stable({
-    version: kind === 'model' ? 2 : 1, parent, source, sourceAsset: listed?.path, anchor: !!options.anchor,
+    version: ['model', 'audio'].includes(kind) ? 2 : 1, parent, source, sourceAsset: listed?.path, anchor: !!options.anchor,
     derivedFrom: options.derivedFrom, ...(profiles && { profiles }),
   }))).slice(0, 16)}`;
 
-  const qa = pkg.path('qa');
+  // Keep one review gallery across repeated Blender and ordinary asset imports.
+  const external = path.join(engineSource(pkg.root ?? pkg.path()), 'qa');
+  const local = pkg.path('qa');
+  const useExternal = options.blenderReview || present(path.join(external, 'asset-import'));
+  const qa = useExternal && !present(path.join(local, 'asset-import')) ? external : local;
   const previewDir = path.join(qa, 'asset-import');
   const preview = path.join(previewDir, 'index.html');
   if (present(qa) && !present(qa).isDirectory() || present(previewDir) && !present(previewDir).isDirectory()) {

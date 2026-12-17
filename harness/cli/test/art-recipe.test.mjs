@@ -25,6 +25,13 @@ test('a specific, new bible passes; the template and generic ones do not', () =>
   assert.ok(checkBible({ ...good, medium: 'painting in the style of Someone' }).some((p) => p.includes('name no')));
 });
 
+test('the specificity check accepts substantive Chinese and still rejects generic Chinese', () => {
+  const detailed = { ...good, medium: '低分辨率像素画，保持十六像素网格边缘，以整数倍放大。',
+    source: '校园劳动角的旧育苗箱、斑驳搪瓷水壶、砖墙、风口和铝制遮阳帘，呈现苗圃值守的日常。' };
+  assert.deepEqual(checkBible(detailed), []);
+  assert.match(checkBible({ ...detailed, medium: '好看的艺术风格', source: '好看的风景' }).join('\n'), /medium:[\s\S]*source:/);
+});
+
 test('a palette that repeats a shipped look is refused, a distinct one is not', () => {
   const weather = HOUSE.looks.find((l) => l.id === 'game:weather').palette;
   const copy = Object.fromEntries(weather.map((c, i) => [`c${i}`, c]));
@@ -74,4 +81,28 @@ test('touching figures are reported, not silently merged', async () => {
   const file = path.join(dir, 's.png'); await sharp(Buffer.from(svg)).png().toFile(file);
   const r = await cutSheet(file, { cols: 3, rows: 1, out: path.join(dir, 'o'), sharp });
   assert.ok(r.problems.some((p) => p.includes('expected 3')));
+});
+
+test('motion and vfx recommend fixed cells, normal cast remains auto-cropped', () => {
+  for (const recipe of ['motion', 'vfx', 'cast']) {
+    const r = buildPrompt(good, recipe, { items: ['onset', 'peak', 'decay', 'hold'] });
+    assert.equal(r.fixed, recipe !== 'cast');
+    assert.match(r.prompt, /Row 1, 1: onset/);
+  }
+});
+
+test('fixed cells preserve disconnected particles, a shared pivot and transparent holds', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ga-frames-'));
+  const input = Buffer.from('<svg width="90" height="30" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="14" r="3"/><circle cx="2" cy="2" r="1"/><circle cx="45" cy="14" r="8"/></svg>');
+  const options = { fixed: true, rows: 1, cols: 3, out: dir, sharp };
+  const r = await cutSheet(input, options);
+  assert.deepEqual(r.results.map(s => s.rect.left), [0, 30, 60]);
+  assert.deepEqual(r.problems, []);
+  for (const [i, s] of r.results.entries()) {
+    const bytes = await sharp(s.file).extractChannel('alpha').raw().toBuffer();
+    assert.equal(bytes.length, 900);
+    assert.equal(bytes[14 * 30 + 15], i === 2 ? 0 : 255);
+    if (!i) assert.ok(bytes[62] > 0);
+  }
+  await assert.rejects(cutSheet(input, { ...options, names: ['../bad','b','c'] }), /unique file/);
 });

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "frozen": true,
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "template",
+      "text": "The first connection lets a household plan dispatch supplies and advance to the next lot.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "road-low",
+          "zone-homes",
+          "wait"
+        ],
+        "expect": "st === 'playing' && s.round === 0 && s.window === 1 && s.lots[0][0].served === 3"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "template",
+      "text": "Skipping all delivery windows ends the ten-district campaign without commissioning a district.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "expect": "st === 'lost' && s.round === 10 && s.good === 0 && s.lastFailure === 'districtShort'"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "stormwater-catchment-model",
+      "publisher": "City-builder template maintainers",
+      "version": "3.0",
+      "file": "design/charter.md",
+      "scope": "public",
+      "summary": "Local stormwater routing and detention rules in normalized water-volume units."
+    }
+  ]
+}

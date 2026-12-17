@@ -1,0 +1,64 @@
+{
+  "id": "sports",
+  "family": {
+    "en": "Sports",
+    "zh-CN": "体育"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "cedar",
+      "title": {
+        "en": "Cedar Rink",
+        "zh-CN": "雪松冰场"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "glasshouse",
+      "title": {
+        "en": "Glasshouse Curling",
+        "zh-CN": "玻璃馆冰壶"
+      },
+      "stylePack": "flat-vector"
+    }
+  ],
+  "readme": [
+    "Sports (`sports`)",
+    "Curl through three short ends, choose a line and save sweeping energy.",
+    "Cozy Pixel, Ink and Paper, and Bold Comic. Includes two alternate ice and fixture samples."
+  ],
+  "perf": {
+    "laptop": [
+      1450,
+      1250,
+      1150,
+      450,
+      1800
+    ],
+    "phone": [
+      2250,
+      950,
+      850,
+      360,
+      1400
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "sportsFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

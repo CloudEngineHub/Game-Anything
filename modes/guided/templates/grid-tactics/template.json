@@ -1,0 +1,64 @@
+{
+  "id": "grid-tactics",
+  "family": {
+    "en": "Turn-based grid tactics",
+    "zh-CN": "回合制网格战术"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "glasshouse",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "night-archive",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Turn-based grid tactics (`grid-tactics`)",
+    "Position two survey rovers around terrain and a moving screen before taking a fix.",
+    "Quarry, glasshouse, and archive terrain examples."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      512,
+      480,
+      256,
+      512
+    ],
+    "phone": [
+      2400,
+      512,
+      480,
+      256,
+      512
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "gridTacticsFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

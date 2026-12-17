@@ -1,0 +1,117 @@
+{
+  "id": "kiln-watch",
+  "world": "Inland pottery yard",
+  "pack": "ink-and-paper",
+  "art": {
+    "scene": "kiln",
+    "symbols": [
+      "●",
+      "◒",
+      "∴",
+      "✦",
+      "✳"
+    ]
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "Gloss glaze",
+        "Satin glaze",
+        "Blisters",
+        "Overfire",
+        "Fine cracks"
+      ],
+      "clues": [
+        [
+          "Clear edge",
+          "Dull edge",
+          "Bubbling",
+          "Slumped rim",
+          "Hairlines"
+        ],
+        [
+          "Soft flicker",
+          "Hard flicker",
+          "Even flame",
+          "Broken flame",
+          "Pulsing flame"
+        ],
+        [
+          "Pinholes",
+          "Clear tiles",
+          "Hairline tiles",
+          "Warped tiles",
+          "Matte tiles"
+        ]
+      ],
+      "channels": [
+        "Test tile",
+        "Firebox",
+        "Next kiln"
+      ],
+      "measure": "Firing heat",
+      "rivalName": "Rival",
+      "events": [
+        "Market mugs",
+        "Tea set",
+        "Tile order",
+        "Festival bowls"
+      ],
+      "bark": "“I’ll call the last firing again.”",
+      "about": "A kiln-yard forecasting duel. Read the kiln’s signs, call tomorrow’s heat and glaze, and beat your rival."
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "亮釉",
+        "柔釉",
+        "釉泡",
+        "过烧",
+        "细裂"
+      ],
+      "clues": [
+        [
+          "透亮",
+          "哑光",
+          "起泡",
+          "塌边",
+          "细裂"
+        ],
+        [
+          "柔火",
+          "猛火",
+          "匀火",
+          "断火",
+          "跳火"
+        ],
+        [
+          "有泡孔",
+          "釉面亮",
+          "有细裂",
+          "坯变形",
+          "釉面柔"
+        ]
+      ],
+      "channels": [
+        "试片",
+        "火口",
+        "隔壁窑"
+      ],
+      "measure": "窑温",
+      "rivalName": "对手",
+      "events": [
+        "市集杯",
+        "茶具",
+        "地砖订单",
+        "节庆碗"
+      ],
+      "bark": "「我照上一窑报。」",
+      "about": "陶窑烧成的预测对决：读懂窑口的信号，报出明天的窑温走势和釉色，比对手报得更准。"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "switchyard-signal",
+  "world": "Inland tram depot",
+  "pack": "flat-vector",
+  "art": {
+    "scene": "tram-yard",
+    "symbols": [
+      "▶",
+      "◆",
+      "⋮",
+      "✕",
+      "○"
+    ]
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "Through run",
+        "Slow run",
+        "Platform queue",
+        "Track jam",
+        "Empty route"
+      ],
+      "clues": [
+        [
+          "Amber ticks",
+          "Red stack",
+          "White tick",
+          "Green run",
+          "Three ticks"
+        ],
+        [
+          "Two bays full",
+          "No wagons",
+          "Bays blocked",
+          "One bay busy",
+          "Bays moving"
+        ],
+        [
+          "Held switch",
+          "Moving cars",
+          "Slow cars",
+          "Empty track",
+          "Cars at berth"
+        ]
+      ],
+      "channels": [
+        "Panel signal",
+        "Yard gate",
+        "Upstream post"
+      ],
+      "measure": "Car count",
+      "rivalName": "Rival",
+      "events": [
+        "Commuter shift",
+        "Depot transfer",
+        "School run",
+        "Fair special"
+      ],
+      "bark": "“I’m filing for the same route as today.”"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "place": "XXX",
+      "outcomes": [
+        "顺行",
+        "慢行",
+        "压站",
+        "堵线",
+        "空线"
+      ],
+      "clues": [
+        [
+          "黄闪",
+          "红叠",
+          "白闪",
+          "绿常亮",
+          "三连闪"
+        ],
+        [
+          "两道满",
+          "无车",
+          "道堵",
+          "一道忙",
+          "车顺行"
+        ],
+        [
+          "岔占",
+          "车顺",
+          "车慢",
+          "线空",
+          "压站"
+        ]
+      ],
+      "channels": [
+        "调度灯盘",
+        "车场入口",
+        "上一站"
+      ],
+      "measure": "车数",
+      "rivalName": "对手",
+      "events": [
+        "通勤班次",
+        "车场调拨",
+        "放学班次",
+        "集市加车"
+      ],
+      "bark": "「我照今天这趟报。」"
+    }
+  }
+}

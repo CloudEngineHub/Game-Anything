@@ -1,0 +1,51 @@
+{
+  "id": "balance-3d",
+  "family": {
+    "en": "Torque balancing, 3D lever",
+    "zh-CN": "三维杠杆平衡"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "low-poly-diorama"
+    },
+    {
+      "id": "theater",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "toon-3d"
+    }
+  ],
+  "readme": [
+    "Torque balancing, 3D lever (`balance-3d`)",
+    "Set a sliding counterweight to balance each load.",
+    "Four native 3D looks, with alternate rule fills available as themes."
+  ],
+  "perf": null,
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "actionFiles",
+    "args": [
+      "family",
+      "root",
+      "config",
+      "theme",
+      "options",
+      "styleFiles",
+      "dependencies"
+    ]
+  },
+  "looks": [
+    "clay-stopmotion",
+    "low-poly-diorama",
+    "toon-3d",
+    "voxel-workshop"
+  ]
+}

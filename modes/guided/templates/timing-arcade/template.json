@@ -1,0 +1,69 @@
+{
+  "id": "timing-arcade",
+  "family": {
+    "en": "Timing arcade",
+    "zh-CN": "时机街机"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "flat-vector"
+    },
+    {
+      "id": "exposure",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    },
+    {
+      "id": "zero-cross",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Timing arcade (`timing-arcade`)",
+    "Nudge a pendulum on its rightward center pass to light an orchard.",
+    "Pendulum, exposure and zero-crossing examples."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      500,
+      460,
+      150,
+      400
+    ],
+    "phone": [
+      2300,
+      400,
+      360,
+      110,
+      300
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "timingArcadeFiles",
+    "args": [
+      "config",
+      "theme",
+      "options"
+    ]
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

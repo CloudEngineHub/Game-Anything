@@ -1,0 +1,24 @@
+{
+  "id": "last-rock-social",
+  "world": "rec-hall",
+  "pack": "bold-comic",
+  "art": {
+    "venue": "rec-hall"
+  },
+  "locales": {
+    "zh-CN": {
+      "title": "XXX",
+      "venue": "XXX",
+      "teamYou": "我方",
+      "teamRival": "对手",
+      "subtitle": "XXX"
+    },
+    "en": {
+      "title": "XXX",
+      "venue": "XXX",
+      "teamYou": "You",
+      "teamRival": "Rival",
+      "subtitle": "XXX"
+    }
+  }
+}

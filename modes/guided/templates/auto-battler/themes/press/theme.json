@@ -1,0 +1,50 @@
+{
+  "id": "after-hours-press",
+  "world": "small-run poster printing",
+  "pack": "bold-comic",
+  "art": {
+    "scene": "press"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "posts": [
+        "Feed",
+        "Press",
+        "Stack"
+      ],
+      "crew": [
+        "Feeder",
+        "Printer",
+        "Stacker",
+        "Relief"
+      ],
+      "first": "Hire the Printer.",
+      "confirm": "Printer is on your crew.",
+      "nextPrompt": "Put the Printer at Press.",
+      "goal": "Win {target} of {rounds} heats.",
+      "subtitle": "XXX",
+      "about": "Staff a poster print shop line and race a rival crew to finish more posters before the bell."
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "posts": [
+        "送纸",
+        "压印",
+        "码放"
+      ],
+      "crew": [
+        "送纸手",
+        "印工",
+        "码纸手",
+        "替补"
+      ],
+      "first": "先招印工。",
+      "confirm": "印工已入队。",
+      "nextPrompt": "派印工去压印位。",
+      "goal": "{rounds} 场赢 {target} 场",
+      "subtitle": "XXX",
+      "about": "给海报印坊流水线招工排班，和对手班组比铃响前谁印完的海报多。"
+    }
+  }
+}

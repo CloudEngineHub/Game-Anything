@@ -7,10 +7,10 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import * as fivem from '../lib/mod/adapters/fivem.mjs';
 import { HOST_STEPS } from '../lib/mod/verify.mjs';
-import { checkParams, content } from '../../kits/mods/templates/gta-v/fivem/real-grip/content.mjs';
+import { checkParams, content } from '../../tools/mods/templates/gta-v/fivem/real-grip/content.mjs';
 
 const cli = fileURLToPath(new URL('../ga.mjs', import.meta.url));
-const kit = new URL('../../kits/mods/templates/gta-v/fivem/real-grip/', import.meta.url);
+const kit = new URL('../../tools/mods/templates/gta-v/fivem/real-grip/', import.meta.url);
 const template = JSON.parse(readFileSync(new URL('template.json', kit)));
 const run = (cwd, args, status = 0) => {
   const result = spawnSync(process.execPath, [cli, 'mod', ...args, '--json'], { cwd, encoding: 'utf8' });
@@ -34,7 +34,9 @@ test('FiveM topic goes through match, init, two independent builds and verificat
   const dirs = [first, second];
   const match = run(first, ['match', 'request.json']);
   assert.equal(match.candidates[0].templateId, 'real-grip');
-  assert.equal(match.nextAction, 'generate');
+  const [candidate] = match.candidates;
+  assert.equal(match.nextAction, candidate.canDownload ? 'download' : candidate.canPreview ? 'download-preview' : 'generate');
+  if (candidate.canPreview && !candidate.canDownload) assert.equal(candidate.delivery, 'available-untested-zip');
   const builds = dirs.map((dir) => {
     assert.equal(run(dir, ['init', 'request.json', 'grip']).templateId, 'real-grip');
     assert.equal(run(dir, ['plan', 'grip']).status, 'pass');

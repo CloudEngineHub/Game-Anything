@@ -1,0 +1,25 @@
+{
+  "id": "kiln-redline",
+  "world": "Electric kart time trials at a brickworks club",
+  "pack": "bold-comic",
+  "art": {
+    "setting": "kiln",
+    "course": 1,
+    "car": "#ffcc45",
+    "mark": "#fff0a2"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "surfaceDry": "Dry concrete",
+      "surfaceWet": "Damp concrete",
+      "subtitle": "XXX"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "surfaceDry": "干燥水泥",
+      "surfaceWet": "潮湿水泥",
+      "subtitle": "XXX"
+    }
+  }
+}

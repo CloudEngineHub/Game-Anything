@@ -1,0 +1,74 @@
+{
+  "id": "action-rpg",
+  "family": {
+    "en": "Action RPG",
+    "zh-CN": "动作角色扮演"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "cozy-pixel"
+    },
+    {
+      "id": "clocktower",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "kiln",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    }
+  ],
+  "readme": [
+    "Action RPG (`action-rpg`)",
+    "Move around mechanical fixtures, dodge guarded lanes and fit tools between encounters.",
+    "Cozy Pixel, Ink & Paper and Bold Comic."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      500,
+      450,
+      180,
+      320
+    ],
+    "phone": [
+      2400,
+      380,
+      340,
+      130,
+      220
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "actionRpgFiles"
+  },
+  "contentBinding": {
+    "version": 1,
+    "roles": ["drive","mechanic"],
+    "slots": {
+      "K1": {"operators":["multiply","half-product"],"units":["N·m","square grid units"]},
+      "K2": {"operators":["cross-product","half-cross-product"],"units":["N·m","square grid units"]},
+      "K3": {"operators":["signed-sum"],"units":["N·m","square grid units"]},
+      "K4": {"operators":["greater-than"],"units":["N·m","square grid units"]}
+    }
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}

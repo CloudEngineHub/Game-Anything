@@ -1,0 +1,26 @@
+{
+  "id": "salt-watch",
+  "world": "Salt Basin",
+  "pack": "flat-vector",
+  "art": {
+    "terrain": "salt"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "wood": "Take slats",
+      "fiber": "Cut reed",
+      "haul": "Visit depot",
+      "mat": "Braid mat"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "wood": "拾木条",
+      "fiber": "割芦苇",
+      "haul": "去料站",
+      "mat": "编草垫"
+    }
+  }
+}

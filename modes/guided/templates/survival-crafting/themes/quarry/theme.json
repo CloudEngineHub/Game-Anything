@@ -1,0 +1,26 @@
+{
+  "id": "slate-night",
+  "world": "Abandoned Slate Quarry",
+  "pack": "monochrome-dither",
+  "art": {
+    "terrain": "slate"
+  },
+  "locales": {
+    "en": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "wood": "Take offcuts",
+      "fiber": "Sort felt",
+      "haul": "Search shed",
+      "mat": "Lay felt"
+    },
+    "zh-CN": {
+      "title": "XXX",
+      "subtitle": "XXX",
+      "wood": "拾木片",
+      "fiber": "理毡料",
+      "haul": "搜工棚",
+      "mat": "铺毡垫"
+    }
+  }
+}

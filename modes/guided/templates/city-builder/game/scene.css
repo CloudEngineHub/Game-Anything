@@ -1,0 +1,230 @@
+:root { --city-paper: var(--ga-surface); }
+#mast { top: 19px; }
+#mast h1 { font-size: clamp(30px, 3vw, 46px); font-weight: 780; letter-spacing: -.04em; }
+#mast .subtitle { display: none; }
+#mast .goal { font-size: 18px; line-height: 1.1; }
+.past-tutorial #mast .goal, [data-ga-state="ended"] #mast :is(.goal,h1,#stats) { display: none; }
+#stats { width: fit-content; gap: 5px; }
+#stats .measure { padding: 4px 7px; border: 1px solid var(--ga-ink); font-size: 18px; line-height: 1.1; }
+#stats .round { font-weight: 780; }
+#stats .score b { margin-inline-start: 4px; }
+#news {
+  inset: 53px 0 auto auto;
+  padding: 5px 8px;
+  width: fit-content;
+  max-width: min(25vw, 310px);
+  font-size: 18px;
+}
+body:has(.ga-tutorial__prompt:not([hidden])) #news,
+body:not(.past-tutorial):has(.ga-tutorial__confirmed:not([hidden])) #news,
+#stage[data-arriving] :is(#news,#end,.site-tally) { visibility: hidden; }
+#desk {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto 23px var(--safe);
+  color: var(--ga-ink);
+  max-width: min(285px, 24vw);
+}
+#desk summary {
+  width: fit-content;
+  cursor: pointer;
+  padding: 6px 9px;
+  font-weight: 730;
+  font-size: 18px;
+  background: var(--city-paper);
+  border: 1px solid var(--ga-ink);
+}
+#desk #brief {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  width: min(260px, 31vw);
+  margin: 0;
+  border: 1px solid var(--ga-ink);
+  padding: 9px;
+  background: var(--city-paper);
+  line-height: 1.2;
+  font-size: 18px;
+}
+#brief > span { display: block; margin-top: 4px; }
+.target.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 5px;
+  min-height: 54px;
+  align-items: center;
+  border: 2px solid var(--ga-ink);
+  border-radius: var(--ga-radius-action);
+  padding: 4px 7px;
+  font-size: 18px;
+  font-weight: 740;
+  text-align: start;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--ga-ink) 30%, transparent);
+}
+.target.project > span:first-child { grid-column: 1 / -1; }
+.target.project .facts { white-space: nowrap; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; font-size: 18px; }
+.impact { border-bottom: 2px solid currentColor; font-variant-numeric: tabular-nums; }
+.slot { border-inline-start: 1px solid currentColor; padding-inline-start: 4px; font-size: 18px; font-weight: 700; }
+.target.dispatch { font-size: 18px; min-height: 46px; font-weight: 750; }
+.target.map-project {
+  width: min(196px, 46vw);
+  border-width: 1px;
+  background: color-mix(in srgb, var(--city-paper) 90%, transparent);
+  color: var(--ga-ink);
+}
+.target.map-project .facts { white-space: normal; }
+.target.map-dispatch {
+  border: 2px solid var(--ga-ink);
+  background: var(--city-paper);
+  color: var(--ga-ink);
+}
+.target.map-mirror:not(:focus-visible) {
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+.route-sign, .site-sign, .site-tally { font-size: 18px; font-weight: 780; padding: 3px; border-radius: var(--ga-radius-edge); }
+.site-sign { border-radius: 50%; }
+.ga-tutorial__prompt, .ga-tutorial__confirmed { background: var(--city-paper); font-size: 18px; line-height: 1.12; }
+.ga-tutorial__prompt { max-inline-size: min(265px, calc(100vw - 18px)); }
+.ga-tutorial__toggle { font-size: 18px; }
+.ga-tutorial__confirmed { max-inline-size: 180px; }
+.ga-tutorial { inset: 0 auto auto 0; width: 0; height: 0; }
+.ga-tutorial__controls { inline-size: max-content; inset-inline: calc(100vw - var(--safe)) auto; translate: -100% 0; }
+.ga-tutorial__live { inset-inline-start: 0; }
+#ready .seal, #end .seal, #end .recap { display: none; }
+#ready { background: var(--city-paper); padding: 14px; width: min(315px, calc(100% - 55px)); }
+#ready::before { --veil: color-mix(in srgb, var(--ga-night) 12%, transparent); }
+[data-ga-state="ready"] :is(#mast h1, #mast .subtitle, #mast .goal, #stats, #scenery, #objects, #desk, #news) { visibility: hidden; }
+#menu, #end { border: 2px solid var(--ga-ink); background: var(--city-paper); padding: 12px; }
+#end:not([hidden]) {
+  top: auto;
+  left: var(--safe);
+  bottom: var(--safe);
+  translate: none;
+  max-width: min(430px, calc(100% - 54px));
+  width: fit-content;
+  text-align: start;
+}
+#end::before { content: none; }
+#tally .measure { border-block: 1px solid color-mix(in srgb, var(--ga-ink) 32%, var(--ga-surface)); }
+#history { font-size: 18px; margin-block: 0 8px; }
+#history summary { cursor: pointer; }
+#history [data-ga-history-label], #history:not([open]) [data-ga-history] { display: none; }
+#history [data-ga-history] { max-height: 25vh; overflow: auto; }
+[data-pack="cozy-pixel"] #mast [data-look-role="mast"] {
+  background: var(--ga-night);
+  color: var(--ga-surface);
+  box-shadow: -4px 0 var(--ga-night), 4px 0 var(--ga-night);
+}
+[data-pack="cozy-pixel"] #mast h1 { font-family: ui-monospace, "Courier New", "PingFang SC", monospace; }
+[data-pack="ink-and-paper"] #mast h1 { font-style: italic; }
+@media (max-width: 679px) {
+  :root { --safe: 13px; --tutorial-top: 12px; }
+  #mast { top: 59px; }
+  #mast h1 { font-size: 28px; }
+  #mast .goal { font-size: 14px; }
+  #settings { top: -47px; inset-inline: 0 auto; gap: 5px; }
+  .setting { padding: 6px 5px; font-size: 14px; min-inline-size: 44px; }
+  #stats { margin-top: 4px; gap: 3px; }
+  #stats .measure { font-size: 13px; padding: 3px 4px; white-space: nowrap; }
+  #desk { left: auto; right: var(--safe); bottom: 10px; }
+  #desk summary { font-size: 14px; padding: 7px 5px; }
+  #desk #brief { right: 0; width: min(250px, calc(100vw - 55px)); }
+  #news { inset: auto 0 0 auto; max-width: 48%; font-size: 13px; padding: 3px 4px; }
+  body.past-tutorial #news { position: fixed; inset: auto var(--safe) 129px auto; max-width: min(72vw, 280px); }
+  .target.project { min-height: 54px; font-size: 14px; padding: 3px 5px; }
+  .target.project .facts, .target.project .slot { font-size: 12px; }
+  .target.dispatch { font-size: 15px; }
+  .route-sign, .site-tally { font-size: 12px; }
+  .ga-tutorial__prompt, .ga-tutorial__confirmed, .ga-tutorial__toggle { font-size: 14px; }
+  .ga-tutorial__toggle { min-inline-size: 44px; padding: 5px 7px; }
+  #ready .goal { font-size: 18px; }
+  #end { padding: 9px 10px; }
+  #end h2 { font-size: 27px; }
+  #end :is(h2,p) { margin-bottom: 3px; }
+  #end :is(.measure, p, button), #history { font-size: 15px; }
+  #history { margin-bottom: 4px; }
+  #tally { margin-block: 4px; }
+}
+@media (min-width: 680px) and (max-width: 1009px) {
+  .target.project { font-size: 15px; }
+  .target.project :is(.facts,.slot) { font-size: 13px; }
+}
+#desk:not([open]) #brief { display: none; }
+@media (max-width: 355px) {
+  .target.dispatch { margin-inline-start: -35px; }
+}
+
+#town-map {
+  --map-field: color-mix(in srgb, var(--ga-surface) 82%, var(--ga-ink));
+  --map-road: color-mix(in srgb, var(--ga-ink) 48%, var(--ga-surface));
+  --map-roof: var(--ga-ready, var(--ga-ink));
+  position: absolute;
+  top: 112px;
+  right: var(--safe);
+  z-index: 2;
+  width: 160px;
+  margin: 0;
+  border: 1px solid var(--ga-ink);
+  color: var(--ga-ink);
+  pointer-events: none;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--ga-ink) 25%, transparent);
+  background: var(--ga-surface);
+}
+#town-map figcaption { padding: 2px 6px; font-weight: 780; font-size: 16px; line-height: 1.2; }
+@media (min-width: 680px) {
+  body:has(.ga-tutorial__toggle:not([hidden])) #town-map { top: 220px; }
+}
+.town-plan {
+  position: relative;
+  height: 58px;
+  border-top: 1px solid var(--ga-ink);
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(5, 1fr);
+  grid-auto-flow: column;
+  padding: 4px 7px;
+  align-items: center;
+  justify-items: center;
+  background: linear-gradient(169deg, transparent 69%, var(--ga-wave) 70% 77%, transparent 78%), var(--map-field);
+}
+.town-plan::before, .town-plan::after {
+  content: '';
+  position: absolute;
+  inset: 22% 8% auto;
+  height: 55%;
+  border-block: 2px solid var(--map-road);
+  border-inline-start: 2px solid var(--map-road);
+  border-radius: 24% 0 0 24%;
+}
+.town-plan::after { inset: 48% 6% auto; height: 1px; border: 0; background: var(--map-road); }
+[data-low-closed="true"] .town-plan::before { border-bottom-style: dashed; border-bottom-color: var(--ga-danger); }
+[data-ridge-closed="true"] .town-plan::before { border-top-style: dashed; border-top-color: var(--ga-danger); }
+.town-plan span {
+  z-index: 1;
+  width: 11px;
+  height: 8px;
+  border: 1px solid var(--map-road);
+  background: var(--map-field);
+  transform: translateY(2px);
+}
+.town-plan span[data-state="settled"] {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  background: linear-gradient(to top, var(--ga-ink) 0 46%, var(--map-roof) 47%);
+  clip-path: polygon(50% 0, 100% 44%, 88% 44%, 88% 100%, 12% 100%, 12% 44%, 0 44%);
+}
+.town-plan span[data-state="missed"] { background: var(--ga-danger); }
+.town-plan span[data-active] { box-shadow: 0 0 0 2px var(--ga-surface), 0 0 0 4px var(--ga-ink); }
+.town-plan span[data-active][data-state="settled"] {
+  clip-path: none;
+  border: 2px solid var(--ga-surface);
+}
+#stage:is([data-arriving],[data-panning]) :is(.route-sign,.site-tally) { visibility: hidden; }
+[data-pack="cozy-pixel"] #town-map { --map-roof: #a94854; --ga-wave: #76849f; }
+[data-pack="ink-and-paper"] #town-map { --map-roof: #926252; }
+[data-pack="bold-comic"] #town-map { --map-roof: #cb6139; border-width: 2px; }
+@media (max-width: 679px) {
+  #town-map { top: 133px; width: 125px; }
+  #town-map figcaption { font-size: 13px; }
+  .town-plan { height: 47px; }
+}

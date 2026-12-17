@@ -8,8 +8,8 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { fetchAsset } from '../lib/assets-fetch.mjs';
-import { checkManifest, pngHasAlpha } from '../lib/assets.mjs';
-import { loadPackage, openBrowser, openGame, serve } from '../lib/runtime.mjs';
+import { checkManifest, pngHasAlpha } from '../../tools/assets.mjs';
+import { loadPackage, openBrowser, openGame, serve } from '../../core/runtime.mjs';
 import { listStylePacks, scanStyleSource, styleConformance, stylePackDigest, styleReview } from '../lib/styles.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
@@ -125,6 +125,23 @@ test('ga init copies style provenance and the gate accepts only pinned kit fonts
   assert.equal(changed.status, 'FAIL');
   assert.ok(changed.details.problems.some(({ id, path: file }) =>
     id === 'STYLE002' && file === 'game/style-pack/' + font.licensePath));
+  writeFileSync(pkg.path('game', 'style-pack', font.licensePath), readFileSync(pkg.path('game', 'assets', fontDir, font.licensePath)));
+
+  // A pinned open-family file joins the whitelist only on the open art line and only with matching bytes.
+  const familyFile = 'family/kenney-fixture/tiles/tile.png';
+  const bytes = await sharp({ create: { width: 4, height: 4, channels: 4, background: '#336699' } }).png().toBuffer();
+  mkdirSync(pkg.path('game', 'assets', 'family', 'kenney-fixture', 'tiles'), { recursive: true });
+  writeFileSync(pkg.path('game', 'assets', familyFile), bytes);
+  const row = { path: familyFile, kind: 'sprite', source: { kind: 'reuse', sha256: createHash('sha256').update(bytes).digest('hex'),
+    license: 'CC0-1.0', author: 'Kenney', url: 'https://opengameart.org/content/fixture', downloadUrl: 'https://opengameart.org/fixture.zip#tile.png' } };
+  writeFileSync(pkg.path('game', 'assets', 'manifest.json'), JSON.stringify({ ...ledger, assets: [...ledger.assets, row] }, null, 2));
+  const outside = (result) => result.details.problems.some(({ id, path: file }) => id === 'STYLE005' && file === 'game/assets/' + familyFile);
+  pkg.manifest.art = { line: 'code' };
+  assert.ok(outside(await verify()), 'code line: a family file is outside the pack');
+  pkg.manifest.art = { line: 'open' };
+  assert.ok(!outside(await verify()), 'open line: the pinned family file is allowed');
+  writeFileSync(pkg.path('game', 'assets', familyFile), Buffer.concat([bytes, Buffer.from([0])]));
+  assert.ok(outside(await verify()), 'open line: changed bytes are not the pinned file');
 });
 
 test('hand-built styles permit raw paint, size, font and inline styling while retaining live declaration checks', async (t) => {
@@ -190,11 +207,11 @@ test('catalogue has eight distinct packs, coherent art families and all dimensio
 test('art approval is separate from integrity and gets invalidated by a new sample', (t) => {
   const root = temp(t);
   const id = 'cozy-pixel';
-  cpSync(path.join(repo, 'harness/kits/style-packs', '_shared'), path.join(root, 'harness/kits/style-packs', '_shared'), { recursive: true });
-  const addons = 'harness/kits/engine-templates/3d/game/vendor/three/addons';
+  cpSync(path.join(repo, 'modes/guided/style-packs', '_shared'), path.join(root, 'modes/guided/style-packs', '_shared'), { recursive: true });
+  const addons = 'modes/guided/starters/3d/game/vendor/three/addons';
   cpSync(path.join(repo, addons), path.join(root, addons), { recursive: true });
-  cpSync(path.join(repo, 'harness/kits/style-packs', id), path.join(root, 'harness/kits/style-packs', id), { recursive: true });
-  const dir = path.join(root, 'harness/kits/style-packs', id);
+  cpSync(path.join(repo, 'modes/guided/style-packs', id), path.join(root, 'modes/guided/style-packs', id), { recursive: true });
+  const dir = path.join(root, 'modes/guided/style-packs', id);
   const record = {
     reviewer: 'unit-test fixture only', host: 'fixture', builderSession: 'builder', reviewSession: 'reviewer',
     sampleDigest: stylePackDigest(root,id), verdict: 'pass', visualReviewerApproved: true, evidence: 'fixture', defects: [],
@@ -277,7 +294,7 @@ test('chunky-8bit ships its checksum-pinned orchard atlas', () => {
   const pack = listStylePacks(repo).find(({ id }) => id === 'chunky-8bit');
   const atlas = pack.assets.find(({ path: file }) => file === 'orchard-atlas.png');
   assert.ok(atlas, 'The pack must declare its orchard atlas');
-  const pin = path.join(repo, 'harness/kits/style-packs/_pinned', atlas.sha256);
+  const pin = path.join(repo, 'modes/guided/style-packs/_pinned', atlas.sha256);
   assert.equal(createHash('sha256').update(readFileSync(pin)).digest('hex'), atlas.sha256);
 });
 

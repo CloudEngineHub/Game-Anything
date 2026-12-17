@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "subject": "Physics",
+  "topic": "Equivalent resistance",
+  "model": "resistance",
+  "boundaryVersion": 1,
+  "slots": {
+    "K1": {
+      "operator": "series",
+      "unit": "Ω",
+      "parameters": {
+        "inputs": [
+          6,
+          3
+        ],
+        "reducer": "sum"
+      }
+    },
+    "K2": {
+      "operator": "parallel",
+      "unit": "Ω",
+      "parameters": {
+        "inputs": [
+          6,
+          3
+        ],
+        "reducer": "reciprocal sum",
+        "domain": "positive resistance"
+      }
+    },
+    "K3": {
+      "operator": "equal-parallel",
+      "unit": "Ω",
+      "parameters": {
+        "repeatedValue": 8,
+        "count": 4,
+        "reducer": "divide by count"
+      }
+    },
+    "K4": {
+      "operator": "ideal-shunt",
+      "unit": "Ω",
+      "parameters": {
+        "specialInput": 0,
+        "scope": "selected subnetwork",
+        "output": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "New game",
+  "action.tend": "Tend",
+  "action.retry": "Retry",
+  "action.wait": "End day",
+  "keeper.start": "Start with the left plot.",
+  "keeper.growing": "It grows.",
+  "keeper.harvest": "Harvest!",
+  "keeper.newDay": "A new day.",
+  "hud.season": "Day {day}/{days}",
+  "ending.won": "Harvest saved",
+  "ending.lost": "Frost took the crop. Harvest quota missed.",
+  "subtitle": "Ten days to frost",
+  "goal.start": "Harvest {target} crops before frost.",
+  "goal.next": "Water the tallest crop first.",
+  "hud.harvest": "Harvest",
+  "hud.warning": "Quota due today",
+  "hud.harvestGain": "Crop +1",
+  "hud.growthGain": "Grow +1"
+}

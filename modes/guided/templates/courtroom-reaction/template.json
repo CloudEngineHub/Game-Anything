@@ -1,0 +1,64 @@
+{
+  "id": "courtroom-reaction",
+  "family": {
+    "en": "Courtroom reaction",
+    "zh-CN": "庭审式即时反应"
+  },
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "ink-and-paper"
+    },
+    {
+      "id": "funicular",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "bold-comic"
+    },
+    {
+      "id": "seed-bank",
+      "title": {
+        "en": "XXX",
+        "zh-CN": "XXX"
+      },
+      "stylePack": "monochrome-dither"
+    }
+  ],
+  "readme": [
+    "Courtroom reaction (`courtroom-reaction`)",
+    "Compare the radio call to the signed print ticket and hold the press on a contradiction.",
+    "Alternate examples use funicular dispatch and seed-bank intake."
+  ],
+  "perf": {
+    "laptop": [
+      1500,
+      300,
+      280,
+      180,
+      300
+    ],
+    "phone": [
+      2400,
+      240,
+      220,
+      150,
+      240
+    ]
+  },
+  "materializer": {
+    "module": "./materialize.mjs",
+    "export": "courtroomFiles"
+  },
+  "looks": [
+    "cozy-pixel",
+    "ink-and-paper",
+    "bold-comic"
+  ]
+}
