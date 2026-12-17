@@ -54,7 +54,7 @@ npx --no-install playwright install chromium
 
 ### 六项验收
 
-CI 扫描投稿中的密钥，并在断开外网的隔离容器里运行游戏代码。打开 PR 的 **Checks → Verify games** 查看六项摘要，在 **game-verification** 下载验收记录。摘要会标出还需要试玩的项目。仅修改风格包时，提供风格检查结果和样例图供评审。 [社区规范](gamehub/docs/COMMUNITY.md) · [六项所需证据](harness/README.md#default-verification)
+CI 扫描投稿中的密钥，并在断开外网的隔离容器里运行游戏代码。打开 PR 的 **Checks → Verify games** 查看六项摘要，在 **game-verification** 下载验收记录。多款游戏并行验收时，每个分片的记录名带有编号，所有分片都要通过。摘要会标出还需要试玩的项目。仅修改风格包时，提供风格检查结果和样例图供评审。 [社区规范](gamehub/docs/COMMUNITY.md) · [六项所需证据](harness/README.md#default-verification)
 
 ## English
 
@@ -118,7 +118,7 @@ paths under `ga.json.offline.zip` or `ga.json.offline.html`.
 
 ### Six checks
 
-CI scans the submission for secrets and runs game code in an isolated container without external network access. Find the six verification categories under **Checks → Verify games**. Download **game-verification** for the detailed record. The summary flags items that still need a play review. For a style-pack-only contribution, provide the style check and sample screenshot. [Community standards](gamehub/docs/COMMUNITY.md) · [Evidence for the six checks](harness/README.md#default-verification)
+CI scans the submission for secrets and runs game code in an isolated container without external network access. Find the six verification categories under **Checks → Verify games**. Download **game-verification** for the detailed record. When games run in parallel, each shard uploads a numbered record and all shards must pass. The summary flags items that still need a play review. For a style-pack-only contribution, provide the style check and sample screenshot. [Community standards](gamehub/docs/COMMUNITY.md) · [Evidence for the six checks](harness/README.md#default-verification)
 
 ## Cover and local preview
 

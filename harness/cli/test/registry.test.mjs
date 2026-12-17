@@ -8,7 +8,7 @@ import test from 'node:test';
 import { playableIdentity } from '../lib/blind.mjs';
 import { checkEntry, checkEntryShape, checkRegistry, detachedEvidenceDigest, evidenceSet, pendingEvidence, PORTFOLIO_SUITES, packageDigest,
   playerCheckResults, suiteApplicability, verificationPlan, verificationProblems } from '../lib/registry.mjs';
-import { changedPackages, machinePortions } from '../../../.github/verify-games.mjs';
+import { changedPackages, gameShard, machinePortions } from '../../../.github/verify-games.mjs';
 
 const profiles = JSON.parse(readFileSync(new URL('./fixtures/diff-catalogue/manifests.json', import.meta.url), 'utf8'));
 
@@ -567,6 +567,25 @@ test('identifies changed package files and registry-only pin changes', () => {
   assert.deepEqual([...peers.packages], [['games/pond', game]]);
   assert.deepEqual(peers.standalone, [ext]);
   assert.deepEqual(changedPackages(before, before, ['README.md'], () => true).standalone, []);
+});
+
+test('verification shards cover every unlisted game once and keep registry checks together', () => {
+  const listed = { id: 'pond' };
+  const paths = Array.from({ length: 16 }, (_, i) => 'games/demo-' + i);
+  const games = new Map(paths.map(name => [name, null]));
+  games.set('games/pond', listed);
+  assert.deepEqual(gameShard(games, 0, 1), games);
+  const seen = [];
+  for (let i = 0; i < 8; i++) {
+    const shard = gameShard(games, i, 8);
+    assert.equal(shard.get('games/pond'), listed);
+    assert.equal(shard.size, 3);
+    for (const [dir, entry] of shard) if (!entry) seen.push(dir);
+  }
+  assert.deepEqual(seen.sort(), paths.sort());
+  for (const [index, count] of [[0, 0], [-1, 2], [2, 2], [0, 1.5], [NaN, 2]]) {
+    assert.throws(() => gameShard(games, index, count), /Invalid game verification shard/);
+  }
 });
 
 test('separates hybrid review requirements without relaxing their automated checks', () => {

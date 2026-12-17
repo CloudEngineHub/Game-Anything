@@ -5,7 +5,32 @@ on:
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.count.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: .github
+      # Use only path counts here. The trusted verifier rediscovers the full target set.
+      - id: count
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import subprocess
+          diff = subprocess.check_output(["git", "diff", "--name-only", "--no-renames", "-z", "HEAD^1", "HEAD", "--", "games/"])
+          dirs = {p.split(b"/", 2)[1] for p in diff.split(b"\0") if p.count(b"/") >= 2}
+          print("shards=" + json.dumps(list(range(max(1, min(len(dirs), 8))))))
+          PY
   verify-games:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -85,6 +110,8 @@ jobs:
         working-directory: verifier
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
+          GA_GAME_SHARD: ${{ matrix.shard }}
+          GA_GAME_SHARDS: ${{ strategy.job-total }}
           GA_RELEASE_EVIDENCE_ROOT: ${{ vars.GA_RELEASE_EVIDENCE_ROOT }}
         run: |
           if [[ -z "$GA_RELEASE_EVIDENCE_ROOT" ]]; then
@@ -105,6 +132,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: game-verification
+          name: ${{ strategy.job-total == 1 && 'game-verification' || format('game-verification-{0}', matrix.shard) }}
           path: ${{ runner.temp }}/ga-evidence/
           if-no-files-found: ignore

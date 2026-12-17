@@ -119,6 +119,17 @@ export function changedPackages(before, after, changes, exists) {
 
 export { machinePortions } from '../harness/cli/lib/registry.mjs';
 
+// All shards validate the complete registry with fresh evidence for changed listings.
+// Only independent, unlisted packages can be distributed without sharing evidence.
+export function gameShard(packages, index, count) {
+  if (!Number.isSafeInteger(count) || count < 1 || count > 8 ||
+      !Number.isSafeInteger(index) || index < 0 || index >= count) {
+    throw new Error('Invalid game verification shard');
+  }
+  let next = 0;
+  return new Map([...packages].filter(([, entry]) => entry !== null || next++ % count === index));
+}
+
 function verify(dir, level = 'auto', record = false, evidenceDir) {
   if (!['auto', 'reviewed'].includes(level)) throw new Error(`Unknown admission level: ${level}`);
   const reportFile = path.join(evidenceDir ?? dir, 'qa', 'verification.json');
@@ -206,6 +217,8 @@ function ci(base, scratch, artifacts, checkout, games) {
     scan('dir', [dir]);
   }
   for (const entry of targets.standalone) targets.packages.set(packagePath(entry, scratch), entry);
+  targets.packages = gameShard(targets.packages,
+    Number(process.env.GA_GAME_SHARD ?? 0), Number(process.env.GA_GAME_SHARDS ?? 1));
 
   const failures = [];
   const inputEvidence = path.resolve(process.env.GA_RELEASE_EVIDENCE_ROOT || path.join(scratch, 'submitted-release-evidence'));
