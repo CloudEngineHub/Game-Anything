@@ -227,6 +227,17 @@ function pairedDecline(easierOnly, harderOnly) {
   return 2 * tail;
 }
 
+// Every tier reuses the same held-out seed permutation and policy RNG seeds.
+// Compare total wins within each seed, so each contributes at most one sign.
+export function baselineCompetence(informed, random) {
+  const margins = informed[0].map((_, i) => informed.reduce((sum, wins, tier) =>
+    sum + Number(wins[i]) - Number(random[tier][i]), 0));
+  const informedOnly = margins.filter((margin) => margin > 0).length;
+  const randomOnly = margins.filter((margin) => margin < 0).length;
+  const pValue = informedOnly > randomOnly ? pairedDecline(informedOnly, randomOnly) : 1;
+  return { informedOnly, randomOnly, pValue };
+}
+
 function assessWindow(curves, outcomes, problems) {
   const witnesses = [];
   for (const [name, curve] of Object.entries(curves)) {
@@ -313,12 +324,9 @@ async function checkWindow(env, difficulties, maxSteps, scenario, problems, { pk
     // beat legal-random play on the same seeds across the ladder (paired sign test, p < 0.05). Only on the
     // main (first) scenario: later scenarios may be ablations, such as shuffled rules, where it should not.
     if (useDeclared && main) {
-      const mine = outcomes.informed.flat(), theirs = outcomes.random.flat();
-      const informedOnly = mine.filter((win, i) => win && !theirs[i]).length;
-      const randomOnly = theirs.filter((win, i) => win && !mine[i]).length;
-      const pValue = informedOnly > randomOnly ? pairedDecline(informedOnly, randomOnly) : 1;
-      competence = { informedOnly, randomOnly, pValue };
-      if (pValue >= 0.05) problems.push(`baseline: the declared informed policy does not beat random play on the same seeds (${informedOnly} seeds only it wins, ${randomOnly} only random wins, p=${pValue.toFixed(3)}); fix the policy or the rules before trusting checks that use it`);
+      competence = baselineCompetence(outcomes.informed, outcomes.random);
+      const { informedOnly, randomOnly, pValue } = competence;
+      if (pValue >= 0.05) problems.push(`baseline: the declared informed policy does not beat random play on the same seeds (${informedOnly} seeds favor it, ${randomOnly} favor random, p=${pValue.toFixed(3)}); fix the policy or the rules before trusting checks that use it`);
     }
   }
   try {

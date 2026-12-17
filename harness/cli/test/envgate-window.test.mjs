@@ -3,7 +3,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promi
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { envSuite } from '../../evaluation/envgate.mjs';
+import { baselineCompetence, envSuite } from '../../evaluation/envgate.mjs';
 import { loadPackage } from '../../core/runtime.mjs';
 
 const shape = new URL('fixtures/envw-shape/', import.meta.url);
@@ -146,8 +146,16 @@ test('the trained baselines read the observation: a light that must be obeyed is
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-for (const [label, body, competent] of [
-  ['reads the light', "export const act = ({ observation }) => observation.light === 'green' ? 'go' : 'stop';", true],
+test('competence drops seeds tied on total wins even when different tiers were won', () => {
+  const informed = [[true, true, false], [false, false, false], [false, true, false]];
+  const random = [[false, false, true], [true, false, false], [false, true, false]];
+  assert.deepEqual(baselineCompetence(informed, random), { informedOnly: 1, randomOnly: 1, pValue: 1 });
+});
+
+const readLight = "export const act = ({ observation }) => observation.light === 'green' ? 'go' : 'stop';";
+for (const [label, body, competent, smallSample] of [
+  ['reads the light', readLight, true],
+  ['wins three tiers on just two seeds', readLight, false, true],
   ['ignores the light', "export const act = () => 'go';", false],
 ]) {
   test(`a declared informed policy that ${label} ${competent ? 'passes' : 'fails'} the competence check`, async (t) => {
@@ -157,6 +165,7 @@ for (const [label, body, competent] of [
     await mkdir(path.join(dir, 'game')); await mkdir(path.join(dir, 'agents'));
     const manifest = JSON.parse(await readFile(new URL('ga.json', fixture), 'utf8'));
     manifest.baselines = { informed: 'agents/informed.mjs' };
+    if (smallSample) manifest.env.tasks.splits.heldout.to = manifest.env.tasks.splits.heldout.from + 1;
     await Promise.all([
       writeFile(path.join(dir, 'ga.json'), JSON.stringify(manifest)),
       writeFile(path.join(dir, 'agents', 'informed.mjs'), `${body}\nexport const reset = () => null;\n`),
@@ -166,6 +175,12 @@ for (const [label, body, competent] of [
     const { details } = await envSuite({ pkg: loadPackage(dir), trustedPackage: true });
     const flagged = (details.problems ?? []).some((p) => p.startsWith('baseline: the declared informed policy does not beat random'));
     assert.equal(flagged, !competent, JSON.stringify(details.window?.competence ?? details.problems));
-    assert.ok(details.window?.competence, 'competence is reported');
+    const { competence, curves } = details.window;
+    assert.ok(competence.informedOnly + competence.randomOnly <= curves.random[0].n);
+    if (smallSample) {
+      assert.deepEqual(curves.informed.map(({ wins }) => wins), [2, 2, 2]);
+      assert.deepEqual(curves.random.map(({ wins }) => wins), [0, 0, 0]);
+      assert.deepEqual(competence, { informedOnly: 2, randomOnly: 0, pValue: 0.5 });
+    }
   });
 }
