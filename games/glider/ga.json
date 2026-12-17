@@ -1,5 +1,6 @@
 {
  "id": "glider",
+ "license": { "code": "MIT", "file": "LICENSE" },
  "title": "Glide Home",
  "genre": "cross-country soaring race",
  "domain": "Gliding: thermal soaring and speed to fly",

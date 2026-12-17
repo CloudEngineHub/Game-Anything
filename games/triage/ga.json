@@ -1,5 +1,6 @@
 {
   "id": "triage",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Who's Next",
   "titleZh": "下一位",
   "tagline": "Clip each walk-in's ESI band before someone in the waiting room crashes.",

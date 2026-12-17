@@ -1,5 +1,6 @@
 {
   "id": "objection",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "异议！",
   "genre": "courtroom reaction game",
   "domain": "U.S. evidence rules (federal courts)",

@@ -1,5 +1,6 @@
 {
   "id": "pharma",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Auntie Chen's Pills",
   "titleZh": "陈阿姨的药",
   "subtitle": "One nurse, four beds, and every dose is still in the blood.",

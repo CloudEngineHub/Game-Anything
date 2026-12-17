@@ -209,9 +209,20 @@ class VecEnv:
         return tuple(map(list, zip(*self._map(lambda worker, action: worker.step(action), actions))))
 
     def step_selected(self, actions):
-        """Step a mapping of worker indices to actions, returning futures per worker."""
-        return {index: self._pool.submit(self.workers[index].step, action)
-                for index, action in actions.items()}
+        """Step selected workers and return futures keyed by the supplied indices.
+
+        Resolve every worker before submitting any steps. Negative indices are
+        allowed, but two indices must not select the same worker.
+        """
+        steps = []
+        seen = set()
+        for index, action in actions.items():
+            worker = self.workers[index]
+            if worker in seen:
+                raise ValueError("Cannot step the same worker twice in one batch")
+            seen.add(worker)
+            steps.append((index, worker.step, action))
+        return {index: self._pool.submit(step, action) for index, step, action in steps}
 
     def close(self):
         """Close every worker, even if one previously failed."""

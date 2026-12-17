@@ -1,5 +1,6 @@
 {
   "id": "ecology",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Ten Winters",
   "tagline": "Keep a valley's wolves, deer and meadow alive for ten years.",
   "knowledgeGoal": "Time culls, wolf releases and habitat work against lagged predator–prey swings and the meadow's carrying capacity.",

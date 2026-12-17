@@ -9,7 +9,7 @@ import { loadEnv, seededRandom, stateHash } from './env.mjs';
 import { randomMove } from '../../agent-api/baselines/policy.mjs';
 import { sha256 } from './encoding.mjs';
 import { adapterEnvironment, agyArgs, agyReply, geminiArgs, geminiReply, isCommandHost, isModelHost, modelAttempt, modelHostAdapter } from './review-host.mjs';
-import { UsageError } from './runtime.mjs';
+import { UsageError } from '../../core/runtime.mjs';
 
 const requireThat = (condition, message) => { if (!condition) throw new Error(message); };
 const TIMEOUT = 5000;
@@ -366,7 +366,10 @@ export async function playEpisode(env, task, policies, {
       });
     }
   }
-  const outcomes = view.outcomes ?? Object.fromEntries(seats.map((seat) => [seat, env.verify(seat)]));
+  // Run cards and difficulty windows pair outcomes with policies in reset order.
+  // The rules can list the same seats in a different order on the final turn.
+  const outcomes = Object.fromEntries(seats.map((seat) =>
+    [seat, view.outcomes == null ? env.verify(seat) : view.outcomes[seat]]));
   const truncated = view.truncated || view.active.length > 0;
   const reason = view.reason ?? (truncated ? 'step_limit' : null);
   return {
@@ -417,12 +420,14 @@ export async function pairedMatch(dir, env, a, b, tasks, { keepTrace = false, al
     const episodes = [], differences = [];
     for (const [index, task] of tasks.entries()) {
       env.reset(task);
-      requireThat(env.seats().length === 2, 'Paired arena matches require exactly two seats');
+      const seats = env.seats();
+      requireThat(seats.length === 2, 'Paired arena matches require exactly two seats');
+      const [first, second] = seats;
       const opts = { keepTrace, policySeed: (0x1ca12 + index * 47) >>> 0 };
       const forward = requireComplete(await playEpisode(env, task, [policyA, policyB], opts));
       const reverse = requireComplete(await playEpisode(env, task, [policyB, policyA], opts));
-      const aScores = [seatScore(Object.values(forward.outcomes)[0]), seatScore(Object.values(reverse.outcomes)[1])];
-      const bScores = [seatScore(Object.values(forward.outcomes)[1]), seatScore(Object.values(reverse.outcomes)[0])];
+      const aScores = [seatScore(forward.outcomes[first]), seatScore(reverse.outcomes[second])];
+      const bScores = [seatScore(forward.outcomes[second]), seatScore(reverse.outcomes[first])];
       differences.push((aScores[0] + aScores[1] - bScores[0] - bScores[1]) / 2);
       episodes.push({ forward, reverse });
     }
@@ -517,9 +522,27 @@ async function evaluateArena(dir, env, { policies, checkpoints, seeds, keepTrace
     }) }))
     : sampleTasks(env, sampling));
   requireThat(new Set(tasks.map(({ seed }) => seed)).size === tasks.length, 'Arena seeds must be distinct');
+  const possibleAliases = new Map();
+  if (seeds?.length && sampling.split === undefined) {
+    const seen = new Set();
+    for (const seed of seeds) {
+      const sharedSeed = (seed >>> 0) || 1;
+      if (seen.has(sharedSeed)) possibleAliases.set(sharedSeed, new Map());
+      seen.add(sharedSeed);
+    }
+  }
   const groups = new Map();
   for (const task of tasks) {
     env.reset(task);
+    const peers = possibleAliases.get((task.seed >>> 0) || 1);
+    if (peers) {
+      // Compare the full snapshot, including key order, because legacy rules can preserve both seeds.
+      const initial = JSON.stringify(env.api.snapshot());
+      if (peers.has(initial)) {
+        throw new UsageError('Arena seeds ' + peers.get(initial) + ' and ' + task.seed + ' reset to the same state');
+      }
+      peers.set(initial, task.seed);
+    }
     const count = env.seats().length;
     if (!groups.has(count)) groups.set(count, []);
     groups.get(count).push(task);
