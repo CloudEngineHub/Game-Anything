@@ -22,6 +22,8 @@ English · [简体中文](README_zh.md) · [Türkçe](README_tr.md) · [Portugu�
 
 [![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)
 
+[![Follow on X – Track the latest progress](https://img.shields.io/badge/Follow%20on%20X-Track%20the%20latest%20progress-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
+
 [Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)
 
 </div>

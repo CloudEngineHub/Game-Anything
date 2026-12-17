@@ -22,6 +22,8 @@
 
 [![Jogar no GameHub](https://img.shields.io/badge/Jogar-no%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Crie o seu](https://img.shields.io/badge/Criar-seu%20jogo-57534E?style=flat&logo=gnubash&logoColor=white)](#crie-o-seu-próprio-jogo) [![Grupo no WeChat](https://img.shields.io/badge/WeChat-Entrar%20no%20grupo-07C160?style=flat&logo=wechat&logoColor=white)](#grupo-no-wechat)
 
+[![Siga no X – Acompanhe as novidades](https://img.shields.io/badge/Siga%20no%20X-Acompanhe%20as%20novidades-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
+
 [Aprender jogando](#aprender-jogando) · [Crie o seu jogo](#crie-o-seu-próprio-jogo) · [Conheça o GameHub](#gamehub-crie-um-jogo-envie-um-pr-compartilhe-com-todos) · [Início rápido](#início-rápido) · [Prática de IA](#prática-de-ia)
 
 </div>

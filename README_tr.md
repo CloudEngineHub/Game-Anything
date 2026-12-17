@@ -22,6 +22,8 @@
 
 [![GameHub'da Oyna](https://img.shields.io/badge/GameHub%27da%20Oyna-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Kendi Oyununuzu Yapın](https://img.shields.io/badge/Kendi%20Oyununuzu%20Yap%C4%B1n-57534E?style=flat&logo=gnubash&logoColor=white)](#kendi-oyununuzu-yapın) [![WeChat Grubu](https://img.shields.io/badge/WeChat%20Grubu-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-grubu)
 
+[![X'te takip et – En son gelişmeleri izle](https://img.shields.io/badge/X%27TE%20TAK%C4%B0P%20ET-EN%20SON%20GEL%C4%B0%C5%9EMELER%C4%B0%20%C4%B0ZLE-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
+
 [Oynayarak Öğrenme](#oynayarak-öğrenme) · [Kendi Oyununuzu Yapın](#kendi-oyununuzu-yapın) · [GameHub'ı Keşfedin](#gamehub-bir-oyun-yapın-pr-gönderin-herkesle-paylaşın) · [Hızlı Başlangıç](#hızlı-başlangıç) · [Yapay Zeka Pratiği](#yapay-zeka-pratiği)
 
 </div>
