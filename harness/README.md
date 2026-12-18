@@ -21,6 +21,10 @@ Set ga.json audio.mode to quiet, opt-in or on-start and supply qa/audio-route.js
 For audio.music true, enable loudness on the route and provide a 60 s mix,
 design/music-cues.json and qa/ceremonies.json. Listen to transitions in the recording.
 
+For new projects share the unverified `ga serve <dir> --json` link as soon as
+the first loop works. Skip verification for local play unless requested.
+Continue building the remaining content. Use `ga next <dir> --all` for formal delivery.
+
 ## Guided workflow
 
 Begin with the [entry skill](../modes/guided/skills/ga-start/SKILL.md). The person says one sentence, such as

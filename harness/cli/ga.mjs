@@ -455,7 +455,7 @@ async function main() {
   }
 
   if (cmd === 'start' || cmd === 'next') {
-    const { flowStatus, formatNext, newProject, recordDelivery, tryClassroomEntry } = await import('./lib/flow.mjs');
+    const { flowStatus, formatNext, localPlaySteps, newProject, recordDelivery, tryClassroomEntry } = await import('./lib/flow.mjs');
     if (cmd === 'start') {
       newProject(dir, args._.slice(2).join(' '), { lang: args.lang, again: args.again === true,
         mode: args.mode, model: args.model, polishScope: args['polish-scope'], polishFrom: args['polish-from'] });
@@ -479,10 +479,13 @@ async function main() {
       status.handover.preview = preview;
       status.handover.link = preview.url;
     }
-    if (args.json) console.log(JSON.stringify({ ...status, current: status.current.id }, null, 2));
+    if (args.json) {
+      const next = (!args.all && localPlaySteps(status)) || status.current.steps;
+      console.log(JSON.stringify({ ...status, current: status.current.id, next }, null, 2));
+    }
     else {
       if (cmd === 'start' && status.mode !== 'polish') console.log(`✓ ${status.lang === 'zh-CN' ? '已创建' : 'started'} ${dir}\n`);
-      console.log(formatNext(status, dir));
+      console.log(formatNext(status, dir, { all: args.all === true }));
     }
     if (closePreview) await waitForPreviewStop(closePreview);
     return 0;
