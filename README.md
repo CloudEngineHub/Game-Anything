@@ -83,6 +83,8 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-18** 🎮 **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+
 - **2026-12-17** 🌍 **Read Game-Anything in four languages.** [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) and [Português (Brasil)](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) join English and Simplified Chinese. The [GameHub][gamehub] catalog now separates a game’s first listing from its latest update and includes play time and player modes when available ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **What blew the fuse?** In [Light the Town][play-circuits], the current labels show which loads were connected when the fuse blew. In [Ten Winters][play-ecology], a hay drop that tramples the meadow no longer triggers an overgrazing warning ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). We also rewrote 142 Simplified Chinese lines across the 16 launch games (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
@@ -91,14 +93,14 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 - **2026-12-16** 🏗️ **Two new games on [GameHub][gamehub].** In [WRECK IT!][play-wreck-it], take out two columns and three walls without tipping the café, then try seven more contracts, Survival or Sandbox ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). In [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), call the next patient while lab results are pending and decide when an emergency should interrupt a visit, just as an operating system schedules processes ([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). Run cards and difficulty curves now credit wins to the right policy even when seats change order ([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). New review tests catch stale playthrough reports and unanswered feedback ([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
 
+<details>
+<summary>Earlier news</summary>
+
 - **2026-12-15** 🔎 **Bilingual search for [GameHub][gamehub]** is one of 12 PRs from nine contributors we merged into `main` today. Search by title or topic in English or Chinese without switching the lobby language. For example, “circuits” and “点亮小镇” both find [Light the Town][play-circuits] ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). On phones, Hang, Chain and Bigger fuse each have a tap target of at least 44 × 44 pixels, with 8 pixels or more between them ([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
 
   **Building and testing games.** The 3D starter’s ramp has a flat, evenly lit slope ([@HEOJUNFO](https://github.com/HEOJUNFO), [#54](https://github.com/HKUDS/Game-Anything/pull/54)). Mistype a suite in `ga verify --only` and the CLI lists the valid names ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#58](https://github.com/HKUDS/Game-Anything/pull/58)). New tests cover test sharding, input validation and key art prompts ([@shiwng](https://github.com/shiwng), [#45](https://github.com/HKUDS/Game-Anything/pull/45), [#46](https://github.com/HKUDS/Game-Anything/pull/46), [#48](https://github.com/HKUDS/Game-Anything/pull/48)).
 
   **Agent evaluation.** `ga arena` scores each player by seat ID even when results arrive in a different order ([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)), and tied A/B scores give an exact zero difference ([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo samples legal moves on each turn ([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv rejects duplicate workers before a batch starts, and a setup timeout no longer carries over the previous task’s model calls ([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
-
-<details>
-<summary>Earlier news</summary>
 
 - **2026-12-14** 🎮 **[Five new games on GameHub](#games-already-on-gamehub)** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
 

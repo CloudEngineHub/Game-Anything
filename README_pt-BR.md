@@ -83,6 +83,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-18** 🎮 **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+
 - **2026-12-17** 🌍 **Leia o Game-Anything em quatro idiomas.** Agora, além do inglês e do chinês simplificado, o README está disponível em [turco](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) e [português do Brasil](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)). O catálogo do [GameHub][gamehub] distingue a data de estreia da última atualização e inclui a duração estimada e os modos de jogo quando disponíveis ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **O que queimou o fusível?** Em [Light the Town][play-circuits], os indicadores de corrente mostram quais aparelhos estavam ligados quando o fusível queimou. Em [Ten Winters][play-ecology], pisotear o pasto ao distribuir feno já não dispara o alerta de pastoreio excessivo ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). Também reescrevemos 142 trechos em chinês simplificado nos 16 jogos de lançamento (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
@@ -91,14 +93,14 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 - **2026-12-16** 🏗️ **Dois jogos novos no [GameHub][gamehub].** Remova duas colunas e três paredes sem derrubar o café em [WRECK IT!][play-wreck-it]. Em [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), decida quando uma emergência deve interromper a consulta. Também corrigimos a pontuação dos agentes e ampliamos os testes de revisão. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 
+<details>
+<summary>Novidades anteriores</summary>
+
 - **2026-12-15** 🔎 **Busca bilíngue no [GameHub][gamehub].** Pesquise em inglês ou chinês sem trocar o idioma. Os controles de [Light the Town][play-circuits] ficaram maiores no celular. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#57](https://github.com/HKUDS/Game-Anything/pull/57) · [@SrCortez](https://github.com/SrCortez) · [#52](https://github.com/HKUDS/Game-Anything/pull/52)
 
   **Criação e testes.** Corrigimos a iluminação da rampa 3D. O comando `ga verify --only` lista os nomes válidos. Novos testes cobrem a distribuição de testes, as entradas e a arte de capa. [@HEOJUNFO](https://github.com/HEOJUNFO) · [#54](https://github.com/HKUDS/Game-Anything/pull/54) · [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#58](https://github.com/HKUDS/Game-Anything/pull/58) · [@shiwng](https://github.com/shiwng) · [#45](https://github.com/HKUDS/Game-Anything/pull/45) · [#46](https://github.com/HKUDS/Game-Anything/pull/46) · [#48](https://github.com/HKUDS/Game-Anything/pull/48)
 
   **Avaliação de agentes.** Corrigimos a pontuação por assento, os empates A/B, as ações do PettingZoo e a execução de tarefas no VecEnv. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
-
-<details>
-<summary>Novidades anteriores</summary>
 
 - **2026-12-14** 🎮 Com [cinco novos jogos](#jogos-que-já-estão-no-gamehub), chegamos a **21**. Voe por pinturas em [A Flight Through Van Gogh][play-brushwalk] ou invente uma melodia em [Pip Sings][play-reef].
 
