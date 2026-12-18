@@ -1965,7 +1965,23 @@ const chineseGuidance = {
     '只问一次方向是否合适，以及最想先改什么。如果有修改意见，用 `npx --no-install ga start <dir> "<回复原话>"` 开启新一轮。'],
 };
 
-export function formatNext(status, typed) {
+// Keep the verification stage and its problems intact for delivery. The
+// default local action is just a scoped preview until a report exists.
+export function localPlaySteps(status) {
+  if (!['slice', 'verify'].includes(status.current.id) || status.classroomMode ||
+      status.current.awaitingPlay || status.handover || status.mode === 'polish' ||
+      existsSync(path.join(status.root, 'qa/verification.json'))) return;
+  const { lang } = status;
+  return lang === 'zh-CN' ? [
+    '运行 ga serve <dir> --json，保持会话运行，立即分享本地试玩链接并注明未验收。已有当前版本链接就直接使用。修改后重启预览。',
+    '本地试玩默认不跑验收。继续完成用户要求的内容。需要验收或正式交付时用 ga next <dir> --all 查看完整步骤。',
+  ] : [
+    'Run ga serve <dir> --json in a live session and share the unverified local link immediately. Reuse a running preview of this build. Restart after edits.',
+    'Skip verification for local play by default. Finish the requested content. For requested checks or formal delivery use ga next <dir> --all.',
+  ];
+}
+
+export function formatNext(status, typed, { all = false } = {}) {
   const { stages, current, request } = status;
   // Commands name the folder as seen from where they will run, even when the person typed its name from inside it.
   const relative = status.root ? (path.relative(process.cwd(), status.root) || '.') : typed;
@@ -1973,7 +1989,8 @@ export function formatNext(status, typed) {
   const chinese = status.lang === 'zh-CN';
   const polish = status.mode === 'polish';
   const native = status.creationMode === 'native';
-  const title = (stage) => !chinese ? stage.title : polish && stage.id === 'ask' ? '确认本轮修改' : stage.id === 'create' ? '自主创作可玩版本' : chineseTitles[stage.id];
+  const local = !all && localPlaySteps(status);
+  const title = (stage) => local && stage.id === current.id ? (chinese ? '本地试玩（未验收）' : 'Local play (unverified)') : !chinese ? stage.title : polish && stage.id === 'ask' ? '确认本轮修改' : stage.id === 'create' ? '自主创作可玩版本' : chineseTitles[stage.id];
   const lines = [native ? 'Native · modes/native/SKILL.md' : 'Guided · modes/guided/SKILL.md', ...(polish ? [chinese ? `第 ${status.round} 轮打磨` : `Polish round ${status.round}`] : []), `${chinese ? '需求' : 'Request'}: ${request}`, ''];
   stages.forEach((s, i) => lines.push(`${s.status === 'done' ? '✓' : s.status === 'current' ? '→' : '·'} ${i + 1}. ${title(s)}`));
   if (status.delivery) return [...lines, '', `${chinese ? '已交付' : 'Delivered'} ${status.delivery.link ?? path.join(status.root, status.delivery.artifact)}`,
@@ -1982,6 +1999,10 @@ export function formatNext(status, typed) {
   lines.push('');
   const index = stages.findIndex((s) => s.id === current.id);
   lines.push(`${chinese ? '步骤' : 'Step'} ${index + 1}/${stages.length}: ${title(current)}`);
+  if (local) {
+    lines.push('', ...local.map(step => step.replaceAll('<dir>', () => dir)));
+    return lines.join('\n');
+  }
   const open = stages.find((s) => s.id === current.id).problems;
   if (open.length) {
     lines.push('', chinese ? '待完成' : 'Not done yet:', ...open.map((p) =>

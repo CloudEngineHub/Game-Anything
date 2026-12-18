@@ -11,7 +11,7 @@ export const commands = {
   where: ['', 'Print the installed harness directory.', ''],
   start: ['<dir> "<request>"', 'Use --mode native|guided|auto and optional --model. Start a game from the person\'s exact words, or polish an existing game in a folder with ga.json.', 'mode= model= lang= again polish-scope= polish-from= json',
     'Run npx --no-install ga next <dir> after each step. For polish, use --polish-scope specified|clarify and override the first affected stage with --polish-from concept|style|slice. Use --again for a second game on the same topic.'],
-  next: ['<dir>', 'Check the current step of a game started with ga start and print what to do next.', 'json preview delivered= classroom-export= classroom-link=',
+  next: ['<dir>', 'Check the current step of a game started with ga start and print what to do next. Use --all for the formal checklist.', 'all json preview delivered= classroom-export= classroom-link=',
     'For the classroom first play, use --classroom-export zip|html or --classroom-link <student-url> with the route described by ga export --help. After hand-over, use --delivered <package-relative JSON receipt> to record the verified file or link and current build.'],
   init: ['<dir>', 'Create a game from a template, or adopt one into a project after the owner picks a concept and the art route is recorded.',
     'id= title= engine= template= theme= pack= content= knowledge= title-zh= style= style-overrides= adopt realtime',
