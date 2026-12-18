@@ -61,7 +61,7 @@
 
 ## Game-Anything으로 배울 수 있는 것
 
-[브라우저 게임 22종](#gamehub에-올라온-게임)으로 다음 분야를 탐구해 보세요.
+[브라우저 게임 22종][gamehub]으로 다음 분야를 탐구해 보세요.
 <table>
 <tr>
 <td>🤖 <strong>수학, AI, 컴퓨터 과학</strong></td>
@@ -104,7 +104,7 @@
 
   **에이전트 평가.** `ga arena`는 결과가 다른 순서로 도착해도 좌석 ID별로 각 플레이어를 채점합니다([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)). A/B 점수가 같으면 차이가 정확히 0으로 나옵니다([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo는 매 턴 합법적인 수를 샘플링합니다([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv는 배치를 시작하기 전에 중복 워커를 거부하고, 설정 시간 초과가 이전 작업의 모델 호출을 이어받지 않습니다([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
 
-- **2026-12-14** 🎮 **[GameHub에 새 게임 다섯 종](#gamehub에-올라온-게임)**이 추가돼 모두 **21종**이 됐습니다. [A Flight Through Van Gogh][play-brushwalk]에서는 그리그와 사티의 음악에 맞춰 그림 열두 점 사이를 날고, [Pip Sings][play-reef]에서는 곡을 지어 문어가 바꾼 음을 찾아냅니다.
+- **2026-12-14** 🎮 **[GameHub에 새 게임 다섯 종][gamehub]**이 추가돼 모두 **21종**이 됐습니다. [A Flight Through Van Gogh][play-brushwalk]에서는 그리그와 사티의 음악에 맞춰 그림 열두 점 사이를 날고, [Pip Sings][play-reef]에서는 곡을 지어 문어가 바꾼 음을 찾아냅니다.
 
   **[v0.1.3이 npm에 나왔습니다](https://www.npmjs.com/package/game-anything) — 명령 하나, 게임을 만드는 두 가지 방법.** 새 폴더에서 `npx --yes game-anything@latest init`을 실행한 뒤 코딩 어시스턴트로 여세요. 설치기가 기존 작업 공간 지침은 그대로 두고 Chromium, 격리된 Python 환경, 오디오 검사, FFmpeg를 설치합니다. [빠른 시작](#빠른-시작) · [v0.1.3 릴리스 노트](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
@@ -205,14 +205,6 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 
 [GameHub 안내](gamehub/README.md) · [제출 안내](CONTRIBUTING.md#submission-steps)
 
-### GameHub에 올라온 게임
-
-표지를 골라 새 게임 다섯 종 중 하나를 브라우저에서 플레이하세요. **Pip Sings**는 소리를 켜고 하세요.
-
-| [<img src="games/brushwalk/store/keyart-3x4.webp" width="156" alt="A Flight Through Van Gogh">][play-brushwalk] | [<img src="games/reef/store/keyart-3x4.jpg" width="156" alt="Pip Sings">][play-reef] | [<img src="games/sky/store/keyart-3x4.jpg" width="156" alt="Air Mail">][play-sky] | [<img src="games/garden/store/keyart-3x4.jpg" width="156" alt="Three Glass Jars">][play-garden] | [<img src="games/relay/store/keyart-3x4.jpg" width="156" alt="Relay 09">][play-relay] |
-| :---: | :---: | :---: | :---: | :---: |
-| [A Flight Through Van Gogh][play-brushwalk]<br>5분 | [Pip Sings][play-reef]<br>3분 | [Air Mail][play-sky]<br>3분 | [Three Glass Jars][play-garden]<br>5분 | [Relay 09][play-relay]<br>5분 |
-
 처음 나온 16종은 [에이전트 학습](#에이전트-학습)에도 쓸 수 있습니다.
 
 [![출시 게임 16종](assets/readme/cover-wall.webp)][gamehub]
@@ -224,10 +216,10 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.webp" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
 </td>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.webp" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
 </td>
 </tr>
 </table>
@@ -235,13 +227,13 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.webp" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.webp" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.webp" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
 </td>
 </tr>
 </table>

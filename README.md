@@ -61,7 +61,7 @@ Identify <strong>hearsay, leading questions, and relevance</strong> through cour
 
 ## What You Can Learn with Game-Anything
 
-Explore these subjects in [22 browser games](#games-already-on-gamehub).
+Explore these subjects in [22 browser games][gamehub].
 <table>
 <tr>
 <td>🤖 <strong>Mathematics, AI and Computer Science</strong></td>
@@ -104,7 +104,7 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
   **Agent evaluation.** `ga arena` scores each player by seat ID even when results arrive in a different order ([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)), and tied A/B scores give an exact zero difference ([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo samples legal moves on each turn ([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv rejects duplicate workers before a batch starts, and a setup timeout no longer carries over the previous task’s model calls ([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
 
-- **2026-12-14** 🎮 **[Five new games on GameHub](#games-already-on-gamehub)** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
+- **2026-12-14** 🎮 **[Five new games on GameHub][gamehub]** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
 
   **[v0.1.3 is on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. The installer sets up Chromium, an isolated Python environment, audio checks and FFmpeg while preserving your workspace instructions. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
@@ -205,14 +205,6 @@ Games can also offer AI agents a training environment under the same rules. See 
 
 [GameHub guide](gamehub/README.md) · [Submission guide](CONTRIBUTING.md#submission-steps)
 
-### Games Already on GameHub
-
-Pick a cover to play one of the five new games in your browser. Turn on sound for **Pip Sings**.
-
-| [<img src="games/brushwalk/store/keyart-3x4.webp" width="156" alt="A Flight Through Van Gogh">][play-brushwalk] | [<img src="games/reef/store/keyart-3x4.jpg" width="156" alt="Pip Sings">][play-reef] | [<img src="games/sky/store/keyart-3x4.jpg" width="156" alt="Air Mail">][play-sky] | [<img src="games/garden/store/keyart-3x4.jpg" width="156" alt="Three Glass Jars">][play-garden] | [<img src="games/relay/store/keyart-3x4.jpg" width="156" alt="Relay 09">][play-relay] |
-| :---: | :---: | :---: | :---: | :---: |
-| [A Flight Through Van Gogh][play-brushwalk]<br>5 min | [Pip Sings][play-reef]<br>3 min | [Air Mail][play-sky]<br>3 min | [Three Glass Jars][play-garden]<br>5 min | [Relay 09][play-relay]<br>5 min |
-
 The original 16 games are also available for [agent training](#agent-training).
 
 [![The 16 launch games](assets/readme/cover-wall.webp)][gamehub]
@@ -224,10 +216,10 @@ Click a scene to watch the film, listen to its soundtrack or download the source
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.webp" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
 </td>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.webp" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
 </td>
 </tr>
 </table>
@@ -235,13 +227,13 @@ Click a scene to watch the film, listen to its soundtrack or download the source
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.webp" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.webp" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.webp" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
 </td>
 </tr>
 </table>

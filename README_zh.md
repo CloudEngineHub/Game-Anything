@@ -61,7 +61,7 @@
 
 ## 用 Game-Anything 能学什么
 
-从 [22 款网页游戏](#gamehub-上已有的游戏)里挑一款，试试下面这些学科。
+从 [22 款网页游戏][gamehub]里挑一款，试试下面这些学科。
 <table>
 <tr>
 <td>🤖 <strong>数学、AI 与计算机科学</strong></td>
@@ -104,7 +104,7 @@
 
   **智能体评测。** `ga arena` 按座位 ID 计分，即使对局结果的返回顺序变了，分数也能记到正确的玩家名下（[@ZiyanZhuang](https://github.com/ZiyanZhuang)，[#59](https://github.com/HKUDS/Game-Anything/pull/59)）。A/B 评测平局时，分差精确为零（[@Egbertjing](https://github.com/Egbertjing)，[#63](https://github.com/HKUDS/Game-Anything/pull/63)）。PettingZoo 每回合只从合法动作中采样（[@Bortlesboat](https://github.com/Bortlesboat)，[#56](https://github.com/HKUDS/Game-Anything/pull/56)）。VecEnv 在执行前会检查同一批次是否重复指定了同一个环境。任务初始化超时，也不会再把上一个任务的模型调用次数算进来（[@Chen17-sq](https://github.com/Chen17-sq)，[#60](https://github.com/HKUDS/Game-Anything/pull/60)，[#61](https://github.com/HKUDS/Game-Anything/pull/61)）。
 
-- **2026-12-14** 🎮 **[GameHub 新增五款游戏](#gamehub-上已有的游戏)，现在有 21 款了。** 在[《飞进梵高的画》][play-brushwalk]里，跟着格里格和萨蒂的乐曲飞过十二幅画。想考考自己的耳朵？打开[《章鱼唱给你听》][play-reef]，弹一小段旋律，听听小章鱼唱回来时有没有改掉一个音。
+- **2026-12-14** 🎮 **[GameHub 新增五款游戏][gamehub]，现在有 21 款了。** 在[《飞进梵高的画》][play-brushwalk]里，跟着格里格和萨蒂的乐曲飞过十二幅画。想考考自己的耳朵？打开[《章鱼唱给你听》][play-reef]，弹一小段旋律，听听小章鱼唱回来时有没有改掉一个音。
 
   **[v0.1.3 已上线 npm](https://www.npmjs.com/package/game-anything) — 一条命令，两种游戏创作方式。** 在新目录运行 `npx --yes game-anything@latest init`，再用编程助手打开这个目录。安装器会配好 Chromium、独立的 Python 环境、音频检查和 FFmpeg，并保留已有的工作区指令。[快速上手](#快速上手) · [v0.1.3 发布说明](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
@@ -205,14 +205,6 @@ Game-Anything 是一个简单的学习循环：
 
 [GameHub 指南](gamehub/README.md) · [投稿说明](CONTRIBUTING.md#提交流程)
 
-### GameHub 上已有的游戏
-
-点封面就能玩这五款新游戏。《章鱼唱给你听》要靠耳朵找出变化，记得打开声音。
-
-| [<img src="games/brushwalk/store/keyart-3x4.webp" width="156" alt="飞进梵高的画">][play-brushwalk] | [<img src="games/reef/store/keyart-3x4.jpg" width="156" alt="章鱼唱给你听">][play-reef] | [<img src="games/sky/store/keyart-3x4.jpg" width="156" alt="山谷邮差">][play-sky] | [<img src="games/garden/store/keyart-3x4.jpg" width="156" alt="三只玻璃瓶">][play-garden] | [<img src="games/relay/store/keyart-3x4.jpg" width="156" alt="09 号中继站">][play-relay] |
-| :---: | :---: | :---: | :---: | :---: |
-| [飞进梵高的画][play-brushwalk]<br>5 分钟 | [章鱼唱给你听][play-reef]<br>3 分钟 | [山谷邮差][play-sky]<br>3 分钟 | [三只玻璃瓶][play-garden]<br>5 分钟 | [09 号中继站][play-relay]<br>5 分钟 |
-
 下面这 16 款首发游戏还支持[智能体训练](#智能体训练)。
 
 [![16 款首发游戏的封面和实机画面](assets/readme/cover-wall.webp)][gamehub]
@@ -224,10 +216,10 @@ Game-Anything 是一个简单的学习循环：
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="朱门入秋" width="100%"><br><b>朱门入秋</b></a>
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.webp" alt="朱门入秋" width="100%"><br><b>朱门入秋</b></a>
 </td>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="夏末电车" width="100%"><br><b>夏末电车</b></a>
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.webp" alt="夏末电车" width="100%"><br><b>夏末电车</b></a>
 </td>
 </tr>
 </table>
@@ -235,13 +227,13 @@ Game-Anything 是一个简单的学习循环：
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="上海陆家嘴 · 浦江夜航" width="100%"><br><b>上海陆家嘴 · 浦江夜航</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.webp" alt="上海陆家嘴 · 浦江夜航" width="100%"><br><b>上海陆家嘴 · 浦江夜航</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="林涧瀑声" width="100%"><br><b>林涧瀑声</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.webp" alt="林涧瀑声" width="100%"><br><b>林涧瀑声</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="水巷灯市" width="100%"><br><b>水巷灯市</b></a>
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.webp" alt="水巷灯市" width="100%"><br><b>水巷灯市</b></a>
 </td>
 </tr>
 </table>

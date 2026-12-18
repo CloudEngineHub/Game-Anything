@@ -61,7 +61,7 @@ Mahkeme oyunu üzerinden <strong>duyuma dayalı ifade, yönlendirici sorular ve 
 
 ## Game-Anything ile Neler Öğrenebilirsiniz
 
-Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
+Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 <table>
 <tr>
 <td>🤖 <strong>Matematik, Yapay Zeka ve Bilgisayar Bilimi</strong></td>
@@ -104,7 +104,7 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
   **Ajan değerlendirmesi.** Koltuk puanları, eşit A/B sonuçları, PettingZoo hamleleri ve VecEnv görevleri düzeltildi. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
-- **2026-12-14** 🎮 [Beş yeni oyunla](#gamehubda-zaten-olan-oyunlar) toplam sayı **21** oldu. [A Flight Through Van Gogh][play-brushwalk] ile tablolar arasında uçun ya da [Pip Sings][play-reef] ile ezgiler çalın.
+- **2026-12-14** 🎮 [Beş yeni oyunla][gamehub] toplam sayı **21** oldu. [A Flight Through Van Gogh][play-brushwalk] ile tablolar arasında uçun ya da [Pip Sings][play-reef] ile ezgiler çalın.
 
   **[v0.1.3 npm’de](https://www.npmjs.com/package/game-anything)**. Yeni bir klasörde `npx --yes game-anything@latest init` çalıştırıp klasörü kodlama asistanınızda açın. [Sürüm notları](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
@@ -205,14 +205,6 @@ Oyunlar aynı kurallarla yapay zeka ajanları için bir eğitim ortamı da sunab
 
 [GameHub kılavuzu](gamehub/README.md) · [Gönderim kılavuzu](CONTRIBUTING.md#submission-steps)
 
-### GameHub'da Zaten Olan Oyunlar
-
-Tarayıcıda oynamak için beş yeni oyundan birinin kapağına tıklayın. **Pip Sings** için sesi açın.
-
-| [<img src="games/brushwalk/store/keyart-3x4.webp" width="156" alt="A Flight Through Van Gogh">][play-brushwalk] | [<img src="games/reef/store/keyart-3x4.jpg" width="156" alt="Pip Sings">][play-reef] | [<img src="games/sky/store/keyart-3x4.jpg" width="156" alt="Air Mail">][play-sky] | [<img src="games/garden/store/keyart-3x4.jpg" width="156" alt="Three Glass Jars">][play-garden] | [<img src="games/relay/store/keyart-3x4.jpg" width="156" alt="Relay 09">][play-relay] |
-| :---: | :---: | :---: | :---: | :---: |
-| [A Flight Through Van Gogh][play-brushwalk]<br>5 min | [Pip Sings][play-reef]<br>3 min | [Air Mail][play-sky]<br>3 min | [Three Glass Jars][play-garden]<br>5 min | [Relay 09][play-relay]<br>5 min |
-
 İlk 16 oyun [ajan eğitimi](#ajan-eğitimi) için de kullanılabilir.
 
 [![16 lansman oyunu](assets/readme/cover-wall.webp)][gamehub]
@@ -224,10 +216,10 @@ Kısa filmi izlemek, müziğini dinlemek veya kaynak kodunu indirmek için bir s
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.webp" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
 </td>
 <td width="50%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.webp" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
 </td>
 </tr>
 </table>
@@ -235,13 +227,13 @@ Kısa filmi izlemek, müziğini dinlemek veya kaynak kodunu indirmek için bir s
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.webp" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.webp" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.webp" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
 </td>
 </tr>
 </table>
