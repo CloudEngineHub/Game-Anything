@@ -64,10 +64,7 @@
       "capabilities": [],
       "verification": {
         "report": "qa/verification.json",
-        "level": "auto",
-        "targets": [
-          "audio"
-        ]
+        "level": "auto"
       }
     }
   ]
