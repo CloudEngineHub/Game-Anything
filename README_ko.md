@@ -20,7 +20,7 @@
 
 <!-- END SITE BADGES -->
 
-[![GameHub에서 플레이](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![직접 만들기](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#나만의-게임-만들기) [![WeChat 그룹](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-그룹)
+[![GameHub에서 플레이](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![에셋 라이브러리](https://img.shields.io/badge/%EC%97%90%EC%85%8B%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-0F766E?style=flat&logo=files&logoColor=white)](https://agx.cool/#/gamehub/assets) [![직접 만들기](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#나만의-게임-만들기) [![WeChat 그룹](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-그룹)
 
 [![X에서 팔로우 – 최신 소식 확인](https://img.shields.io/badge/Follow%20on%20X-Track%20the%20latest%20progress-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
 
@@ -83,6 +83,10 @@
 
 ## 📰 소식
 
+- **2026-12-18** 🎬 **[GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)에 장면 팩 다섯 종이 추가됐습니다.** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)를 미리 보고 빗소리와 건물 모델 세 개를 내려받거나 소스 코드에서 카메라 각도를 바꿔 보세요.
+
+  **첫 판이 완성되면 바로 플레이해 보세요.** Native와 Guided 모드에서는 에이전트가 로컬 플레이 링크를 먼저 공유한 뒤 나머지 콘텐츠를 만듭니다. 정식 전달 전에는 전체 검증을 진행합니다. 이제 [한국어 README](README_ko.md)도 읽을 수 있습니다 ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+
 - **2026-12-17** 🌍 **Game-Anything을 네 가지 언어로 읽을 수 있습니다.** 영어와 간체 중국어에 [Türkçe](README_tr.md)([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44))와 [Português (Brasil)](README_pt-BR.md)([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34))가 더해졌습니다. [GameHub][gamehub] 카탈로그는 이제 게임의 첫 등록일과 최근 업데이트일을 따로 보여 주고, 정보가 있으면 플레이 시간과 플레이어 모드도 표시합니다([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **무엇이 퓨즈를 끊었을까요?** [Light the Town][play-circuits]에서는 퓨즈가 끊긴 순간 어떤 부하가 연결돼 있었는지 전류 표시가 알려 줍니다. [Ten Winters][play-ecology]에서는 목초지를 짓밟는 건초 투하가 더 이상 과방목 경고를 띄우지 않습니다([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). 출시 게임 16종의 간체 중국어 문장 142줄도 다시 썼습니다(Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
@@ -91,14 +95,14 @@
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub]에 새 게임 두 종.** [WRECK IT!][play-wreck-it]에서는 카페를 쓰러뜨리지 않고 기둥 두 개와 벽 세 개를 철거한 뒤, 계약 일곱 개를 더 하거나 Survival·Sandbox 모드에 도전합니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en)에서는 검사 결과를 기다리는 동안 다음 환자를 부르고, 응급 환자가 진료를 끊고 들어와야 할 때를 정합니다. 운영 체제가 프로세스를 스케줄링하는 방식과 같습니다([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). 런 카드와 난이도 곡선은 이제 좌석 순서가 바뀌어도 승리를 올바른 정책에 기록합니다([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). 새 리뷰 테스트는 오래된 플레이스루 보고서와 답하지 않은 피드백을 잡아냅니다([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
 
+<details>
+<summary>지난 소식</summary>
+
 - **2026-12-15** 🔎 **[GameHub][gamehub] 이중 언어 검색**은 오늘 기여자 아홉 명이 보낸 PR 12개 중 하나로 `main`에 병합됐습니다. 로비 언어를 바꾸지 않고도 영어나 중국어로 제목·주제를 검색할 수 있습니다. 예를 들어 "circuits"와 Light the Town의 중국어 제목 "点亮小镇" 모두 [Light the Town][play-circuits]을 찾습니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). 휴대폰에서 Hang, Chain, Bigger fuse 버튼은 각각 터치 영역이 최소 44 × 44 픽셀이고 서로 8픽셀 이상 떨어져 있습니다([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
 
   **게임 제작과 테스트.** 3D 스타터의 경사로가 평평하고 고르게 비춰집니다([@HEOJUNFO](https://github.com/HEOJUNFO), [#54](https://github.com/HKUDS/Game-Anything/pull/54)). `ga verify --only`에 검사 묶음 이름을 잘못 쓰면 CLI가 올바른 이름을 보여 줍니다([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#58](https://github.com/HKUDS/Game-Anything/pull/58)). 테스트 샤딩, 입력 검증, 키 아트 프롬프트를 다루는 새 테스트가 추가됐습니다([@shiwng](https://github.com/shiwng), [#45](https://github.com/HKUDS/Game-Anything/pull/45), [#46](https://github.com/HKUDS/Game-Anything/pull/46), [#48](https://github.com/HKUDS/Game-Anything/pull/48)).
 
   **에이전트 평가.** `ga arena`는 결과가 다른 순서로 도착해도 좌석 ID별로 각 플레이어를 채점합니다([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)). A/B 점수가 같으면 차이가 정확히 0으로 나옵니다([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo는 매 턴 합법적인 수를 샘플링합니다([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv는 배치를 시작하기 전에 중복 워커를 거부하고, 설정 시간 초과가 이전 작업의 모델 호출을 이어받지 않습니다([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
-
-<details>
-<summary>지난 소식</summary>
 
 - **2026-12-14** 🎮 **[GameHub에 새 게임 다섯 종](#gamehub에-올라온-게임)**이 추가돼 모두 **21종**이 됐습니다. [A Flight Through Van Gogh][play-brushwalk]에서는 그리그와 사티의 음악에 맞춰 그림 열두 점 사이를 날고, [Pip Sings][play-reef]에서는 곡을 지어 문어가 바꾼 음을 찾아냅니다.
 
@@ -212,6 +216,35 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 처음 나온 16종은 [에이전트 학습](#에이전트-학습)에도 쓸 수 있습니다.
 
 [![출시 게임 16종](assets/readme/cover-wall.webp)][gamehub]
+
+### [GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)
+
+장면을 클릭하면 단편 영상을 보고 음악을 듣거나 소스 코드를 내려받을 수 있습니다.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+</td>
+</tr>
+</table>
 
 ### 이미 가진 게임을 위한 모드
 

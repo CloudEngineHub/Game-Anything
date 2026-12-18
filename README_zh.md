@@ -20,7 +20,7 @@
 
 <!-- END SITE BADGES -->
 
-[![在 GameHub 直接玩](https://img.shields.io/badge/%E5%9C%A8%20GameHub-%E7%9B%B4%E6%8E%A5%E7%8E%A9-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![做一款自己的](https://img.shields.io/badge/%E5%81%9A%E4%B8%80%E6%AC%BE-%E8%87%AA%E5%B7%B1%E7%9A%84-57534E?style=flat&logo=gnubash&logoColor=white)](#做一款自己的游戏) [![微信群](https://img.shields.io/badge/WeChat-%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?style=flat&logo=wechat&logoColor=white)](#微信群)
+[![在 GameHub 直接玩](https://img.shields.io/badge/%E5%9C%A8%20GameHub-%E7%9B%B4%E6%8E%A5%E7%8E%A9-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![素材库](https://img.shields.io/badge/%E7%B4%A0%E6%9D%90%E5%BA%93-0F766E?style=flat&logo=files&logoColor=white)](https://agx.cool/#/gamehub/assets) [![做一款自己的](https://img.shields.io/badge/%E5%81%9A%E4%B8%80%E6%AC%BE-%E8%87%AA%E5%B7%B1%E7%9A%84-57534E?style=flat&logo=gnubash&logoColor=white)](#做一款自己的游戏) [![微信群](https://img.shields.io/badge/WeChat-%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?style=flat&logo=wechat&logoColor=white)](#微信群)
 
 [![关注 X – 追踪最新进展](https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%20X-%E8%BF%BD%E8%B8%AA%E6%9C%80%E6%96%B0%E8%BF%9B%E5%B1%95-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
 
@@ -83,6 +83,10 @@
 
 ## 📰 近况
 
+- **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
+
+  **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
+
 - **2026-12-17** 🌍 **README 现在有四种语言了。** 除了中文和英文，还可以读[土耳其语版](README_tr.md)（[@shiwng](https://github.com/shiwng)，[#44](https://github.com/HKUDS/Game-Anything/pull/44)）和[巴西葡萄牙语版](README_pt-BR.md)（[@SrCortez](https://github.com/SrCortez)，[#34](https://github.com/HKUDS/Game-Anything/pull/34)）。[GameHub][gamehub] 的游戏目录把首次上架日期和最近更新日期分开记录，也会列出游戏提供的预计时长和玩家模式（[@xiao-zi-chen](https://github.com/xiao-zi-chen)，[#31](https://github.com/HKUDS/Game-Anything/pull/31)）。
 
   **哪些电器烧断了保险丝？** 在[《点亮小镇》][play-circuits]里，电流标签会保留保险丝熔断那一刻的读数。在[《十个冬天》][play-ecology]里，投放干草时踩坏的草地不会再被误判为鹿群过度啃食（[@Flolu82](https://github.com/Flolu82)，[#67](https://github.com/HKUDS/Game-Anything/pull/67)，[#68](https://github.com/HKUDS/Game-Anything/pull/68)）。我们还改写了首发 16 款游戏里的 142 处简体中文文案（Haozhe Wu，[#70](https://github.com/HKUDS/Game-Anything/pull/70)）。
@@ -91,14 +95,14 @@
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub] 新增两款游戏。** 在[《WRECK IT!》][play-wreck-it]里，拆掉两根柱子、三面墙，还得让街角咖啡馆稳稳站住。过关后还有七份改造委托、限时生存和自由沙盒等你挑战（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#65](https://github.com/HKUDS/Game-Anything/pull/65)）。在[《门诊调度室》](https://os-clinic.gameanything.cc/game/index.html?lang=zh-CN)里，趁病人等化验结果时叫下一位，急诊来了再决定要不要暂停普通问诊，亲手试一遍操作系统的进程调度（[@Wait-Again](https://github.com/Wait-Again)，[#55](https://github.com/HKUDS/Game-Anything/pull/55)）。智能体评测也修正了胜场归属，即使结算时座位顺序变化，运行卡和难度曲线仍按开局分配的策略计分（[@Chen17-sq](https://github.com/Chen17-sq)，[#66](https://github.com/HKUDS/Game-Anything/pull/66)）。试玩评审新增回归测试，覆盖报告过期和评审意见漏答两种情况（[@shiwng](https://github.com/shiwng)，[#47](https://github.com/HKUDS/Game-Anything/pull/47)）。
 
+<details>
+<summary>更早的近况</summary>
+
 - **2026-12-15** 🔎 **[GameHub][gamehub] 中英文搜索已合入 `main`。** 这是今天合并的 12 个 PR 之一，感谢 9 位社区贡献者。无论大厅用哪种语言，都能用中文或英文搜游戏名和主题。比如，搜「circuits」或「点亮小镇」都能找到[《点亮小镇》][play-circuits]（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#57](https://github.com/HKUDS/Game-Anything/pull/57)）。在手机上，「并联挂上」「串联接上」「换大保险丝」三个按钮的点击区域都至少有 44 × 44 像素，间距至少 8 像素（[@SrCortez](https://github.com/SrCortez)，[#52](https://github.com/HKUDS/Game-Anything/pull/52)）。
 
   **制作和测试游戏。** 3D 起步项目里的斜坡现在受光均匀，看起来不再像个圆丘（[@HEOJUNFO](https://github.com/HEOJUNFO)，[#54](https://github.com/HKUDS/Game-Anything/pull/54)）。`ga verify --only` 的检查项名称输错时，命令行会列出可用名称（[@XAE-A-Xii](https://github.com/XAE-A-Xii)，[#58](https://github.com/HKUDS/Game-Anything/pull/58)）。测试分片、输入校验和主视觉提示词生成也有了专门的测试（[@shiwng](https://github.com/shiwng)，[#45](https://github.com/HKUDS/Game-Anything/pull/45)，[#46](https://github.com/HKUDS/Game-Anything/pull/46)，[#48](https://github.com/HKUDS/Game-Anything/pull/48)）。
 
   **智能体评测。** `ga arena` 按座位 ID 计分，即使对局结果的返回顺序变了，分数也能记到正确的玩家名下（[@ZiyanZhuang](https://github.com/ZiyanZhuang)，[#59](https://github.com/HKUDS/Game-Anything/pull/59)）。A/B 评测平局时，分差精确为零（[@Egbertjing](https://github.com/Egbertjing)，[#63](https://github.com/HKUDS/Game-Anything/pull/63)）。PettingZoo 每回合只从合法动作中采样（[@Bortlesboat](https://github.com/Bortlesboat)，[#56](https://github.com/HKUDS/Game-Anything/pull/56)）。VecEnv 在执行前会检查同一批次是否重复指定了同一个环境。任务初始化超时，也不会再把上一个任务的模型调用次数算进来（[@Chen17-sq](https://github.com/Chen17-sq)，[#60](https://github.com/HKUDS/Game-Anything/pull/60)，[#61](https://github.com/HKUDS/Game-Anything/pull/61)）。
-
-<details>
-<summary>更早的近况</summary>
 
 - **2026-12-14** 🎮 **[GameHub 新增五款游戏](#gamehub-上已有的游戏)，现在有 21 款了。** 在[《飞进梵高的画》][play-brushwalk]里，跟着格里格和萨蒂的乐曲飞过十二幅画。想考考自己的耳朵？打开[《章鱼唱给你听》][play-reef]，弹一小段旋律，听听小章鱼唱回来时有没有改掉一个音。
 
@@ -212,6 +216,35 @@ Game-Anything 是一个简单的学习循环：
 下面这 16 款首发游戏还支持[智能体训练](#智能体训练)。
 
 [![16 款首发游戏的封面和实机画面](assets/readme/cover-wall.webp)][gamehub]
+
+### [GameHub 素材库](https://agx.cool/#/gamehub/assets)
+
+点击下方任一场景，就能观看短片、试听配乐或下载源码。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="朱门入秋" width="100%"><br><b>朱门入秋</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="夏末电车" width="100%"><br><b>夏末电车</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="上海陆家嘴 · 浦江夜航" width="100%"><br><b>上海陆家嘴 · 浦江夜航</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="林涧瀑声" width="100%"><br><b>林涧瀑声</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="水巷灯市" width="100%"><br><b>水巷灯市</b></a>
+</td>
+</tr>
+</table>
 
 ### 给你已经在玩的游戏装模组
 

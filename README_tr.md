@@ -20,7 +20,7 @@
 
 <!-- END SITE BADGES -->
 
-[![GameHub'da Oyna](https://img.shields.io/badge/GameHub%27da%20Oyna-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Kendi Oyununuzu Yapın](https://img.shields.io/badge/Kendi%20Oyununuzu%20Yap%C4%B1n-57534E?style=flat&logo=gnubash&logoColor=white)](#kendi-oyununuzu-yapın) [![WeChat Grubu](https://img.shields.io/badge/WeChat%20Grubu-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-grubu)
+[![GameHub'da Oyna](https://img.shields.io/badge/GameHub%27da%20Oyna-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Varlık Kütüphanesi](https://img.shields.io/badge/Varl%C4%B1k%20K%C3%BCt%C3%BCphanesi-0F766E?style=flat&logo=files&logoColor=white)](https://agx.cool/#/gamehub/assets) [![Kendi Oyununuzu Yapın](https://img.shields.io/badge/Kendi%20Oyununuzu%20Yap%C4%B1n-57534E?style=flat&logo=gnubash&logoColor=white)](#kendi-oyununuzu-yapın) [![WeChat Grubu](https://img.shields.io/badge/WeChat%20Grubu-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-grubu)
 
 [![X'te takip et – En son gelişmeleri izle](https://img.shields.io/badge/X%27TE%20TAK%C4%B0P%20ET-EN%20SON%20GEL%C4%B0%C5%9EMELER%C4%B0%20%C4%B0ZLE-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
 
@@ -83,6 +83,10 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.
+
+  **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+
 - **2026-12-17** 🌍 **Game-Anything’i dört dilde okuyabilirsiniz.** İngilizce ve Basitleştirilmiş Çince sürümlerine [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) ve [Brezilya Portekizcesi](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) eklendi. [GameHub][gamehub] kataloğu artık ilk yayın tarihini ve son güncelleme tarihini ayrı gösteriyor. Varsa tahmini oyun süresini ve oyuncu modlarını da listeliyor ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **Sigorta neden attı?** [Light the Town][play-circuits] oyununda akım etiketleri sigortanın attığı anda bağlı olan cihazları gösteriyor. [Ten Winters][play-ecology] oyununda saman bırakırken çayırın ezilmesi artık aşırı otlatma uyarısını tetiklemiyor ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). İlk 16 oyunda Basitleştirilmiş Çince 142 satırı da yeniden yazdık (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
@@ -91,14 +95,14 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub] için iki yeni oyun.** [WRECK IT!][play-wreck-it] oyununda kafeyi devirmeden iki sütun ve üç duvarı yıkın. [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en) ile acil hastalara ne zaman öncelik vereceğinizi belirleyin. Ajan puanlaması ve inceleme testleri de güncellendi. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 
+<details>
+<summary>Önceki haberler</summary>
+
 - **2026-12-15** 🔎 **[GameHub][gamehub] artık iki dilde arama yapıyor.** Arayüz dilini değiştirmeden İngilizce veya Çince arayın. [Light the Town][play-circuits] oyununda dokunma alanları büyüdü. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#57](https://github.com/HKUDS/Game-Anything/pull/57) · [@SrCortez](https://github.com/SrCortez) · [#52](https://github.com/HKUDS/Game-Anything/pull/52)
 
   **Geliştirme ve test.** 3B rampanın aydınlatması düzeltildi. `ga verify --only` geçerli adları listeliyor. Test dağıtımı, girdiler ve kapak görselleri için yeni testler eklendi. [@HEOJUNFO](https://github.com/HEOJUNFO) · [#54](https://github.com/HKUDS/Game-Anything/pull/54) · [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#58](https://github.com/HKUDS/Game-Anything/pull/58) · [@shiwng](https://github.com/shiwng) · [#45](https://github.com/HKUDS/Game-Anything/pull/45) · [#46](https://github.com/HKUDS/Game-Anything/pull/46) · [#48](https://github.com/HKUDS/Game-Anything/pull/48)
 
   **Ajan değerlendirmesi.** Koltuk puanları, eşit A/B sonuçları, PettingZoo hamleleri ve VecEnv görevleri düzeltildi. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
-
-<details>
-<summary>Önceki haberler</summary>
 
 - **2026-12-14** 🎮 [Beş yeni oyunla](#gamehubda-zaten-olan-oyunlar) toplam sayı **21** oldu. [A Flight Through Van Gogh][play-brushwalk] ile tablolar arasında uçun ya da [Pip Sings][play-reef] ile ezgiler çalın.
 
@@ -212,6 +216,35 @@ Tarayıcıda oynamak için beş yeni oyundan birinin kapağına tıklayın. **Pi
 İlk 16 oyun [ajan eğitimi](#ajan-eğitimi) için de kullanılabilir.
 
 [![16 lansman oyunu](assets/readme/cover-wall.webp)][gamehub]
+
+### [GameHub Varlık Kütüphanesi](https://agx.cool/#/gamehub/assets)
+
+Kısa filmi izlemek, müziğini dinlemek veya kaynak kodunu indirmek için bir sahneye tıklayın.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+</td>
+</tr>
+</table>
 
 ### Zaten Sahip Olduğunuz Oyunlar İçin Modlar
 

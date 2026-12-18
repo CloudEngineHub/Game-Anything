@@ -18,6 +18,9 @@
     const Orig = window[name];
     if (!Orig) continue;
     const Wrapped = function (...args) {
+      // Use the meter's 48 kHz clock for device-default contexts. Headless
+      // Linux otherwise chooses 44.1 kHz. Preserve explicit rates and options.
+      if (args.length === 0) args.push({ sampleRate: 48000 });
       const ctx = new Orig(...args);
       const rec = { id: P.contexts.length, sampleRate: ctx.sampleRate, created: now(), activeAtCreate: active(),
         baseLatency: ctx.baseLatency || 0, outputLatency: ctx.outputLatency || 0, states: [[now(), ctx.state, active()]] };
