@@ -217,6 +217,35 @@ Os 16 jogos originais também estão disponíveis para [treinamento de agentes](
 
 [![Os 16 jogos de lançamento](assets/readme/cover-wall.webp)][gamehub]
 
+### [Biblioteca de recursos do GameHub](https://agx.cool/#/gamehub/assets)
+
+Clique em uma cena para assistir ao curta, ouvir a trilha sonora ou baixar o código-fonte.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+</td>
+</tr>
+</table>
+
 ### Mods para jogos que você já tem
 
 Os mods acrescentam uma regra de verdade a um jogo que você já joga, no seu próprio save ou mundo. Todo download do GameHub vem marcado como não testado até alguém jogar o mod até o fim no jogo. [Crie e instale um](modes/guided/skills/ga-mod/SKILL.md)

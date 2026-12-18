@@ -217,6 +217,35 @@ Game-Anything 是一个简单的学习循环：
 
 [![16 款首发游戏的封面和实机画面](assets/readme/cover-wall.webp)][gamehub]
 
+### [GameHub 素材库](https://agx.cool/#/gamehub/assets)
+
+点击下方任一场景，就能观看短片、试听配乐或下载源码。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="朱门入秋" width="100%"><br><b>朱门入秋</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="夏末电车" width="100%"><br><b>夏末电车</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="上海陆家嘴 · 浦江夜航" width="100%"><br><b>上海陆家嘴 · 浦江夜航</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="林涧瀑声" width="100%"><br><b>林涧瀑声</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="水巷灯市" width="100%"><br><b>水巷灯市</b></a>
+</td>
+</tr>
+</table>
+
 ### 给你已经在玩的游戏装模组
 
 模组给你已经在玩的游戏加一条真实规则，直接作用在你自己的存档或世界里。GameHub 上的每个下载，在有人进游戏实际玩通之前都标为"未测试"。[怎么做、怎么装](modes/guided/skills/ga-mod/SKILL.md)

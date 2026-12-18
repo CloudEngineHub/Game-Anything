@@ -217,6 +217,35 @@ Tarayıcıda oynamak için beş yeni oyundan birinin kapağına tıklayın. **Pi
 
 [![16 lansman oyunu](assets/readme/cover-wall.webp)][gamehub]
 
+### [GameHub Varlık Kütüphanesi](https://agx.cool/#/gamehub/assets)
+
+Kısa filmi izlemek, müziğini dinlemek veya kaynak kodunu indirmek için bir sahneye tıklayın.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.jpg" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.jpg" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.jpg" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.jpg" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.jpg" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+</td>
+</tr>
+</table>
+
 ### Zaten Sahip Olduğunuz Oyunlar İçin Modlar
 
 Modlar, halihazırda oynadığınız bir oyuna gerçek bir kural ekler. Her GameHub indirmesi, birisi oyunda sonuna kadar oynayana dek test edilmedi olarak işaretlenir. [Bir tane yapın ve kurun](modes/guided/skills/ga-mod/SKILL.md)
