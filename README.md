@@ -83,7 +83,9 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
-- **2026-12-18** 🎮 **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+- **2026-12-18** 🎬 **[Five new scene packs on GameHub](https://agx.cool/#/gamehub/assets).** Preview [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), then download the rain sounds, three 3D models or the source code to change the camera angles.
+
+  **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
 - **2026-12-17** 🌍 **Read Game-Anything in four languages.** [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) and [Português (Brasil)](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) join English and Simplified Chinese. The [GameHub][gamehub] catalog now separates a game’s first listing from its latest update and includes play time and player modes when available ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 

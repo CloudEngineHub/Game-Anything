@@ -83,7 +83,9 @@ Bu konuları [22 tarayıcı oyununda](#gamehubda-zaten-olan-oyunlar) keşfedin.
 
 ## 📰 Haberler
 
-- **2026-12-18** 🎮 **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+- **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.
+
+  **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
 - **2026-12-17** 🌍 **Game-Anything’i dört dilde okuyabilirsiniz.** İngilizce ve Basitleştirilmiş Çince sürümlerine [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) ve [Brezilya Portekizcesi](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) eklendi. [GameHub][gamehub] kataloğu artık ilk yayın tarihini ve son güncelleme tarihini ayrı gösteriyor. Varsa tahmini oyun süresini ve oyuncu modlarını da listeliyor ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 

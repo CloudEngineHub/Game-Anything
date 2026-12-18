@@ -83,7 +83,9 @@
 
 ## 📰 近况
 
-- **2026-12-18** 🎮 **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
+- **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
+
+  **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
 
 - **2026-12-17** 🌍 **README 现在有四种语言了。** 除了中文和英文，还可以读[土耳其语版](README_tr.md)（[@shiwng](https://github.com/shiwng)，[#44](https://github.com/HKUDS/Game-Anything/pull/44)）和[巴西葡萄牙语版](README_pt-BR.md)（[@SrCortez](https://github.com/SrCortez)，[#34](https://github.com/HKUDS/Game-Anything/pull/34)）。[GameHub][gamehub] 的游戏目录把首次上架日期和最近更新日期分开记录，也会列出游戏提供的预计时长和玩家模式（[@xiao-zi-chen](https://github.com/xiao-zi-chen)，[#31](https://github.com/HKUDS/Game-Anything/pull/31)）。
 

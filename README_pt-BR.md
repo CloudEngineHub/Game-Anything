@@ -83,7 +83,9 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
-- **2026-12-18** 🎮 **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+- **2026-12-18** 🎬 **[Cinco novos pacotes de cenas no GameHub](https://agx.cool/#/gamehub/assets).** Assista a [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), baixe o som da chuva e os três modelos 3D ou edite o código para mudar os ângulos da câmera.
+
+  **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
 - **2026-12-17** 🌍 **Leia o Game-Anything em quatro idiomas.** Agora, além do inglês e do chinês simplificado, o README está disponível em [turco](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) e [português do Brasil](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)). O catálogo do [GameHub][gamehub] distingue a data de estreia da última atualização e inclui a duração estimada e os modos de jogo quando disponíveis ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
