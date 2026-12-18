@@ -20,7 +20,7 @@
 
 <!-- END SITE BADGES -->
 
-[![GameHub에서 플레이](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![직접 만들기](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#나만의-게임-만들기) [![WeChat 그룹](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-그룹)
+[![GameHub에서 플레이](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![에셋 라이브러리](https://img.shields.io/badge/%EC%97%90%EC%85%8B%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-0F766E?style=flat&logo=files&logoColor=white)](https://agx.cool/#/gamehub/assets) [![직접 만들기](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#나만의-게임-만들기) [![WeChat 그룹](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-그룹)
 
 [![X에서 팔로우 – 최신 소식 확인](https://img.shields.io/badge/Follow%20on%20X-Track%20the%20latest%20progress-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
 
