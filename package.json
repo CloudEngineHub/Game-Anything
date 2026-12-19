@@ -16,6 +16,8 @@
     "npm-shrinkwrap.json",
     "harness/cli/ga.mjs",
     "harness/cli/lib",
+    "harness/reuse/components",
+    "harness/reuse/COMPONENTS.md",
     "harness/core/*.mjs",
     "harness/core/*.js",
     "harness/tools/*.mjs",
