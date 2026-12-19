@@ -14,6 +14,13 @@ Choose the engine, files, art, sound, camera and controls yourself. Ask only for
 information that materially changes the game. Work directly in the project. No starter,
 palette, example, concept ballot or mandatory asset search is needed.
 
+For 3D, `ga kit <dir> scene` provides a clean local Three.js scene. Import only
+what the game uses. Avoid carrying over unrelated game scripts or global objects.
+See [components](../../harness/reuse/COMPONENTS.md) for dragging and storage.
+When the host offers `play_game`, use it to compare actions from a fresh start.
+Check the final visible counts, reachable ranks, next level, retry and coverage
+of any supplied content. Keep formal checks separate.
+
 Play the real build and improve it. Inspect the opening, a consequential choice, both
 endings and retry on the requested devices. Listen to the mix in context. A clean test
 report alone cannot tell you whether the game is worth playing.

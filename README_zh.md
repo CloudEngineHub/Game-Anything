@@ -326,6 +326,10 @@ npx --yes game-anything@latest init
 
 在编程助手中打开这个目录，直接说想用 Native 还是 Guided 做什么游戏。要查看安装状态，在工作区运行 `npx --no-install ga doctor --require-browser`。原有的 `ga init <目录>` 仍用于从模板创建游戏。
 
+想先玩到第一版，直接让助手用 Native 开工。想分阶段确认设计，选 Guided。用 [`ga kit`](harness/reuse/COMPONENTS.md) 可按需加入离线 3D 场景、拖拽操作和物品管理。
+
+想让助手实际点击、按键或模拟手机触屏操作，可以配置可选的[本地试玩工具](harness/README.md#local-playtesting) `game-anything play-host`。
+
 安装器会下载 CLI 依赖、无头 Chromium、音频工具、Gymnasium 和 FFmpeg。它会优先使用现有的 `uv`，在支持的平台上也能下载并校验 `uv`，按需准备 Python 3.12。请将 `.ga-tmp/` 和 `node_modules/` 留在本机。已有的工作区指令会保留，安装中断后可重复运行同一条命令。也可以用 `npx --yes game-anything@latest setup my-game-studio` 指定工作区目录。
 
 ### 从源码安装

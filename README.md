@@ -326,6 +326,10 @@ npx --yes game-anything@latest init
 
 Open that folder in your coding assistant and ask it to make a game in Native or Guided mode. Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
 
+For a playable first draft, ask your assistant to use Native. Choose Guided to review the design in stages. [Add offline 3D, drag controls or inventory](harness/reuse/COMPONENTS.md) with `ga kit`.
+
+To let your assistant [play a local game on desktop or in phone emulation](harness/README.md#local-playtesting), configure the optional `game-anything play-host` tool.
+
 Setup downloads the CLI dependencies, headless Chromium, Python 3.12 if needed, audio tools, Gymnasium and FFmpeg. It uses an existing `uv` or downloads a checksum-verified copy on supported systems. Keep `.ga-tmp/` and `node_modules/` local. Existing workspace instructions are preserved. If interrupted, rerun the same command. To create a separate workspace, use `npx --yes game-anything@latest setup my-game-studio`.
 
 ### Install from Source

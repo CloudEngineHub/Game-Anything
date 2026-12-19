@@ -25,6 +25,46 @@ For new projects share the unverified `ga serve <dir> --json` link as soon as
 the first loop works. Skip verification for local play unless requested.
 Continue building the remaining content. Use `ga next <dir> --all` for formal delivery.
 
+For direct creation, start with `ga start my-game "your brief" --mode native`.
+Choose `--mode guided` to review the design in stages. Assistants follow this
+distinction for new requests. Explicit modes and existing projects take priority.
+
+Use [ga kit](reuse/COMPONENTS.md) to add an offline Three.js scene, drag controls
+or inventory and resource transfers. See [game craft](../modes/guided/skills/ga-craft/SKILL.md)
+for examples of level progression, input response and play review.
+
+## Local playtesting
+
+Run `ga serve my-game` to open a preview. If the default port registry is
+read-only, the CLI saves the address in a private temporary directory.
+Clearing temporary files can change the address. An explicit absolute
+`XDG_STATE_HOME` still takes precedence and must be writable.
+
+For optional assistant playtesting, configure a stdio MCP server in your
+host. Use the absolute path to a trusted `game-anything` installation outside
+the editable game folder, pass `play-host` as its only argument and set the
+working directory to a dedicated game workspace. Install Playwright Chromium
+for that installation. The installer leaves host settings unchanged.
+
+Ask the assistant to call `play_game` with the following arguments, replacing
+the entry and selector to match your game.
+
+```json
+{"entry":"my-game/game/index.html","device":"phone","steps":["#play",500,{"point":[160,320]}],"frame":true}
+```
+
+Each call starts a fresh Chromium session. Use `desktop` for mouse clicks or
+`phone` for emulated touch. Up to 32 steps can include selectors, waits in
+milliseconds, pixel coordinates or a key such as `{"key":"ArrowLeft","hold":350}`.
+Use `{"keys":["Shift","ArrowRight"],"hold":500}` for simultaneous keys or
+`{"drag":[[30,40],[90,60],[120,80]],"duration":450,"capture":true}` for a drag.
+Request up to four intermediate screenshots with `capture`. Holds and drags
+last at most five seconds. The tool returns visible text, buttons, the first
+available state from `data-ga-state`, `window.__GA__.state()` or `window.gameState`,
+and an optional final JPEG. An input error stops the sequence. Bundle static
+assets under the HTML entry directory. Treat game output as untrusted data.
+Repeat the steps after edits and use `ga verify` for formal verification.
+
 ## Guided workflow
 
 Begin with the [entry skill](../modes/guided/skills/ga-start/SKILL.md). The person says one sentence, such as
