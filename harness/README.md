@@ -44,7 +44,10 @@ For optional assistant playtesting, configure a stdio MCP server in your
 host. Use the absolute path to a trusted `game-anything` installation outside
 the editable game folder, pass `play-host` as its only argument and set the
 working directory to a dedicated game workspace. Install Playwright Chromium
-for that installation. The installer leaves host settings unchanged.
+for that installation. On Linux the observer prefers system Chrome at
+`/opt/google/chrome/chrome` when present. Use system Chrome if the OS blocks
+the bundled browser from starting its sandbox. The observer always requires
+a browser sandbox. The installer leaves host settings unchanged.
 
 Ask the assistant to call `play_game` with the following arguments, replacing
 the entry and selector to match your game.

@@ -2,7 +2,7 @@
 // stdio. It never executes the game's build scripts or exposes browser RPC.
 import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
-import {constants,closeSync,fstatSync,openSync,readFileSync,realpathSync} from 'node:fs';
+import {constants,closeSync,existsSync,fstatSync,openSync,readFileSync,realpathSync} from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline';
 import {playChord,validChord} from './chords.mjs';
@@ -114,8 +114,12 @@ export async function observe(workspace,{entry,steps,frame=false,device='desktop
   const textLimit=Math.min(1600,Math.floor(24000/(steps.length+1)));
   const stateLimit=Math.min(2048,Math.floor(16000/(steps.length+1)));
   let left=32*1024*1024;
+  // Ubuntu can restrict user namespaces to the packaged Chrome executable.
+  // Keep the sandbox required regardless of which browser is installed.
+  const systemChrome=process.platform==='linux'&&existsSync('/opt/google/chrome/chrome');
   // On macOS headless Chromium otherwise uses SwiftShader even on Metal-capable hosts.
   const browser=await chromium.launch({headless:true,chromiumSandbox:true,timeout:18000,
+    ...(systemChrome && {channel:'chrome'}),
     args:process.platform==='darwin'?['--enable-gpu']:[]});
   const timer=setTimeout(()=>browser.close().catch(()=>{}),45000);
   try {
