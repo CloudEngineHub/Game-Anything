@@ -83,6 +83,8 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-19** 🕹️ **İstediğiniz oyunu anlatın, asistan Native modunda hemen çalışmaya başlasın.** Tasarımı aşama aşama incelemek için Guided’ı seçin. Kaynak koddan kurulumda [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz. [`play-host`](harness/README.md#local-playtesting) ayarlandığında asistan masaüstü tarayıcısında ve telefon emülasyonunda tuşlara aynı anda basabilir, nesneleri sürükleyebilir ve her adımda ekran görüntüsü alabilir.
+
 - **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.
 
   **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
@@ -93,10 +95,10 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
   **Geliştiriciler için.** PettingZoo paralel oyunlarında ilk turda yalnızca etkin oyunculardan hamle isteniyor. Farklı zorluk seviyelerinde politikalar karşılaştırılırken test için ayrılan her tohum yalnızca bir kez sayılıyor ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). Windows’ta `ga shots` artık karelerin dosya yollarını düz eğik çizgiyle kaydediyor ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
 
-- **2026-12-16** 🏗️ **[GameHub][gamehub] için iki yeni oyun.** [WRECK IT!][play-wreck-it] oyununda kafeyi devirmeden iki sütun ve üç duvarı yıkın. [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en) ile acil hastalara ne zaman öncelik vereceğinizi belirleyin. Ajan puanlaması ve inceleme testleri de güncellendi. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
-
 <details>
 <summary>Önceki haberler</summary>
+
+- **2026-12-16** 🏗️ **[GameHub][gamehub] için iki yeni oyun.** [WRECK IT!][play-wreck-it] oyununda kafeyi devirmeden iki sütun ve üç duvarı yıkın. [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en) ile acil hastalara ne zaman öncelik vereceğinizi belirleyin. Ajan puanlaması ve inceleme testleri de güncellendi. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 
 - **2026-12-15** 🔎 **[GameHub][gamehub] artık iki dilde arama yapıyor.** Arayüz dilini değiştirmeden İngilizce veya Çince arayın. [Light the Town][play-circuits] oyununda dokunma alanları büyüdü. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#57](https://github.com/HKUDS/Game-Anything/pull/57) · [@SrCortez](https://github.com/SrCortez) · [#52](https://github.com/HKUDS/Game-Anything/pull/52)
 
