@@ -582,6 +582,12 @@ async function main() {
     return args.plan && plan.blockers.length ? 1 : 0;
   }
 
+  if (cmd === 'kit') {
+    const { installKit } = await import('./lib/creation/kit.mjs');
+    const result = installKit(dir, dir2);
+    console.log(args.json ? JSON.stringify(result) : result.files.join('\n') + '\nImport from ' + result.entry + ' beside game/index.html');
+    return 0;
+  }
   if (cmd === 'where') { console.log(REPO); return 0; }
   if (cmd === 'registry') {
     // ga registry check [repo-root]: validate registry.json entries (community submissions)

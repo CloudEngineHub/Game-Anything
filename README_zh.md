@@ -83,6 +83,8 @@
 
 ## 📰 近况
 
+- **2026-12-19** 🕹️ **直接说想做什么游戏，助手就用 Native 开工。** 想分阶段确认设计，仍可选 Guided。源码版新增 [`ga kit`](harness/reuse/COMPONENTS.md)，可按需加入离线 3D 场景、拖拽操作和物品栏。配置 [`play-host`](harness/README.md#local-playtesting) 后，助手还能在桌面浏览器和模拟手机上试玩，按住组合键、拖动物品，逐步截图给你看。
+
 - **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
 
   **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
@@ -93,10 +95,10 @@
 
   **开发与评测。** PettingZoo 并行环境首回合只向需要行动的玩家请求操作。跨难度比较策略时，同一个测试种子只计一次（[@Chen17-sq](https://github.com/Chen17-sq)，[#71](https://github.com/HKUDS/Game-Anything/pull/71)，[#72](https://github.com/HKUDS/Game-Anything/pull/72)）。Windows 上的 `ga shots` 也会用正斜杠记录截图路径（[@Flolu82](https://github.com/Flolu82)，[#69](https://github.com/HKUDS/Game-Anything/pull/69)）。
 
-- **2026-12-16** 🏗️ **[GameHub][gamehub] 新增两款游戏。** 在[《WRECK IT!》][play-wreck-it]里，拆掉两根柱子、三面墙，还得让街角咖啡馆稳稳站住。过关后还有七份改造委托、限时生存和自由沙盒等你挑战（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#65](https://github.com/HKUDS/Game-Anything/pull/65)）。在[《门诊调度室》](https://os-clinic.gameanything.cc/game/index.html?lang=zh-CN)里，趁病人等化验结果时叫下一位，急诊来了再决定要不要暂停普通问诊，亲手试一遍操作系统的进程调度（[@Wait-Again](https://github.com/Wait-Again)，[#55](https://github.com/HKUDS/Game-Anything/pull/55)）。智能体评测也修正了胜场归属，即使结算时座位顺序变化，运行卡和难度曲线仍按开局分配的策略计分（[@Chen17-sq](https://github.com/Chen17-sq)，[#66](https://github.com/HKUDS/Game-Anything/pull/66)）。试玩评审新增回归测试，覆盖报告过期和评审意见漏答两种情况（[@shiwng](https://github.com/shiwng)，[#47](https://github.com/HKUDS/Game-Anything/pull/47)）。
-
 <details>
 <summary>更早的近况</summary>
+
+- **2026-12-16** 🏗️ **[GameHub][gamehub] 新增两款游戏。** 在[《WRECK IT!》][play-wreck-it]里，拆掉两根柱子、三面墙，还得让街角咖啡馆稳稳站住。过关后还有七份改造委托、限时生存和自由沙盒等你挑战（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#65](https://github.com/HKUDS/Game-Anything/pull/65)）。在[《门诊调度室》](https://os-clinic.gameanything.cc/game/index.html?lang=zh-CN)里，趁病人等化验结果时叫下一位，急诊来了再决定要不要暂停普通问诊，亲手试一遍操作系统的进程调度（[@Wait-Again](https://github.com/Wait-Again)，[#55](https://github.com/HKUDS/Game-Anything/pull/55)）。智能体评测也修正了胜场归属，即使结算时座位顺序变化，运行卡和难度曲线仍按开局分配的策略计分（[@Chen17-sq](https://github.com/Chen17-sq)，[#66](https://github.com/HKUDS/Game-Anything/pull/66)）。试玩评审新增回归测试，覆盖报告过期和评审意见漏答两种情况（[@shiwng](https://github.com/shiwng)，[#47](https://github.com/HKUDS/Game-Anything/pull/47)）。
 
 - **2026-12-15** 🔎 **[GameHub][gamehub] 中英文搜索已合入 `main`。** 这是今天合并的 12 个 PR 之一，感谢 9 位社区贡献者。无论大厅用哪种语言，都能用中文或英文搜游戏名和主题。比如，搜「circuits」或「点亮小镇」都能找到[《点亮小镇》][play-circuits]（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#57](https://github.com/HKUDS/Game-Anything/pull/57)）。在手机上，「并联挂上」「串联接上」「换大保险丝」三个按钮的点击区域都至少有 44 × 44 像素，间距至少 8 像素（[@SrCortez](https://github.com/SrCortez)，[#52](https://github.com/HKUDS/Game-Anything/pull/52)）。
 
@@ -325,6 +327,10 @@ npx --yes game-anything@latest init
 ```
 
 在编程助手中打开这个目录，直接说想用 Native 还是 Guided 做什么游戏。要查看安装状态，在工作区运行 `npx --no-install ga doctor --require-browser`。原有的 `ga init <目录>` 仍用于从模板创建游戏。
+
+想先玩到第一版，直接让助手用 Native 开工。想分阶段确认设计，选 Guided。用 [`ga kit`](harness/reuse/COMPONENTS.md) 可按需加入离线 3D 场景、拖拽操作和物品管理。
+
+想让助手实际点击、按键或模拟手机触屏操作，可以配置可选的[本地试玩工具](harness/README.md#local-playtesting) `game-anything play-host`。
 
 安装器会下载 CLI 依赖、无头 Chromium、音频工具、Gymnasium 和 FFmpeg。它会优先使用现有的 `uv`，在支持的平台上也能下载并校验 `uv`，按需准备 Python 3.12。请将 `.ga-tmp/` 和 `node_modules/` 留在本机。已有的工作区指令会保留，安装中断后可重复运行同一条命令。也可以用 `npx --yes game-anything@latest setup my-game-studio` 指定工作区目录。
 

@@ -1,8 +1,11 @@
 # Game-Anything
 
-Start a new game with `npx --no-install ga start <dir> "<the request>" --mode auto`.
-Pass the actual active model through --model when known. An explicit --mode native or
---mode guided takes priority. Resume with `npx --no-install ga next <dir>`.
+For a new request to build a playable game directly, run
+`npx --no-install ga start <dir> "<request>" --mode native` with the exact brief.
+Start building from the brief. Ask only if a missing detail materially changes the game.
+Use `--mode guided` for a requested design interview or staged approvals.
+Honor any explicit mode. For model-based routing use `--mode auto` with the active
+model via `--model` when known. Resume existing games with `ga next <dir>`.
 
 For new creation flows, aim for a playable first loop in 3–5 minutes.
 Run `ga serve <dir> --json` in a live session and share the unverified URL

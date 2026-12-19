@@ -83,6 +83,8 @@
 
 ## 📰 소식
 
+- **2026-12-19** 🕹️ **만들고 싶은 게임을 말하면 도우미가 Native로 바로 제작을 시작합니다.** 설계를 단계별로 검토하려면 Guided를 선택하세요. 소스 설치판에서는 [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다. [`play-host`](harness/README.md#local-playtesting)를 설정하면 도우미가 데스크톱 브라우저와 모바일 에뮬레이션에서 여러 키를 동시에 누르거나 물건을 드래그하며 단계별로 화면을 캡처합니다.
+
 - **2026-12-18** 🎬 **[GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)에 장면 팩 다섯 종이 추가됐습니다.** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)를 미리 보고 빗소리와 건물 모델 세 개를 내려받거나 소스 코드에서 카메라 각도를 바꿔 보세요.
 
   **첫 판이 완성되면 바로 플레이해 보세요.** Native와 Guided 모드에서는 에이전트가 로컬 플레이 링크를 먼저 공유한 뒤 나머지 콘텐츠를 만듭니다. 정식 전달 전에는 전체 검증을 진행합니다. 이제 [한국어 README](README_ko.md)도 읽을 수 있습니다 ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
@@ -93,10 +95,10 @@
 
   **개발자용.** PettingZoo 병렬 게임은 이제 첫 턴에 활성 플레이어에게만 수를 묻습니다. 정책 비교는 난이도 단계와 관계없이 각 홀드아웃 시드를 한 번만 셉니다([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). Windows에서 `ga shots`는 이제 프레임 경로를 슬래시(/)로 저장합니다([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
 
-- **2026-12-16** 🏗️ **[GameHub][gamehub]에 새 게임 두 종.** [WRECK IT!][play-wreck-it]에서는 카페를 쓰러뜨리지 않고 기둥 두 개와 벽 세 개를 철거한 뒤, 계약 일곱 개를 더 하거나 Survival·Sandbox 모드에 도전합니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en)에서는 검사 결과를 기다리는 동안 다음 환자를 부르고, 응급 환자가 진료를 끊고 들어와야 할 때를 정합니다. 운영 체제가 프로세스를 스케줄링하는 방식과 같습니다([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). 런 카드와 난이도 곡선은 이제 좌석 순서가 바뀌어도 승리를 올바른 정책에 기록합니다([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). 새 리뷰 테스트는 오래된 플레이스루 보고서와 답하지 않은 피드백을 잡아냅니다([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
-
 <details>
 <summary>지난 소식</summary>
+
+- **2026-12-16** 🏗️ **[GameHub][gamehub]에 새 게임 두 종.** [WRECK IT!][play-wreck-it]에서는 카페를 쓰러뜨리지 않고 기둥 두 개와 벽 세 개를 철거한 뒤, 계약 일곱 개를 더 하거나 Survival·Sandbox 모드에 도전합니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en)에서는 검사 결과를 기다리는 동안 다음 환자를 부르고, 응급 환자가 진료를 끊고 들어와야 할 때를 정합니다. 운영 체제가 프로세스를 스케줄링하는 방식과 같습니다([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). 런 카드와 난이도 곡선은 이제 좌석 순서가 바뀌어도 승리를 올바른 정책에 기록합니다([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). 새 리뷰 테스트는 오래된 플레이스루 보고서와 답하지 않은 피드백을 잡아냅니다([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
 
 - **2026-12-15** 🔎 **[GameHub][gamehub] 이중 언어 검색**은 오늘 기여자 아홉 명이 보낸 PR 12개 중 하나로 `main`에 병합됐습니다. 로비 언어를 바꾸지 않고도 영어나 중국어로 제목·주제를 검색할 수 있습니다. 예를 들어 "circuits"와 Light the Town의 중국어 제목 "点亮小镇" 모두 [Light the Town][play-circuits]을 찾습니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). 휴대폰에서 Hang, Chain, Bigger fuse 버튼은 각각 터치 영역이 최소 44 × 44 픽셀이고 서로 8픽셀 이상 떨어져 있습니다([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
 
@@ -325,6 +327,10 @@ npx --yes game-anything@latest init
 ```
 
 그 폴더를 코딩 어시스턴트로 열고 Native나 Guided 모드로 게임을 만들어 달라고 하세요. 설치 상태는 그곳에서 `npx --no-install ga doctor --require-browser`로 확인합니다. 스타터에서 게임을 만들려면 `ga init <dir>`을 씁니다.
+
+첫 버전을 바로 플레이하려면 Native를, 설계를 단계별로 검토하려면 Guided를 선택하세요. [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다.
+
+도우미가 [데스크톱 브라우저와 모바일 에뮬레이션에서 직접 플레이](harness/README.md#local-playtesting)하도록 하려면 선택 도구인 `game-anything play-host`를 설정하세요.
 
 설정은 CLI 의존성, 헤드리스 Chromium, 필요하면 Python 3.12, 오디오 도구, Gymnasium, FFmpeg를 내려받습니다. 이미 있는 `uv`를 쓰거나, 지원하는 시스템에서는 체크섬이 검증된 사본을 내려받습니다. `.ga-tmp/`와 `node_modules/`는 로컬에만 두세요. 기존 작업 공간 지침은 그대로 유지됩니다. 중간에 끊기면 같은 명령을 다시 실행하세요. 별도 작업 공간을 만들려면 `npx --yes game-anything@latest setup my-game-studio`를 씁니다.
 

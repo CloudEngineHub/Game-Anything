@@ -5,9 +5,14 @@ description: Start, resume or polish an original Game-Anything game. Resolve the
 
 # Start a Game-Anything Game
 
-Run `ga start <dir> "<request>" --mode auto` with the exact active model via --model
-when known. For an existing project run `ga next <dir>`. Follow the printed creation
-mode. For Native read only [Native creation](../../../native/SKILL.md) and stop here.
+For a new request to build a playable game directly, run
+`npx --no-install ga start <dir> "<request>" --mode native` with the exact brief.
+Start building from the brief. Ask only if a missing detail materially changes the game.
+Use `--mode guided` for a requested design interview or staged approvals.
+Honor any explicit mode. For model-based routing use `--mode auto` with the active
+model via `--model` when known. Resume existing games with `ga next <dir>`.
+
+Follow the printed mode. For Native read [Native creation](../../../native/SKILL.md).
 For Guided continue with [the Game-Anything workflow](../game-anything/SKILL.md#what-i-need-now).
 
 For new projects share the unverified `ga serve <dir> --json` link as soon as

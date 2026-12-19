@@ -83,6 +83,8 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-19** 🕹️ **Ask your assistant to build a game and try it in a browser.** Direct requests now start in Native. Choose Guided to review the design in stages. From source, [`ga kit`](harness/reuse/COMPONENTS.md) adds offline 3D scenes, drag controls or inventory. With [`play-host`](harness/README.md#local-playtesting) configured, your assistant can hold several keys, drag an object and show you screenshots along the way in desktop or phone emulation.
+
 - **2026-12-18** 🎬 **[Five new scene packs on GameHub](https://agx.cool/#/gamehub/assets).** Preview [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), then download the rain sounds, three 3D models or the source code to change the camera angles.
 
   **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
@@ -93,10 +95,10 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
   **For developers.** PettingZoo parallel games now ask only active players for a move on the first turn. The policy comparison counts each held-out seed once across difficulty levels ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). On Windows, `ga shots` now saves frame paths with forward slashes ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
 
-- **2026-12-16** 🏗️ **Two new games on [GameHub][gamehub].** In [WRECK IT!][play-wreck-it], take out two columns and three walls without tipping the café, then try seven more contracts, Survival or Sandbox ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). In [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), call the next patient while lab results are pending and decide when an emergency should interrupt a visit, just as an operating system schedules processes ([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). Run cards and difficulty curves now credit wins to the right policy even when seats change order ([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). New review tests catch stale playthrough reports and unanswered feedback ([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
-
 <details>
 <summary>Earlier news</summary>
+
+- **2026-12-16** 🏗️ **Two new games on [GameHub][gamehub].** In [WRECK IT!][play-wreck-it], take out two columns and three walls without tipping the café, then try seven more contracts, Survival or Sandbox ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). In [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), call the next patient while lab results are pending and decide when an emergency should interrupt a visit, just as an operating system schedules processes ([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). Run cards and difficulty curves now credit wins to the right policy even when seats change order ([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). New review tests catch stale playthrough reports and unanswered feedback ([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
 
 - **2026-12-15** 🔎 **Bilingual search for [GameHub][gamehub]** is one of 12 PRs from nine contributors we merged into `main` today. Search by title or topic in English or Chinese without switching the lobby language. For example, “circuits” and “点亮小镇” both find [Light the Town][play-circuits] ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). On phones, Hang, Chain and Bigger fuse each have a tap target of at least 44 × 44 pixels, with 8 pixels or more between them ([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
 
@@ -325,6 +327,10 @@ npx --yes game-anything@latest init
 ```
 
 Open that folder in your coding assistant and ask it to make a game in Native or Guided mode. Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
+
+For a playable first draft, ask your assistant to use Native. Choose Guided to review the design in stages. [Add offline 3D, drag controls or inventory](harness/reuse/COMPONENTS.md) with `ga kit`.
+
+To let your assistant [play a local game on desktop or in phone emulation](harness/README.md#local-playtesting), configure the optional `game-anything play-host` tool.
 
 Setup downloads the CLI dependencies, headless Chromium, Python 3.12 if needed, audio tools, Gymnasium and FFmpeg. It uses an existing `uv` or downloads a checksum-verified copy on supported systems. Keep `.ga-tmp/` and `node_modules/` local. Existing workspace instructions are preserved. If interrupted, rerun the same command. To create a separate workspace, use `npx --yes game-anything@latest setup my-game-studio`.
 

@@ -85,7 +85,10 @@ async function setup(cwd) {
     'Python: ' + python + '\nCheck setup: npx --no-install ga doctor --require-browser');
 }
 
-if ((args[0] === 'init' && args.length === 1) ||
+if (args[0] === 'play-host' && args.length === 1) {
+  const { servePlayHost } = await import('../harness/cli/lib/creation/play-host.mjs');
+  await servePlayHost();
+} else if ((args[0] === 'init' && args.length === 1) ||
     (args[0] === 'setup' && args.length <= 2 && !args[1]?.startsWith('-'))) {
   try {
     await setup(path.resolve(args[1] || '.'));
@@ -94,7 +97,7 @@ if ((args[0] === 'init' && args.length === 1) ||
     process.exitCode = 1;
   }
 } else if (args[0] === 'setup' || !args.length || args[0] === '--help') {
-  console.log('game-anything init             Install in this workspace\ngame-anything setup [folder]   Install in a chosen folder\ngame-anything init <dir> ...   Create a game (ga init --help)');
+  console.log('game-anything play-host        Run the local game observer over MCP stdio\ngame-anything init             Install in this workspace\ngame-anything setup [folder]   Install in a chosen folder\ngame-anything init <dir> ...   Create a game (ga init --help)');
   if (args[0] === 'setup' && args[1] !== '--help') process.exitCode = 2;
 } else {
   await import('../harness/cli/ga.mjs');

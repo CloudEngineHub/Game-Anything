@@ -83,6 +83,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-19** 🕹️ **Descreva o jogo e o assistente começa a criá-lo no modo Native.** Para revisar o projeto por etapas, escolha Guided. Na instalação pelo código-fonte, [`ga kit`](harness/reuse/COMPONENTS.md) adiciona cenas 3D offline, controles de arrastar ou inventário. Com o [`play-host`](harness/README.md#local-playtesting) configurado, o assistente pode testar combinações de teclas, arrastar objetos e capturar cada etapa no navegador de desktop ou na emulação de celular.
+
 - **2026-12-18** 🎬 **[Cinco novos pacotes de cenas no GameHub](https://agx.cool/#/gamehub/assets).** Assista a [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), baixe o som da chuva e os três modelos 3D ou edite o código para mudar os ângulos da câmera.
 
   **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
@@ -93,10 +95,10 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
   **Para quem desenvolve.** Os jogos paralelos do PettingZoo só pedem uma jogada aos participantes ativos no primeiro turno. Na comparação de políticas entre níveis de dificuldade, cada semente reservada para teste conta uma única vez ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). No Windows, `ga shots` agora usa barras normais nos caminhos dos arquivos de cada quadro ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
 
-- **2026-12-16** 🏗️ **Dois jogos novos no [GameHub][gamehub].** Remova duas colunas e três paredes sem derrubar o café em [WRECK IT!][play-wreck-it]. Em [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), decida quando uma emergência deve interromper a consulta. Também corrigimos a pontuação dos agentes e ampliamos os testes de revisão. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
-
 <details>
 <summary>Novidades anteriores</summary>
+
+- **2026-12-16** 🏗️ **Dois jogos novos no [GameHub][gamehub].** Remova duas colunas e três paredes sem derrubar o café em [WRECK IT!][play-wreck-it]. Em [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), decida quando uma emergência deve interromper a consulta. Também corrigimos a pontuação dos agentes e ampliamos os testes de revisão. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 
 - **2026-12-15** 🔎 **Busca bilíngue no [GameHub][gamehub].** Pesquise em inglês ou chinês sem trocar o idioma. Os controles de [Light the Town][play-circuits] ficaram maiores no celular. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#57](https://github.com/HKUDS/Game-Anything/pull/57) · [@SrCortez](https://github.com/SrCortez) · [#52](https://github.com/HKUDS/Game-Anything/pull/52)
 
@@ -325,6 +327,10 @@ npx --yes game-anything@latest init
 ```
 
 Abra a pasta no assistente de programação e peça um jogo em Native ou Guided. Confira a instalação com `npx --no-install ga doctor --require-browser`. Use `ga init <dir>` para criar um jogo a partir de um modelo.
+
+Para jogar uma primeira versão logo, peça ao assistente que use Native. Para revisar o projeto por etapas, escolha Guided. Use [`ga kit`](harness/reuse/COMPONENTS.md) para adicionar cenas 3D offline, controles de arrastar ou inventário.
+
+Para que o assistente [teste o jogo no navegador de desktop ou na emulação de celular](harness/README.md#local-playtesting), configure a ferramenta opcional `game-anything play-host`.
 
 A instalação baixa as dependências da CLI, Chromium sem interface, Python 3.12 se necessário, ferramentas de áudio, Gymnasium e FFmpeg. Usa o `uv` existente ou baixa uma cópia com checksum verificado em sistemas compatíveis. Mantenha `.ga-tmp/` e `node_modules/` no computador. As instruções existentes são preservadas. Se houver interrupção, repita o comando. Para outro workspace, use `npx --yes game-anything@latest setup my-game-studio`.
 
