@@ -36,6 +36,10 @@ npx --no-install playwright install chromium
 如需打包安装，在仓库根目录运行 `npm run pack:archive -- --pack-destination .`。
 此命令会调整压缩包中各份 README 的链接。发布到 npm 时，在 `site.json` 中填写仓库并加上 `--release`。
 
+仅改根目录的公共说明文件时，CI 检查文档和包内链接。代码改动保留四组主测试。每个 PR 都扫描提交中的密钥，游戏、登记表、目录配置或验收器变动才启动游戏验收容器。模板和素材包按影响范围做冒烟测试，共用渲染和构建逻辑改动会覆盖全部已声明的素材包。
+
+**发版前**，改动 `package.json` 版本号的 PR 会自动运行所有模板的完整试玩报告。若发版候选提交不同，发布前在 Actions → Templates → Run workflow 选择候选分支或标签，检查每个模板的报告。完整试玩仍是参考项，素材包和组合检查失败仍会阻止 CI 通过。
+
 ### 提交流程
 
 游戏还在制作时，请用 `ga next <dir>` 查看[当前步骤](modes/guided/skills/game-anything/SKILL.md#what-i-need-now)。
@@ -93,6 +97,17 @@ npx --no-install playwright install chromium
 Build an installable tarball with `npm run pack:archive -- --pack-destination .` from
 the checkout root. This prepares the READMEs for the archive. For a registry release,
 set the repository in `site.json` and add `--release`.
+
+Public root documentation changes alone run documentation and packed-link checks.
+Code changes keep all four test shards. Every PR gets a secret scan. Changes to games,
+registered packages, the registry, catalog configuration or verifier run the game
+container. Template and style edits select affected packs for smoke tests. Shared
+rendering and build changes check all declared packs.
+
+**Before a release**, PRs changing the `package.json` version run full template reports.
+If the candidate differs, select the candidate branch or tag in Actions → Templates →
+Run workflow before publishing. Review the per-template summaries. Full play reports
+remain advisory. Pack smoke and composition failures still fail CI.
 
 ### Submission steps
 
