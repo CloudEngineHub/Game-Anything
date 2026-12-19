@@ -328,6 +328,10 @@ npx --yes game-anything@latest init
 
 Abra a pasta no assistente de programação e peça um jogo em Native ou Guided. Confira a instalação com `npx --no-install ga doctor --require-browser`. Use `ga init <dir>` para criar um jogo a partir de um modelo.
 
+Para jogar uma primeira versão logo, peça ao assistente que use Native. Para revisar o projeto por etapas, escolha Guided. Use [`ga kit`](harness/reuse/COMPONENTS.md) para adicionar cenas 3D offline, controles de arrastar ou inventário.
+
+Para que o assistente [teste o jogo no navegador de desktop ou na emulação de celular](harness/README.md#local-playtesting), configure a ferramenta opcional `game-anything play-host`.
+
 A instalação baixa as dependências da CLI, Chromium sem interface, Python 3.12 se necessário, ferramentas de áudio, Gymnasium e FFmpeg. Usa o `uv` existente ou baixa uma cópia com checksum verificado em sistemas compatíveis. Mantenha `.ga-tmp/` e `node_modules/` no computador. As instruções existentes são preservadas. Se houver interrupção, repita o comando. Para outro workspace, use `npx --yes game-anything@latest setup my-game-studio`.
 
 ### Instalar a partir do código-fonte

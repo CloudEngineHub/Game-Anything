@@ -328,6 +328,10 @@ npx --yes game-anything@latest init
 
 Klasörü kodlama asistanınızda açın ve Native veya Guided modunda bir oyun isteyin. Kurulumu `npx --no-install ga doctor --require-browser` ile kontrol edin. Şablondan oyun oluşturmak için `ga init <dir>` kullanın.
 
+İlk sürümü hemen oynamak için asistandan Native modunu kullanmasını isteyin. Tasarımı aşama aşama incelemek için Guided’ı seçin. [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz.
+
+Asistanın [oyunu masaüstü tarayıcısında veya telefon emülasyonunda denemesi](harness/README.md#local-playtesting) için isteğe bağlı `game-anything play-host` aracını yapılandırın.
+
 Kurulum CLI bağımlılıklarını, başsız Chromium, gerekirse Python 3.12, ses araçları, Gymnasium ve FFmpeg indirir. Mevcut `uv` kullanılır veya desteklenen sistemlerde sağlama toplamı doğrulanır. `.ga-tmp/` ve `node_modules/` yerel kalsın. Çalışma alanı talimatları korunur. Kesinti olursa komutu tekrarlayın. Ayrı bir alan için `npx --yes game-anything@latest setup my-game-studio` çalıştırın.
 
 ### Kaynaktan Kurulum

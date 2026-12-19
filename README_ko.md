@@ -328,6 +328,10 @@ npx --yes game-anything@latest init
 
 그 폴더를 코딩 어시스턴트로 열고 Native나 Guided 모드로 게임을 만들어 달라고 하세요. 설치 상태는 그곳에서 `npx --no-install ga doctor --require-browser`로 확인합니다. 스타터에서 게임을 만들려면 `ga init <dir>`을 씁니다.
 
+첫 버전을 바로 플레이하려면 Native를, 설계를 단계별로 검토하려면 Guided를 선택하세요. [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다.
+
+도우미가 [데스크톱 브라우저와 모바일 에뮬레이션에서 직접 플레이](harness/README.md#local-playtesting)하도록 하려면 선택 도구인 `game-anything play-host`를 설정하세요.
+
 설정은 CLI 의존성, 헤드리스 Chromium, 필요하면 Python 3.12, 오디오 도구, Gymnasium, FFmpeg를 내려받습니다. 이미 있는 `uv`를 쓰거나, 지원하는 시스템에서는 체크섬이 검증된 사본을 내려받습니다. `.ga-tmp/`와 `node_modules/`는 로컬에만 두세요. 기존 작업 공간 지침은 그대로 유지됩니다. 중간에 끊기면 같은 명령을 다시 실행하세요. 별도 작업 공간을 만들려면 `npx --yes game-anything@latest setup my-game-studio`를 씁니다.
 
 ### 소스에서 설치
