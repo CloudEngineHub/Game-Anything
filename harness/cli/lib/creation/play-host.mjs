@@ -114,7 +114,9 @@ export async function observe(workspace,{entry,steps,frame=false,device='desktop
   const textLimit=Math.min(1600,Math.floor(24000/(steps.length+1)));
   const stateLimit=Math.min(2048,Math.floor(16000/(steps.length+1)));
   let left=32*1024*1024;
-  const browser=await chromium.launch({headless:true,chromiumSandbox:true,timeout:18000});
+  // On macOS headless Chromium otherwise uses SwiftShader even on Metal-capable hosts.
+  const browser=await chromium.launch({headless:true,chromiumSandbox:true,timeout:18000,
+    args:process.platform==='darwin'?['--enable-gpu']:[]});
   const timer=setTimeout(()=>browser.close().catch(()=>{}),45000);
   try {
     const context=await browser.newContext({viewport,hasTouch:phone,isMobile:phone,serviceWorkers:'block',acceptDownloads:false});
