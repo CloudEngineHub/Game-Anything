@@ -87,6 +87,8 @@
 
   게임 16종의 태국어 번역([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62))과 Light the Town의 브라질 포르투갈어 번역([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73))도 함께 검토 중입니다.
 
+  **기여자를 위한 업데이트.** PR에 커밋을 추가하면 [CI가 대상 브랜치와 비교해 PR 전체의 변경 사항을 확인합니다](https://github.com/HKUDS/Game-Anything/pull/86). 이전 커밋을 찾지 못해 테스트가 시작되지 않던 문제를 해결했습니다.
+
 - **2026-12-19** 🕹️ **만들고 싶은 게임을 말하면 도우미가 Native로 바로 제작을 시작합니다.** 설계를 단계별로 검토하려면 Guided를 선택하세요. 소스 설치판에서는 [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다. [`play-host`](harness/README.md#local-playtesting)를 설정하면 도우미가 데스크톱 브라우저와 모바일 에뮬레이션에서 여러 키를 동시에 누르거나 물건을 드래그하며 단계별로 화면을 캡처합니다.
 
 - **2026-12-18** 🎬 **[GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)에 장면 팩 다섯 종이 추가됐습니다.** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)를 미리 보고 빗소리와 건물 모델 세 개를 내려받거나 소스 코드에서 카메라 각도를 바꿔 보세요.

@@ -87,6 +87,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
   Também estão em análise as traduções de Light the Town para o português do Brasil ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) e de 16 jogos para o tailandês ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)).
 
+  **Para quem contribui.** Ao enviar outro commit para um PR aberto, [a CI compara todas as alterações do PR com a branch de destino](https://github.com/HKUDS/Game-Anything/pull/86). Isso corrige o erro que impedia o início dos testes quando o commit anterior não estava disponível.
+
 - **2026-12-19** 🕹️ **Descreva o jogo e o assistente começa a criá-lo no modo Native.** Para revisar o projeto por etapas, escolha Guided. Na instalação pelo código-fonte, [`ga kit`](harness/reuse/COMPONENTS.md) adiciona cenas 3D offline, controles de arrastar ou inventário. Com o [`play-host`](harness/README.md#local-playtesting) configurado, o assistente pode testar combinações de teclas, arrastar objetos e capturar cada etapa no navegador de desktop ou na emulação de celular.
 
 - **2026-12-18** 🎬 **[Cinco novos pacotes de cenas no GameHub](https://agx.cool/#/gamehub/assets).** Assista a [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), baixe o som da chuva e os três modelos 3D ou edite o código para mudar os ângulos da câmera.

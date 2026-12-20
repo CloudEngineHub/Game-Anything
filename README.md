@@ -87,6 +87,8 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
   The same update adds Thai to 16 games ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) and Brazilian Portuguese to Light the Town ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)).
 
+  **For contributors.** When you push another commit to a pull request, [CI checks the full diff against the base branch](https://github.com/HKUDS/Game-Anything/pull/86). This fixes a checkout error that could stop tests before they started.
+
 - **2026-12-19** 🕹️ **Ask your assistant to build a game and try it in a browser.** Direct requests now start in Native. Choose Guided to review the design in stages. From source, [`ga kit`](harness/reuse/COMPONENTS.md) adds offline 3D scenes, drag controls or inventory. With [`play-host`](harness/README.md#local-playtesting) configured, your assistant can hold several keys, drag an object and show you screenshots along the way in desktop or phone emulation.
 
 - **2026-12-18** 🎬 **[Five new scene packs on GameHub](https://agx.cool/#/gamehub/assets).** Preview [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), then download the rain sounds, three 3D models or the source code to change the camera angles.

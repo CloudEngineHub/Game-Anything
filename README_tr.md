@@ -87,6 +87,8 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
   16 oyun için Tayca çeviri ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) ve Light the Town için Brezilya Portekizcesi çevirisi ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) de inceleniyor.
 
+  **Katkıda bulunanlar için.** Açık bir PR’a yeni bir commit gönderdiğinizde [CI tüm değişiklikleri hedef dalla karşılaştırır](https://github.com/HKUDS/Game-Anything/pull/86). Önceki commit bulunamadığında testlerin başlamasını engelleyen hata giderildi.
+
 - **2026-12-19** 🕹️ **İstediğiniz oyunu anlatın, asistan Native modunda hemen çalışmaya başlasın.** Tasarımı aşama aşama incelemek için Guided’ı seçin. Kaynak koddan kurulumda [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz. [`play-host`](harness/README.md#local-playtesting) ayarlandığında asistan masaüstü tarayıcısında ve telefon emülasyonunda tuşlara aynı anda basabilir, nesneleri sürükleyebilir ve her adımda ekran görüntüsü alabilir.
 
 - **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.

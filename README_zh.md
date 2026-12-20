@@ -87,6 +87,8 @@
 
   同批待验收的还有 16 款游戏的泰语版（[@ai9tui](https://github.com/ai9tui)，[#62](https://github.com/HKUDS/Game-Anything/pull/62)）和《点亮小镇》的巴西葡萄牙语版（[@SrCortez](https://github.com/SrCortez)，[#73](https://github.com/HKUDS/Game-Anything/pull/73)）。
 
+  **给贡献者。** 向已有 PR 追加提交时，[CI 会对照目标分支检查整个 PR 的改动](https://github.com/HKUDS/Game-Anything/pull/86)，修复了因找不到上次提交而无法启动测试的问题。
+
 - **2026-12-19** 🕹️ **直接说想做什么游戏，助手就用 Native 开工。** 想分阶段确认设计，仍可选 Guided。源码版新增 [`ga kit`](harness/reuse/COMPONENTS.md)，可按需加入离线 3D 场景、拖拽操作和物品栏。配置 [`play-host`](harness/README.md#local-playtesting) 后，助手还能在桌面浏览器和模拟手机上试玩，按住组合键、拖动物品，逐步截图给你看。
 
 - **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
