@@ -83,20 +83,26 @@
 
 ## 📰 소식
 
+- **2026-12-20** ⚡ **퓨즈가 끊어질까요, 전선에 불이 붙을까요?** [검토 중인 버전](https://github.com/HKUDS/Game-Anything/pull/85)에서는 Light the Town에서 상점을 연결하기 전에 전류 변화를 확인할 수 있습니다. 시간을 넘기기 전에 퓨즈 단선과 전선 화재 위험을 구분해 알려 줍니다([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town과 Ten Winters에서는 키보드 포커스가 다음 동작으로 이동하고 휴대폰 버튼 사이의 간격도 넓어집니다.
+
+  게임 16종의 태국어 번역([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62))과 Light the Town의 브라질 포르투갈어 번역([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73))도 함께 검토 중입니다.
+
+  **기여자를 위한 업데이트.** PR에 커밋을 추가하면 [CI가 대상 브랜치와 비교해 PR 전체의 변경 사항을 확인합니다](https://github.com/HKUDS/Game-Anything/pull/86). 이전 커밋을 찾지 못해 테스트가 시작되지 않던 문제를 해결했습니다.
+
 - **2026-12-19** 🕹️ **만들고 싶은 게임을 말하면 도우미가 Native로 바로 제작을 시작합니다.** 설계를 단계별로 검토하려면 Guided를 선택하세요. 소스 설치판에서는 [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다. [`play-host`](harness/README.md#local-playtesting)를 설정하면 도우미가 데스크톱 브라우저와 모바일 에뮬레이션에서 여러 키를 동시에 누르거나 물건을 드래그하며 단계별로 화면을 캡처합니다.
 
 - **2026-12-18** 🎬 **[GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)에 장면 팩 다섯 종이 추가됐습니다.** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)를 미리 보고 빗소리와 건물 모델 세 개를 내려받거나 소스 코드에서 카메라 각도를 바꿔 보세요.
 
   **첫 판이 완성되면 바로 플레이해 보세요.** Native와 Guided 모드에서는 에이전트가 로컬 플레이 링크를 먼저 공유한 뒤 나머지 콘텐츠를 만듭니다. 정식 전달 전에는 전체 검증을 진행합니다. 이제 [한국어 README](README_ko.md)도 읽을 수 있습니다 ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
+<details>
+<summary>지난 소식</summary>
+
 - **2026-12-17** 🌍 **Game-Anything을 네 가지 언어로 읽을 수 있습니다.** 영어와 간체 중국어에 [Türkçe](README_tr.md)([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44))와 [Português (Brasil)](README_pt-BR.md)([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34))가 더해졌습니다. [GameHub][gamehub] 카탈로그는 이제 게임의 첫 등록일과 최근 업데이트일을 따로 보여 주고, 정보가 있으면 플레이 시간과 플레이어 모드도 표시합니다([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **무엇이 퓨즈를 끊었을까요?** [Light the Town][play-circuits]에서는 퓨즈가 끊긴 순간 어떤 부하가 연결돼 있었는지 전류 표시가 알려 줍니다. [Ten Winters][play-ecology]에서는 목초지를 짓밟는 건초 투하가 더 이상 과방목 경고를 띄우지 않습니다([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). 출시 게임 16종의 간체 중국어 문장 142줄도 다시 썼습니다(Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
 
   **개발자용.** PettingZoo 병렬 게임은 이제 첫 턴에 활성 플레이어에게만 수를 묻습니다. 정책 비교는 난이도 단계와 관계없이 각 홀드아웃 시드를 한 번만 셉니다([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). Windows에서 `ga shots`는 이제 프레임 경로를 슬래시(/)로 저장합니다([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
-
-<details>
-<summary>지난 소식</summary>
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub]에 새 게임 두 종.** [WRECK IT!][play-wreck-it]에서는 카페를 쓰러뜨리지 않고 기둥 두 개와 벽 세 개를 철거한 뒤, 계약 일곱 개를 더 하거나 Survival·Sandbox 모드에 도전합니다([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en)에서는 검사 결과를 기다리는 동안 다음 환자를 부르고, 응급 환자가 진료를 끊고 들어와야 할 때를 정합니다. 운영 체제가 프로세스를 스케줄링하는 방식과 같습니다([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). 런 카드와 난이도 곡선은 이제 좌석 순서가 바뀌어도 승리를 올바른 정책에 기록합니다([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). 새 리뷰 테스트는 오래된 플레이스루 보고서와 답하지 않은 피드백을 잡아냅니다([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
 
