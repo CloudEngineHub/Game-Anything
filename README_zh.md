@@ -83,20 +83,24 @@
 
 ## 📰 近况
 
+- **2026-12-20** ⚡ **保险丝会熔断，还是电线会起火？**在[待验收版本](https://github.com/HKUDS/Game-Anything/pull/85)中，《点亮小镇》接入商店前就能预览电流变化，推进时间前还能看清是保险丝会熔断，还是电线有起火风险（[@khalad007](https://github.com/khalad007)，[#81](https://github.com/HKUDS/Game-Anything/pull/81)）。《点亮小镇》和《十个冬天》会把键盘焦点移到下一步，手机上的按钮也拉开了间距。
+
+  同批待验收的还有 16 款游戏的泰语版（[@ai9tui](https://github.com/ai9tui)，[#62](https://github.com/HKUDS/Game-Anything/pull/62)）和《点亮小镇》的巴西葡萄牙语版（[@SrCortez](https://github.com/SrCortez)，[#73](https://github.com/HKUDS/Game-Anything/pull/73)）。
+
 - **2026-12-19** 🕹️ **直接说想做什么游戏，助手就用 Native 开工。** 想分阶段确认设计，仍可选 Guided。源码版新增 [`ga kit`](harness/reuse/COMPONENTS.md)，可按需加入离线 3D 场景、拖拽操作和物品栏。配置 [`play-host`](harness/README.md#local-playtesting) 后，助手还能在桌面浏览器和模拟手机上试玩，按住组合键、拖动物品，逐步截图给你看。
 
 - **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
 
   **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
 
+<details>
+<summary>更早的近况</summary>
+
 - **2026-12-17** 🌍 **README 现在有四种语言了。** 除了中文和英文，还可以读[土耳其语版](README_tr.md)（[@shiwng](https://github.com/shiwng)，[#44](https://github.com/HKUDS/Game-Anything/pull/44)）和[巴西葡萄牙语版](README_pt-BR.md)（[@SrCortez](https://github.com/SrCortez)，[#34](https://github.com/HKUDS/Game-Anything/pull/34)）。[GameHub][gamehub] 的游戏目录把首次上架日期和最近更新日期分开记录，也会列出游戏提供的预计时长和玩家模式（[@xiao-zi-chen](https://github.com/xiao-zi-chen)，[#31](https://github.com/HKUDS/Game-Anything/pull/31)）。
 
   **哪些电器烧断了保险丝？** 在[《点亮小镇》][play-circuits]里，电流标签会保留保险丝熔断那一刻的读数。在[《十个冬天》][play-ecology]里，投放干草时踩坏的草地不会再被误判为鹿群过度啃食（[@Flolu82](https://github.com/Flolu82)，[#67](https://github.com/HKUDS/Game-Anything/pull/67)，[#68](https://github.com/HKUDS/Game-Anything/pull/68)）。我们还改写了首发 16 款游戏里的 142 处简体中文文案（Haozhe Wu，[#70](https://github.com/HKUDS/Game-Anything/pull/70)）。
 
   **开发与评测。** PettingZoo 并行环境首回合只向需要行动的玩家请求操作。跨难度比较策略时，同一个测试种子只计一次（[@Chen17-sq](https://github.com/Chen17-sq)，[#71](https://github.com/HKUDS/Game-Anything/pull/71)，[#72](https://github.com/HKUDS/Game-Anything/pull/72)）。Windows 上的 `ga shots` 也会用正斜杠记录截图路径（[@Flolu82](https://github.com/Flolu82)，[#69](https://github.com/HKUDS/Game-Anything/pull/69)）。
-
-<details>
-<summary>更早的近况</summary>
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub] 新增两款游戏。** 在[《WRECK IT!》][play-wreck-it]里，拆掉两根柱子、三面墙，还得让街角咖啡馆稳稳站住。过关后还有七份改造委托、限时生存和自由沙盒等你挑战（[@TAN-Yiyang](https://github.com/TAN-Yiyang)，[#65](https://github.com/HKUDS/Game-Anything/pull/65)）。在[《门诊调度室》](https://os-clinic.gameanything.cc/game/index.html?lang=zh-CN)里，趁病人等化验结果时叫下一位，急诊来了再决定要不要暂停普通问诊，亲手试一遍操作系统的进程调度（[@Wait-Again](https://github.com/Wait-Again)，[#55](https://github.com/HKUDS/Game-Anything/pull/55)）。智能体评测也修正了胜场归属，即使结算时座位顺序变化，运行卡和难度曲线仍按开局分配的策略计分（[@Chen17-sq](https://github.com/Chen17-sq)，[#66](https://github.com/HKUDS/Game-Anything/pull/66)）。试玩评审新增回归测试，覆盖报告过期和评审意见漏答两种情况（[@shiwng](https://github.com/shiwng)，[#47](https://github.com/HKUDS/Game-Anything/pull/47)）。
 

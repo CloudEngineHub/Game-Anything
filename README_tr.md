@@ -83,20 +83,24 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-20** ⚡ **Sigorta mı atacak, kablo mu yanacak?** [İncelemedeki sürümde](https://github.com/HKUDS/Game-Anything/pull/85) Light the Town’da bir dükkânı bağlamadan önce akımın nasıl değişeceğini görebilirsiniz. Saati ilerletmeden önce sigortanın atacağı veya kablonun yanabileceği konusunda ayrı uyarılar alırsınız ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town ve Ten Winters’da klavye odağı bir sonraki adıma geçiyor ve telefonda düğmeler arasında daha fazla boşluk bırakılıyor.
+
+  16 oyun için Tayca çeviri ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) ve Light the Town için Brezilya Portekizcesi çevirisi ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) de inceleniyor.
+
 - **2026-12-19** 🕹️ **İstediğiniz oyunu anlatın, asistan Native modunda hemen çalışmaya başlasın.** Tasarımı aşama aşama incelemek için Guided’ı seçin. Kaynak koddan kurulumda [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz. [`play-host`](harness/README.md#local-playtesting) ayarlandığında asistan masaüstü tarayıcısında ve telefon emülasyonunda tuşlara aynı anda basabilir, nesneleri sürükleyebilir ve her adımda ekran görüntüsü alabilir.
 
 - **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.
 
   **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
+<details>
+<summary>Önceki haberler</summary>
+
 - **2026-12-17** 🌍 **Game-Anything’i dört dilde okuyabilirsiniz.** İngilizce ve Basitleştirilmiş Çince sürümlerine [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) ve [Brezilya Portekizcesi](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) eklendi. [GameHub][gamehub] kataloğu artık ilk yayın tarihini ve son güncelleme tarihini ayrı gösteriyor. Varsa tahmini oyun süresini ve oyuncu modlarını da listeliyor ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **Sigorta neden attı?** [Light the Town][play-circuits] oyununda akım etiketleri sigortanın attığı anda bağlı olan cihazları gösteriyor. [Ten Winters][play-ecology] oyununda saman bırakırken çayırın ezilmesi artık aşırı otlatma uyarısını tetiklemiyor ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). İlk 16 oyunda Basitleştirilmiş Çince 142 satırı da yeniden yazdık (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
 
   **Geliştiriciler için.** PettingZoo paralel oyunlarında ilk turda yalnızca etkin oyunculardan hamle isteniyor. Farklı zorluk seviyelerinde politikalar karşılaştırılırken test için ayrılan her tohum yalnızca bir kez sayılıyor ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). Windows’ta `ga shots` artık karelerin dosya yollarını düz eğik çizgiyle kaydediyor ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
-
-<details>
-<summary>Önceki haberler</summary>
 
 - **2026-12-16** 🏗️ **[GameHub][gamehub] için iki yeni oyun.** [WRECK IT!][play-wreck-it] oyununda kafeyi devirmeden iki sütun ve üç duvarı yıkın. [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en) ile acil hastalara ne zaman öncelik vereceğinizi belirleyin. Ajan puanlaması ve inceleme testleri de güncellendi. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 

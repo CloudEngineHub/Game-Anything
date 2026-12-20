@@ -83,20 +83,24 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-20** ⚡ **O fusível vai queimar ou o fio vai pegar fogo?** Na [versão em análise](https://github.com/HKUDS/Game-Anything/pull/85) de Light the Town, você pode ver como a corrente vai mudar antes de ligar uma loja. Antes de avançar o relógio, o aviso distingue a queima do fusível do risco de incêndio no fio ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Em Light the Town e Ten Winters, o foco do teclado passa para a próxima ação e os botões ficam mais espaçados no celular.
+
+  Também estão em análise as traduções de Light the Town para o português do Brasil ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) e de 16 jogos para o tailandês ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)).
+
 - **2026-12-19** 🕹️ **Descreva o jogo e o assistente começa a criá-lo no modo Native.** Para revisar o projeto por etapas, escolha Guided. Na instalação pelo código-fonte, [`ga kit`](harness/reuse/COMPONENTS.md) adiciona cenas 3D offline, controles de arrastar ou inventário. Com o [`play-host`](harness/README.md#local-playtesting) configurado, o assistente pode testar combinações de teclas, arrastar objetos e capturar cada etapa no navegador de desktop ou na emulação de celular.
 
 - **2026-12-18** 🎬 **[Cinco novos pacotes de cenas no GameHub](https://agx.cool/#/gamehub/assets).** Assista a [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), baixe o som da chuva e os três modelos 3D ou edite o código para mudar os ângulos da câmera.
 
   **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
 
+<details>
+<summary>Novidades anteriores</summary>
+
 - **2026-12-17** 🌍 **Leia o Game-Anything em quatro idiomas.** Agora, além do inglês e do chinês simplificado, o README está disponível em [turco](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) e [português do Brasil](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)). O catálogo do [GameHub][gamehub] distingue a data de estreia da última atualização e inclui a duração estimada e os modos de jogo quando disponíveis ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
   **O que queimou o fusível?** Em [Light the Town][play-circuits], os indicadores de corrente mostram quais aparelhos estavam ligados quando o fusível queimou. Em [Ten Winters][play-ecology], pisotear o pasto ao distribuir feno já não dispara o alerta de pastoreio excessivo ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). Também reescrevemos 142 trechos em chinês simplificado nos 16 jogos de lançamento (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
 
   **Para quem desenvolve.** Os jogos paralelos do PettingZoo só pedem uma jogada aos participantes ativos no primeiro turno. Na comparação de políticas entre níveis de dificuldade, cada semente reservada para teste conta uma única vez ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). No Windows, `ga shots` agora usa barras normais nos caminhos dos arquivos de cada quadro ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
-
-<details>
-<summary>Novidades anteriores</summary>
 
 - **2026-12-16** 🏗️ **Dois jogos novos no [GameHub][gamehub].** Remova duas colunas e três paredes sem derrubar o café em [WRECK IT!][play-wreck-it]. Em [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), decida quando uma emergência deve interromper a consulta. Também corrigimos a pontuação dos agentes e ampliamos os testes de revisão. [@TAN-Yiyang](https://github.com/TAN-Yiyang) · [#65](https://github.com/HKUDS/Game-Anything/pull/65) · [@Wait-Again](https://github.com/Wait-Again) · [#55](https://github.com/HKUDS/Game-Anything/pull/55) · [@Chen17-sq](https://github.com/Chen17-sq) · [#66](https://github.com/HKUDS/Game-Anything/pull/66) · [@shiwng](https://github.com/shiwng) · [#47](https://github.com/HKUDS/Game-Anything/pull/47)
 
