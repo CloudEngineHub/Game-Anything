@@ -7,3 +7,5 @@ Test a threshold on both sides. Raising damage from 6 to 7 against 18 HP still t
 For short runs enumerate legal routes. In [Heron Tide](../../ga-game-design/examples/tide.html), Spring EWWEEWWW reaches 4, 6, 7, 10 after pairs of casts in Early and 4, 10, 15, 21 in Tuned. The gap opens on the first repeat. Lowering the target to ten would leave the streak broken. Change the trigger instead, then test mindless alternation and camping. Both EWEWEWEW and WWWWWWWW still miss 18 by one in Tuned.
 
 For large spaces sample several openings with the same strategies and report the range. A best-known route is a lower bound on attainable score. A failed search alone cannot prove impossibility.
+
+Use the [route comparison](../../ga-game-design/references/tide-review.md) to reproduce these values. For your own game, read the active difficulty settings, upgrade order and live damage or reward calculation. Compare observed values with the brief's targets. Label an invented target as a hypothesis. If a table predicts three hits but play takes four, trace armor, rounding and temporary effects before editing the table.

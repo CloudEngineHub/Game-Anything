@@ -1,7 +1,20 @@
 # Give the opponent a commitment
 
-Decide what the enemy can sense, when it chooses and when that choice expires. In [Heron Tide](../../ga-game-design/examples/tide.html) resolve the old dive first. A theft clears the streak and the bird leaves. Otherwise a visible three-fish shoal marks that bank for the next cast. Ignore bonus fish. In tuned Spring, West twice yields three on cast two with no warning. Another West yields four and a warning. Fork here. West loses the catch, East earns two, and the old mark expires in both cases.
+Build one opponent whose intention a player can learn. Decide what it senses, when it commits, how to interrupt it and what opportunity follows a miss.
 
-If every catch attracts the bird, dodging becomes rote and staying can never pay. If the bird never attacks, camping loses its visible risk. Adjust what attracts attention before varying timing. Check consecutive threats on Neap and reset mid-warning to catch stale targets.
+## A charging rival
 
-For a charging rival, sample line of sight at windup, draw the committed lane, dash along it, recover, then reacquire. Step aside immediately before and after commitment. Tracking after the cue breaks the sidestep. If a wall blocks the dash, end in recovery at the wall. If two rivals cover every escape, stagger commitments or reserve one attack slot and release it on interruption.
+| State | What the player can read | Exit and memory |
+| --- | --- | --- |
+| Observe | Head turns toward visible movement | When the path is clear, store a target point |
+| Wind up | Feet brace and a lane appears | Freeze the lane when it appears. A stun clears it |
+| Charge | Body follows the lane | Stop on the first wall or target, apply contact once |
+| Recover | Guard drops | Release the attack slot and reacquire after recovery |
+
+Start with the player's actual escape time. If it takes 90 pixels to clear the lane at 300 px/s, movement alone costs 0.30 s. A 0.25 s warning cannot work from rest without another escape. Add time for recognition and acceleration, then test at the narrowest legal approach. Move just before and just after the cue. If the telegraph follows the second move, inspect target updates during windup.
+
+Run straight into a wall, stun at commitment and lure two rivals into the same corridor. A blocked charge should leave an opening. A cancelled attack must release its slot. If simultaneous attacks cover every legal escape, stagger commitments before reducing damage.
+
+## When a state machine is too predictable
+
+Vary the decision before commitment. A guard can investigate noise or protect a door. Score both from perceived events, then require a meaningful advantage to abandon the current plan. Replay two nearly equal noises and check for turning in place. Move the hidden player while preserving the noises. A guard that follows the unseen route is reading information it should lack. Keep its last heard location until it searches or the memory expires.

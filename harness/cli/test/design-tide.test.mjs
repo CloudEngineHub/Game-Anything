@@ -61,7 +61,7 @@ test('play the early and tuned UI through installed design references', async t 
   const pkg = join(dir,'package');
   const {installSkills, SKILL_FOLDERS} = await import(pathToFileURL(join(pkg,'scripts/install-skills.mjs')));
   installSkills(dir,{pkg,log:()=>{}});
-  const topics = ['rule-change','transfer','growth','response','counterplay','replay','tide-review'];
+  const topics = ['rule-change','transfer','growth','response','counterplay','replay'];
   const read = url => readFileSync(url,'utf8');
   for (const folder of SKILL_FOLDERS) {
     const entry = pathToFileURL(join(dir,folder,'ga-start/SKILL.md'));
@@ -71,8 +71,12 @@ test('play the early and tuned UI through installed design references', async t 
     for (const topic of topics) {
       const ref = links.find(url=>url.pathname.endsWith('/references/'+topic+'.md'));
       assert.ok(ref,topic);
-      const href = read(ref).match(/\]\(([^)]*tide.html)\)/)[1];
-      assert.equal(read(new URL(href,ref)),read(game));
+      assert.ok(read(ref).startsWith('# '));
+      if (topic==='growth') {
+        const review = new URL(read(ref).match(/\]\(([^)]*tide-review.md)\)/)[1],ref);
+        const href = read(review).match(/\]\(([^)]*tide.html)\)/)[1];
+        assert.equal(read(new URL(href,review)),read(game));
+      }
       assert.ok(read(new URL('../SKILL.md',ref)).includes('](references/'+topic+'.md)'));
     }
   }

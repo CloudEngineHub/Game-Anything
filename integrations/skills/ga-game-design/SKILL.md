@@ -3,13 +3,13 @@ name: ga-game-design
 description: Choose an original core action, compare design alternatives, test tradeoffs and decide what to cut after play. 核心玩法创新、关卡、成长曲线、操作手感、敌人 AI、玩家心理与重玩性。 Not for release administration.
 ---
 
-# Start from a behavior worth repeating
+# Build the moment the player came for
 
-Reason backward from an intended experience to a behavior that would produce it. Suspense might come from voluntarily staying longer as certainty decreases. Try the smallest rule that makes leaving an interesting alternative. If the player just waits for a timer, identify what they can learn or risk during that wait.
+Play the current build or inspect the brief. Identify the player's verb, the signal they can read before committing and the consequence they can influence. For a new design, pick a nearby [genre](references/genres.md) and borrow one relationship worth testing. Find a second way to deliver the same experience and choose between them by playing the uncertain part.
 
-Describe a plausible situation in which a usually good decision becomes wrong. Can the player perceive that difference in time? A fast tool with a hidden random failure may read as unreliable. A fast tool that leaves visible debris lets the player weigh speed against the next task. In a freeform toy, expression may matter more than penalties.
+For example, [fishing](genres/fishing.md) can reward reading a current or managing a struggling fish. In the first, watch the float drift past the target and recast upstream. In the second, feel the line load and ease off before it breaks. A bank selector with fish counts tests arithmetic. It leaves both experiences untested.
 
-Compare actual attempts. Keep an unexpected tactic if it deepens the intended activity. Remove a recurring step if skipping it changes no decision or sensation. [Player evidence](../ga-playtest-research/references/play-review.md) · [Playable contrast](examples/print.html).
+Try the obvious tactic, its opposite and a response to the cue. Observe the actual scene at play speed. If the difference exists only in a log, make it perceptible where the player is looking. If all three attempts play alike, change the rule. If the action already feels expressive, protect it when adding challenge. [Player evidence](../ga-playtest-research/references/play-review.md) · [Playable contrast](examples/print.html).
 
 ## Pick one question from play
 
@@ -20,7 +20,7 @@ Compare actual attempts. Keep an unexpected tactic if it deepens the intended ac
 - [The enemy seems to cheat or forces a single response](../ga-npc-behavior/references/counterplay.md)
 - [Players finish once and have no new plan](../ga-playtest-research/references/replay.md)
 
-Keep the opening and inputs fixed across builds. Locate the first different consequence, then try a different tactic and a fresh situation. Keep the change if it restores the intended choice without erasing counterplay. [Play Heron Tide](examples/tide.html) or [reproduce the comparison](references/tide-review.md).
+Keep the opening and inputs fixed across builds. Locate the first different consequence, then try a different tactic and a fresh situation. Say what changed in play and what still needs an independent player. A route count establishes reachability. It cannot tell you whether a game is worth repeating.
 
 ## Further reading
 
