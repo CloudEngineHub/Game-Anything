@@ -104,7 +104,7 @@ async function find({query='',online=false}){
   if(!online){
     const language=/\p{Script=Han}/u.test(subject)?'zh':'en';
     const indexed=hits
-      .filter(row=>!row.bundledOnly&&!bundles.has(row.id)&&!items.some(item=>item.api.startsWith(row.api.split('(')[0]+'(')))
+      .filter(row=>!row.unlisted&&!row.bundledOnly&&!bundles.has(row.id)&&!items.some(item=>item.api.startsWith(row.api.split('(')[0]+'(')))
       .slice(0,3).map(({id,name,use,api,license,bytes,version,dependencies,sha256})=>
         ({id,name:name[language],use:use[language].slice(0,170),api:api.slice(0,185),license,version,bytes,dependencies,sha256}));
     if(indexed.length)result.agx={state:'indexed',asOf:gameHub.fetchedAt,downloadRequired:true,items:indexed};

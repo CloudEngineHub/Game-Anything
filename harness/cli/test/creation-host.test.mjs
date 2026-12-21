@@ -362,7 +362,10 @@ test('a visible design term can surface a local example once without forcing an 
 
 test('offline discovery separates indexed downloads from installed code and engines',async t=>{
   const {ws,call}=client(t);
-  for(const [query,id] of [['育花','c1d203ccfd40b142'],['orbital deliveries with fuel','9fd54efefed5ab35']]){
+  for(const query of ['育花','orbital deliveries with fuel']){
+    assert.equal((await call('find_parts',{query})).agx,undefined);
+  }
+  for(const [query,id] of [['乌篷船','b86d352f00ce222a'],['萤火虫群','c8fdac1c5d5e1bcc']]){
     const {agx,items}=await call('find_parts',{query});
     assert.equal(agx.state,'indexed');
     assert.equal(agx.downloadRequired,true);
