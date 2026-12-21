@@ -83,7 +83,11 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
-- **2026-12-21** 🎮 **Did that jump get easier?** In the [Game-Anything 0.1.4](integrations/HOSTS.md), describe your game to your coding assistant. It can draw on specialist skills and preview editable [GameHub components](harness/reuse/COMPONENTS.md). After you change the jump, replay the same inputs in a browser and compare where the player lands.
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — From one sentence to a playable game.** We've rebuilt the game creation harness around specialist Skills and native MCP tools. Describe the game you imagine and let your coding agent take it from there.
+
+  **🎨 Code to Anything.** Why build everything from scratch? Your agent can discover, preview and remix editable code from [GameHub](https://agx.cool/#/gamehub/assets), from procedural 3D worlds and animated characters to lighting, visual effects and gameplay mechanics.
+
+  **🎮 Play, learn, improve.** Your agent can play its own game, inspect what happens on screen, invite an independent AI playtester and replay the same actions after a fix. Verified fixes and component reuse experience carry over to future projects.
 
 - **2026-12-20** ⚡ **Will the fuse blow or will the wire catch fire?** The [update under review](https://github.com/HKUDS/Game-Anything/pull/85) previews the current before you connect a shop in Light the Town. It also distinguishes a blown fuse from a wire fire ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Both Light the Town and Ten Winters keep keyboard focus on the next action and give phone controls more room.
 

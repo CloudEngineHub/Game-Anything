@@ -83,7 +83,11 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
-- **2026-12-21** 🎮 **Bu kez karşıya atlamak daha kolay mı?** [Game-Anything 0.1.4’te](integrations/HOSTS.md) yapmak istediğiniz oyunu kodlama asistanınıza tek cümleyle anlatın. Asistanınız ihtiyaç duyduğu uzmanlık becerilerinden yararlanabilir, [GameHub bileşenlerini](harness/reuse/COMPONENTS.md) önizleyebilir ve kodlarını düzenleyebilir. Zıplamayı ayarladıktan sonra aynı tuş dizisini tarayıcıda yeniden oynatıp karakterin nereye indiğini karşılaştırın.
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — Tek cümleden oynanabilir bir oyuna.** Oyun geliştirme ortamını uzmanlaşmış Skills ve yerel MCP araçları etrafında yeniden tasarladık. Hayalinizdeki oyunu anlatın, gerisini kodlama ajanınıza bırakın.
+
+  **🎨 Code to Anything.** Neden her seferinde sıfırdan başlayasınız? Ajanınız [GameHub](https://agx.cool/#/gamehub/assets) üzerinde düzenlenebilir kodları bulabilir, önizleyebilir ve birleştirebilir. Bunlara algoritmalarla üretilen 3B dünyalar, animasyonlu karakterler, aydınlatma, görsel efektler ve oyun mekanikleri de dahil.
+
+  **🎮 Oyna, öğren, geliştir.** Ajanınız yaptığı oyunu oynayabilir, ekranda olanları inceleyebilir, bağımsız bir yapay zekâyı oyunu test etmeye davet edebilir ve düzeltmeden sonra aynı eylemleri tekrarlayabilir. Doğrulanmış çözümler ve bileşenleri yeniden kullanırken edinilen deneyimler sonraki projelere taşınır.
 
 - **2026-12-20** ⚡ **Sigorta mı atacak, kablo mu yanacak?** [İncelemedeki sürümde](https://github.com/HKUDS/Game-Anything/pull/85) Light the Town’da bir dükkânı bağlamadan önce akımın nasıl değişeceğini görebilirsiniz. Saati ilerletmeden önce sigortanın atacağı veya kablonun yanabileceği konusunda ayrı uyarılar alırsınız ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town ve Ten Winters’da klavye odağı bir sonraki adıma geçiyor ve telefonda düğmeler arasında daha fazla boşluk bırakılıyor.
 

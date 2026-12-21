@@ -83,7 +83,11 @@
 
 ## 📰 近况
 
-- **2026-12-21** 🎮 **这一跳，现在更容易了吗？** 在 [Game-Anything 0.1.4](integrations/HOSTS.md)里，用一句话告诉编程助手你想做什么游戏。它可以按需查阅专项技能，预览并改写 [GameHub 组件](harness/reuse/COMPONENTS.md)。调完跳跃手感，在浏览器里回放同一组按键，看看落点变了多少。
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 从一句话到一款可玩的游戏。** 我们围绕专业 Skills 和原生 MCP 工具，重构了整个游戏创作 Harness。说出你想象中的游戏，剩下的交给你的编程 Agent。
+
+  **🎨 Code to Anything。** 为什么每次都要从零开始？Agent 可以从 [GameHub](https://agx.cool/#/gamehub/assets) 发现、预览和改造可编辑的源码，从程序化 3D 世界、角色动画，到光影、视觉特效和玩法机制。
+
+  **🎮 边玩、边学、边改。** Agent 可以亲自试玩自己创作的游戏，观察画面，邀请独立 AI 玩家盲玩，并在修改后回放相同的操作。经过验证的修复经验和组件复用经验，还能带到下一次创作中。
 
 - **2026-12-20** ⚡ **保险丝会熔断，还是电线会起火？**在[待验收版本](https://github.com/HKUDS/Game-Anything/pull/85)中，《点亮小镇》接入商店前就能预览电流变化，推进时间前还能看清是保险丝会熔断，还是电线有起火风险（[@khalad007](https://github.com/khalad007)，[#81](https://github.com/HKUDS/Game-Anything/pull/81)）。《点亮小镇》和《十个冬天》会把键盘焦点移到下一步，手机上的按钮也拉开了间距。
 

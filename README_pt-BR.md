@@ -83,7 +83,11 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
-- **2026-12-21** 🎮 **Ficou mais fácil acertar o salto?** No [Game-Anything 0.1.4](integrations/HOSTS.md), descreva seu jogo em uma frase ao assistente de programação. Ele pode consultar habilidades especializadas, testar [componentes do GameHub](harness/reuse/COMPONENTS.md) e editar o código deles. Depois de ajustar o salto, reproduza os mesmos comandos no navegador e compare os pontos de aterrissagem.
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — De uma frase a um jogo pronto para jogar.** Reformulamos o ambiente de criação de jogos com Skills especializadas e ferramentas MCP nativas. Descreva o jogo que você imagina e deixe o resto com seu agente de programação.
+
+  **🎨 Code to Anything.** Por que começar sempre do zero? Seu agente pode encontrar, testar e combinar código editável do [GameHub](https://agx.cool/#/gamehub/assets), de mundos 3D gerados por algoritmos e personagens animados a iluminação, efeitos visuais e mecânicas de jogo.
+
+  **🎮 Jogue, aprenda e melhore.** Seu agente pode jogar o próprio jogo, observar a tela, convidar uma IA independente para testar e repetir as mesmas ações após uma correção. As soluções verificadas e a experiência de reutilizar componentes ajudam nos próximos projetos.
 
 - **2026-12-20** ⚡ **O fusível vai queimar ou o fio vai pegar fogo?** Na [versão em análise](https://github.com/HKUDS/Game-Anything/pull/85) de Light the Town, você pode ver como a corrente vai mudar antes de ligar uma loja. Antes de avançar o relógio, o aviso distingue a queima do fusível do risco de incêndio no fio ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Em Light the Town e Ten Winters, o foco do teclado passa para a próxima ação e os botões ficam mais espaçados no celular.
 

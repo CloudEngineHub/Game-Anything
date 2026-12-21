@@ -83,7 +83,11 @@
 
 ## 📰 소식
 
-- **2026-12-21** 🎮 **이번에는 더 쉽게 뛰어넘을 수 있을까요?** [Game-Anything 0.1.4](integrations/HOSTS.md)에서 코딩 도우미에게 만들고 싶은 게임을 한 문장으로 설명하세요. 도우미는 필요한 전문 스킬을 참고하고 [GameHub 구성 요소](harness/reuse/COMPONENTS.md)를 미리 본 뒤 코드를 수정할 수 있습니다. 점프를 조정한 뒤 브라우저에서 같은 입력을 재생해 착지 지점을 비교해 보세요.
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 한 문장에서 플레이할 수 있는 게임까지.** 전문 Skills와 네이티브 MCP 도구를 중심으로 게임 제작 환경을 새롭게 설계했습니다. 상상하는 게임을 설명하고 코딩 에이전트에게 맡겨 보세요.
+
+  **🎨 Code to Anything.** 매번 처음부터 만들 필요가 있을까요? 에이전트는 [GameHub](https://agx.cool/#/gamehub/assets)에서 절차적으로 생성한 3D 세계와 캐릭터 애니메이션부터 조명, 시각 효과, 게임 규칙까지 소스 코드를 찾아 미리 보고 자유롭게 수정하고 조합할 수 있습니다.
+
+  **🎮 플레이하고 배우며 개선하세요.** 에이전트는 직접 게임을 플레이하며 화면을 살펴보고, 독립적인 AI 플레이테스터를 초대하거나 수정 후 같은 입력을 재생할 수 있습니다. 검증된 해결책과 구성 요소를 재사용한 경험은 다음 프로젝트에도 활용됩니다.
 
 - **2026-12-20** ⚡ **퓨즈가 끊어질까요, 전선에 불이 붙을까요?** [검토 중인 버전](https://github.com/HKUDS/Game-Anything/pull/85)에서는 Light the Town에서 상점을 연결하기 전에 전류 변화를 확인할 수 있습니다. 시간을 넘기기 전에 퓨즈 단선과 전선 화재 위험을 구분해 알려 줍니다([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town과 Ten Winters에서는 키보드 포커스가 다음 동작으로 이동하고 휴대폰 버튼 사이의 간격도 넓어집니다.
 
