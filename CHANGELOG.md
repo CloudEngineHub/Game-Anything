@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Game creation and CLI tools share one library of 38 skills. The racing guide includes [Sunset Run](integrations/skills/ga-game-design/examples/cape/index.html), a playable arcade sprint.
+- **Known gap · Learning through play**. Sunset Run rewards drifting but does not show whether players understand how speed and grip affect cornering. A later design pass should let players compare runs at different entry speeds, see why they left the road and apply what they learned on an unfamiliar bend. Learning outcomes remain unverified.
+
 ## [0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 2026-12-21
 
 - New workspaces install specialist skills and a project MCP server for game creation. The host handles planning and edits. Existing custom instructions and skills are preserved. Changed managed copies move to a backup outside skill discovery.
