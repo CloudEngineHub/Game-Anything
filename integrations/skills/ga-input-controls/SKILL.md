@@ -1,6 +1,6 @@
 ---
 name: ga-input-controls
-description: Troubleshoot pointer, key, controller, touch and drag input, buffered actions, hit testing and focus loss. 操作与输入。 Not for release administration.
+description: Troubleshoot pointer, key, controller, touch and drag input, buffered actions, hit testing and focus loss. 操作手感、输入与命中反馈。 Not for release administration.
 ---
 
 # Track ownership through release
@@ -12,3 +12,5 @@ Map client coordinates through the current canvas rectangle into the backing buf
 Try alternating keyboard and touch. Both should reach the same rule transition. One tap producing a pointer action and a synthetic click can charge twice. Count commits, including when UI overlaps the play surface.
 
 [Drag ownership through cancellation](references/implementation.md)
+
+[A hit feels late or a cast seems to disappear](references/response.md)

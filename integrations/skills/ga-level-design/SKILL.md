@@ -11,6 +11,8 @@ Trace the safe route and what a tempting detour costs. A locked shortcut teaches
 
 Count new demands and recovery time separately. A quiet planning interval can carry a hard decision. Measure the time from an error to the next useful attempt, including repeated travel and dialogue. [Difficulty and retries](references/levels.md).
 
+[Players pass the lesson and stall at the next encounter](references/transfer.md)
+
 ## Further reading
 
 [difficulty](references/difficulty.md) · [encounter patterns](references/encounter-patterns.md) · [levels](references/levels.md) · [pacing](references/pacing.md) · [spatial](references/spatial.md)
