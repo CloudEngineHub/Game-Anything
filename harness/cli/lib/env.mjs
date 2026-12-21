@@ -2,7 +2,6 @@ import { installRenovationTasks, renovationRulesHash } from '../../agent-api/js/
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { realpath } from 'node:fs/promises';
-import path from 'node:path';
 import { createInterface } from 'node:readline';
 import vm from 'node:vm';
 import { MessageChannel, receiveMessageOnPort, Worker, workerData } from 'node:worker_threads';

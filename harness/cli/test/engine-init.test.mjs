@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { toolCommand } from '../../../scripts/run-tool.mjs';
 import { loadEnv } from '../lib/env.mjs';
 import { adoptTarget, initGame } from '../lib/init.mjs';
+import { newProject } from '../lib/flow.mjs';
 
 const cli = fileURLToPath(new URL('../ga.mjs', import.meta.url));
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
@@ -134,8 +135,8 @@ test('native flow adoption reports detected export prerequisites and the final s
   });
 
   const root = path.join(workspace, 'adopted game');
-  mkdirSync(path.join(root, 'production'), { recursive: true });
-  writeFileSync(path.join(root, 'production/flow.json'), JSON.stringify({ lang: 'zh-CN' }));
+  newProject(root, '制作一款可导出的 Godot 游戏。', { engine: 'creation', lang: 'zh-CN', mode: 'native' });
+  assert.equal(JSON.parse(readFileSync(path.join(root, 'production/flow.json'))).version, 9);
   const args = { id: 'native-adopted', title: 'XXX', engine: 'godot' };
   writeFileSync(path.join(root, 'ga.json'), JSON.stringify({ id: args.id, title: args.title, version: '1.0.0' }));
   const lines = [];

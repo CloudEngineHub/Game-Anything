@@ -38,7 +38,7 @@ The gallery displays resized reproductions. The landscapes, bird, flight path an
 
 ## Music in flight
 
-- Edvard Grieg, Morning Mood, Musopen Symphony Orchestra (Czech National Symphony Orchestra), CC0. https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg
+- Edvard Grieg, Morning Mood, Musopen Symphony Orchestra (Czech National Symphony Orchestra), public domain (Musopen dedication). https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg
 - Erik Satie, Gymnopédie No. 1, Teknopazzo, CC0. https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg
 - Recordings excerpted, crossfaded and encoded for the flight. https://creativecommons.org/publicdomain/zero/1.0/
-- Public domain portraits from Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Edvard_Grieg_portrait_(cropped).jpg and https://commons.wikimedia.org/wiki/File:Ericsatie.jpg
+- Public domain portraits from Wikimedia Commons by Elliott & Fry (Grieg, via Bergen Public Library) and Henri Manuel (Satie). https://commons.wikimedia.org/wiki/File:Edvard_Grieg_portrait_(cropped).jpg and https://commons.wikimedia.org/wiki/File:Ericsatie.jpg

@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { ART_LINES, OPEN_ASSET_LICENSE, assetAttribution, checkManifest, loadManifest, manifestPath } from '../../tools/assets.mjs';
+import { ART_LINES, OPEN_ASSET_LICENSE, assetAttribution, loadManifest, manifestPath } from '../../tools/assets.mjs';
 import { escapeHTML, sha256 as digest } from './encoding.mjs';
 import { engineSource } from './package-layout.mjs';
 import { openBrowser } from '../../core/runtime.mjs';

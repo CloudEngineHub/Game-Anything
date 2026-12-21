@@ -3,6 +3,39 @@
 Use the shared capture for the first playable and later reviews. The scored reference
 comparison and publication decision apply when publishing to the catalogue.
 
+New projects use flow version 9: basic community delivery uses `ga verify <dir> --profile portfolio --level basic` and does not require personal owner play. The report must prove current package safety, licensing and real playability; unmeasured capabilities remain unverified. The checkpoint protocol below applies to optional personal reviews. Before inviting first play, inspect the current
+opening, mid-play and result images from `ga shots <dir>` and run
+`ga verify <dir> --only launch,render,input,controls,onboarding,readability,ux,outcome,difficulty,groundTruth,i18n`.
+Fix failures and missing checks, retain the requested devices, and record physical first-move
+and success/Retry routes in `design/art-play.json`. Open `ga checkpoint <dir> greybox`
+to measure those actions on the frozen player link. Keep it running while the owner plays
+for two minutes or to the first result, then record their exact verdict with
+`--owner-play result|two-minutes` and `--owner-device <device>` for a separate device.
+The resulting first-play record and unchanged witness frames bind the verdict to that build
+and runtime. A playable change requires a new owner checkpoint.
+
+For full quality review, the 13/16 rubric, independent experience ticket, required environment evidence,
+live art review and full motion evidence belong to step 8 before delivery. Their checks keep
+the same thresholds: no zero rubric dimension, real decisions at 2/2 and at most one point
+lost per other dimension from the concept. Have the separate reviewer play both outcomes,
+record the rubric and object/result citations in `design/slice-scores.json`, import the
+independent primary-device ticket and run `ga verify <dir> --only experience`. Complete
+the required agent evidence, copy and audio routes. Run
+`ga checkpoint <dir> greybox --quality` to capture accepted and rejected input, reduced
+motion and both endings in `qa/quality-review.json`. This command records evidence without
+an owner verdict. Full verification and final delivery still require current-build evidence.
+
+Ask about later review delegation in the kickoff message. In `design/kickoff.json`,
+`delegation` is `none`, `style` or `all`, and `delegationAnswer` must be the exact
+complete reply recorded in `requirements.json` `userWords`. The checkpoint accepts “you decide”
+or “你定” at style only for `style` or `all`, and at first play only for `all`.
+Actual owner play needs its real stopping point and does not need delegation. Missing
+scope, silence or a fragment of an unrelated reply is not consent.
+
+`ga next <dir>` shows the first pending action at the playable step; use
+`ga next <dir> --all` for the full checklist. `ga where <dir> --timing` reports observed
+wall-clock stage intervals, including time awaiting replies, rather than active model time.
+
 ## Shared Play Capture
 
 Use a fresh player's normal entry on the frozen build and intended device, with the
@@ -16,7 +49,9 @@ the observation does not coach the move. Keep the verdict for each moment indepe
 | Middle | The chosen action, its meaningful alternative, what each risks, and the player's account of the consequence | An idle or forced move stands in for a choice, the stake is unreadable, or the world does not show what changed |
 | Ending | First result, its visible cause, and whether the player voluntarily takes the retry opportunity and changes a move | The ending gives a cause unrelated to play, or its next move offers no way to apply what the player saw |
 
-Keep one local capture index per reviewed build. Link the existing
+Keep one local capture index per reviewed build. At first play, link the measured first
+input, result and Retry from the printed frozen checkpoint evidence. At step 8, extend the
+index with the independent and motion reviews. Link the existing
 `qa/shots/path.json`, the printed `ga shots --art` index and the frozen checkpoint
 motion evidence where those exist. The index is a review handoff. The CLI still reads
 each review record through its existing path. Use a row for each moment with a phase,
@@ -101,15 +136,15 @@ an observation. Human scores come from direct play of both games.
 The lowest grade caps acceptance. S/A/B/A yields B. A C or D blocks release, and a pending
 grade leaves acceptance pending. Keep the reported RA even when it differs from the cap.
 Resolve hard blockers first. Among comparable experience issues, address playability, then
-visuals, interaction feedback and stability. Release requires all four grades at B or above,
-current-build verification, a passing visual review and owner acceptance on that build.
+visuals, interaction feedback and stability. For a legacy auto/reviewed acceptance decision, all four grades must be B or above,
+with current-build verification and a passing visual review. A personal owner verdict is optional and only records a real response. Basic community publication does not require this graded decision.
 
 ## Save the publication decision
 
-Save the direct-play record with the milestone. For public publication, summarize its decision in
+Save the direct-play record with the milestone. For an auto/reviewed publication, summarize its decision in
 `qa/acceptance.json` within the detached evidence directory.
 Copy `buildDigest` from `ga build-id <dir>` for the build the reviewers
-and owner accepted.
+accepted. Basic publication does not need this file.
 
 ```json
 {
@@ -121,16 +156,14 @@ and owner accepted.
     "visuals": "B",
     "interactionFeedback": "A"
   },
-  "visualReview": { "reviewer": "<visual reviewer's name>", "verdict": "pass" },
-  "ownerAcceptance": { "owner": "<owner's name>", "verdict": "pass" }
+  "visualReview": { "reviewer": "<visual reviewer's name>", "verdict": "pass" }
 }
 ```
 
 Use `pending` for any grade or verdict still awaiting review. Record a passing visual verdict
-after the visual reviewer checks the current build's captures. Record a passing owner verdict after
-the owner plays and accepts that build. Save the decision before the final verification run
-because the verification report's package digest includes this file. Both public registry
-levels require the decision. Local previews can be listed while acceptance is pending.
+after the visual reviewer checks the current build's captures. An optional `ownerAcceptance`
+records only an actual person's play and response; its absence does not block publication. Save the decision before the final verification run
+because the verification report's package digest includes this file. The basic public registry level needs its verified basic report; auto/reviewed retain the additional graded evidence. Local previews can be listed while acceptance is pending.
 
 ## Turn a player comment into a retest
 

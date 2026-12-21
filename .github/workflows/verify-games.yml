@@ -4,6 +4,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -98,6 +101,7 @@ jobs:
             harness/core
             harness/py
             harness/feedback
+            harness/reuse
             harness/evaluation
             harness/tools
             modes
@@ -116,7 +120,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ga-build/harness/cli"
           cp -R harness/cli/ga.mjs harness/cli/lib "$RUNNER_TEMP/ga-build/harness/cli/"
-          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
+          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
           cp -R modes "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
@@ -139,11 +143,16 @@ jobs:
           GA_GAME_SHARDS: ${{ strategy.job-total }}
           GA_RELEASE_EVIDENCE_ROOT: ${{ vars.GA_RELEASE_EVIDENCE_ROOT }}
         run: |
+          submission="$GITHUB_WORKSPACE/submission"
           if [[ -z "$GA_RELEASE_EVIDENCE_ROOT" ]]; then
             export GA_RELEASE_EVIDENCE_ROOT="$RUNNER_TEMP/ga-release"
-            node .github/prepare-clinic-evidence.mjs "$GA_RELEASE_EVIDENCE_ROOT"
+            if [[ -f .github/prepare-release-evidence.mjs ]]; then
+              node .github/prepare-release-evidence.mjs "$GA_RELEASE_EVIDENCE_ROOT" "$submission"
+            else
+              # The rollout PR still uses the older trusted base; never run its submitted scripts.
+              node .github/prepare-clinic-evidence.mjs "$GA_RELEASE_EVIDENCE_ROOT"
+            fi
           fi
-          submission="$GITHUB_WORKSPACE/submission"
           mkdir "$RUNNER_TEMP/ga-stage"
           node .github/verify-games.mjs ci "$BASE_SHA" \
             "$RUNNER_TEMP/ga-stage" "$RUNNER_TEMP/ga-evidence" "$submission"

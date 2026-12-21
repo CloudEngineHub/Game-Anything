@@ -7,6 +7,50 @@ cast, goals, examples, language and deciding domain rules.
 
 ## Browse and Preview
 
+Search whole games and independent components together with `ga reuse <project>`.
+A local AGX environment with `GAMEHUB_ROOT` supplies the current synced
+catalog automatically. The installed snapshot contains reviewed components. Set `GA_REUSE_CATALOG` to the
+local or HTTPS `reuse/index.json` produced by the GameHub build to include whole
+games. `ga next` uses that same catalog at material selection; `ga reuse --list`
+shows all mechanisms when the request has no lexical match. The author chooses
+what helps the requested decisions; choosing no whole game or no component is valid.
+
+For a whole-game source, use `ga init <project> --adopt --from <id> --catalog <index>
+--id <new-id> --title "<title>"`. A local source directory also works with `--from`.
+Keep useful scenes, interaction and feedback, and replace the deciding rules where
+the request needs them. Source licenses, version, build identity and attribution
+remain in the new project; prior QA and approvals do not carry over.
+
+Install selected components with `ga reuse <project> --use <id,...>`. Read each
+returned entry and API, import it from the live game, and call it at the relevant
+decision or event. Preserve the reviewed component bytes; implement adaptations in
+the new game's own code. Imported, selected and executed are different states.
+
+Compare the new game with its source: what new decision does the player make,
+which rule changes the consequence, and where do the requested key events appear
+in the actual controls and scene? Copy, text, art or parameter changes alone do
+not establish a new mechanic. Compare whole-only and mixed versions on the same
+request, then repeat on an unseen request before claiming general improvement.
+
+`ga reuse <project> --observe <scenario.json>` replays real input witness cases
+(`version: 1`, `cases` with `id`, `events`, `expect`, optional `seed`) and saves
+before/after images and Chromium function coverage in `qa/reuse`. It uses the
+existing Game API input-witness format. `ga reuse <project> --feedback` exports
+current source and component usage for author inspection. This observation supports
+execution only: useful contribution still needs an independent comparison of the
+rules, visible outcomes and a component-disabled control. A failed case stays failed;
+changing the game or evidence invalidates the observation. These local exports do
+not submit to GameHub or AGX.
+
+For a UI-only game with `ga.json` play steps, use a scenario file containing
+`{"version":1,"route":"play"}`. This replays the declared clicks or keys and
+checks each newly visible exact text. Changes to the route invalidate that
+observation. The basic verifier separately checks idle controls and Retry.
+
+For a body-only submission, pass the same `--evidence-dir <directory>` to
+`--observe` and `--feedback`. Use a separate directory outside the package and
+its ancestors. Observations and screenshots go under `qa/reuse/` there.
+
 Run `ga styles --serve` to compare pack samples and `ga init --help` to list the
 templates and flags. The [template index](../../../templates/README.md)
 describes the mechanics. A template's `template.json` lists its compatible `looks`.

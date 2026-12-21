@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "raincourt-rain",
+      "kind": "effect",
+      "entry": "community/raincourt/rain.mjs",
+      "description": "Instanced falling rain and ground splashes. 雨滴、雨效、地面溅水、确定性粒子布局。The caller supplies time and particle count.",
+      "api": "createRain({THREE,clock:{value:0},count:1200,courtyard:false,width:11,depth:16,height:7}) -> {object,clock,wind,update(seconds),dispose()}. Add object to the scene, update on your clock, dispose on scene removal.",
+      "dependencies": [
+        "Three.js",
+        "WebGL",
+        "InstancedMesh",
+        "ShaderMaterial"
+      ],
+      "license": "MIT",
+      "sourceId": "8aac5c8b4e287fb1",
+      "sourceName": "Autumn at the Vermilion Gate / 朱门入秋",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/8aac5c8b4e287fb1",
+      "provenance": "community/raincourt/provenance.json",
+      "demo": "community/raincourt/demo.html",
+      "notes": "Default 11x16x7 courtyard. Open mode removes dry bands. wind.set(x,z) varies drift. Flat splash plane. Measure particle and transparency cost in the actual scene. See adjacent README.md and original/rain.js."
+    },
+    {
+      "id": "raincourt-camera",
+      "kind": "camera",
+      "entry": "community/raincourt/camera.mjs",
+      "description": "Camera position and target interpolation, eased field of view and subtle sway. 运镜、镜头、相机移动、视角、平滑插值。No autoplay or game controls.",
+      "api": "sampleShot({THREE,camera,shot:{from,to,lookFrom,lookTo,fovFrom:44,fovTo:36},progress,seconds,sway:0}) -> target Vector3. Progress 0..1, world coordinates in arrays [x,y,z].",
+      "dependencies": [
+        "Three.js",
+        "PerspectiveCamera"
+      ],
+      "license": "MIT",
+      "sourceId": "8aac5c8b4e287fb1",
+      "sourceName": "Autumn at the Vermilion Gate / 朱门入秋",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/8aac5c8b4e287fb1",
+      "provenance": "community/raincourt/provenance.json",
+      "demo": "community/raincourt/demo.html",
+      "notes": "Caller selects all endpoints, FOV, duration and transition. This does not take over a player camera. Original/lighting.js preserves the source."
+    },
+    {
+      "id": "canal-complete-scene",
+      "kind": "scene",
+      "entry": "community/stagecraft/canal.mjs",
+      "description": "完整可编辑水巷3D场景，米制尺度布局、连续沿岸建筑、木廊、石桥、乌篷船、蓝调夜景光照、程序化旧木石材瓦片、水面反射和可选景深。Complete metre-scale waterfront scene, architecture, canal, boats, authored materials and lighting.",
+      "api": "createCanalStage({THREE,renderer,width:960,height:640,seed:3711,reflectionSize:[640,360],exposure:1.2}) -> {scene,camera,materials,lights,boats,water,update(seconds),render({seconds,progress,view,animateCamera,postprocess}),resize(width,height),setLighting({exposure,ambient,sunlight,lanterns}),dispose()}. Call render on the host animation loop.",
+      "dependencies": [
+        "Three.js WebGLRenderer",
+        "WebGL2",
+        "HalfFloat render targets",
+        "DOM only in the optional demo"
+      ],
+      "notes": "Detailed authored scene, two reflection/main render passes and an optional post pass. Measure cost on target hardware. Uses one world metre per unit. The returned scene can be edited before rendering; parameters do not choose gameplay.",
+      "license": "MIT",
+      "sourceId": "182ddb919c027b25",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/182ddb919c027b25",
+      "provenance": "community/stagecraft/provenance.json",
+      "demo": "community/stagecraft/demo.html"
+    },
+    {
+      "id": "canal-authored-camera",
+      "kind": "camera",
+      "entry": "community/stagecraft/camera.mjs",
+      "description": "水巷取景镜头，独立的起止位置、目标点、进度、视野角与轻微摇移。Editable world-space camera endpoints, target, FOV, progress and subtle sway from an authored canal scene.",
+      "api": "sampleCanalCamera({camera,progress:0.5,seconds:0,from:[-6.95,3.31,14.49],to:[-5.02,3.31,14.67],lookFrom:[7.19,1.39,4.41],lookTo:[4.13,1.5,4.41],fov:29.8,sway:0.026}) -> target array. Caller selects time, path and controls.",
+      "dependencies": [
+        "Three.js PerspectiveCamera"
+      ],
+      "notes": "No loop, controls, source loading or game rules. Coordinates use the canal metre-scale layout and can be replaced for another scene.",
+      "license": "MIT",
+      "sourceId": "182ddb919c027b25",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/182ddb919c027b25",
+      "provenance": "community/stagecraft/provenance.json",
+      "demo": "community/stagecraft/demo.html"
+    },
+    {
+      "id": "earcraft-cue-player",
+      "kind": "audio",
+      "entry": "community/earcraft/cue-player.mjs",
+      "description": "Editable procedural Web Audio cues from Goldfish in the Machine. 程序音效、成功与失败反馈、上行双音、下滑低音、短促提示，可调音高、时长、音量与静音。",
+      "api": "createCuePlayer({context,output=context.destination,gain:0.9,cues:CUES,onCue}) -> {play(name,{impact,at,pitch:1,timeScale:1,volume:1}),setGain,setMuted,dispose}. Pass the host AudioContext. Resume it from a gesture. CUES exports editable [frequency,duration,wave,gain,slide,delay] arrays.",
+      "dependencies": [
+        "Web Audio API",
+        "AudioContext or OfflineAudioContext"
+      ],
+      "license": "MIT",
+      "sourceId": "ab3792c10a3a69a0",
+      "sourceName": "Goldfish in the Machine / 机器里的金鱼",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/ab3792c10a3a69a0",
+      "provenance": "community/earcraft/provenance.json",
+      "demo": "community/earcraft/demo.html",
+      "notes": "No runtime or game rules. Caller maps outcomes to cues. Existing AudioContext is kept alive by dispose. Original source and MIT license are adjacent. See README.md for gain, pitch and duration controls."
+    },
+    {
+      "id": "earcraft-result-feedback",
+      "kind": "interaction",
+      "entry": "community/earcraft/feedback.mjs",
+      "description": "Visible result stamps, replayable emphasis and optional short shake. 交互反馈、结果印章、动作确认、短暂震动、减少动态效果。Message and meaning are caller-selected.",
+      "api": "createFeedback({element,stage,reducedMotion}) -> {show(text,kind='good',{shake:false}),clear,dispose}. Include feedback.css or provide your own classes. Kinds good/bad/warn/plum. Pair sound.play(name,{impact:element}) on the same result.",
+      "dependencies": [
+        "DOM",
+        "CSS",
+        "community/earcraft/feedback.css"
+      ],
+      "license": "MIT",
+      "sourceId": "ab3792c10a3a69a0",
+      "sourceName": "Goldfish in the Machine / 机器里的金鱼",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/ab3792c10a3a69a0",
+      "provenance": "community/earcraft/provenance.json",
+      "demo": "community/earcraft/demo.html",
+      "notes": "Text and status remain visible when motion is reduced or sound is muted. Presentation only. No score or state transitions are selected by this module."
+    },
+    {
+      "id": "playcraft-preemptive-queue",
+      "kind": "simulation",
+      "entry": "community/playcraft/scheduler.mjs",
+      "description": "Editable limited-capacity scheduling with urgency, waiting patience, work preservation and preemption. 队列、紧急优先、抢占、调度、有限席位、耐心截止、等待代价、暂停保存进度、任务离队。A choice changes station occupancy, remaining work, later legal actions and failure.",
+      "api": "createScheduler({jobs:[{id,label,work,progress:0,patience,urgent:false,state:\"ready\",station:null}],stations:2,settings:{maxStrikes:2}}) -> {actions(),step(actionId),snapshot(),settings}. actions lists legal dispatch/preempt/tick ids. step advances one turn and returns state and events. All initial jobs and labels are supplied by the caller.",
+      "exports": [
+        "createScheduler"
+      ],
+      "dependencies": [],
+      "license": "MIT",
+      "sourceId": "a9660ca882545910",
+      "sourceName": "Clinic Scheduler / 门诊调度室",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/a9660ca882545910",
+      "provenance": "community/playcraft/provenance.json",
+      "demo": "community/playcraft/demo.html",
+      "notes": "MIT by Wait-Again. Original source and license included. Browser-verified preempt and two waits from the same original snapshot produce completed vs departed urgent work. No DOM, timers, network or built-in level in scheduler.mjs. Caller owns job design, progression, cues and rendering. Source lab I/O, arrivals and memory management are omitted. Read README.md for tunable thresholds and known bounds."
+    },
+    {
+      "id": "hub-material",
+      "kind": "material",
+      "entry": "community/hub-material/material.mjs",
+      "description": "Procedural surface texture for wood, stone, tile and walls. 木纹、石材、瓦片、材质、纹理。",
+      "api": "createMaterial({THREE, kind:'wood', color:0x785026, roughness:0.82}) → MeshStandardMaterial",
+      "dependencies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "license": "MIT",
+      "sourceId": "69370ac27acb6bef",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/69370ac27acb6bef",
+      "provenance": "community/hub-material/provenance.json",
+      "demo": "community/hub-material/demo.html",
+      "notes": "世界坐标采样，适合静态网格。依赖 WebGLRenderer 的着色器片段。"
+    },
+    {
+      "id": "hub-lighting",
+      "kind": "lighting",
+      "entry": "community/hub-lighting/lighting.mjs",
+      "description": "Dusk lighting with editable point lamps, hemisphere and sun. 夜景、黄昏、灯光、照明。",
+      "api": "createLighting({THREE, positions:[[0,2,1]], color:0xffefac, power:15.7}) → {object, sky, sun, lamps, dispose()}",
+      "dependencies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "license": "MIT",
+      "sourceId": "9fc569ea0ee52780",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/9fc569ea0ee52780",
+      "provenance": "community/hub-lighting/provenance.json",
+      "demo": "community/hub-lighting/demo.html",
+      "notes": "阴影默认关闭。开启时需宿主支持阴影，每盏点光源需额外绘制六面。"
+    },
+    {
+      "id": "hub-water",
+      "kind": "surface",
+      "entry": "community/hub-water/water.mjs",
+      "description": "Rippled water plane with mirrored reflections. 湖泊、水面、波纹、倒影。",
+      "api": "createWater({THREE, ripple:1, speed:1}) → {object, update(seconds,renderer,scene,camera), dispose()}",
+      "dependencies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "license": "MIT",
+      "sourceId": "af9042f155c8d6fa",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/af9042f155c8d6fa",
+      "provenance": "community/hub-water/provenance.json",
+      "demo": "community/hub-water/demo.html",
+      "notes": "每帧主绘制前调用 update，需多画一次场景。仅水平面、上方透视相机，不裁切水下物体。"
+    },
+    {
+      "id": "hub-building",
+      "kind": "model",
+      "entry": "community/hub-building/building.mjs",
+      "description": "Modular house, inn, tea shop or stall with tiled roof. 建筑、房屋、茶馆、商铺、客栈、摊位。",
+      "api": "createBuilding({THREE, style:'tea', width:7.5, depth:5.4, seed:3711}) → {object, dispose()}",
+      "dependencies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "license": "MIT",
+      "sourceId": "baf9753d7ff6a5cd",
+      "sourceName": "Lanterns on the Canal · Editable source",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/baf9753d7ff6a5cd",
+      "provenance": "community/hub-building/provenance.json",
+      "demo": "community/hub-building/demo.html",
+      "notes": "正面朝 +Z，原点在门面底部。宽深缩放包含细节，适合近景。茶楼可用 lights:false 关闭六个点光源。"
+    },
+    {
+      "id": "hub-glider",
+      "kind": "physics",
+      "entry": "community/hub-glider/glider.mjs",
+      "description": "Glider flight controls, lift, stall and banking. 滑翔飞行、上升气流、失速、倾斜转向。",
+      "api": "createGlider({altitude,speed,targetSpeed,bank,wind,cloudbase,air,centring}) -> {controls({targetSpeed,bank}), step(seconds), snapshot()}",
+      "dependencies": [
+        "JavaScript structuredClone; no external packages"
+      ],
+      "license": "MIT",
+      "sourceId": "606400e44c876c84",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://agx.cool/#/gamehub/assets/606400e44c876c84",
+      "provenance": "community/hub-glider/provenance.json",
+      "demo": "community/hub-glider/demo.html",
+      "notes": "米/秒，空速 km/h，bank 为 0/30/45/60 度。沿用游戏简化模型，空气与地面碰撞由宿主处理，失速恢复 4 秒。"
+    },
+    {
+      "id": "hub-truck-loads",
+      "kind": "behavior",
+      "entry": "community/hub-truck-loads/behavior.mjs",
+      "description": "沿桥面移动卡车并分配车轴载荷 / Distribute moving truck axle loads across a bridge",
+      "api": "truckLoads(nodes, bays, truck, xf)",
+      "exampleCall": [
+        "truckLoads",
+        "const result=truckLoads([{\"deck\":true},{\"deck\":true},{\"deck\":true}],2,{\"axles\":[0.4,0.6],\"spacing\":2,\"weight\":20},6); // 每跨4单位，桥面节点自重4。只分配载荷，宿主控制车辆。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "9fb2f75c6cfba842",
+      "sourceName": "Truss Me!",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/bridge",
+      "provenance": "community/hub-truck-loads/receipt.json",
+      "demo": "community/hub-truck-loads/demo.html",
+      "notes": "每跨4单位，桥面节点自重4。只分配载荷，宿主控制车辆。 Four-unit spans and deck dead load 4. Host moves vehicle.",
+      "tags": [
+        "truckloads",
+        "桥梁",
+        "车辆",
+        "卡车",
+        "桥面",
+        "truck",
+        "axle",
+        "vehicle",
+        "truss me",
+        "信我 桥能过"
+      ]
+    },
+    {
+      "id": "hub-thermal-climbs",
+      "kind": "behavior",
+      "entry": "community/hub-thermal-climbs/behavior.mjs",
+      "description": "从飞行高度记录统计连续爬升次数 / Count separate climbs from altitude history",
+      "api": "thermalClimbs(heights)",
+      "exampleCall": [
+        "thermalClimbs",
+        "const result=thermalClimbs([20,180,40,200]); // 上升150米计一次，下降100米重置。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "224d98a999c82de0",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/glider",
+      "provenance": "community/hub-thermal-climbs/receipt.json",
+      "demo": "community/hub-thermal-climbs/demo.html",
+      "notes": "上升150米计一次，下降100米重置。 150 m rise, 100 m reset.",
+      "tags": [
+        "thermalclimbs",
+        "爬升",
+        "飞行记录",
+        "altitude",
+        "climbs"
+      ]
+    },
+    {
+      "id": "hub-ground",
+      "kind": "behavior",
+      "entry": "community/hub-ground/behavior.mjs",
+      "description": "沿航线采样山脊地形高度和机场平地 / Sample ridge terrain elevation and flat runways",
+      "api": "ground(T, x)",
+      "exampleCall": [
+        "ground",
+        "const result=ground({\"base\":100,\"a1\":50,\"p1\":0,\"a2\":10,\"p2\":0,\"a3\":20,\"p3\":0,\"ridgeH\":250,\"ridgeX\":3000,\"goal\":10000,\"field\":25},3000); // 一维剖面，坐标和高度用米，宿主生成网格。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "d6dcac00cf36925d",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/glider",
+      "provenance": "community/hub-ground/receipt.json",
+      "demo": "community/hub-ground/demo.html",
+      "notes": "一维剖面，坐标和高度用米，宿主生成网格。 One-dimensional height profile in metres. Supply your own mesh.",
+      "tags": [
+        "ground",
+        "地形",
+        "山坡",
+        "山脉",
+        "高度场",
+        "terrain",
+        "heightmap",
+        "hills",
+        "ridge"
+      ]
+    },
+    {
+      "id": "hub-strength",
+      "kind": "behavior",
+      "entry": "community/hub-strength/behavior.mjs",
+      "description": "随时间计算热气流上升速度和黄昏衰减 / Calculate thermal updraft strength and dusk fade",
+      "api": "strength(S, th, t)",
+      "exampleCall": [
+        "strength",
+        "const result=strength({\"tDusk\":500},{\"tb\":0,\"L\":100,\"W\":4},50); // 时间用秒，寿命须为正，仅用于日落之前。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "3d798d168961404a",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/glider",
+      "provenance": "community/hub-strength/receipt.json",
+      "demo": "community/hub-strength/demo.html",
+      "notes": "时间用秒，寿命须为正，仅用于日落之前。 Use seconds and positive lifetime before dusk.",
+      "tags": [
+        "strength",
+        "上升气流",
+        "热气流",
+        "飞行",
+        "thermal",
+        "updraft"
+      ]
+    },
+    {
+      "id": "hub-speed-to-fly",
+      "kind": "behavior",
+      "entry": "community/hub-speed-to-fly/behavior.mjs",
+      "description": "根据风速和升降气流选择滑翔巡航空速 / Choose glider airspeed for headwind and lift",
+      "api": "speedToFly(S, w)",
+      "exampleCall": [
+        "speedToFly",
+        "const result=speedToFly({\"wind\":-20},0); // 风速与升力用米每秒，返回离散公里时速，沿用原机极曲线。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "079303e53e333a61",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/glider",
+      "provenance": "community/hub-speed-to-fly/receipt.json",
+      "demo": "community/hub-speed-to-fly/demo.html",
+      "notes": "风速与升力用米每秒，返回离散公里时速，沿用原机极曲线。 Wind and lift in m/s. Returns discrete km/h for a fixed polar.",
+      "tags": [
+        "speedtofly",
+        "滑翔",
+        "飞行控制",
+        "逆风",
+        "风速",
+        "airspeed",
+        "headwind"
+      ]
+    },
+    {
+      "id": "hub-solve-kepler",
+      "kind": "behavior",
+      "entry": "community/hub-solve-kepler/behavior.mjs",
+      "description": "从平近点角计算椭圆轨道偏近点角 / Solve eccentric anomaly for elliptical orbit motion",
+      "api": "solveKepler(M, e)",
+      "exampleCall": [
+        "solveKepler",
+        "const result=solveKepler(1,0.6); // 弧度制，仅椭圆，固定12次迭代，近抛物线需校验误差。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "51a6e73d4d74efdb",
+      "sourceName": "Space Courier",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/orbit",
+      "provenance": "community/hub-solve-kepler/receipt.json",
+      "demo": "community/hub-solve-kepler/demo.html",
+      "notes": "弧度制，仅椭圆，固定12次迭代，近抛物线需校验误差。 Radians, elliptical orbits, 12 iterations. Check residual near eccentricity one.",
+      "tags": [
+        "solvekepler",
+        "轨道运动",
+        "开普勒",
+        "椭圆",
+        "kepler",
+        "elliptical"
+      ]
+    },
+    {
+      "id": "hub-clip-to-box",
+      "kind": "behavior",
+      "entry": "community/hub-clip-to-box/behavior.mjs",
+      "description": "把屏幕外目标方向投到矩形边缘 / Project offscreen target indicators onto a rectangle",
+      "api": "clipToBox(cx, cy, tx, ty, hw, hh)",
+      "exampleCall": [
+        "clipToBox",
+        "const result=clipToBox(0,0,10,20,4,3); // 目标须与中心不同，传入半宽和半高。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "a9f8e3e9ee5aaddc",
+      "sourceName": "Clinic Scheduler",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/os-clinic",
+      "provenance": "community/hub-clip-to-box/receipt.json",
+      "demo": "community/hub-clip-to-box/demo.html",
+      "notes": "目标须与中心不同，传入半宽和半高。 Distinct target and centre. Supply half extents.",
+      "tags": [
+        "cliptobox",
+        "屏幕边缘",
+        "方向指示",
+        "导航",
+        "指针",
+        "offscreen",
+        "indicator",
+        "waypoint"
+      ]
+    },
+    {
+      "id": "hub-drive-lane",
+      "kind": "behavior",
+      "entry": "community/hub-drive-lane/behavior.mjs",
+      "description": "车道跟车、红灯刹车与绿灯起步 / Follow cars, brake at red lights and accelerate on green",
+      "api": "driveLane(cars, stops, dt, light)",
+      "exampleCall": [
+        "driveLane",
+        "const result=driveLane([{\"u\":8,\"v\":7,\"len\":2},{\"u\":4,\"v\":6,\"len\":2}],[10],0.05,\"green\"); // 前车在先，停止线按距离升序，同一灯色，单步最多0.05秒。无转向。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "932ff8b77fcc2e8c",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/traffic",
+      "provenance": "community/hub-drive-lane/receipt.json",
+      "demo": "community/hub-drive-lane/demo.html",
+      "notes": "前车在先，停止线按距离升序，同一灯色，单步最多0.05秒。无转向。 Front first, ascending stops with one light. Steps up to 0.05 s. No steering.",
+      "tags": [
+        "drivelane",
+        "汽车",
+        "车辆",
+        "跟车",
+        "道路",
+        "交通",
+        "刹车",
+        "出租车",
+        "红绿灯",
+        "driving",
+        "vehicle",
+        "car",
+        "braking",
+        "taxi",
+        "lane"
+      ]
+    },
+    {
+      "id": "hub-spark-burst",
+      "kind": "behavior",
+      "entry": "community/hub-spark-burst/behavior.mjs",
+      "description": "碰撞火花粒子喷发、重力下落与反弹 / Emit impact sparks with gravity and bouncing particles",
+      "api": "sparkBurst(seed, count, speed, seconds)",
+      "exampleCall": [
+        "sparkBurst",
+        "const result=sparkBurst(3,4,6,0.5); // 原点喷发，最多400颗，输入累计秒数，宿主绘制。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "d04a695edfe2865e",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/traffic",
+      "provenance": "community/hub-spark-burst/receipt.json",
+      "demo": "community/hub-spark-burst/demo.html",
+      "notes": "原点喷发，最多400颗，输入累计秒数，宿主绘制。 Origin burst, up to 400 sparks. Sample elapsed seconds and render the returned positions.",
+      "tags": [
+        "sparkburst",
+        "粒子",
+        "火花",
+        "碰撞",
+        "反弹",
+        "爆炸",
+        "特效",
+        "sparks",
+        "particles",
+        "impact",
+        "burst",
+        "gravity",
+        "bounce"
+      ]
+    },
+    {
+      "id": "hub-camera-kick",
+      "kind": "behavior",
+      "entry": "community/hub-camera-kick/behavior.mjs",
+      "description": "受击镜头震动与衰减 / Shake the camera on impact and decay the kick",
+      "api": "cameraKick(seed, dt, shake)",
+      "exampleCall": [
+        "cameraKick",
+        "const result=cameraKick(42,0.016,0.8); // 每帧传新种子和剩余强度，偏移叠加在基础镜头上。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "188c5b3747be94fa",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/traffic",
+      "provenance": "community/hub-camera-kick/receipt.json",
+      "demo": "community/hub-camera-kick/demo.html",
+      "notes": "每帧传新种子和剩余强度，偏移叠加在基础镜头上。 Advance seed each frame, feed back remaining shake and add offsets to the base camera.",
+      "tags": [
+        "camerakick",
+        "震屏",
+        "镜头",
+        "震动",
+        "受击反馈",
+        "抖动",
+        "camera",
+        "shake",
+        "recoil",
+        "hit",
+        "feedback"
+      ]
+    },
+    {
+      "id": "hub-greens",
+      "kind": "behavior",
+      "entry": "community/hub-greens/behavior.mjs",
+      "description": "按路口周期分配主路和支路绿灯时间 / Split green light time between main road and cross traffic",
+      "api": "greens(S, k)",
+      "exampleCall": [
+        "greens",
+        "const result=greens({\"cycle\":60,\"junctions\":[{\"share\":70}]},0); // 周期大于8秒，主路比例为百分数，双相位。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "9cf035d00767dec2",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/traffic",
+      "provenance": "community/hub-greens/receipt.json",
+      "demo": "community/hub-greens/demo.html",
+      "notes": "周期大于8秒，主路比例为百分数，双相位。 Two phases. Cycle above eight seconds. Share in percent.",
+      "tags": [
+        "greens",
+        "道路",
+        "红绿灯",
+        "路口",
+        "车流",
+        "traffic lights",
+        "junction",
+        "road"
+      ]
+    },
+    {
+      "id": "hub-ease-at",
+      "kind": "behavior",
+      "entry": "community/hub-ease-at/behavior.mjs",
+      "description": "按时间淡入粒子或受击闪光 / Time particle opacity or hit flash with cubic easing",
+      "api": "easeAt(t, a, b)",
+      "exampleCall": [
+        "easeAt",
+        "const result=easeAt(0.75,0,1); // 只返回权重，结束时间大于开始时间，宿主绘制粒子。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "e293875f09bc654d",
+      "sourceName": "WRECK IT!",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/wreck-it",
+      "provenance": "community/hub-ease-at/receipt.json",
+      "demo": "community/hub-ease-at/demo.html",
+      "notes": "只返回权重，结束时间大于开始时间，宿主绘制粒子。 Weight only. End after start. Host renders effects.",
+      "tags": [
+        "粒子淡入",
+        "闪光",
+        "受击反馈",
+        "particle fade",
+        "flash",
+        "opacity",
+        "wreck it"
+      ]
+    },
+    {
+      "id": "hub-contains",
+      "kind": "behavior",
+      "entry": "community/hub-contains/behavior.mjs",
+      "description": "检测角色或指针是否碰到矩形区域 / Test character or pointer collision with rectangular zones",
+      "api": "contains(rects, x, z)",
+      "exampleCall": [
+        "contains",
+        "const result=contains([[0,0,4,4]],6,1); // 闭区间点检测，矩形按左右下上坐标 [左,下,右,上] 传入。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "e112bda8416735a4",
+      "sourceName": "WRECK IT!",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/wreck-it",
+      "provenance": "community/hub-contains/receipt.json",
+      "demo": "community/hub-contains/demo.html",
+      "notes": "闭区间点检测，矩形按左右下上坐标 [左,下,右,上] 传入。 Inclusive point test on [left,bottom,right,top] boxes. No swept motion.",
+      "tags": [
+        "角色碰撞",
+        "碰撞检测",
+        "命中",
+        "触发区",
+        "hitbox",
+        "collision",
+        "pointer",
+        "trigger",
+        "wreck it"
+      ]
+    },
+    {
+      "id": "hub-smootherstep",
+      "kind": "behavior",
+      "entry": "community/hub-smootherstep/behavior.mjs",
+      "description": "镜头跟随和转场的五次平滑缓动 / Ease camera motion and transitions with quintic smoothing",
+      "api": "smootherstep(value, start, end)",
+      "exampleCall": [
+        "smootherstep",
+        "const result=smootherstep(0.8,0,1); // 传入递增区间，返回0到1的权重，宿主更新镜头。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "2bf7571157660cce",
+      "sourceName": "WRECK IT!",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/wreck-it",
+      "provenance": "community/hub-smootherstep/receipt.json",
+      "demo": "community/hub-smootherstep/demo.html",
+      "notes": "传入递增区间，返回0到1的权重，宿主更新镜头。 Increasing interval. Apply the returned weight to your camera.",
+      "tags": [
+        "镜头",
+        "缓动",
+        "跟随",
+        "camera",
+        "easing",
+        "transition",
+        "wreck it"
+      ]
+    },
+    {
+      "id": "hub-swing-beat",
+      "kind": "behavior",
+      "entry": "community/hub-swing-beat/behavior.mjs",
+      "description": "计算角色挥击的循环节拍 / Calculate a looping attack beat after approach",
+      "api": "swingBeat(job)",
+      "exampleCall": [
+        "swingBeat",
+        "const result=swingBeat({\"tick\":17,\"approach\":10,\"tempo\":{\"rapid\":false,\"cycle\":8}}); // 以帧计，周期须为正，接近阶段可能返回负值。"
+      ],
+      "dependencies": [
+        "ECMAScript modules",
+        "Browser module workers for the example"
+      ],
+      "license": "MIT",
+      "sourceId": "ef05e7c236ed2a67",
+      "sourceName": "WRECK IT!",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/fa5a35315061762c60baa1bb9da56aff36297f93/games/wreck-it",
+      "provenance": "community/hub-swing-beat/receipt.json",
+      "demo": "community/hub-swing-beat/demo.html",
+      "notes": "以帧计，周期须为正，接近阶段可能返回负值。 Positive cycle in ticks. Can be negative before approach ends.",
+      "tags": [
+        "攻击",
+        "节奏",
+        "挥击",
+        "attack",
+        "beat",
+        "swing",
+        "wreck it"
+      ]
+    },
+    {
+      "id": "hub-town",
+      "kind": "scene",
+      "entry": "community/hub-town/town.mjs",
+      "description": "Build a voxel neighborhood with shops and trees. Retime three junctions to queue and release cars, taxis and buses. 生成店铺、街树和三座十字路口。调红绿灯，看公交、出租车和小汽车排队、制动和起步。",
+      "api": "createTown({THREE,seed,palette,flow,share,cycle,offsets,warmup}) → {object,configure,update,snapshot,dispose}",
+      "exampleCall": [
+        "createTown",
+        "const town=createTown({THREE,flow:1}); scene.add(town.object);\n// Lit Y-up scene. Whole junction at camera (-14,52,45), FOV 26°, looking at (0,1,0).\ntown.update(dt); // seconds per frame\n// On a signal change: town.configure({share:25}); town.snapshot().vehicles"
+      ],
+      "effect": "Change main-road green time to queue and release traffic. Fixed street layout, straight-moving cars. No driving controls.",
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "license": "MIT",
+      "sourceId": "c8200f96da33e0d8",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/3c255d3921248977d2cc79010ab8a7ee9ef60b2d/games/traffic",
+      "provenance": "community/hub-town/receipt.json",
+      "demo": "community/hub-town/demo.html",
+      "notes": "固定十车道街区，直行背景车流，无玩家驾驶物理。 Fixed ten-lane street layout, straight traffic only. Host supplies driving physics.",
+      "tags": [
+        "城市",
+        "街道",
+        "车流",
+        "交通",
+        "红绿灯",
+        "建筑",
+        "体素",
+        "路口",
+        "街景",
+        "出租车",
+        "town",
+        "traffic",
+        "intersection",
+        "streets",
+        "city",
+        "cars",
+        "taxi",
+        "voxel",
+        "buildings"
+      ]
+    },
+    {
+      "id": "hub-troupe",
+      "kind": "animation",
+      "entry": "community/hub-troupe/troupe.mjs",
+      "description": "Dress a voxel crew, walk waypoints and trigger timed gestures with synchronized brows, mouth, arms and legs. 组装可换装角色，沿路点行走、转身、工作、受惊、庆祝和沮丧，表情与肢体联动。",
+      "api": "createTroupe({THREE,members,route,reduced}) → {object,move,cue,lookAt,update,snapshot,reset,dispose}",
+      "exampleCall": [
+        "createTroupe",
+        "const cast=createTroupe({THREE,members:[{id:'lead',at:[0,0],speed:3}]}); scene.add(cast.object);\ncast.move('lead',[2,1],'work'); // XZ destination and arrival pose\ncast.update(dt); // seconds per frame\n// On a nearby event: cast.cue('lead','react',.7,[0,3]);"
+      ],
+      "effect": "Walk to a destination, settle into a working pose, then turn and react to a cue. Host supplies collision and route finding.",
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "license": "MIT",
+      "sourceId": "56aca0e3e75c66bc",
+      "sourceName": "Green Wave",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/3c255d3921248977d2cc79010ab8a7ee9ef60b2d/games/traffic",
+      "provenance": "community/hub-troupe/receipt.json",
+      "demo": "community/hub-troupe/demo.html",
+      "notes": "适合小组演出，不含寻路、碰撞和操控。 Small casts only. Host supplies paths, input and collision.",
+      "tags": [
+        "人物",
+        "角色",
+        "行走",
+        "表情",
+        "动画",
+        "工作",
+        "庆祝",
+        "剧情",
+        "体素",
+        "演员",
+        "NPC",
+        "actor",
+        "characters",
+        "animation",
+        "walk",
+        "gestures",
+        "crew",
+        "voxel"
+      ]
+    },
+    {
+      "id": "hub-flight",
+      "kind": "scene",
+      "entry": "community/hub-flight/flight.mjs",
+      "description": "Bank a piloted sailplane over patchwork fields, villages and runways. Air currents, climb motes, speed streaks and stall recovery respond to controls. 驾驶滑翔机盘旋爬升，越过村庄和林地。翼尖、座舱、飞行员、上升光点、速度线与失速恢复响应操控。",
+      "api": "createFlight({THREE,paint,palette,wind,seed,x,altitude,speed,air,reduced}) → {object,player,controls,update,ground,dispose}",
+      "exampleCall": [
+        "createFlight",
+        "const flight=createFlight({THREE,seed:4}); scene.add(flight.object);\nflight.controls({bank:45,targetSpeed:110}); // on input\n// Per frame, with a lit scene, perspective FOV 34 and far plane 23000:\nflight.update(dt);\nconst p=flight.player.position; camera.position.set(p.x-380,p.y+210,p.z+630); camera.lookAt(p);"
+      ],
+      "effect": "Bank into rising air or trade height for speed. Side-on flight with stall recovery. Host handles landing, terrain collision and scoring.",
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "license": "MIT",
+      "sourceId": "2bc5a6b4fc0385d7",
+      "sourceName": "Glide Home",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/tree/3c255d3921248977d2cc79010ab8a7ee9ef60b2d/games/glider",
+      "provenance": "community/hub-flight/receipt.json",
+      "demo": "community/hub-flight/demo.html",
+      "notes": "航线与盘旋，宿主处理碰撞和着陆。 Course and circling model. Host supplies collisions and landing.",
+      "tags": [
+        "飞机",
+        "滑翔",
+        "飞行",
+        "山谷",
+        "地形",
+        "林地",
+        "村庄",
+        "气流",
+        "粒子",
+        "操控",
+        "失速",
+        "glider",
+        "flight",
+        "valley",
+        "terrain",
+        "banking",
+        "aircraft",
+        "pilot",
+        "soaring",
+        "particles"
+      ]
+    }
+  ]
+}

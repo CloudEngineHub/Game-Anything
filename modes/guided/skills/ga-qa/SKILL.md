@@ -23,7 +23,7 @@ stderr to retain the timed progress log.
 
 ```sh
 node --input-type=module - <dir> <<'JS'
-import { loadPackage, openBrowser, serve } from './harness/cli/lib/runtime.mjs';
+import { loadPackage, openBrowser, serve } from './harness/core/runtime.mjs';
 import { formatSoakReport, soakSuite } from './harness/cli/lib/soak.mjs';
 
 const pkg = loadPackage(process.argv[2]);

@@ -1,5 +1,6 @@
 {
   "id": "garden",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Three Glass Jars",
   "titleZh": "三只玻璃瓶",
   "domain": "Volume and capacity",

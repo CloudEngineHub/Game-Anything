@@ -1,5 +1,6 @@
 {
   "id": "relay",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Relay 09",
   "titleZh": "09 号中继站",
   "domain": "Morse code and communication",

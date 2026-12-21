@@ -116,7 +116,7 @@ Read these fields under `suites.i18n.details.diagnostics`.
   read in context with the actual speaker and timing.
 
 For a table-only pass, use `localizationDiagnostics(loadPackage(gameDir))`
-from `harness/cli/lib/i18n.mjs` and `harness/cli/lib/runtime.mjs` in Node. Use the browser
+from `harness/cli/lib/i18n.mjs` and `harness/core/runtime.mjs` in Node. Use the browser
 replays for layout and fallback evidence.
 
 ## Stress the layout with a pseudo-locale

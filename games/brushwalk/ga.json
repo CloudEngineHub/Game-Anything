@@ -1,5 +1,6 @@
 {
   "id": "brushwalk",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "A Flight Through Van Gogh",
   "titleZh": "飞进梵高的画",
   "version": "1.3.0",

@@ -1,5 +1,6 @@
 {
   "id": "sky",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Air Mail",
   "titleZh": "山谷邮差",
   "domain": "Crosswind and trajectory",

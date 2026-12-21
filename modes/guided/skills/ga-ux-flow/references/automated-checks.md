@@ -251,13 +251,13 @@ tiles. Use the tile check as a proxy for visual grouping, then confirm by eye.
 
 ## 5. Where they fit
 
-- New suite `ux` in `harness/cli/lib/suites.mjs`: G1, G2, U1–U6, U9, U12–U17, U20–U22, U24, U26
+- New suite `ux` in `harness/evaluation/suites.mjs`: G1, G2, U1–U6, U9, U12–U17, U20–U22, U24, U26
   (deterministic, `?fast=1` where possible). U27 ships as the `controls` suite today; it opens the
   game without pressing Start, unlike the other suites.
 - New suite `feel`: U10, U11, U19, U23, U25 (real speed, more time).
 - Extend `readability` to the phone viewport and sampled states (G5), and run
   `frameMetrics` overlap over the same sample (G4).
 - `blind`: read G3 from `playtest.json` and `__GA_LOG__`; P1 if any tester > 60 s.
-- Thresholds go into `DEFAULTS.thresholds` in `harness/cli/lib/runtime.mjs`. Today a game's `ga.json`
+- Thresholds go into `DEFAULTS.thresholds` in `harness/core/runtime.mjs`. Today a game's `ga.json`
   `thresholds` override the defaults in either direction; for UX thresholds, accept only
   tightening (Principle 3: the builder cannot override code verdicts).

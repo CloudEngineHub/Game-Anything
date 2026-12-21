@@ -121,7 +121,7 @@ it saves cash") and the predicted clear rate from the band table.
 ## 3. The gates: definitions and proposed defaults
 
 These are proposals for the gate implementer. Each lists a default, how strict it is, and why.
-The current values in `harness/cli/lib/suites.mjs` (work in progress at the time of writing) are noted
+The current values in `harness/evaluation/suites.mjs` (work in progress at the time of writing) are noted
 where they differ.
 
 ### G1. Concepts per beat (static, `onboarding`)

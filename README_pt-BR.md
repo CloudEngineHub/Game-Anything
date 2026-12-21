@@ -83,6 +83,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-21** 🎮 **Ficou mais fácil acertar o salto?** Na [prévia da versão 0.1.4 disponível no código-fonte](integrations/HOSTS.md), descreva seu jogo em uma frase ao assistente de programação. Ele pode consultar habilidades especializadas, testar [componentes do GameHub](harness/reuse/COMPONENTS.md) e editar o código deles. Depois de ajustar o salto, reproduza os mesmos comandos no navegador e compare os pontos de aterrissagem.
+
 - **2026-12-20** ⚡ **O fusível vai queimar ou o fio vai pegar fogo?** Na [versão em análise](https://github.com/HKUDS/Game-Anything/pull/85) de Light the Town, você pode ver como a corrente vai mudar antes de ligar uma loja. Antes de avançar o relógio, o aviso distingue a queima do fusível do risco de incêndio no fio ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Em Light the Town e Ten Winters, o foco do teclado passa para a próxima ação e os botões ficam mais espaçados no celular.
 
   Também estão em análise as traduções de Light the Town para o português do Brasil ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) e de 16 jogos para o tailandês ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)).
@@ -91,12 +93,12 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 - **2026-12-19** 🕹️ **Descreva o jogo e o assistente começa a criá-lo no modo Native.** Para revisar o projeto por etapas, escolha Guided. Na instalação pelo código-fonte, [`ga kit`](harness/reuse/COMPONENTS.md) adiciona cenas 3D offline, controles de arrastar ou inventário. Com o [`play-host`](harness/README.md#local-playtesting) configurado, o assistente pode testar combinações de teclas, arrastar objetos e capturar cada etapa no navegador de desktop ou na emulação de celular.
 
+<details>
+<summary>Novidades anteriores</summary>
+
 - **2026-12-18** 🎬 **[Cinco novos pacotes de cenas no GameHub](https://agx.cool/#/gamehub/assets).** Assista a [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), baixe o som da chuva e os três modelos 3D ou edite o código para mudar os ângulos da câmera.
 
   **Teste o jogo assim que a primeira partida estiver pronta.** Nos modos Native e Guided, o agente compartilha um link para jogar localmente enquanto cria o restante do jogo. A verificação completa continua obrigatória antes da entrega final. O README agora também está disponível em [coreano](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
-
-<details>
-<summary>Novidades anteriores</summary>
 
 - **2026-12-17** 🌍 **Leia o Game-Anything em quatro idiomas.** Agora, além do inglês e do chinês simplificado, o README está disponível em [turco](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) e [português do Brasil](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)). O catálogo do [GameHub][gamehub] distingue a data de estreia da última atualização e inclui a duração estimada e os modos de jogo quando disponíveis ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
@@ -113,6 +115,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
   **Avaliação de agentes.** Corrigimos a pontuação por assento, os empates A/B, as ações do PettingZoo e a execução de tarefas no VecEnv. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
 - **2026-12-14** 🎮 Com [cinco novos jogos][gamehub], chegamos a **21**. Voe por pinturas em [A Flight Through Van Gogh][play-brushwalk] ou invente uma melodia em [Pip Sings][play-reef].
+
+  **Versão em desenvolvimento 0.1.4 (ainda não lançada)**
 
   **[v0.1.3 no npm](https://www.npmjs.com/package/game-anything)**. Execute `npx --yes game-anything@latest init` em uma pasta nova e abra a pasta no assistente de programação. [Notas da versão](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
@@ -252,6 +256,11 @@ Os mods acrescentam uma regra de verdade a um jogo que você já joga, no seu pr
 
 ## Crie o seu próprio jogo
 
+Descreva o jogo em um espaço de trabalho confiável. O assistente de programação edita os arquivos. [Skills](integrations/skills/ga-game-design/SKILL.md) · [MCP](integrations/HOSTS.md)
+
+<details>
+<summary>Native / Guided · Modos opcionais para projetos existentes</summary>
+
 ### Escolha o modo de criação
 
 Em um jogo sobre marés, o jogador deve conduzir um navio por um canal estreito ou planejar os horários da balsa? Escolha quanto quer decidir de antemão.
@@ -270,7 +279,7 @@ npx --no-install ga next harbor
 
 O comando `start` salva o pedido. Passe a próxima etapa ao agente de programação. Para comparar os modos, repita o primeiro comando em outra pasta com `--mode guided --again`.
 
-Os dois modos compartilham as ferramentas de [captura, revisão e verificação](harness/README.md). O projeto mantém o modo escolhido. Projetos antigos usam Guided. Com `--mode auto`, o [roteamento](modes/routing.json) consulta `--model`, `GA_MODEL` e `CODEX_MODEL`, nessa ordem. Os dois aliases Astra usam Native e os demais modelos usam Guided.
+Verificação básica de entrega para novos projetos `ga verify <dir> --profile portfolio --level basic`. Os dois modos compartilham as ferramentas de [captura, revisão e verificação](harness/README.md). O projeto mantém o modo escolhido. Projetos antigos usam Guided. Com `--mode auto`, o [roteamento](modes/routing.json) consulta `--model`, `GA_MODEL` e `CODEX_MODEL`, nessa ordem. Os dois aliases Astra usam Native e os demais modelos usam Guided.
 
 ### Passo a passo com Guided
 
@@ -322,6 +331,8 @@ Use `ga verify my-game --details` para ver os resultados e `--profile portfolio 
 
 </details>
 
+</details>
+
 ## Início rápido
 
 ### Configure o workspace com um comando
@@ -332,13 +343,9 @@ Com Node.js 20.10+ e npm, abra um terminal em uma pasta nova e execute o comando
 npx --yes game-anything@latest init
 ```
 
-Abra a pasta no assistente de programação e peça um jogo em Native ou Guided. Confira a instalação com `npx --no-install ga doctor --require-browser`. Use `ga init <dir>` para criar um jogo a partir de um modelo.
+Descreva o jogo em um espaço de trabalho confiável. O assistente de programação edita os arquivos. [MCP](integrations/HOSTS.md) · `npx --no-install ga doctor --require-browser`
 
-Para jogar uma primeira versão logo, peça ao assistente que use Native. Para revisar o projeto por etapas, escolha Guided. Use [`ga kit`](harness/reuse/COMPONENTS.md) para adicionar cenas 3D offline, controles de arrastar ou inventário.
-
-Para que o assistente [teste o jogo no navegador de desktop ou na emulação de celular](harness/README.md#local-playtesting), configure a ferramenta opcional `game-anything play-host`.
-
-A instalação baixa as dependências da CLI, Chromium sem interface, Python 3.12 se necessário, ferramentas de áudio, Gymnasium e FFmpeg. Usa o `uv` existente ou baixa uma cópia com checksum verificado em sistemas compatíveis. Mantenha `.ga-tmp/` e `node_modules/` no computador. As instruções existentes são preservadas. Se houver interrupção, repita o comando. Para outro workspace, use `npx --yes game-anything@latest setup my-game-studio`.
+A instalação inclui Chromium e habilidades especializadas. Para análise de áudio com Python, Gymnasium e FFmpeg, execute o comando a seguir. `npx --no-install game-anything setup .`
 
 ### Instalar a partir do código-fonte
 
@@ -380,11 +387,16 @@ cd "$workspace"
 
 No Windows, rode o instalador pelo Git Bash ou pelo WSL. Qualquer ferramenta consegue criar jogos; com revisão automatizada, `ga session --run` inicia ali o revisor independente, e um host de modelo pode servir como juiz de primeiro contato e de aspecto visual.
 
-Abra o workspace na sua ferramenta e diga “Use `ga-start` para fazer um jogo sobre …”. O instalador coloca o `ga` e as skills no workspace. No restante deste README, `ga` é abreviação de `npx --no-install ga` lá. [Configuração dos hosts](integrations/HOSTS.md)
+Descreva o jogo em um espaço de trabalho confiável. O assistente de programação edita os arquivos. `ga` = `npx --no-install ga`. [MCP](integrations/HOSTS.md)
 
 O instalador também baixa o Chromium para que o agente consiga tirar capturas de tela e conferir o que constrói. Se esse download falhar, rode `npx --no-install playwright install chromium` no workspace.
 
 ### Jogue a sua primeira build
+
+“Faça um jogo sobre um dia de feira.” Na prévia, teste a primeira ação e observe o resultado.
+
+<details>
+<summary>CLI · Modos opcionais para projetos existentes</summary>
 
 1. No workspace instalado, crie um turno de padaria a partir do modelo room-management.
 
@@ -402,13 +414,15 @@ O instalador também baixa o Chromium para que o agente consiga tirar capturas d
 
 3. Abra o endereço que ele mostrar. Acompanhe os pedidos pelas estações de trabalho e termine o turno. Acrescente `?lang=en` ou `?lang=zh-CN` para trocar de idioma.
 
+</details>
+
 ## O que há dentro
 
 [Native](modes/native/) e [Guided](modes/guided/) compartilham o [runtime](harness/core/), as [ferramentas de produção](harness/tools/), o [feedback de mídia](harness/feedback/) e a [avaliação](harness/evaluation/).
 
 | Camada | O que faz |
 | --- | --- |
-| [Skills](modes/guided/skills/) | O manual do estúdio. Comece por `game-anything` ou [ga-start](modes/guided/skills/ga-start/). As skills cobrem design, narrativa, arte, animação, áudio, interface, acessibilidade, localização, build, regras do domínio, ambientes para agentes, playtests e lançamento. |
+| [Skills](integrations/skills/) | Escolha a especialidade conforme a tarefa. |
 | [CLI `ga`](harness/cli/) | Cria, verifica e empacota jogos, executa ambientes para agentes e registra lançamentos. |
 | [Kits](modes/guided/) | Escolha um visual e um modelo, e então declare o contrato do jogo.<br>[Estilos](modes/guided/style-packs/) · [Modelos de gênero](modes/guided/templates/) · [Modelos de engine](modes/guided/starters/) · [Schemas](harness/core/schemas/) |
 | [API para agentes](harness/agent-api/) | Use o [cliente JavaScript](harness/agent-api/js/) ou o [cliente `Python`](harness/agent-api/python/). As [linhas de base](harness/agent-api/baselines/) incluem políticas aleatória, gulosa, Q-learning e PPO. |
@@ -416,7 +430,7 @@ O instalador também baixa o Chromium para que o agente consiga tirar capturas d
 
 | Tarefa | Comece por aqui |
 | --- | --- |
-| Fazer um jogo a partir das suas próprias regras ou fontes | Instale a skill `ga-start` e descreva o jogo. [Início rápido](#início-rápido) |
+| Fazer um jogo a partir das suas próprias regras ou fontes | Descreva o jogo em um espaço de trabalho confiável. O assistente de programação edita os arquivos. [Início rápido](#início-rápido) |
 | Testar um modelo ou escolher um visual | `ga init` ou `ga styles --serve` |
 | Visualizar e verificar uma build | `ga serve` e `ga verify` |
 | Rodar o jogo como ambiente para agentes | `ga env` e `ga arena`. [Treinamento de agentes](#treinamento-de-agentes) |

@@ -4,14 +4,21 @@ The gallery discovers the launch packages selected by `catalog.config.json` on e
 
 ## Community verification files
 
-Before serving or building from a fresh checkout, prepare the evidence for the registered clinic game. If a maintainer already supplied `GA_RELEASE_EVIDENCE_ROOT`, use that directory instead.
+Before serving or building from a fresh checkout, prepare the explicitly listed evidence for every registered game. If a maintainer already supplied `GA_RELEASE_EVIDENCE_ROOT`, use that directory instead.
 
 ```sh
-node .github/prepare-clinic-evidence.mjs .ga-tmp/release-evidence
+mkdir -p .ga-tmp
+node .github/prepare-release-evidence.mjs .ga-tmp/release-evidence
 node harness/cli/ga.mjs registry check .
 ```
 
-The helper requires curl and a destination without an existing `os-clinic` folder. It assembles the selected frames, round notes, acceptance and verification report, then retrieves the comparison images and checks their SHA-256 hashes. These files stay outside the public site. For an updated release use a fresh directory and set `GA_RELEASE_EVIDENCE_ROOT` to its path. The deployment and PR workflows use the trusted checkout to do this when no external evidence root is configured.
+The helper requires an unused destination. `gamehub/evidence/index.json` binds each registry ID to its package and playable build digests. Its `files` declare a repository-relative source, evidence-relative output path, SHA-256 and byte count; `references` declare the output path and a pinned HTTPS URL instead. Only listed regular files are copied. Links, traversal, redirects, changed bytes and missing or stale records are rejected. These files stay outside game packages and the public site; preparing them does not grant publication approval.
+
+Include the registry entry and approved evidence descriptor in the same contribution. `ga publish` prepares the registry entry locally after complete publication checks; it does not push or deploy. A game directory by itself is not a listing, and passing an admission subset does not create one. New community games never become trusted first-party games merely by being present under `games/`.
+
+For an updated release use a fresh directory and set `GA_RELEASE_EVIDENCE_ROOT` to its path. Deployment reads the merged data with the repository helper. PR verification executes the trusted base's helper against the submitted registry and pinned data, then performs fresh verification in the existing isolated worker. The initial rollout falls back to the older trusted clinic helper if the base predates the generic helper. No submitted script is executed. Registry admission still checks the actual current game, licenses, acceptance and full verification before a public build.
+
+The launch games also have authored audio routes under `gamehub/evidence/{circuits,ecology}/qa/`. Keep these separate from the clinic registry evidence.
 
 ## Local play
 
@@ -106,3 +113,78 @@ with `allow-scripts allow-same-origin` and a no-referrer policy.
 ## Counts
 
 Set `GA_HUB_STATS` to the exact HTTPS origin of a service implementing `POST /event` and `GET /stats`. An unset value writes `meta.stats: null` and disables posting. The download event measures button clicks. The launcher reports a play once its game frame confirms readiness from the expected origin for the configured build. If readiness times out, the launcher offers Retry and a link back to the gallery. The CLI and Python client read the same setting from their process environment and report AI plays on environment creation. Set `GA_NO_ANALYTICS=1` or `DO_NOT_TRACK=1` to opt out. The first enabled use prints a notice to stderr. An empty marker under `$XDG_STATE_HOME/game-anything/` or `~/.local/state/game-anything/` records that the notice appeared. [Stats endpoint reference](stats-worker/README.md)
+
+## Reuse observations after admission
+
+Release verification binds every evidence file. Leave that directory unchanged.
+To include later local input observations in a Hub build, use a separate root
+and store each game's observations under its exact ID.
+
+```sh
+export GA_REUSE_EVIDENCE_ROOT="$PWD/.ga-tmp/reuse-observations"
+node harness/cli/ga.mjs reuse "$GAME" --observe "$SCENARIO" --evidence-dir "$GA_REUSE_EVIDENCE_ROOT/$ID"
+```
+
+The build reads this root only for reuse feedback. Without it, the build keeps
+the existing release evidence lookup. Admission still uses the original release
+evidence. Only measurements matching the current game, source revisions and
+screenshots count as observed use. They do not certify usefulness.
+
+To keep separate observations of the same admitted build, give each run a new
+directory under `$GA_REUSE_EVIDENCE_ROOT/$ID/runs/`. For example, to retain a
+second route without overwriting the first one, use
+
+```sh
+node harness/cli/ga.mjs reuse "$GAME" --observe "$SECOND_SCENARIO" --evidence-dir "$GA_REUSE_EVIDENCE_ROOT/$ID/runs/alternate"
+```
+
+The build includes the original observation at the game root and the reports in
+direct run directories. Identical reports count once. Distinct reports remain
+visible to authors, and the ranking groups their calls by derivative build.
+Conflicting outcomes or incomplete input paths with calls receive no tie bonus.
+
+## Local Code2Anything feedback
+
+Point `GAMEHUB_ROOT` at the AGX sync store containing `current`. Check the
+active `site/hub/reuse/index.json` revision before adoption. The R1 list adds
+standalone capabilities with their own archive pins. Several entries can
+share one ZIP. Preserve the entry, source revision and license separately.
+The AGX reuse view shows comparisons for matching builds and routes on
+listed games and components. Leave static author HTML isolated.
+
+Ordinary builds use admitted observations. For an isolated local comparison,
+pass paired observations and their exact package and evidence roots to
+`buildFeedback` in `gamehub/feedback/index.mjs`. Bind the resulting data with
+`bindCatalogFeedback` in `gamehub/reuse-catalog.mjs` before assembling a new
+local snapshot. Keep the original snapshot immutable and use only authorized
+data. The index omits local lessons. A changed frame or a runtime call alone
+does not establish an improvement.
+
+### Media in the release
+
+When building playable origins, each eligible game card in `hub/catalog.json`
+includes `assets` for licensed media declared by its staged asset manifest.
+Resolve each path inside that game's packaged origin. The enclosing game ID,
+version and build digest identify the release. Each record carries its own
+byte count, SHA-256, type, kind, author and license. Keep original license
+notices with the game. Prompt text, local file names outside the packaged
+game and executable files are excluded. Publication of the bundle and
+availability in AGX search are separate steps.
+
+A normal creation checks `https://agx.cool/api/v1/gamehub/assets`. The host
+sends only pagination and existing authentication when available. The designer
+chooses among licensed, pinned files based on the intended play. Use literal
+`assets/agx-<id>.<format>` URLs from the offer in game code. Reopen the offer
+with `ga next <dir> --all --json` if output was truncated. No extra command is
+needed to adopt files. Ordinary next, serve, shots or verify in a creation
+workspace resolves missing references after the manifest is ready. Keep
+local playable files when working offline.
+
+Before any cache lookup for a missing reference, the client rechecks the
+current offer, version and SHA-256. It admits MP3, OGG, PNG and WebP files
+up to 8 MiB with MIT, CC0-1.0 or CC-BY-4.0 provenance. A legacy CC0 item
+may use a verified content pin from the reviewed game manifests. Regenerate
+these with `node gamehub/media-pins.mjs`. Direct downloads and one HTTPS
+redirect to a gameanything.cc game asset are supported. Authentication
+never follows a redirect. Revoked files, failed authentication and rate
+limits do not authorize cache fallback. Code discovery is independent.

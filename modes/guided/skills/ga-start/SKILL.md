@@ -5,19 +5,16 @@ description: Start, resume or polish an original Game-Anything game. Resolve the
 
 # Start a Game-Anything Game
 
-For a new request to build a playable game directly, run
-`npx --no-install ga start <dir> "<request>" --mode native` with the exact brief.
-Start building from the brief. Ask only if a missing detail materially changes the game.
-Use `--mode guided` for a requested design interview or staged approvals.
-Honor any explicit mode. For model-based routing use `--mode auto` with the active
-model via `--model` when known. Resume existing games with `ga next <dir>`.
+Run `ga start <dir> "<request>" --mode auto` with the exact active model via --model
+when known. For an existing project run `ga next <dir>`. Follow the printed creation
+mode. For Native use [Native creation](../../../native/SKILL.md) and its optional craft guides.
+For a new Guided creation (flow version 9), follow [Guided creation](../../SKILL.md)
+and choose [craft guidance](../../../../integrations/skills/ga-game-design/SKILL.md), the [interaction skill](../ga-interactions/SKILL.md) or [game tools](../../../native/skills/game-tools/SKILL.md) as needed. Use your own host to search. Start with the playable decision. A UI game
+can use the browser play route directly. Use the agent and policy interfaces
+when requested or when preserving an existing game contract.
+For older staged Guided projects continue with [the Game-Anything workflow](../game-anything/SKILL.md#what-i-need-now).
 
-Follow the printed mode. For Native read [Native creation](../../../native/SKILL.md).
-For Guided continue with [the Game-Anything workflow](../game-anything/SKILL.md#what-i-need-now).
-
-For new projects share the unverified `ga serve <dir> --json` link as soon as
-the first loop works. Skip verification for local play unless requested.
-Continue building the remaining content. Use `ga next <dir> --all` for formal delivery.
+Once the main action works in `game/index.html`, look for `fresh_player` in the host’s MCP tool search. Use the host to call it, never the shell. Keep working, then check `player_report` before finishing and retest edits with `replay_guest`. If unavailable, try a plausible mistake yourself and label it as author play.
 
 For a change after delivery use `ga start <existing-dir> "<change>"`.
 See [Guided setup and checkpoints](guided.md) only for Guided projects.

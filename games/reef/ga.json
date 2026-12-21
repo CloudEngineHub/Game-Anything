@@ -1,5 +1,6 @@
 {
   "id": "reef",
+  "license": { "code": "MIT", "file": "LICENSE" },
   "title": "Pip Sings",
   "titleZh": "章鱼唱给你听",
   "domain": "Pitch and melodic memory",

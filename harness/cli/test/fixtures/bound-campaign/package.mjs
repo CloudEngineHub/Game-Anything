@@ -5,7 +5,6 @@ import path from 'node:path';
 import { loadPackage } from '../../../../core/runtime.mjs';
 
 const source = (name) => new URL(name, import.meta.url);
-const readJSON = async (url) => JSON.parse(await readFile(url));
 
 export async function fixture({ root, fill = 'first', mode = 'healthy' } = {}) {
   root ??= await mkdtemp(path.join(os.tmpdir(), 'ga-bound-campaign-'));

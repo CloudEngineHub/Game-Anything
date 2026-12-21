@@ -12,23 +12,17 @@ const links = (file) => [...readFileSync(file, 'utf8').matchAll(/\]\(([^)\s]+)\)
   .filter((href) => href && !/^[a-z][a-z0-9+.-]*:/i.test(href))
   .map((href) => path.resolve(path.dirname(file), href));
 
-test('installed craft index reaches its references and shared tools', (t) => {
+test('installed specialist links resolve after removal of the combined entry', (t) => {
   const workspace = mkdtempSync(path.join(tmpdir(), 'ga-craft-'));
   t.after(() => rmSync(workspace, { recursive: true, force: true }));
   const skills = path.join(workspace, '.agents/skills');
   copySkills(repo, skills, () => {});
-  const craft = path.join(skills, 'ga-craft');
-  const index = path.join(craft, 'SKILL.md');
-  const topics = readdirSync(path.join(craft, 'references')).filter((name) => name.endsWith('.md'));
-  assert.equal(topics.length, 5);
-  const selected = links(index);
-  for (const topic of topics) {
-    const file = path.join(craft, 'references', topic);
-    assert.ok(selected.includes(file), `index does not expose ${topic}`);
+  assert.ok(!existsSync(path.join(skills,'ga-craft')));
+  for(const file of readdirSync(skills,{recursive:true}).filter(f=>f.endsWith('.md'))){
+    const src=path.join(skills,file);
+    for(const target of links(src))assert.ok(existsSync(target),file+' to '+target);
   }
-  for (const file of [index, ...topics.map((topic) => path.join(craft, 'references', topic))]) {
-    for (const target of links(file)) assert.ok(existsSync(target), `broken installed link in ${file} to ${target}`);
-  }
-  assert.ok(selected.some((target) => target.endsWith(path.join('harness','reuse','COMPONENTS.md'))));
-  assert.ok(selected.some((target) => target.endsWith(path.join('ga-interactions','SKILL.md'))));
+  const design=links(path.join(skills,'ga-game-design/SKILL.md'));
+  assert.ok(design.includes(path.join(skills,'ga-game-design/examples/print.html')));
+  assert.ok(design.includes(path.join(skills,'ga-game-design/references/genres.md')));
 });
