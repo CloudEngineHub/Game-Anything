@@ -25,14 +25,6 @@ for (const [id, { url, sha256 }] of Object.entries(sources)) {
   writeFileSync(path.join(dest, 'design/refs', id + '.jpg'), bytes);
 }
 
-// These are reproducible input sequences. Every run measures fresh browser audio.
-for (const id of ['circuits', 'ecology']) {
-  const qa = path.resolve(root, id, 'qa');
-  mkdirSync(qa, { recursive: true });
-  const route = 'audio-route.json';
-  const bytes = readFileSync(path.resolve(source, '..', id, 'qa', route));
-  writeFileSync(path.join(qa, route), bytes, { flag: 'wx' });
-}
 // Goldfish in the Machine ships separately. Keep its play-first decision and
 // audio route available for fresh CI runs, and its report for catalogue builds.
 const goldfish = 'ai-under-the-hood';

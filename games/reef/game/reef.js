@@ -295,9 +295,9 @@ function ui(){
   if(mode==='repeat'||mode==='write'){
    const pos=reply.length+1
    if(mode==='write')text=reply.length===size()?tr('弹好啦！点「让它唱」，听它学得像不像。','Tap “Sing it” and listen closely.'):
-    reply.length?tr('再点 '+(size()-reply.length)+' 下，可以选同一颗。','Tap '+(size()-reply.length)+' more. Repeats are fine.'):tr('轮到你出题，任选 '+size()+' 个音。','Your turn! Tap any '+size()+' notes.')
+    reply.length?tr('再点 '+(size()-reply.length)+' 下，可以选同一颗。','Tap '+(size()-reply.length)+' more. Repeats are fine.'):tr('轮到你出题，任选 '+size()+' 个音。','Your turn! Tap any '+size+' notes.')
    else if(turn===0)text=reply.length?tr('第二个音更低还是更高？点左边 Do 或右边 La。','Lower or higher? Tap Do or La.'):tr('轮到你了，先点中间的 Mi。','Your turn. Tap Mi in the middle.')
-   else text=tr('轮到你弹，第 '+pos+' 个音是哪颗？','Your turn. Tap note '+pos+' of '+size()+'.')
+   else text=tr('轮到你弹，第 '+pos+' 个音是哪颗？','Your turn. Tap note '+pos+' of '+size+'.')
    if(feedback==='three')text=reply.length?tr('选最左边的 Do，或最右边的 La。','Choose Do on the left or La on the right.'):tr('先点中间那颗绿色的 Mi。','Tap the green Mi first.')
    if(['lower','higher'].includes(feedback))text=tr('第 '+pos+' 个音试试往'+(feedback==='lower'?'左，低':'右，高')+'一点。','Note '+pos+': try '+(feedback==='lower'?'left for lower.':'right for higher.'))
    if(reply.length)add('undo',tr('撤回','Undo'),()=>{reply.pop();feedback='';ui()})

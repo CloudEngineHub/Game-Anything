@@ -620,48 +620,6 @@
         "author": "Wikidata contributors",
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
       }
-    },
-    {
-      "path": "Edvard_Grieg_portrait_(cropped).jpg",
-      "kind": "ui",
-      "source": {
-        "kind": "reuse",
-        "license": "public domain",
-        "author": "Elliott & Fry, via Bergen Public Library",
-        "url": "https://commons.wikimedia.org/wiki/File:Edvard_Grieg_portrait_(cropped).jpg"
-      }
-    },
-    {
-      "path": "Ericsatie.jpg",
-      "kind": "ui",
-      "source": {
-        "kind": "reuse",
-        "license": "public domain",
-        "author": "Henri Manuel",
-        "url": "https://commons.wikimedia.org/wiki/File:Ericsatie.jpg"
-      }
-    },
-    {
-      "path": "flight.mp3",
-      "kind": "audio",
-      "source": {
-        "kind": "reuse",
-        "license": "CC0",
-        "author": "Musopen Symphony Orchestra (Czech National Symphony Orchestra) and Teknopazzo",
-        "url": "https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg",
-        "recordings": [
-          {
-            "title": "Edvard Grieg, Morning Mood",
-            "url": "https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg",
-            "license": "public domain"
-          },
-          {
-            "title": "Erik Satie, Gymnopédie No. 1",
-            "url": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg",
-            "license": "CC0"
-          }
-        ]
-      }
     }
   ]
 }
