@@ -7,6 +7,11 @@
   An early brake buys a more stable turn and faster exit on loose gravel. Geography shapes gradient
   and drainage, changing the same road after rain.
 - **Screen** Choose cockpit, chase or overhead. Show speed at the vehicle and the next choice in the track geometry.
+- **Playable example** Open [Sunset Run](../examples/cape/index.html) in a browser. On the first
+  right turn, compare steering alone with holding Space while steering and releasing as the road
+  straightens. Watch the charge bar, exit speed and remaining room before the opposite bend.
+  Repeat on the mirrored route. If a collision traps the player, check low-speed steering and
+  rival separation before adjusting the race pace.
 - **Examples**
   - Run one lap of a 1930s dirt oval. Throttle and corner radius determine slip.
   - Race solar cars down future mountain stages. Energy and descent speed shape your racing line over a season.
