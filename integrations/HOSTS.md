@@ -1,34 +1,51 @@
 # Host Entries and Independent Review
 
-For a fresh workspace dedicated to direct creation, run
-`bash scripts/install.sh <workspace> --mode native` from the checkout.
-This installs only the Native ga-start entry for each host. The normal installation
-provides both modes. Start with `ga start <dir> "<request>" --mode native` or
-`--mode guided` to select explicitly. Existing owner instructions are preserved.
+## Install into a workspace
 
-
-## Install into a Workspace
-
-Open your games folder in a supported host and paste the setup request from [Quick Start](../README.md#quick-start).
-You can also use the shell instructions there. Use Node.js 20.10 or later. If you already have the
-release archive, run these commands in the games folder.
+Use Node.js 20.10 or later. In an empty folder run the release archive installation below. For the browser-only one-command installer and the optional full environment see [Quick Start](../README.md#quick-start).
 
 ```sh
 npm install --prefix . --ignore-scripts --no-audit --no-fund /path/to/game-anything.tgz &&
   bash node_modules/game-anything/scripts/install.sh .
 ```
 
-One install works in every supported tool. The installer writes `AGENTS.md`, a one-line `CLAUDE.md`
-and `GEMINI.md` that import it, and copies of the skills in `.agents/skills`, `.claude/skills` and
-`.codebuddy/skills`. It keeps files and folders the workspace already has and refreshes its own copies
-when you run it again after an upgrade. Your agent can also open
-`node_modules/game-anything/modes/guided/skills/ga-start/SKILL.md` directly.
+Open a trusted project in Codex or approve the project server in Claude Code. Describe your game in one sentence. The host owns editing, planning and context. The installer copies independently discoverable specialist skills into host discovery folders and writes project MCP configuration in .codex/config.toml and a new .mcp.json. It leaves existing server entries, custom instructions and host trust alone. Restart the session after an upgrade. Older managed workflow skills are moved outside skill discovery. Explicit legacy installs remain available through scripts/install.sh with --mode native or --mode guided.
 
-From the open workspace, run `npx --no-install ga where` and compare the resolved package root
-with this workspace's `node_modules/game-anything`. Then run `npx --no-install ga doctor --host <id>`
-with your host's ID from `hosts.json`. Open a fresh chat in that folder to check skill discovery,
-then describe your game in one sentence. If you set `PLAYWRIGHT_BROWSERS_PATH`, use the same
-setting for installation and checks.
+Check game_anything in the host. Other stdio hosts can register node with arguments node_modules/game-anything/scripts/game-anything.mjs and creation-host from the workspace. Without MCP, skills still work. For browser diagnostics developers can run `npx --no-install game-anything check-play`. An existing ga.json at the workspace root enables portfolio basic verification. Keep the full checks required by your submission or release.
+
+- find_parts separates engines from editable behavior. By default it searches installed code and the dated public metadata in scripts/gamehub-index.json locally. Bundled GameHub exports have offline previews. Their local and online receipts share a history only for the same public ID and archive digest. Index-only matches require a download and are returned separately from bundled code. Only online searches send a query. Selecting an indexed ID fetches its metadata and verified archive. If its digest changed since discovery, review a fresh online result before selecting again. A first matching in-game label can also surface a local implementation during play. This uses the bundled vocabulary, sends no game text online and never installs code automatically. preview_part opens a bundled example in a temporary browser without adding project files or earning reuse credit.
+- game_media browses the public catalog of eligible images, models and audio. Search filtering stays local. Selecting an offered ID rechecks its version, rights and hash and writes an attribution file beside the asset.
+- compare_routes compares two input paths from a shared opening in separate pages. inspect_scene samples frame intervals, canvases, media errors and overflow at the end of a route.
+- With an authorized provider and player budget, fresh_player, player_report and replay_guest share the automatic invitation and its budget. The normal play tool still delivers feedback without polling.
+- use_part copies selected code with dependencies and notices. For three or scene an optional include list selects compatible local modules by ID. Only requested entries are installed. Each has its own receipt and example. The two engine entries share one verified Three.js path. A failed addition is reported separately and leaves existing files intact.
+- With a design query, search and renderer results can show one pre-rendered pair of example frames per response. A pair is shown once per host session. Local paths and integration snippets also work in text-only hosts. When the source is in the workspace, renderer selection can create game/GameHub.md with links to examples and source. It never replaces an existing guide. The images stay outside the game. A local query on three or scene narrows suggestions to at most three matching imports before implementation. Without one, the menu uses the latest design search in this session. A host that passes only an engine ID and no prior design need gets four general scene options and the static sheet. MCP does not read the user conversation. Neither selects an add-on. Scene examples include their own lighting and cameras. The scene factory supplies editable objects and state, while the caller owns the camera, lighting and frame loop. A normal scene inspection or play can surface up to two compatible examples from the browser title and visible text. The same suggestion appears once per host session. The renderer menu and find_parts both show the installed source under inspect when it is inside the workspace. Both surface prior input and recovery evidence from other projects sharing the same local history. Listing a module leaves the game directory unchanged. After explicit renderer selection, play_game and inspect_scene can resolve static imports from its localImports menu at the default game/index.html entry. Only exact bundled paths declared in inline ES modules or their root-level sibling module scripts qualify. Existing directories, remote IDs, dynamic imports, import maps and base URLs are excluded. This can add files under game/ and records their sources before observation. An import alone earns no execution credit. For a different layout or a host without those tools, select dependencies explicitly. Browser modules that require the bundled Three.js revision can use the returned local module path. A version mismatch leaves the existing engine intact. When an HTML example is available, its returned path works as a play_game entry. A shared renderer can require a small preview page beside the game. Existing pages are never replaced. Trying a demo records no game reuse and invites no independent player.
+- play_game returns a frame, real inputs, errors and replay. Private project records distinguish selection from observed JS execution. Coverage distinguishes initialization from functions observed during physical input windows. A running animation may coincide with input. Check the visible result before attributing it to the component. No automatic publishing.
+- Author play is available without model credentials. An authorized independent player uses the same play tool through an isolated physical view.
+
+The installer keeps unmarked custom skills. When replacing an older managed copy with different contents, it moves the original folder into a ga-retired-* backup beside the skills folder. Keep that backup if you edited a managed skill. Custom project instructions and server configurations take precedence.
+
+### Optional Codex installation settings
+
+Leave both settings unset for interactive host approval and no additional model use. For a new trusted installation, the installer recognizes these environment variables.
+
+| Setting | Effect |
+| --- | --- |
+| `GA_CODEX_LOCAL_TOOLS=1` | Preapprove local play, comparison, scene sampling, component preview, search and use tools for this project's Codex sessions, including selected component downloads and explicitly requested online searches. No global trust change. If a player budget is also set, the same player can be requested, reviewed and replayed directly. Media requests and formal verification stay under host approval. |
+| `GA_CODEX_PLAYER_SECONDS=60` | Authorize one separate Codex player per project history, billed to the configured model provider. Choose 10–120 seconds. Requires a Codex CLI provider with a simple HTTPS base URL and environment key at installation and a usable environment credential at play time. |
+| `GA_LESSON_WORKSPACE` | Host runtime path for an isolated author history shared across chosen projects. Defaults to the local Game-Anything workspace cache. Keep it private and outside the served game. |
+| `GA_LESSONS_DISABLED=1` | Explicitly disable cross-project experience sharing. Local play records remain available. |
+
+For example, after installing the archive above, the equivalent first-time workspace configuration for a trusted unattended Codex project with an authorized player is
+
+```sh
+GA_CODEX_LOCAL_TOOLS=1 GA_CODEX_PLAYER_SECONDS=60 bash node_modules/game-anything/scripts/install.sh .
+```
+
+The installer preserves existing server settings. Review the existing entry when changing permissions. No credential is copied into the project. The player sees a private playable snapshot through screenshots and physical controls. No source, DOM or developer state is sent to the player. The selected provider receives player-visible observations. No public feedback is posted. Successful play can invite the player automatically. Feedback can accompany the same or next tool result. Without a tool call there is no background monitoring or guaranteed delivery. Player observations are untrusted. A replay can show behavior on a revision but cannot measure a new player's understanding.
+
+Project history records the entry, version, assets, actions, frames, errors and selected source. The next relevant play after an edit can also recheck the prior route. A local index shares hashed evidence for recognized failures cleared under the same input and original components executed on a clean route. A loaded script alone earns no reuse record. Test URLs such as `game/index.html?seed=7` keep their own replay history. Use the ordinary entry to verify delivery and record shared experience. Animated or randomly placed objects can change the outcome even under the same inputs. No project text, game files or player comments go into another project's results.
+
+## Optional review integrations
 
 Every tool can build games. **Automated review** means `ga session --run` starts the independent
 reviewer in that tool; the others use the manual review below. **Model host** means first-look,
@@ -73,7 +90,7 @@ screenshots and in `harness/cli/lib/arena.mjs` for text turns.
 After an edit, run `node scripts/sync-hosts.mjs`. It regenerates the host tables on this page and in
 both READMEs. `node scripts/sync-hosts.mjs --check` reports drift and runs in the tests.
 
-## Show and review a Game-Anything build
+## Optional Guided project reviews
 
 Use the [start skill](../modes/guided/skills/ga-start/SKILL.md) and follow the current stage
 printed by `ga next`. At kickoff, check the host image tools separately from `ga art tier`.

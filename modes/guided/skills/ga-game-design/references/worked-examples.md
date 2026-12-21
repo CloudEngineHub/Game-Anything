@@ -91,7 +91,7 @@ try {
 } finally { env.close(); }
 
 if (process.env.GA_EXAMPLE_OUT) {
-  const { AGENT_SCRIPT, loadPackage, openBrowser, openGame, serve } = await import('./harness/cli/lib/runtime.mjs');
+  const { AGENT_SCRIPT, loadPackage, openBrowser, openGame, serve } = await import('./harness/core/runtime.mjs');
   const { writeFile } = await import('node:fs/promises');
   const out = path.join(process.env.GA_EXAMPLE_OUT, id);
   const view = process.env.GA_EXAMPLE_VIEW ?? 'desktop';

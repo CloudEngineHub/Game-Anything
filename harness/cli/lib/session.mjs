@@ -4,9 +4,8 @@ import { requirementPins } from '../../evaluation/review-binding.mjs';
 import { sha256 } from './encoding.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createWriteStream, existsSync, renameSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, renameSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import os from 'node:os';
 import path from 'node:path';
 import { realpath } from 'node:fs/promises';
 import { loadPackage, serve, UsageError } from '../../core/runtime.mjs';
@@ -311,7 +310,7 @@ export function prepareSession(kind, ctx, host, { model } = {}) {
       return lstatSync(file, { throwIfNoEntry: false })?.isFile() ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
     };
     const flow = optionalJSON('production/flow.json');
-    if (flow?.version >= 4) {
+    if (flow?.version === 9) {
       experienceOptions = { device: optionalJSON('design/kickoff.json')?.chosen?.primaryDevice,
         seed: optionalJSON('design/art-play.json')?.seed };
     }

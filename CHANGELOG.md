@@ -1,10 +1,25 @@
 # Changelog
 
-## Unreleased
+## [0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 2026-12-21
 
-- Assistants start direct game requests in Native and use Guided for staged approvals. Existing games keep their mode.
-- [`ga kit`](harness/reuse/COMPONENTS.md) adds an offline Three.js scene, drag controls or inventory to a project. [Game craft examples](modes/guided/skills/ga-craft/SKILL.md) cover progression, controls and play review.
-- Coding assistants can [play local HTML games](harness/README.md#local-playtesting) through the optional `game-anything play-host` command. Try mouse clicks, keyboard input or emulated phone taps and inspect the result after each step.
+- New workspaces install specialist skills and a project MCP server for game creation. The host handles planning and edits. Existing custom instructions and skills are preserved. Changed managed copies move to a backup outside skill discovery.
+- Default installation prepares browser play. Use `game-anything setup .` for the full Python, audio and Gymnasium environment. Explicit native and guided projects remain supported.
+- GameHub search separates engines from editable modules. Previews stay outside the game. Local records distinguish selected code, loaded modules, execution during play and later removal on a repeated route.
+- Browser checks retain input, frames and errors across edits. Optional independent play requires a configured provider and explicit budget. Formal submission checks still apply.
+
+- CLI and MCP share a versioned workspace for playthroughs, replays and recovery. Verification remains separate. Earlier record directories are no longer read.
+- Both command names support `--version`. The observer reports the same package version.
+
+- New flows now use version 9: community basic quality replaces mandatory personal owner play. `ga verify --profile portfolio --level basic` verifies safety, licensing and real playability; delivery keeps unverified disclosures and checks the actual served bytes.
+- `ga checkpoint <dir> greybox --quality` captures the final motion and result evidence in `qa/quality-review.json` without recording an owner verdict. Later “you decide” checkpoint replies require an explicit kickoff delegation scope (`none`, `style` or `all`) and the owner's exact recorded reply.
+- Use `ga next <dir> --all` for the current checklist and `ga where <dir> --timing` for observed stage intervals.
+- Workspace setup records installed-package identity against its selected archive. `ga doctor` reports file differences, and `ga verify` stops when a recorded installation has changed. Missing baselines remain untracked rather than adopting the current files as trusted.
+- Search permitted whole-game starting points and reviewed components together with `ga reuse`; preserve source versions, licenses and authors through initialization and component installation.
+- GameHub builds emit pinned reuse archives and an author usage report. Local Chromium input observations distinguish installed code from functions called during play; useful contribution still requires comparative review.
+- `ga init --from <local game directory>` copies a playable game for further development, preserves licenses and asset credits, and starts with fresh project identity and review records. `--adopt` retains the destination's requirements and chosen concept.
+- Runtime verification subsets check startup first and stop on a launch failure. A current passing launch result is reused; static diagnostics and ordinary webpage games retain their existing checks.
+- Changes under `mod-releases/` now trigger the GameHub deployment workflow on main.
+- Existing CLI projects can use [ga kit](harness/reuse/COMPONENTS.md) for local components.
 - `ga serve` keeps working when a workspace sandbox blocks writes to the default preview registry. It remembers the port in a private temporary directory.
 - Ten Winters warns that the herd ate the meadow down only when it did. The meadow trampled at a hay drop used to trigger the same warning, and replanting could hide real overgrazing.
 - `ga verify --evidence-dir` inside the game package, `ga publish` of a package whose id is not a lowercase slug, and `ga styles --match` with a missing or malformed file print a one-line `ga:` message instead of a stack trace.

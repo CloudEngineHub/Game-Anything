@@ -1,16 +1,23 @@
 ---
 name: ga-guided
-description: Develop a game with concept, style and playable checkpoints and optional reference materials.
+description: Create a game with optional design, art and play guidance.
 ---
 
-# Guided creation
+Run `ga start <dir> "<request>" --mode guided` or resume with `ga next <dir>`.
+Respect requested decisions and checkpoints. In creation mode choose useful sources
+or write original code. On explicit --discover, the trial output shows how each
+move changes the next choices. If the untouched request matches the person's words, the printed
+`--freeze-request` option records it verbatim and applies the chosen start in one
+command. For edited requests preserve the existing contract and freeze it manually.
+Consult [individual references](references/README.md)
+as needed. Templates and concept scores are optional. Follow the [shared
+workflow](../native/workflow.md) for play and delivery.
+For existing staged projects follow the [recorded stage](skills/game-anything/SKILL.md).
 
-For new projects share the unverified `ga serve <dir> --json` link as soon as
-the first loop works. Skip verification for local play unless requested.
-Continue building the remaining content. Use `ga next <dir> --all` for formal delivery.
+Use your own host to search and edit. Choose [game design](../../integrations/skills/ga-game-design/SKILL.md) for mechanics and tradeoffs. Browse [game tools](../native/skills/game-tools/SKILL.md) for GameHub source, components, media and recording. Nothing is selected for you.
 
-For practical examples of gameplay, controls and level design see [game craft](skills/ga-craft/SKILL.md).
+For an independent play attempt, see the [MCP tool instructions in ga-start](skills/ga-start/SKILL.md).
 
-Follow [the current stage](skills/game-anything/SKILL.md) after running
-`ga start <dir> "<request>" --mode guided` or `ga next <dir>`.
-Use [references](references/README.md) only when they fit the brief.
+For delivery see “First playable build for version 9” in modes/native/workflow.md
+inside the installation for ga.json, play.steps, licenses and requirements.
+Keep development files outside the package.

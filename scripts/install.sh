@@ -55,7 +55,7 @@ if [ -n "$source_archive" ] || [ "$REPO" != "$PACKAGE" ] ||
 fi
 
 node "$PACKAGE/scripts/install-skills.mjs" "$WS" "$mode"
-echo "installed: package, workspace instructions and skill setup at $WS (entry: ga-start)"
+echo "installed: package, workspace instructions and skill setup at $WS (mode: $mode)"
 if [ "${GA_SKIP_BROWSER:-}" = 1 ]; then
   echo "browser: download skipped (GA_SKIP_BROWSER=1); check an existing browser with npx --no-install ga doctor --require-browser in the workspace."
 elif (cd -- "$WS" && npx --no-install playwright install chromium); then
@@ -64,4 +64,4 @@ else
   echo "browser: Chromium download failed; browser checks are still pending." >&2
   echo "From the workspace, retry with: npx --no-install playwright install chromium" >&2
 fi
-echo "Open the workspace in your coding assistant and use ga-start to describe your game."
+echo "Open the workspace in your coding assistant and describe your game."

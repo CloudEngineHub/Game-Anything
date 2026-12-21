@@ -29,6 +29,6 @@ For a multi-scene brief, imagine swapping the instructions between two scenes. I
 
 ## Try to disprove your design
 
-Use your host's browser or the [local playtesting tools](../../../../harness/README.md#local-playtesting). Try a near miss, a different order, a repeated input and a retry. Inspect what a first-time player can see before and after each action. If a mistake only flashes red, reveal the specific cause in the scene. Recheck the interaction after the change. Distinguish paths actually played from those inspected only in code.
+Use your host's browser or the [game tools](../../../native/skills/game-tools/SKILL.md). Try a near miss, a different order, a repeated input and a retry. Inspect what a first-time player can see before and after each action. If a mistake only flashes red, reveal the specific cause in the scene. Recheck the interaction after the change. Distinguish paths actually played from those inspected only in code.
 
-For tuning response and input forgiveness use [game feel](../ga-craft/references/feel.md). For an observation that can guide a revision use [play review](../ga-craft/references/play-review.md).
+For tuning response and input forgiveness use [game feel](../../../../integrations/skills/ga-interactions/references/feel.md). For an observation that can guide a revision use [play review](../../../../integrations/skills/ga-playtest-research/references/play-review.md).

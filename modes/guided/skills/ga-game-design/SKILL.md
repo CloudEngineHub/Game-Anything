@@ -5,6 +5,21 @@ description: Choose a genre and design a Game-Anything loop whose outcomes follo
 
 # Game design
 
+## Designing directly in a new game
+
+Keep the player's role, requested controls, win conditions and explicit teaching goals. Find a moment where the player has to notice something and act on it. If the brief already gives the action, work out its consequences before inventing extra mechanics.
+
+- **Find the decision.** In a fishing game a taut line tells the player to ease off. Reeling brings the fish closer but increases tension. Easing off gives up distance to save the line. Show both distance and tension while the player can still react.
+- **Tune the first attempt.** Try reeling continuously, then alternate reeling and resting. If both always win, tension has little effect. If the line snaps before the warning is readable, move the warning earlier or slow the rise. Preserve any difficulty or timing the player requested.
+- **Build progression from what changed.** A second fish might surge after a visible wind-up, asking the player to anticipate the pull. Check whether the first strategy now needs adjustment. A new sprite alone changes the presentation.
+- **Check coverage.** For a supplied collection, trace entries from the data through the actual selection rules. Compare two runs. Look for unreachable items, broken retries and repeats that crowd out new content.
+
+For input handling, alternative actions and recovery see [interaction design](../ga-interactions/SKILL.md). For deeper examples choose a topic from [game development knowledge](../../../../integrations/skills/ga-game-design/SKILL.md), including alternative actions and consequences. Use whichever examples fit the game. New direct projects can stop here.
+
+# Existing staged projects
+
+The remaining instructions apply when resuming a recorded concept or design stage.
+
 Inputs: `brief.md`, `requirements.json`, `design/knowledge.json`.
 Outputs: `design/concept.md`, `design/design.md`.
 

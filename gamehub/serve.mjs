@@ -256,7 +256,7 @@ export async function serveHub(port = 0, { root: workspace = process.cwd(), stan
         await handle.close();
       }
       const buildDigest = playableIdentity(directory, manifest).digest;
-      const bound = bindLaunchReadiness(html, headers, { id, buildDigest, hubOrigin });
+      const bound = bindLaunchReadiness(html, headers, { id, buildDigest, hubOrigin, play: manifest.play });
       res.writeHead(200, { ...bound.headers, 'Content-Type': 'text/html', 'Cache-Control': 'no-store',
         'Content-Length': Buffer.byteLength(bound.html) });
       return res.end(req.method === 'HEAD' ? undefined : bound.html);

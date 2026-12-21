@@ -30,7 +30,7 @@ Choose `--mode guided` to review the design in stages. Assistants follow this
 distinction for new requests. Explicit modes and existing projects take priority.
 
 Use [ga kit](reuse/COMPONENTS.md) to add an offline Three.js scene, drag controls
-or inventory and resource transfers. See [game craft](../modes/guided/skills/ga-craft/SKILL.md)
+or inventory and resource transfers. See [game craft](../integrations/skills/ga-game-design/SKILL.md)
 for examples of level progression, input response and play review.
 
 ## Local playtesting
@@ -79,6 +79,14 @@ template. Every game follows the
 [product rules](../modes/guided/skills/game-anything/references/product-rules.md); every agent follows the
 [working rules](../modes/guided/skills/game-anything/references/working-rules.md).
 
+At the concept choice in Guided v9, `ga next <dir> --json` includes `pickDraft`
+before the choice is recorded. Write the public card fields in the player's
+language before review. Check the draft for private text, show its exact
+`question` and keep its `optionMap`. After receiving a reply, add the verbatim
+`answer` and the chosen row's `concept` and `cardDigest` to the top level of the
+draft and save it as `design/concept-pick.json`. If different wording was
+shown, record the actual question and rendered options instead.
+
 ## Install on Windows
 
 Use WSL with `Node.js` and `Chromium` installed inside the distribution. Run the Bash
@@ -90,12 +98,232 @@ is unverified.
 
 Run `ga start <dir> "<request>"` for a new game. Run `ga next <dir>` to resume
 and after each step. Read the current row of [What I Need Now](../modes/guided/skills/game-anything/SKILL.md#what-i-need-now).
-The owner replies at kickoff, picks the concept, approves one style still, plays
-the first build and receives the handover. To open a new polish round, run
+The owner chooses the concept. Optional style and first-play reviews can guide iteration.
+Use `ga verify <dir> --profile portfolio --level basic` on the current build for basic delivery.
+Keep unverified items visible. To begin a polish round, run
 `ga start <dir> "<the owner’s reply, word for word>"`.
+
+Guided projects use flow version 9. Start a new project for earlier flow formats.
+`ga next <dir>` shows the next action.
+`ga next <dir> --all` shows the full current-stage checklist. `ga where <dir> --timing`
+shows observed stage intervals in wall-clock minutes, including time waiting for replies.
+Unobserved stages are omitted; this is not active model time or proof that a stage passed.
 
 [Preview materials and adopt a template](../modes/guided/skills/game-anything/references/materials.md)
 · [Review a playable build](../modes/guided/skills/game-anything/references/acceptance.md#shared-play-capture)
+
+For a game adopted with `--from`, check the public titles before delivery.
+When every GameHub locale overrides the manifest name, `ga init`, `ga next` and
+basic portfolio verification show the titles and files to inspect. Look for
+`listingPreview` in JSON output. Review copied descriptions too. Intentional
+translations are allowed and the preview does not change the verification result.
+
+### Code2Anything
+
+New Native and Guided projects start empty. The host reads the brief, searches and chooses tools. See the [game tools skill](../modes/native/skills/game-tools/SKILL.md). Ordinary start and next do not fetch candidates or run browser experiments.
+Run `ga next <dir> --discover` to revisit candidates. Writing original code is always an option.
+
+The offline library adds nine editable Expedition entries to the reviewed
+components. These standalone sources have pinned bytes and separate review status.
+For example, in a project started with `ga start rescue "Rescue simulation" --mode native`:
+
+```sh
+ga reuse rescue --inspect expedition-dispatch --offline
+ga reuse rescue --use expedition-dispatch --offline
+ga next rescue --all --json
+```
+
+Import `dispatch` from `./reuse/expedition-dispatch/queue.mjs` in the game
+and connect `dispatch('rescue').step(65)` to an action. Inspect each entry for
+its actual exports. Use `ga reuse rescue --derive expedition-dispatch --as my-dispatch --changes edits.json`
+with a JSON object mapping source paths to replacement text. Keep the upstream
+files intact. Verify observable consequences with the feature enabled and disabled.
+The quick check and execution trace cannot replace Basic verification.
+
+`ga next` accepts a detached observation with `--experience-report <absolute-file>`.
+Suggestions require matching build, runtime and evidence. Catalog feedback can
+break relevance ties for matching source versions. Inspect `discovery.candidates`
+and `discovery.catalogRevision` in JSON. Pass `--revision <digest>` on adoption to
+reject a newer catalog. Local experiences stay local.
+
+### Local creation evidence
+
+For legacy matching, inspect `ga next <dir> --discover --json` for `decision`, `starts`
+and `discovery.candidates[].ranking.mechanism`. A source match identifies
+the files in a whole game with the same hashes as a reviewed extraction.
+It does not establish that a player used them. Check `gaps` before relying on
+an action or consequence. Unsupported requests can have no candidates.
+
+After freezing requirements, `ga reuse <dir> --start <id>` installs an optional
+bundled rule example. Use the returned entry's `initial`, `available` and
+`step` in a playable interface. Check `replay` with one rule off, on, and
+restored. A changed available action is evidence about this rule path only.
+
+Use `ga next <dir> --feedback` for diagnostics or `ga serve <dir> --feedback` for a background observation after receiving the preview URL. Formal verification retains its replay. Opening hit tests do not establish
+a game decision. Sampled grading is advisory. If the request explicitly
+excludes pure quizzes and the observed complete route only grades answers,
+the full Basic report flags the conflict. The test covers visible routes only.
+A recovered `ga serve <dir> --last-playable` snapshot is provisional.
+
+Local evidence and normalized advice stay in the author workspace. Use
+`GA_LESSONS_DISABLED=1` to disable local learning or `GA_LESSON_WORKSPACE`
+to select a private shared directory across installations by the same author.
+Never share that directory between users. A shown suggestion is not a repair.
+Use `ga next <dir> --select-lesson <id>` to record an explicit choice on a
+matching failed build. A subsequent change still needs a comparable replay.
+
+Hosts can set an absolute Unix deadline in milliseconds with `GA_DEADLINE_MS`
+and reserve time for final verification with `GA_RESERVE_MS`. An interrupted
+trial leaves a cursor in `qa/sessions/creation-trial.json` when available.
+An incomplete run is not a pass.
+
+To compare a single input route across edits, run
+`ga reuse rescue --observe route.json --experience-platform desktop --evidence-dir /absolute/runs`
+before and after the edit. Use the same project, manifest, input steps and device.
+Each run returns a report path and run ID. For multiple cases the summary selects
+the first failure, or the first case if all passed. The complete trace is in
+`qa/reuse/observation.json` under the run directory.
+
+When the project is a direct child of a workspace that declares and installs
+this package, the CLI compares successive observations of a case there. Use
+`GA_LESSON_WORKSPACE` or `--lesson-workspace` to select an explicit directory.
+The private `.ga-workspace` folder contains local player traces. The separate
+`.ga-workspace/lessons` folder holds expiring suggestions and counterexamples. Keep
+these folders out of published games. Set `GA_LESSONS_DISABLED=1` to disable
+the automatic index. A source checkout without a selected workspace does
+not create a shared history. Check the returned `learning.status` on a
+platform run. A matching new project's `ga next --json` exposes `lessons`.
+Only comparable replay outcomes support a suggestion. A regression is shown
+as a warning, and a change in a route does not establish its cause.
+
+For an explicit comparison of archived reports, place `{"schemaVersion":1,"before":"experience-OLD","after":"experience-NEW"}`
+in `/absolute/runs/pair.json` with the returned IDs. In a new project set
+`GA_REUSE_COMPARISON=/absolute/runs/pair.json` and `GA_REUSE_CONTEXT=desktop,forecast`
+for `ga start` or `ga next`, replacing forecast with the scenario ID.
+Only matching source versions and context receive local comparison notes.
+These notes can include the expected UI text and changed files. Keep this output
+private. Missing or inconsistent evidence is reported in discovery limitations.
+Unset both variables to compare without local notes. They do not change votes.
+
+`ga reuse <dir>` searches reviewed components and whole-game sources together.
+At source selection, `ga start` and `ga next` with `--json` show a shortlist
+with entry hints, source versions, matches and feedback counts. Use
+`ga next <dir> --all --json` or `ga reuse <dir> --json` for full candidate records.
+Matching recognizes bilingual mechanism terms. Guided v9 uses the confirmed card's
+decision, opening choice and visible consequence to break keyword ties before
+runtime feedback. Only additional matching terms appear in `mechanicMatches`.
+The request still determines direct matches. Explicit queries and `--list` ignore
+the card. For an exact multi-term localized label such as a game's title,
+partial keyword hits stay within that game and its components. Full-phrase
+matches from other games remain eligible. After direct matches, unused component
+slots may show components called during passing input paths in a listed starter's
+exact build. The `viaStarter` field identifies that build. A component called
+through inheritance can appear here with `viaStarter.inherited` but receives
+no additional selection vote. Selection alone never
+qualifies, and the call does not establish a gameplay benefit.
+When sharing AGX's local sync store, inherit `GAMEHUB_ROOT`. The CLI resolves
+`current/site/hub/reuse/index.json` against one release per lookup. A missing
+or invalid configured store reports an error. Pass the returned catalog path
+to pin that release across commands. An explicit `--catalog` takes priority
+over `GA_REUSE_CATALOG`, followed by the AGX store, site default and bundled library.
+Set `GA_REUSE_CATALOG` to the local or HTTPS `reuse/index.json` from a GameHub build
+to include its permitted whole games. `ga init --from <id> --catalog <index>` adopts
+a source; `ga reuse --use <id,...>` installs components with both origins preserved.
+You can select components before `ga init --adopt` when `game/` contains only
+the intact `reuse/` installation. Adoption keeps explicit selections, including
+an identical component carried by the starter. Conflicting revisions or credits
+stop adoption before files are merged.
+Other components already in the adopted whole game are recorded as inherited. They can
+run without an explicit selection by the new author. Only a direct `--use`
+of that component records a fresh selection. Installing another component
+preserves the inherited status.
+
+For offline use, save the Hub’s `reuse/index.json` and the selected ZIPs
+under their relative paths from the index (`starters/` and `components/`).
+Point `GA_REUSE_CATALOG` at that local index. The CLI checks archive size,
+SHA-256 and the unpacked source identity. An existing component directory
+takes precedence and must pass its own checks.
+
+The installed component snapshot works offline. Run `ga reuse <dir> --observe @play`
+to replay the UI route with the same default entry as basic player verification, or `ga reuse <dir> --observe <scenario.json>`
+for actual input and function-call evidence, then `ga reuse --feedback` for a portable
+author report. With the default offline index, a CLI running from a source checkout
+can verify the original under its own `games/<id>` when the ID, version and
+playable digest all match `derivedFrom`. The npm package omits these games.
+Use `--starter-source <original directory>` or a catalog with the pinned archive
+there. A configured catalog never silently switches to a checkout copy.
+The hub keeps function-level calls in `reuse/feedback.json`.
+To fit more observations within the CLI's 2 MiB download limit, `reuse/index.json`
+summarizes calls by case, file and source hashes (`callDetail: "file-totals"`).
+Legacy calls without a case ID stay unattributed.
+Feedback export rechecks component file hashes, browser script hashes and call
+ranges. If they disagree, `invalid-component-calls` withholds attribution for
+that component across the report. Replay the routes to collect fresh evidence.
+These checks cannot authenticate a self-reported run. Functions under `game/reuse/` count only toward component
+execution, even when the starter bundled them. For a selected component without
+input calls, Native `ga next` distinguishes missing script coverage, a loaded
+script, calls seen only at initialization, and inconclusive evidence. Loading
+during a delayed UI update does not earn input credit. The report leaves useful
+contribution pending until a separate comparison. With `--evidence-dir`, keep the original `qa/reuse/recommendation.json`
+under that evidence root alongside the observation so the report retains which
+candidates were shown. When feedback changes at the same catalog location, earlier
+matches keep their original catalog digest if the same resource revision is still listed.
+See the materials reference above for the comparison and evidence contract.
+
+To compare visible outcomes, run `ga reuse <dir> --observe routes.json --evidence-dir <new-dir>`.
+A UI scenario can exercise both a successful decision and a mistake without an agent API.
+Native v9 `ga next` shows current local route failures even for a whole-game copy
+with no added components. Use `--all` for more than three failures. Replay the same
+scenario after a fix. Running `--observe @play` in the same evidence directory replaces
+the custom observation with the default route. Keep separate runs in distinct evidence
+directories when comparing them.
+
+```json
+{
+  "version": 1,
+  "route": "ui",
+  "cases": [
+    {"id": "wait", "steps": [{"click": "#wait", "expect": "Missed the boat", "alsoVisible": ["Try again"]}]},
+    {"id": "board", "steps": [{"click": "#board", "expect": "At sea", "alsoVisible": ["Passenger aboard"]}]}
+  ]
+}
+```
+
+Each of 1–20 distinct cases opens the default entry in a fresh browser context.
+Each of its 1–32 steps uses one `click` selector or `key` and exact text in `expect`
+that becomes visible after input. Optional `alsoVisible` checks 1–8 additional
+exact texts alongside that result and captures the screen before the next input.
+Use it for a score or explanation that must agree with the verdict. A case passes
+when its expected UI appears, including when the player loses. Separate UI cases do not replace the basic player gate.
+
+To include the same protection in basic verification and `ga reuse <dir> --observe @play`,
+put `alsoVisible` directly on a step in `ga.json`. For example, after a delivery,
+use `{"click":"#dispatch","expect":"Shipment sent","alsoVisible":["Delivered 2 crates","0 crates waiting"]}`.
+The main text must appear as a result of the input. The other texts may already
+be present and must still be visible alongside it. Basic and reuse playback
+reject fully transparent results and check the lines of each expected label
+against locked viewports and overflow clips. The check allows two pixels of
+layout rounding and permits normal scrolling. When a label combines a score
+and caption in separate elements, both must be readable in the same copy.
+Inspect screenshots for overlap and text outside the declared assertions.
+Use complete labels with
+values when the same number can occur in different places. The verifier checks
+only the stated route and assertions. Re-run verification and observation after
+adding them. A prior report without these checks cannot establish a pass.
+
+Each reported source call carries the input case ID in `caseId`. For a keyword
+tie, the CLI considers only the cases that called that exact revision. It counts
+each derivative build once. A verified starter import with identical playable
+files (`samePlayableFiles: true`) keeps its recorded calls but carries no ranking
+weight, even under a new game ID or version. New observations also leave the starter
+neutral when only `game/reuse/` changed and no newly selected component ran
+during input. Calls to components inherited from the starter do not qualify.
+Calls under `game/vendor/` stay in the starter report but cannot give a case
+ranking weight. A starter with only these calls reports `vendorOnly: true`.
+Changed bytes alone do not prove
+a useful adaptation. Conflicting outcomes and incomplete routes with
+calls remain neutral. Older reports without case IDs need consistent results
+across all cases before they can affect the ranking.
 
 For classroom delivery, use the kickoff device question to choose an offline file or a
 link students can reach and record the school network and minimum browser. At first play,
@@ -110,7 +338,8 @@ Repeat the classroom trial for each polish round.
 ga checkpoint <dir> style --still <image>
 ga checkpoint <dir> style --still <image> --art-capture <printed-art.json> --revision <revision> --verdict approve --note "<owner's exact words>"
 ga checkpoint <dir> greybox
-ga checkpoint <dir> greybox --revision <revision> --verdict approve --note "<owner's exact words>"
+ga checkpoint <dir> greybox --revision <revision> --verdict approve --note "<owner's exact words>" --owner-play result
+ga checkpoint <dir> greybox --quality
 ```
 
 Before style approval, use `ga shots <dir> --art` to capture the opening and first
@@ -119,14 +348,38 @@ key-art still beside those live frames. Repeat `--still` and pass the printed
 `--art-capture` when recording the revision and the owner’s exact words. On revision
 requests, pass each supplied screenshot as `--shot <image>` and open a fresh revision after edits.
 
-For greybox, the independent reviewer plays the captured win and loss and explains the
-visible consequence at the object and the cause of each result. Record the capture and
-observations in `design/slice-scores.json`. The guided checkpoint captures one motion
-scenario and both endings on the frozen player link. Open its printed motion evidence first.
-The preview freezes the entry directory and a public projection of `ga.json`. Use a private
-host preview for a separate device and keep it running while the owner plays.
+For optional first-play review, run `ga verify <dir> --only launch,render,input,controls,onboarding,readability,ux,outcome,difficulty,groundTruth,i18n`
+and inspect the three current `ga shots` frames. Keep physical first-move and success/Retry
+routes in `design/art-play.json`. `ga checkpoint <dir> greybox` freezes the entry directory
+and a public projection of `ga.json`, then measures those routes. Use a private host preview
+for a separate device and keep it running while the owner plays. Record their exact words
+with `--owner-play result` or `--owner-play two-minutes`; a separate device also needs
+`--owner-device <device>`. Saved first-play evidence stays bound to that build and runtime.
 
-Before asking for greybox approval, run `ga verify <dir> --only launch,render,input,controls,onboarding,readability,ux,outcome,difficulty,groundTruth,i18n`. Use `ga session blind <dir> --host manual` to prepare a separately opened review on the primary device. Import the session and run `ga verify <dir> --only experience`. Record any UX or art signal marked “review required” in `review.signals` with its exact text, where play happens, and the observation. The handover shows individual scene verdicts and reasons. Use `ga next <dir> --preview` for a scoped playable link with the outstanding review gap. After sending a reviewed build, record the exact link or file using `ga next <dir> --delivered <receipt.json>`.
+For a full quality review, a separate reviewer plays both endings and records the 13/16 rubric and live
+object/result observations in `design/slice-scores.json`. The minimum remains 13, with
+no zero, real decisions at 2/2 and at most one point lost per other dimension from the concept.
+Use `ga session blind <dir> --host manual` for the independent primary-device experience
+ticket, import it and run `ga verify <dir> --only experience`. Record every printed UX or
+art review signal in `review.signals` with the exact text, place and observation. Complete
+the required environment and audio routes, then run `ga checkpoint <dir> greybox --quality` to
+measure accepted and rejected input, reduced motion and both endings on the frozen link.
+This writes `qa/quality-review.json`; it records no owner approval. The full verification
+still requires current scoring, art, experience, requested environment and motion evidence. A changed
+playable build or runtime requires a fresh owner checkpoint as well as fresh affected evidence.
+
+`ga next <dir> --preview` can show a scoped playable
+link with its outstanding review gap. After sending a reviewed build, record the exact link
+or file using `ga next <dir> --delivered qa/sessions/delivery-input.json`.
+Write the input receipt at that project-relative path. The CLI validates it
+and saves a separate record per round. Keep both out of the release package.
+
+At kickoff, ask who decides later reviews in the same requirements message. Save
+`delegation: "none"`, `"style"` or `"all"` in `design/kickoff.json`, with
+`delegationAnswer` copied exactly into a complete reply entry in `requirements.json`
+`userWords`. At a style checkpoint, “you decide” or “你定” needs `style` or
+`all`; at first play it needs `all`. Missing scope means `none`. A reply fragment or silence
+does not grant permission. Actual owner play is recorded independently of delegation.
 
 A catalogue game that must be reviewed at every platform and locale can list several stills in
 `production/evidence/target-set.json` instead, with package-relative paths to PNG, JPEG or
@@ -148,6 +401,14 @@ any reported file collision before retrying. Greybox needs an HTML entry and ser
 in the shipped languages.
 
 ## Player verification
+
+Workspace setup compares the installed Harness with the package archive it selected and
+saves an external installation baseline. `ga doctor <dir>` reports `intact`, `modified` or
+`untracked` and lists added, missing or changed package files. `ga verify` stops before game
+checks when a recorded installation differs. Preserve the reported edits and reinstall the
+intended package through setup. Source checkouts and older installs without a usable baseline
+are `untracked`; doctor does not turn the current files into a new baseline. This is local
+change detection, not a security signature or a game-quality result.
 
 Use `ga verify <dir>` on a web game. Add an interaction route in `ga.json`.
 For example, an open-ended switch puzzle can expose two visible changes.
@@ -183,6 +444,9 @@ runtime was unavailable, `NOT_RUN` means evidence is missing, `NOT_APPLICABLE`
 marks an unrequested capability and `PENDING` awaits review or a play route.
 
 The trusted Linux amd64 CI image installs both Chromium and Google Chrome.
+3D checks there use Chrome. On Linux arm64, the verifier image provides
+Playwright's full Chromium channel for 3D. Explicit channel requests are
+honored and an unavailable browser leaves the check unverified.
 The `game-verification` artifact includes `environment.json` with the platform,
 browser versions and a WebGL2 pixel readback for the 3D channel. Run
 `node .github/check-verifier-environment.mjs` inside the verifier image to
@@ -240,7 +504,9 @@ with a reason. Missing evidence for an applicable check stays pending or fails.
 
 Advanced browser verification uses the lightweight Game API to inspect play and reset the game.
 Complete runs write `qa/verification.json`. Diagnostic `--only` runs write reports under
-`qa/subsets/`. Use `--evidence-dir <dir>` to keep verification and its evidence outside
+`qa/subsets/`. A repeat `--only player` tries the last failed platform first.
+It still replays all declared platforms twice before passing. Full checks keep the declared order.
+Use `--evidence-dir <dir>` to keep verification and its evidence outside
 the distributable package. Use `--json` to print the complete report.
 
 The live art checks still gate. If you supply a screenshot reference board in `design/refs`,
@@ -264,7 +530,25 @@ cannot be enumerated, `--list` includes the package tree, excluding generated ve
 outputs and interpreter caches. Use package-relative paths for policy dependencies. The
 `--trusted-package` flag still grants approval for one run. Community CI does not use local approvals.
 
+For CI, review the informed policy and every input listed by `ga trust <dir> --list`.
+The trusted base commit records each reviewed game ID, entry path and allowed digests in
+`.github/reviewed-policies.json`. Compute the digest with `policyDigest({ file, hashes })`
+from `.github/verify-games.mjs` using the reviewed identity. It covers the entry and all
+captured paths and hashes, sorted by path. Policies that read files or use the VM may
+bind the whole package. Remove obsolete digests after the corresponding updates land.
+The verifier starts with a fresh store for each candidate and repeats the input check
+before executing the captured files. A missing or mismatched review leaves the policy
+disabled. The same portfolio checks apply in either case.
+
 ## Catalogue profile
+
+Use `ga verify <dir> --profile portfolio --level basic` for community safety and
+playability checks. The isolated verifier writes reports outside the package.
+For games using the Harness API, if a required check fails or cannot run, the
+detached basic report marks `coreLoop` as `NOT_RUN` and names the blocking check.
+Fix that check and rerun full verification. A passing report still needs the
+policy episodes and path screenshots. Explicit `--path-shots` requests run
+even after an earlier failure.
 
 For the house catalogue, start from familiar inland locations unless the brief selects
 another setting. Capture desktop 1280×800 and phone 390×844 openings in English and

@@ -83,6 +83,8 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-21** 🎮 **Bu kez karşıya atlamak daha kolay mı?** [Game-Anything 0.1.4’te](integrations/HOSTS.md) yapmak istediğiniz oyunu kodlama asistanınıza tek cümleyle anlatın. Asistanınız ihtiyaç duyduğu uzmanlık becerilerinden yararlanabilir, [GameHub bileşenlerini](harness/reuse/COMPONENTS.md) önizleyebilir ve kodlarını düzenleyebilir. Zıplamayı ayarladıktan sonra aynı tuş dizisini tarayıcıda yeniden oynatıp karakterin nereye indiğini karşılaştırın.
+
 - **2026-12-20** ⚡ **Sigorta mı atacak, kablo mu yanacak?** [İncelemedeki sürümde](https://github.com/HKUDS/Game-Anything/pull/85) Light the Town’da bir dükkânı bağlamadan önce akımın nasıl değişeceğini görebilirsiniz. Saati ilerletmeden önce sigortanın atacağı veya kablonun yanabileceği konusunda ayrı uyarılar alırsınız ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town ve Ten Winters’da klavye odağı bir sonraki adıma geçiyor ve telefonda düğmeler arasında daha fazla boşluk bırakılıyor.
 
   16 oyun için Tayca çeviri ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) ve Light the Town için Brezilya Portekizcesi çevirisi ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)) de inceleniyor.
@@ -91,12 +93,12 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 - **2026-12-19** 🕹️ **İstediğiniz oyunu anlatın, asistan Native modunda hemen çalışmaya başlasın.** Tasarımı aşama aşama incelemek için Guided’ı seçin. Kaynak koddan kurulumda [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz. [`play-host`](harness/README.md#local-playtesting) ayarlandığında asistan masaüstü tarayıcısında ve telefon emülasyonunda tuşlara aynı anda basabilir, nesneleri sürükleyebilir ve her adımda ekran görüntüsü alabilir.
 
+<details>
+<summary>Önceki haberler</summary>
+
 - **2026-12-18** 🎬 **[GameHub’a beş yeni sahne paketi eklendi](https://agx.cool/#/gamehub/assets).** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666) filmini izleyin, yağmur sesini ve üç bina modelini indirin ya da kaynak kodunu düzenleyerek kamera açılarını değiştirin.
 
   **İlk tur hazır olur olmaz oyununuzu deneyin.** Native ve Guided modlarında ajan, oyunun geri kalanını hazırlarken yerel bir oyun bağlantısı paylaşır. Son teslimden önce tüm doğrulama adımları yine uygulanır. README artık [Korece](README_ko.md) de okunabilir ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
-
-<details>
-<summary>Önceki haberler</summary>
 
 - **2026-12-17** 🌍 **Game-Anything’i dört dilde okuyabilirsiniz.** İngilizce ve Basitleştirilmiş Çince sürümlerine [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) ve [Brezilya Portekizcesi](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) eklendi. [GameHub][gamehub] kataloğu artık ilk yayın tarihini ve son güncelleme tarihini ayrı gösteriyor. Varsa tahmini oyun süresini ve oyuncu modlarını da listeliyor ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
@@ -252,6 +254,11 @@ Modlar, halihazırda oynadığınız bir oyuna gerçek bir kural ekler. Her Game
 
 ## Kendi Oyununuzu Yapın
 
+Güvendiğiniz çalışma alanında oyunu anlatın. Kodlama asistanınız dosyaları düzenler. [Skills](integrations/skills/ga-game-design/SKILL.md) · [MCP](integrations/HOSTS.md)
+
+<details>
+<summary>Native / Guided · Mevcut projeler için isteğe bağlı modlar</summary>
+
 ### Oluşturma modunu seçin
 
 Gelgitlerle ilgili bir oyunda oyuncu dar bir kanalda gemiyi mi yönetsin, yoksa feribot seferlerini mi planlasın? Ne kadarını baştan belirlemek istediğinize karar verin.
@@ -270,7 +277,7 @@ npx --no-install ga next harbor
 
 `start` isteğinizi kaydeder. Sonraki adımı kodlama ajanınıza verin. İki modu karşılaştırmak için ilk komutu yeni bir dizinde `--mode guided --again` ile tekrarlayın.
 
-Her iki mod da aynı [kayıt, inceleme ve doğrulama araçlarını](harness/README.md) kullanır. Projeler modunu korur. Eski projeler Guided ile açılır. `--mode auto` için [yönlendirme](modes/routing.json) sırasıyla `--model`, `GA_MODEL` ve `CODEX_MODEL` değerlerine bakar. İki Astra takma adı Native, diğer modeller Guided seçer.
+Yeni projelerde temel teslim kontrolü `ga verify <dir> --profile portfolio --level basic`. Her iki mod da aynı [kayıt, inceleme ve doğrulama araçlarını](harness/README.md) kullanır. Projeler modunu korur. Eski projeler Guided ile açılır. `--mode auto` için [yönlendirme](modes/routing.json) sırasıyla `--model`, `GA_MODEL` ve `CODEX_MODEL` değerlerine bakar. İki Astra takma adı Native, diğer modeller Guided seçer.
 
 ### Guided ile adım adım
 
@@ -322,6 +329,8 @@ Ayrıntılar için `ga verify my-game --details`, otomatik katalog kontrolleri i
 
 </details>
 
+</details>
+
 ## Hızlı Başlangıç
 
 ### Çalışma alanını tek komutla kurun
@@ -332,13 +341,9 @@ Node.js 20.10+ ve npm kuruluysa yeni bir klasörde terminal açıp şu komutu ç
 npx --yes game-anything@latest init
 ```
 
-Klasörü kodlama asistanınızda açın ve Native veya Guided modunda bir oyun isteyin. Kurulumu `npx --no-install ga doctor --require-browser` ile kontrol edin. Şablondan oyun oluşturmak için `ga init <dir>` kullanın.
+Güvendiğiniz çalışma alanında oyunu anlatın. Kodlama asistanınız dosyaları düzenler. [MCP](integrations/HOSTS.md) · `npx --no-install ga doctor --require-browser`
 
-İlk sürümü hemen oynamak için asistandan Native modunu kullanmasını isteyin. Tasarımı aşama aşama incelemek için Guided’ı seçin. [`ga kit`](harness/reuse/COMPONENTS.md) ile çevrimdışı 3B sahneler, sürükleme kontrolleri veya envanter ekleyebilirsiniz.
-
-Asistanın [oyunu masaüstü tarayıcısında veya telefon emülasyonunda denemesi](harness/README.md#local-playtesting) için isteğe bağlı `game-anything play-host` aracını yapılandırın.
-
-Kurulum CLI bağımlılıklarını, başsız Chromium, gerekirse Python 3.12, ses araçları, Gymnasium ve FFmpeg indirir. Mevcut `uv` kullanılır veya desteklenen sistemlerde sağlama toplamı doğrulanır. `.ga-tmp/` ve `node_modules/` yerel kalsın. Çalışma alanı talimatları korunur. Kesinti olursa komutu tekrarlayın. Ayrı bir alan için `npx --yes game-anything@latest setup my-game-studio` çalıştırın.
+Kurulum Chromium ve uzmanlık becerilerini içerir. Python ile ses analizi, Gymnasium ve FFmpeg için şu komutu çalıştırın. `npx --no-install game-anything setup .`
 
 ### Kaynaktan Kurulum
 
@@ -380,11 +385,16 @@ cd "$workspace"
 
 Windows'ta Git Bash veya WSL'den çalıştırın. Her araç oyun yapabilir; otomatik incelemeyle `ga session --run` bağımsız inceleyiciyi orada başlatır ve bir model sunucusu ilk bakış ve görsel yargıç olarak görev yapabilir.
 
-Çalışma alanını aracınızda açın ve "Bir oyun yapmak için `ga-start` kullanın..." deyin. Kurucu, `ga` ve becerileri çalışma alanına yerleştirir. Bu README'nin geri kalanı orada `ga` kısayolunu `npx --no-install ga` için kullanır. [Konak kurulumu](integrations/HOSTS.md)
+Güvendiğiniz çalışma alanında oyunu anlatın. Kodlama asistanınız dosyaları düzenler. `ga` = `npx --no-install ga`. [MCP](integrations/HOSTS.md)
 
 Kurucu ayrıca ajanın yaptıklarını ekran görüntüsüyle denetleyebilmesi için Chromium indirir. O indirme başarısız olursa çalışma alanında `npx --no-install playwright install chromium` çalıştırın.
 
 ### İlk Yapınızı Oynayın
+
+“Pazar yeri hakkında bir oyun yap.” Önizlemede ilk hamlenizi deneyin ve sonucu gözlemleyin.
+
+<details>
+<summary>CLI · Mevcut projeler için isteğe bağlı modlar</summary>
 
 1. Kurulu çalışma alanında room-management şablonundan bir fırın vardiyası yapın.
 
@@ -402,13 +412,15 @@ Kurucu ayrıca ajanın yaptıklarını ekran görüntüsüyle denetleyebilmesi i
 
 3. Yazdırdığı adresi açın. İş istasyonları boyunca biletleri izleyin ve vardiyayı bitirin. Dilleri değiştirmek için `?lang=en` veya `?lang=zh-CN` ekleyin.
 
+</details>
+
 ## Paket İçeriği
 
 [Native](modes/native/) ve [Guided](modes/guided/) aynı [çalışma zamanını](harness/core/), [üretim araçlarını](harness/tools/), [medya geri bildirimini](harness/feedback/) ve [değerlendirmeyi](harness/evaluation/) paylaşır.
 
 | Katman | Ne yapar |
 | --- | --- |
-| [Beceriler](modes/guided/skills/) | Stüdyo el kitabı. `game-anything` veya [ga-start](modes/guided/skills/ga-start/) ile başlayın. Beceriler tasarım, anlatı, sanat, animasyon, ses, arayüz, erişilebilirlik, yerelleştirme, yapım, alan kuralları, ajan ortamları, oynanış testi ve sürümü kapsar. |
+| [Skills](integrations/skills/) | İhtiyacınıza göre uzmanlık becerisi seçin. |
 | [`ga` CLI](harness/cli/) | Oyunlar oluşturur, denetler ve paketler, ajan ortamlarını çalıştırır ve sürümleri kaydeder. |
 | [Kitler](modes/guided/) | Bir görünüm ve şablon seçin, sonra oyunun sözleşmesini beyan edin.<br>[Stiller](modes/guided/style-packs/) · [Tür şablonları](modes/guided/templates/) · [Motor şablonları](modes/guided/starters/) · [Şemalar](harness/core/schemas/) |
 | [Ajan API](harness/agent-api/) | [JavaScript istemcisini](harness/agent-api/js/) veya [`Python` istemcisini](harness/agent-api/python/) kullanın. [Taban çizgiler](harness/agent-api/baselines/) rastgele, greedy, Q-learning ve PPO politikalarını içerir. |
@@ -416,7 +428,7 @@ Kurucu ayrıca ajanın yaptıklarını ekran görüntüsüyle denetleyebilmesi i
 
 | Görev | Buradan başlayın |
 | --- | --- |
-| Kendi kurallarınızdan veya kaynağınızdan bir oyun yapın | `ga-start` becerisini kurun ve oyunu anlatın. [Hızlı başlangıç](#hızlı-başlangıç) |
+| Kendi kurallarınızdan veya kaynağınızdan bir oyun yapın | Güvendiğiniz çalışma alanında oyunu anlatın. Kodlama asistanınız dosyaları düzenler. [Hızlı başlangıç](#hızlı-başlangıç) |
 | Bir şablon deneyin veya görünüm seçin | `ga init` veya `ga styles --serve` |
 | Bir yapımı önizleyin ve denetleyin | `ga serve` ve `ga verify` |
 | Oyunu ajan ortamı olarak çalıştırın | `ga env` ve `ga arena`. [Ajan eğitimi](#ajan-eğitimi) |

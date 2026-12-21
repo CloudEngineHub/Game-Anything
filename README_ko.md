@@ -83,6 +83,8 @@
 
 ## 📰 소식
 
+- **2026-12-21** 🎮 **이번에는 더 쉽게 뛰어넘을 수 있을까요?** [Game-Anything 0.1.4](integrations/HOSTS.md)에서 코딩 도우미에게 만들고 싶은 게임을 한 문장으로 설명하세요. 도우미는 필요한 전문 스킬을 참고하고 [GameHub 구성 요소](harness/reuse/COMPONENTS.md)를 미리 본 뒤 코드를 수정할 수 있습니다. 점프를 조정한 뒤 브라우저에서 같은 입력을 재생해 착지 지점을 비교해 보세요.
+
 - **2026-12-20** ⚡ **퓨즈가 끊어질까요, 전선에 불이 붙을까요?** [검토 중인 버전](https://github.com/HKUDS/Game-Anything/pull/85)에서는 Light the Town에서 상점을 연결하기 전에 전류 변화를 확인할 수 있습니다. 시간을 넘기기 전에 퓨즈 단선과 전선 화재 위험을 구분해 알려 줍니다([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town과 Ten Winters에서는 키보드 포커스가 다음 동작으로 이동하고 휴대폰 버튼 사이의 간격도 넓어집니다.
 
   게임 16종의 태국어 번역([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62))과 Light the Town의 브라질 포르투갈어 번역([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73))도 함께 검토 중입니다.
@@ -91,12 +93,12 @@
 
 - **2026-12-19** 🕹️ **만들고 싶은 게임을 말하면 도우미가 Native로 바로 제작을 시작합니다.** 설계를 단계별로 검토하려면 Guided를 선택하세요. 소스 설치판에서는 [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다. [`play-host`](harness/README.md#local-playtesting)를 설정하면 도우미가 데스크톱 브라우저와 모바일 에뮬레이션에서 여러 키를 동시에 누르거나 물건을 드래그하며 단계별로 화면을 캡처합니다.
 
+<details>
+<summary>지난 소식</summary>
+
 - **2026-12-18** 🎬 **[GameHub 에셋 라이브러리](https://agx.cool/#/gamehub/assets)에 장면 팩 다섯 종이 추가됐습니다.** [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)를 미리 보고 빗소리와 건물 모델 세 개를 내려받거나 소스 코드에서 카메라 각도를 바꿔 보세요.
 
   **첫 판이 완성되면 바로 플레이해 보세요.** Native와 Guided 모드에서는 에이전트가 로컬 플레이 링크를 먼저 공유한 뒤 나머지 콘텐츠를 만듭니다. 정식 전달 전에는 전체 검증을 진행합니다. 이제 [한국어 README](README_ko.md)도 읽을 수 있습니다 ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
-
-<details>
-<summary>지난 소식</summary>
 
 - **2026-12-17** 🌍 **Game-Anything을 네 가지 언어로 읽을 수 있습니다.** 영어와 간체 중국어에 [Türkçe](README_tr.md)([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44))와 [Português (Brasil)](README_pt-BR.md)([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34))가 더해졌습니다. [GameHub][gamehub] 카탈로그는 이제 게임의 첫 등록일과 최근 업데이트일을 따로 보여 주고, 정보가 있으면 플레이 시간과 플레이어 모드도 표시합니다([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
@@ -151,19 +153,19 @@
 
 Game-Anything은 단순한 학습 루프를 따릅니다.
 
-1. **배우기: 주제를 고릅니다**  
+1. **배우기: 주제를 고릅니다**<br>
    배우고 싶은 개념, 기술, 과목을 고릅니다.
 
-2. **만들기: 게임으로 바꿉니다**  
+2. **만들기: 게임으로 바꿉니다**<br>
    AI 코딩 어시스턴트에게 학습 목표를 설명합니다. Game-Anything과 함께라면 어시스턴트가 그 목표를 핵심 개념이 규칙에 담긴 브라우저 게임으로 바꿉니다.
 
-3. **플레이: 개념을 씁니다**  
+3. **플레이: 개념을 씁니다**<br>
    선택을 하고 결과를 지켜봅니다. 이기려면 배우고 있는 것을 적용해야 합니다.
 
-4. **돌아보기: 무슨 일이 있었는지 봅니다**  
+4. **돌아보기: 무슨 일이 있었는지 봅니다**<br>
    어떤 선택이 통했고 어떤 선택이 실패했는지, 왜 그랬는지 돌아봅니다.
 
-5. **개선: 다시 하거나 게임을 바꿉니다**  
+5. **개선: 다시 하거나 게임을 바꿉니다**<br>
    더 나은 전략으로 다시 합니다. 게임이 다른 방식으로 가르쳐야 한다면 어시스턴트에게 바꿀 점을 말하고 고친 버전을 플레이합니다.
 
 이렇게 이어지는 루프가 만들어집니다: **배우기 → 만들기 → 플레이 → 돌아보기 → 개선**
@@ -252,6 +254,11 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 
 ## 나만의 게임 만들기
 
+신뢰하는 작업 공간에서 원하는 게임을 설명하세요. 코딩 도우미가 파일을 편집합니다. [Skills](integrations/skills/ga-game-design/SKILL.md) · [MCP](integrations/HOSTS.md)
+
+<details>
+<summary>Native / Guided · 기존 프로젝트의 선택 사항</summary>
+
 ### 제작 모드 고르기
 
 밀물과 썰물에 관한 게임을 만들고 싶다고 해 봅시다. 플레이어가 좁은 수로로 배를 몰아야 할까요, 아니면 페리 시간표를 짜야 할까요? 그 결정을 처음에 얼마나 직접 내릴지 고르세요.
@@ -270,7 +277,7 @@ npx --no-install ga next harbor
 
 `start`는 브리프를 기록합니다. 다음 단계를 코딩 에이전트에게 넘겨 게임을 만들게 하세요. 같은 브리프로 두 모드를 비교하려면 새 디렉터리와 `--mode guided --again`으로 첫 명령을 다시 실행하세요.
 
-두 모드는 [캡처, 리뷰, 검증](harness/README.md)을 함께 씁니다. 프로젝트는 수정을 거듭해도 자기 모드를 기억합니다. 예전 워크플로는 기본값이 Guided입니다. `--mode auto`에서는 [라우팅](modes/routing.json)이 `--model`, `GA_MODEL`, `CODEX_MODEL` 순서로 확인합니다. Astra 별칭 두 개는 Native를 고릅니다. 다른 모델은 기본값이 Guided입니다.
+새 프로젝트의 기본 납품 검사 `ga verify <dir> --profile portfolio --level basic`. 두 모드는 [캡처, 리뷰, 검증](harness/README.md)을 함께 씁니다. 프로젝트는 수정을 거듭해도 자기 모드를 기억합니다. 예전 워크플로는 기본값이 Guided입니다. `--mode auto`에서는 [라우팅](modes/routing.json)이 `--model`, `GA_MODEL`, `CODEX_MODEL` 순서로 확인합니다. Astra 별칭 두 개는 Native를 고릅니다. 다른 모델은 기본값이 Guided입니다.
 
 ### Guided 진행 예시
 
@@ -322,6 +329,8 @@ Game-Anything은 AI 코딩 어시스턴트 안에서 동작합니다. 지원하�
 
 </details>
 
+</details>
+
 ## 빠른 시작
 
 ### 명령 하나로 작업 공간 설정
@@ -332,13 +341,9 @@ Node.js 20.10 이상과 npm이 있으면, 새 폴더에서 터미널을 열고 �
 npx --yes game-anything@latest init
 ```
 
-그 폴더를 코딩 어시스턴트로 열고 Native나 Guided 모드로 게임을 만들어 달라고 하세요. 설치 상태는 그곳에서 `npx --no-install ga doctor --require-browser`로 확인합니다. 스타터에서 게임을 만들려면 `ga init <dir>`을 씁니다.
+신뢰하는 작업 공간에서 원하는 게임을 설명하세요. 코딩 도우미가 파일을 편집합니다. [MCP](integrations/HOSTS.md) · `npx --no-install ga doctor --require-browser`
 
-첫 버전을 바로 플레이하려면 Native를, 설계를 단계별로 검토하려면 Guided를 선택하세요. [`ga kit`](harness/reuse/COMPONENTS.md)으로 오프라인 3D 장면, 드래그 조작, 인벤토리를 추가할 수 있습니다.
-
-도우미가 [데스크톱 브라우저와 모바일 에뮬레이션에서 직접 플레이](harness/README.md#local-playtesting)하도록 하려면 선택 도구인 `game-anything play-host`를 설정하세요.
-
-설정은 CLI 의존성, 헤드리스 Chromium, 필요하면 Python 3.12, 오디오 도구, Gymnasium, FFmpeg를 내려받습니다. 이미 있는 `uv`를 쓰거나, 지원하는 시스템에서는 체크섬이 검증된 사본을 내려받습니다. `.ga-tmp/`와 `node_modules/`는 로컬에만 두세요. 기존 작업 공간 지침은 그대로 유지됩니다. 중간에 끊기면 같은 명령을 다시 실행하세요. 별도 작업 공간을 만들려면 `npx --yes game-anything@latest setup my-game-studio`를 씁니다.
+기본 설치에는 Chromium과 전문 스킬이 포함됩니다. Python 오디오 분석, Gymnasium, FFmpeg가 필요하면 다음 명령을 실행하세요. `npx --no-install game-anything setup .`
 
 ### 소스에서 설치
 
@@ -380,11 +385,16 @@ cd "$workspace"
 
 Windows에서는 Git Bash나 WSL에서 실행하세요. 모든 도구로 게임을 만들 수 있습니다. 자동 리뷰를 지원하는 도구에서는 `ga session --run`이 그 도구로 독립 리뷰어를 띄우고, 모델 호스트는 첫인상·시각 판정자 역할을 할 수 있습니다.
 
-도구에서 작업 공간을 열고 "`ga-start`로 …에 관한 게임을 만들어 줘"라고 말하세요. 설치기는 `ga`와 스킬을 작업 공간에 넣습니다. 이 README의 나머지 부분에서 `ga`는 그 작업 공간의 `npx --no-install ga`를 줄여 쓴 것입니다. [호스트 설정](integrations/HOSTS.md)
+신뢰하는 작업 공간에서 원하는 게임을 설명하세요. 코딩 도우미가 파일을 편집합니다. `ga` = `npx --no-install ga`. [MCP](integrations/HOSTS.md)
 
 설치기는 에이전트가 만든 것을 스크린샷으로 찍어 확인할 수 있도록 Chromium도 내려받습니다. 다운로드가 실패하면 작업 공간에서 `npx --no-install playwright install chromium`을 실행하세요.
 
 ### 첫 빌드 플레이하기
+
+시장에 관한 게임을 만들어 줘. 첫 장면에서 직접 조작하고 결과를 확인하세요.
+
+<details>
+<summary>CLI · 기존 프로젝트의 선택 사항</summary>
 
 1. 설치한 작업 공간에서 room-management 템플릿으로 빵집 근무 게임을 만듭니다.
 
@@ -402,13 +412,15 @@ Windows에서는 Git Bash나 WSL에서 실행하세요. 모든 도구로 게임�
 
 3. 출력된 주소를 엽니다. 작업대를 오가며 주문표를 처리하고 근무를 마칩니다. 언어를 바꾸려면 `?lang=en`이나 `?lang=zh-CN`을 붙입니다.
 
+</details>
+
 ## 구성 요소
 
 [Native](modes/native/)와 [Guided](modes/guided/)는 [런타임](harness/core/), [제작 도구](harness/tools/), [미디어 피드백](harness/feedback/), [평가](harness/evaluation/)를 함께 씁니다.
 
 | 계층 | 하는 일 |
 | --- | --- |
-| [스킬](modes/guided/skills/) | 스튜디오 핸드북입니다. `game-anything`이나 [ga-start](modes/guided/skills/ga-start/)에서 시작하세요. 스킬은 설계, 서사, 아트, 애니메이션, 오디오, 인터페이스, 접근성, 현지화, 빌드, 분야 규칙, 에이전트 환경, 플레이테스트, 릴리스를 다룹니다. |
+| [Skills](integrations/skills/) | 필요한 분야의 스킬을 선택하세요. |
 | [`ga` CLI](harness/cli/) | 게임을 만들고, 확인하고, 패키징하고, 에이전트 환경을 돌리고, 릴리스를 등록합니다. |
 | [키트](modes/guided/) | 화풍과 템플릿을 고른 뒤 게임의 계약을 선언합니다.<br>[스타일](modes/guided/style-packs/) · [장르 템플릿](modes/guided/templates/) · [엔진 템플릿](modes/guided/starters/) · [스키마](harness/core/schemas/) |
 | [에이전트 API](harness/agent-api/) | [JavaScript 클라이언트](harness/agent-api/js/)나 [`Python` 클라이언트](harness/agent-api/python/)를 씁니다. [기준선](harness/agent-api/baselines/)에는 무작위, 탐욕, Q-러닝, PPO 정책이 있습니다. |
@@ -416,7 +428,7 @@ Windows에서는 Git Bash나 WSL에서 실행하세요. 모든 도구로 게임�
 
 | 하고 싶은 일 | 시작점 |
 | --- | --- |
-| 내 규칙이나 자료로 게임 만들기 | `ga-start` 스킬을 설치하고 게임을 설명합니다. [빠른 시작](#빠른-시작) |
+| 내 규칙이나 자료로 게임 만들기 | 신뢰하는 작업 공간에서 원하는 게임을 설명하세요. 코딩 도우미가 파일을 편집합니다. [빠른 시작](#빠른-시작) |
 | 템플릿을 써 보거나 화풍 고르기 | `ga init` 또는 `ga styles --serve` |
 | 빌드 미리보기와 확인 | `ga serve`와 `ga verify` |
 | 게임을 에이전트 환경으로 돌리기 | `ga env`와 `ga arena`. [에이전트 학습](#에이전트-학습) |

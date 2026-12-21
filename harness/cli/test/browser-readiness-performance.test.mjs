@@ -25,7 +25,8 @@ async function fixture(t, name, edit) {
 test('WebGL declarations select the full desktop browser and an unavailable channel never produces browser evidence', async (t) => {
   const manifest = { look: { dimension: '3d' } };
   const launch = await launchBrowser(undefined, { manifest });
-  assert.equal(launch.channel, 'chrome');
+  const armLinux = process.platform === 'linux' && process.arch === 'arm64';
+  assert.equal(launch.channel, armLinux ? 'chromium' : 'chrome');
   if (launch.browser) {
     try {
       const page = await launch.browser.newPage();
@@ -40,18 +41,18 @@ test('WebGL declarations select the full desktop browser and an unavailable chan
         return { pixel: Array.from(pixel), renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) };
       });
       assert.deepEqual(rendered?.pixel, [255, 0, 0, 255]);
-      t.diagnostic(`chrome ${launch.browser.version()} WebGL2 RGBA: ${rendered.pixel.join(', ')} (${rendered.renderer})`);
+      t.diagnostic(`${launch.channel} ${launch.browser.version()} WebGL2 RGBA: ${rendered.pixel.join(', ')} (${rendered.renderer})`);
     } finally {
       await launch.browser.close();
     }
   } else {
     assert.equal(launch.gateStatus, 'NOT_RUN');
-    assert.match(launch.message, /Install Google Chrome/);
+    assert.match(launch.message, armLinux ? /install chromium/ : /Install Google Chrome/);
     t.diagnostic(launch.message);
   }
   const missingChannel = 'ga-test-unavailable-chrome-channel';
   await assert.rejects(record({ pkg: { manifest } }, { channel: missingChannel }),
-    { name: 'Error', gateStatus: 'NOT_RUN', channel: missingChannel, message: /Install Google Chrome/ });
+    { name: 'Error', gateStatus: 'NOT_RUN', channel: missingChannel, reason: 'launch_failed', message: /Unsupported chromium channel/ });
 });
 
 test('virtual animation excludes CSS transitions and live timing rejects sustained slow frames', async (t) => {

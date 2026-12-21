@@ -119,6 +119,9 @@ const trackedFiles = () => execFileSync('git', ['ls-files', '-z'], { cwd: root, 
 
 test('npm run pack:archive ships every README with valid local links', async (t) => {
   const { paths, docs, read } = await openArchive(t);
+  assert.deepEqual(paths.filter(file=>file.includes('/__pycache__/')||file.endsWith('.pyc')),[]);
+  assert.ok(paths.includes('integrations/skills/ga-game-design/SKILL.md'));
+  assert.ok(!paths.some(file=>file.includes('/ga-craft/')));
   const packed = checkLinks(paths, docs.filter((file) => !readmes.has(file)), { read });
   // With site.json repo set, README links point into the repository, so they must name tracked files.
   const front = checkLinks(sourceGitHub ? trackedFiles() : paths, [...readmes], {

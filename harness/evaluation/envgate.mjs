@@ -885,6 +885,15 @@ export async function envSuite(ctx) {
           }
         }
       } finally { await context.close(); }
+      // A view listener can crash after a successful state transition.
+      // Check after closing so the last step's queued errors are included.
+      if (agentReady) {
+        const uncaught = [...new Set(errors.filter(message => message.startsWith('pageerror:')))];
+        if (uncaught.length) {
+          details.browserErrors = uncaught;
+          problems.push(`browser environment replay raised ${uncaught[0]}`);
+        }
+      }
     }
 
     const failureSummary = [...problems.slice(0, 2), ...qualityProblems.flatMap((group) => group.slice(0, 1))].join(' · ');

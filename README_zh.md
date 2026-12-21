@@ -83,6 +83,8 @@
 
 ## 📰 近况
 
+- **2026-12-21** 🎮 **这一跳，现在更容易了吗？** 在 [Game-Anything 0.1.4](integrations/HOSTS.md)里，用一句话告诉编程助手你想做什么游戏。它可以按需查阅专项技能，预览并改写 [GameHub 组件](harness/reuse/COMPONENTS.md)。调完跳跃手感，在浏览器里回放同一组按键，看看落点变了多少。
+
 - **2026-12-20** ⚡ **保险丝会熔断，还是电线会起火？**在[待验收版本](https://github.com/HKUDS/Game-Anything/pull/85)中，《点亮小镇》接入商店前就能预览电流变化，推进时间前还能看清是保险丝会熔断，还是电线有起火风险（[@khalad007](https://github.com/khalad007)，[#81](https://github.com/HKUDS/Game-Anything/pull/81)）。《点亮小镇》和《十个冬天》会把键盘焦点移到下一步，手机上的按钮也拉开了间距。
 
   同批待验收的还有 16 款游戏的泰语版（[@ai9tui](https://github.com/ai9tui)，[#62](https://github.com/HKUDS/Game-Anything/pull/62)）和《点亮小镇》的巴西葡萄牙语版（[@SrCortez](https://github.com/SrCortez)，[#73](https://github.com/HKUDS/Game-Anything/pull/73)）。
@@ -91,12 +93,12 @@
 
 - **2026-12-19** 🕹️ **直接说想做什么游戏，助手就用 Native 开工。** 想分阶段确认设计，仍可选 Guided。源码版新增 [`ga kit`](harness/reuse/COMPONENTS.md)，可按需加入离线 3D 场景、拖拽操作和物品栏。配置 [`play-host`](harness/README.md#local-playtesting) 后，助手还能在桌面浏览器和模拟手机上试玩，按住组合键、拖动物品，逐步截图给你看。
 
+<details>
+<summary>更早的近况</summary>
+
 - **2026-12-18** 🎬 **[GameHub 素材库](https://agx.cool/#/gamehub/assets)上线五套场景素材。** 点开[《朱门入秋》](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666)，可以单独下载雨声和三个建筑模型，也可以改源码，换个角度拍这场秋雨。
 
   **第一局能玩，就可以在本地试玩。** 在 Native 和 Guided 模式下，智能体会先发来试玩链接，再继续制作剩余内容。正式交付前仍会完成全部验证。今天还新增了[韩文版 README](README_ko.md)（[@leedoe](https://github.com/leedoe)，[#75](https://github.com/HKUDS/Game-Anything/pull/75)）。
-
-<details>
-<summary>更早的近况</summary>
 
 - **2026-12-17** 🌍 **README 现在有四种语言了。** 除了中文和英文，还可以读[土耳其语版](README_tr.md)（[@shiwng](https://github.com/shiwng)，[#44](https://github.com/HKUDS/Game-Anything/pull/44)）和[巴西葡萄牙语版](README_pt-BR.md)（[@SrCortez](https://github.com/SrCortez)，[#34](https://github.com/HKUDS/Game-Anything/pull/34)）。[GameHub][gamehub] 的游戏目录把首次上架日期和最近更新日期分开记录，也会列出游戏提供的预计时长和玩家模式（[@xiao-zi-chen](https://github.com/xiao-zi-chen)，[#31](https://github.com/HKUDS/Game-Anything/pull/31)）。
 
@@ -252,6 +254,11 @@ Game-Anything 是一个简单的学习循环：
 
 ## 做一款自己的游戏
 
+在受信任的项目中直接说想做什么。宿主负责编写与修改游戏。按需参考[玩法设计](integrations/skills/ga-game-design/SKILL.md)，通过 [MCP](integrations/HOSTS.md) 查找和取用组件、实机试玩并复测。以下模式供旧项目与明确选择的工作流使用。
+
+<details>
+<summary>旧项目可选的 Native 和 Guided 模式</summary>
+
 ### 选择创作模式
 
 比如，你想用一款游戏讲清楚潮汐。是让玩家在退潮前把船开进港，还是让玩家根据水位安排渡轮班次？你可以决定在哪一步参与设计。
@@ -322,6 +329,8 @@ Game-Anything 装在你的 AI 编程助手里，[快速上手](#快速上手)列
 
 </details>
 
+</details>
+
 ## 快速上手
 
 ### 一行安装工作区
@@ -332,13 +341,9 @@ Game-Anything 装在你的 AI 编程助手里，[快速上手](#快速上手)列
 npx --yes game-anything@latest init
 ```
 
-在编程助手中打开这个目录，直接说想用 Native 还是 Guided 做什么游戏。要查看安装状态，在工作区运行 `npx --no-install ga doctor --require-browser`。原有的 `ga init <目录>` 仍用于从模板创建游戏。
+用编程助手打开并信任这个目录，直接描述想做的游戏。[宿主配置](integrations/HOSTS.md)。要查看安装状态，在工作区运行 `npx --no-install ga doctor --require-browser`。原有的 `ga init <目录>` 仍用于从模板创建游戏。
 
-想先玩到第一版，直接让助手用 Native 开工。想分阶段确认设计，选 Guided。用 [`ga kit`](harness/reuse/COMPONENTS.md) 可按需加入离线 3D 场景、拖拽操作和物品管理。
-
-想让助手实际点击、按键或模拟手机触屏操作，可以配置可选的[本地试玩工具](harness/README.md#local-playtesting) `game-anything play-host`。
-
-安装器会下载 CLI 依赖、无头 Chromium、音频工具、Gymnasium 和 FFmpeg。它会优先使用现有的 `uv`，在支持的平台上也能下载并校验 `uv`，按需准备 Python 3.12。请将 `.ga-tmp/` 和 `node_modules/` 留在本机。已有的工作区指令会保留，安装中断后可重复运行同一条命令。也可以用 `npx --yes game-anything@latest setup my-game-studio` 指定工作区目录。
+新工作区默认安装浏览器创作需要的依赖、Chromium、专业 Skills 和宿主配置。需要 Python 音频分析、Gymnasium 或 FFmpeg 时，在工作区运行 `npx --no-install game-anything setup .`。完整安装会使用已有的 `uv` 或在支持的平台校验并下载它，按需准备 Python 3.12。已有完整环境会随重装更新。请把 `.ga-tmp/` 和 `node_modules/` 留在本机。
 
 ### 从源码安装
 
@@ -380,11 +385,16 @@ cd "$workspace"
 
 Windows 上请在 Git Bash 或 WSL 里运行。每个工具都能做游戏；有「自动评审」的，`ga session --run` 会直接在里面启动独立评审；「模型裁判」可以担任首看测试和视觉评审。
 
-回到编程工具，打开工作区，说「用 `ga-start` 做一款关于……的游戏」。安装脚本会把 `ga` 和技能装进工作区。下文里的 `ga` 是在该工作区运行 `npx --no-install ga` 的简写。[各工具的安装说明](integrations/HOSTS.md)
+回到编程工具，打开工作区，说「做一款关于……的游戏」。安装脚本会把 `ga` 和技能装进工作区。下文里的 `ga` 是在该工作区运行 `npx --no-install ga` 的简写。[各工具的安装说明](integrations/HOSTS.md)
 
 安装脚本会一并下载 Chromium，智能体才能截图、检查自己做出的画面。如果下载失败，在工作区运行 `npx --no-install playwright install chromium`。
 
 ### 先玩第一局
+
+在宿主中描述游戏，打开生成的本地预览。比如“做一款关于赶集的游戏”。留意第一次操作改变了什么，直接把体验告诉助手。
+
+<details>
+<summary>可选的命令行模板演示</summary>
 
 1. 在装好的工作区，用经营模板开一家面包店。
 
@@ -402,13 +412,15 @@ Windows 上请在 Git Bash 或 WSL 里运行。每个工具都能做游戏；有
 
 3. 打开终端给出的地址，照订单提示去各个工位，做完这一班。在地址末尾加 `?lang=zh-CN` 或 `?lang=en` 可以切换语言。
 
+</details>
+
 ## 项目构造
 
 [Native](modes/native/) 和 [Guided](modes/guided/) 共用[运行环境](harness/core/)、[制作工具](harness/tools/)、[影音反馈](harness/feedback/)和[验收工具](harness/evaluation/)。
 
 | 层 | 是什么 |
 | --- | --- |
-| [技能](modes/guided/skills/) | AI 照着干活的「工作室手册」。入口是 `game-anything` 和 [ga-start](modes/guided/skills/ga-start/)，其余按工作室分工，涉及玩法、关卡、叙事、美术、动画、音频、交互、无障碍、本地化、构建、领域知识、智能体环境、试玩和发布。 |
+| [专业技能](integrations/skills/) | 根据任务直接选用玩法、美术、动画、音效、经济、关卡或调试等知识。[玩法评审](integrations/skills/ga-game-design/SKILL.md)提供可玩的对照案例。 |
 | [`ga` 命令行](harness/cli/) | 新建、检查、打包，接入智能体，登记待发布的游戏。 |
 | [素材和模板](modes/guided/) | 选画风和模板，再写清游戏包的配置。<br>[风格包](modes/guided/style-packs/) · [类型模板](modes/guided/templates/) · [引擎模板](modes/guided/starters/) · [格式定义](harness/core/schemas/) |
 | [智能体接口](harness/agent-api/) | [JavaScript 客户端](harness/agent-api/js/)和 [`Python` 客户端](harness/agent-api/python/)，外加随机、贪心、Q-learning、PPO 等[基线策略](harness/agent-api/baselines/)。 |
@@ -416,7 +428,7 @@ Windows 上请在 Git Bash 或 WSL 里运行。每个工具都能做游戏；有
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
-| 用自己的规则或资料做游戏 | 装好 `ga-start`，说说你想做的游戏。[快速上手](#快速上手) |
+| 用自己的规则或资料做游戏 | 安装工作区，说说你想做的游戏。[快速上手](#快速上手) |
 | 试个模板或挑一种画风 | `ga init` 或 `ga styles --serve` |
 | 试玩和验收一个版本 | `ga serve` 和 `ga verify` |
 | 把游戏当作智能体环境 | `ga env` 和 `ga arena`。[智能体训练](#智能体训练) |

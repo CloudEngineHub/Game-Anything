@@ -11,14 +11,19 @@ on:
       - THIRD_PARTY_NOTICES.md
       - 'games/**'
       - 'gamehub/**'
+      - 'mod-releases/**'
       - 'harness/cli/lib/**'
       - 'harness/core/**'
       - 'harness/tools/**'
       - 'harness/evaluation/**'
       - 'harness/feedback/**'
+      - 'harness/reuse/**'
       - 'modes/**'
       - '.github/verify-games.mjs'
       - '.github/prepare-clinic-evidence.mjs'
+      - '.github/prepare-release-evidence.mjs'
+      - '.github/prepare-community-catalog.mjs'
+      - '.github/game-verifier.Dockerfile'
       - '.github/workflows/deploy-hub.yml'
   workflow_dispatch:
 
@@ -62,11 +67,68 @@ jobs:
       - run: npm ci
       - if: env.GA_GAME_DOMAIN != ''
         run: npx playwright install --with-deps chromium
-      - name: Prepare clinic release evidence
+      - name: Prepare declared release evidence
         if: env.GA_RELEASE_EVIDENCE_ROOT == ''
         run: |
-          node .github/prepare-clinic-evidence.mjs "$RUNNER_TEMP/ga-release"
+          node .github/prepare-release-evidence.mjs "$RUNNER_TEMP/ga-release"
           echo "GA_RELEASE_EVIDENCE_ROOT=$RUNNER_TEMP/ga-release" >> "$GITHUB_ENV"
+      - name: Discover community publications
+        id: community
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { communityCandidates } from './.github/prepare-community-catalog.mjs';
+          import { publicationRemovalProblems } from './harness/cli/lib/publication.mjs';
+          import { packagePath, readCatalogConfig, readRegistry } from './harness/cli/lib/registry.mjs';
+          const before = process.env.BEFORE_SHA;
+          let publicationPaths = [];
+          if (/^[a-f0-9]{40}$/.test(before ?? '') && !/^0+$/.test(before)) {
+            const priorFile = execFileSync('git', ['ls-tree', '--name-only', before, '--', 'registry.json'], { encoding: 'utf8' }).trim();
+            const prior = priorFile ? JSON.parse(execFileSync('git', ['show', `${before}:registry.json`], { encoding: 'utf8' })) : { version: 1, games: [] };
+            const removals = publicationRemovalProblems(prior, readRegistry(process.cwd()), readCatalogConfig(process.cwd()),
+              relative => { try { packagePath({ source: { kind: 'in-repo', path: relative } }, process.cwd()); return true; }
+                catch (error) { if (error.code === 'ENOENT') return false; throw error; } });
+            if (removals.length) throw new Error(removals.join('\n'));
+            const added = execFileSync('git', ['diff', '--name-only', '--diff-filter=A', '-z', before, 'HEAD', '--', 'games/'], { encoding: 'utf8' });
+            publicationPaths = [...new Set(added.split('\0').filter(file => /^games\/[^/]+\/ga\.json$/.test(file)).map(file => file.slice(0, -'/ga.json'.length)))];
+          }
+          const found = communityCandidates(process.cwd(), { publicationPaths });
+          console.log(JSON.stringify({ candidates: found.candidates.map(({ id, path }) => ({ id, path })), skipped: found.skipped, failures: found.failures }, null, 2));
+          if (found.failures.length) throw new Error('Community publication metadata or package safety failed; see the candidate report above');
+          appendFileSync(process.env.GITHUB_OUTPUT, `count=${found.candidates.length}\n`);
+          appendFileSync(process.env.GITHUB_ENV, `GA_COMMUNITY_PUBLICATION_PATHS=${JSON.stringify(publicationPaths)}\n`);
+          JS
+      - name: Build isolated community verifier
+        if: steps.community.outputs.count != '0'
+        run: |
+          mkdir -p "$RUNNER_TEMP/ga-build/harness/cli"
+          cp -R harness/cli/ga.mjs harness/cli/lib "$RUNNER_TEMP/ga-build/harness/cli/"
+          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
+          cp -R modes "$RUNNER_TEMP/ga-build/"
+          cp -R gamehub "$RUNNER_TEMP/ga-build/"
+          cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
+          docker build --platform linux/amd64 --tag ga-game-verifier \
+            --file .github/game-verifier.Dockerfile "$RUNNER_TEMP/ga-build"
+      - name: Verify and include community publications
+        run: |
+          node .github/prepare-community-catalog.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/ga-community"
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs';
+          import path from 'node:path';
+          const result = JSON.parse(readFileSync(path.join(process.env.RUNNER_TEMP, 'ga-community/result.json'), 'utf8'));
+          if (!result.registryFile || result.failures.length) throw new Error('Community verification failed');
+          appendFileSync(process.env.GITHUB_ENV, `GA_EFFECTIVE_REGISTRY_FILE=${result.registryFile}\nGA_RELEASE_EVIDENCE_ROOT=${result.evidenceRoot}\n`);
+          JS
+      - name: Preserve community verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gamehub-community-verification
+          path: ${{ runner.temp }}/ga-community/
+          if-no-files-found: ignore
       - name: Validate registry and build catalog, media and isolated packages
         env:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
