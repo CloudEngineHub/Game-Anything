@@ -147,7 +147,9 @@ function localExample(ws,kit,row,three){
     const file=posix.join(posix.dirname(row.demo),'example.json');
     const data=JSON.parse(readFileSync(regularFile(kit,file),'utf8'));
     html=html.replace(fixture,()=>JSON.stringify(data).replaceAll('<','\\u003c'));
-  }else if(!three)return 'game/'+path;
+  }else if(!three&&!row.dependencies?.some(d=>d.startsWith('community/')&&posix.dirname('reuse/'+d)!==posix.dirname(row.demo))){
+    return 'game/'+path;
+  }
   const game=gameFolder(ws),name='preview-'+row.id+'.html';
   html=html.replaceAll("from './","from './"+posix.dirname(path)+"/");
   if(three)html=html.replaceAll('../../../assets/three/three.module.js',three);
@@ -204,6 +206,12 @@ export function creationTools(ws){
   // Rank by what the export actually produces. A shared noun like "camera"
   // or "particles" doesn't imply a matching update rule.
   const specializations={
+    'shop-interior':/furniture|interior|bakery|café|cafe|aquarium|家具|内景|室内|咖啡馆|甜品|鱼缸/i,
+    'hammer-actor':/hammer|worker|builder|挥锤|工人|锤子|敲击/i,
+    'miniature-lens':/tilt.shift|depth of field|bokeh|lens blur|vignette|景深|移轴|焦外|微缩|暗角/i,
+    'street-band':/jazz|saxophone|brass band|applause|爵士|乐队|掌声|萨克斯/i,
+    'load-bearing':/load.bearing|pillars?|collapse|demolition|center of mass|承重|倒塌|失稳|重心|拆除/i,
+    'salvage-run':/salvage|cash.out|push.your.luck|拆柱|拆迁|见好就收|风险收益/i,
     'hub-flight':/\b(glider|gliding|soaring|thermals?)\b|滑翔|热气流|盘旋/i,
     'hub-town':/\b(city|town|traffic|junctions?|taxi|streets?|intersection|neighborhood)\b|街道|城市|车流|街区|小镇|红绿灯|路口|交通/i,
     'hub-troupe':/\b(actors?|characters?|gestures?|npcs?|crew|crowd|people|performers?)\b|角色|行人|人物|演员|队员|人群/i,
@@ -364,6 +372,7 @@ export function creationTools(ws){
             const source=byId.get(row.id);
             if(!source)continue;
             row.effect=source.effect;
+            if(source.exampleGame)row.exampleGame=inspectSource({entry:source.exampleGame});
             if(source.previewSteps)row.tryPreview={id:row.id,steps:source.previewSteps};
             const usage=examples[row.id]??source.exampleCall;
             if(usage){

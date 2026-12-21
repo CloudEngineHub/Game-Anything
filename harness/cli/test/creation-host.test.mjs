@@ -23,7 +23,7 @@ function client(t,existing=false,memory=history(t)){
   const lines=createInterface({input:proc.stdout})[Symbol.asyncIterator]();
   t.after(()=>{proc.stdin.end();rmSync(ws,{recursive:true,force:true});});
   let id=0;
-  const call=async(name,args={})=>{
+  const call=async(name,args={},expectedPreview)=>{
     proc.stdin.write(JSON.stringify({jsonrpc:'2.0',id:++id,method:name?'tools/call':'tools/list',params:{name,arguments:args}})+'\n');
     const {result}=JSON.parse((await lines.next()).value);
     if(!name){
@@ -40,6 +40,10 @@ function client(t,existing=false,memory=history(t)){
       }
       assert.equal(image.mimeType,'image/jpeg');
       assert.deepEqual([...Buffer.from(image.data,'base64').subarray(0,3)],[255,216,255]);
+    }
+    if(expectedPreview){
+      const image=result.content.find(c=>c.type==='image');
+      assert.equal(image?.data,readFileSync(new URL('../../reuse/community/previews/'+expectedPreview+'.jpg',import.meta.url),'base64'));
     }
     if(name==='play_game'&&result.isError)throw Error(result.content[0].text);
     return JSON.parse(result.content[0].text);
@@ -673,4 +677,35 @@ test('six design needs lead to working, isolated, interactive examples',{timeout
   assert.match(play.after.text,/3 systems/);
   for(const part of sceneParts)assert.ok(play.components.some(c=>c.selectedEntry&&c.original&&
     c.file.startsWith('part-'+part.id+'/')&&c.inputWindows.some(w=>w.step===0&&w.first>0)),part.id);
+});
+
+test('workshop search leads to six working standalone previews',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  for(const [query,id] of Object.entries({
+    咖啡馆室内家具:'shop-interior',工人挥锤:'hammer-actor',移轴景深:'miniature-lens',
+    拆除承重柱:'load-bearing',拆柱闯关:'salvage-run',爵士乐队:'street-band'
+  })){
+    const [part]=(await call('find_parts',{query},id)).items;
+    assert.equal(part.id,id);
+    assert.ok(part.use&&part.import&&part.tryPreview);
+    const r=await call('preview_part',part.tryPreview);
+    assert.deepEqual(r.errors,[],id+JSON.stringify(r.errors??r));
+    assert.ok(!existsSync(join(ws,'game')));
+  }
+});
+
+test('Last Post uses the six retained modules in a new installed game',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  await call('use_part',{id:'three'});
+  const html=readFileSync(new URL('../../reuse/examples/salvage/index.html',import.meta.url),'utf8');
+  writeFileSync(join(ws,'game/index.html'),html);
+  const run=await call('play_game',{steps:['#post4','#post3','#bank']});
+  assert.deepEqual(run.errors,[]);
+  assert.match(run.after.text,/Contract 2\/3/);
+  assert.equal(run.resolved.length,6);
+  for(const {id} of run.resolved){
+    const entry=run.components.find(c=>c.selectedEntry&&c.file.startsWith('part-'+id+'/'));
+    assert.ok(entry?.original&&entry.called>0,id);
+    assert.ok(entry.inputWindows?.some(w=>w.functions>0),id);
+  }
 });

@@ -115,7 +115,7 @@ export function matchCatalog(items,query){
     .sort((a,b)=>b[1].weight-a[1].weight).map(([row])=>row);
 }
 function summarize(row){
-  return {id:row.id,version:row.version,revision:row.revision,kind:row.kind,entry:row.entry,description:row.description,api:row.api,license:row.license,...(row.exampleCall&&{exampleCall:row.exampleCall,effect:row.effect}),
+  return {id:row.id,version:row.version,revision:row.revision,kind:row.kind,entry:row.entry,description:row.description,api:row.api,license:row.license,...(row.exampleCall&&{exampleCall:row.exampleCall,effect:row.effect,exampleGame:row.exampleGame}),
     ...(row.exports?.length&&{exports:row.exports}),...(row.dependencies&&{dependencies:row.dependencies}),
     ...(row.demo&&{demo:row.demo}),...(row.previewSteps&&{previewSteps:row.previewSteps}),...(row.notes&&{notes:row.notes}),
     source:row.sourcePage||row.sourceFile||'Game-Anything',...(row.sourceName&&{sourceName:row.sourceName}),

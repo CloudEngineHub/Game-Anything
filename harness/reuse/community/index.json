@@ -866,6 +866,232 @@
       "sourcePage": "harness/reuse/community/fracture",
       "provenance": "community/fracture/provenance.json",
       "demo": "community/fracture/demo.html"
+    },
+    {
+      "id": "shop-interior",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "model",
+      "description": "Procedural café interior with a pastry counter, stools, flowers and a chess table option. 程序化咖啡馆内景、甜品柜、桌椅与盆栽。",
+      "entry": "community/shop-interior/index.mjs",
+      "api": "createInterior({THREE,style,color,accent}) → {object,dispose}",
+      "exampleCall": [
+        "createInterior",
+        "const room=createInterior({THREE,style:'pastry'}); scene.add(room.object); // aquarium or catalog"
+      ],
+      "effect": "A lit 4 by 3 unit display. Camera faces -Z. Change style at construction.",
+      "tags": [
+        "furniture",
+        "interior",
+        "bakery",
+        "cafe",
+        "café",
+        "aquarium",
+        "家具",
+        "鱼缸",
+        "室内",
+        "陈设",
+        "甜品",
+        "店内",
+        "咖啡馆"
+      ],
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-shop-interior",
+      "sourceName": "wreck-it",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/blob/c0eec31ecdd1fc754245c0d2a94dd61375971474/games/wreck-it/game/art.js",
+      "provenance": "community/shop-interior/provenance.json",
+      "demo": "community/shop-interior/demo.html"
+    },
+    {
+      "id": "hammer-actor",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "animation",
+      "description": "Articulated construction worker with hammer swing, walking, facial expressions and victory jump. 建筑工人挥锤、走路、换表情和跳跃庆祝。",
+      "entry": "community/hammer-actor/index.mjs",
+      "api": "createBuilder({THREE,shirt,helmet}) → {object,move(x,z),cue(action),update(dt),dispose}",
+      "exampleCall": [
+        "createBuilder",
+        "const actor=createBuilder({THREE}); scene.add(actor.object);\nactor.cue('strike'); // or celebrate, panic, idle\nactor.update(dt); // seconds each frame"
+      ],
+      "effect": "Hammer rig and foot planting. Supply a lit stage and a floor at y=0.",
+      "tags": [
+        "hammer",
+        "builder",
+        "worker",
+        "construction",
+        "工人",
+        "挥锤",
+        "锤子",
+        "敲击",
+        "跳跃"
+      ],
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-hammer-actor",
+      "sourceName": "wreck-it",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/blob/c0eec31ecdd1fc754245c0d2a94dd61375971474/games/wreck-it/game/art.js",
+      "provenance": "community/hammer-actor/provenance.json",
+      "demo": "community/hammer-actor/demo.html"
+    },
+    {
+      "id": "miniature-lens",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "shader",
+      "description": "Tilt-shift miniature lens shader. Two separable blur passes, warm vignette and impact flash. 移轴微缩镜头、焦外模糊、暗角和受击闪白。",
+      "entry": "community/miniature-lens/index.mjs",
+      "api": "createLens({THREE,renderer,samples}) → {set,render,dispose}",
+      "exampleCall": [
+        "createLens",
+        "const lens=createLens({THREE,renderer}); lens.set({focus:.5,band:.18,amount:1.1});\nlens.render(scene,camera); // replaces renderer.render"
+      ],
+      "effect": "One scene draw and three full-screen passes. Needs renderable half floats. Disable for a sharp comparison.",
+      "tags": [
+        "lens",
+        "tilt",
+        "shift",
+        "miniature",
+        "bokeh",
+        "blur",
+        "vignette",
+        "移轴",
+        "景深",
+        "微缩",
+        "虚化",
+        "暗角"
+      ],
+      "dependencies": [
+        "Three.js r187",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-miniature-lens",
+      "sourceName": "traffic",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/blob/c0eec31ecdd1fc754245c0d2a94dd61375971474/games/traffic/game/post.js",
+      "provenance": "community/miniature-lens/provenance.json",
+      "demo": "community/miniature-lens/demo.html"
+    },
+    {
+      "id": "street-band",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "audio",
+      "description": "Procedural jazz ensemble with piano, bass, saxophone, drums, reverb, applause and result stings. 爵士乐队、钢琴、贝斯、萨克斯、鼓点、掌声和终局音效。",
+      "entry": "community/street-band/index.mjs",
+      "api": "createBand({context,output}) → {chorus,playBar,sting,cheer,boo,tick,setMuted,dispose}",
+      "exampleCall": [
+        "createBand",
+        "// In a user gesture, reuse one running context.\nconst band=createBand({context}); const end=band.chorus({tempo:116,key:2}); // seconds on the audio clock"
+      ],
+      "effect": "Four bars of layered music. Call sting('won') on victory. Disconnect on exit.",
+      "tags": [
+        "jazz",
+        "piano",
+        "drums",
+        "saxophone",
+        "applause",
+        "乐队",
+        "爵士",
+        "配器",
+        "鼓点",
+        "萨克斯",
+        "掌声"
+      ],
+      "dependencies": [
+        "Web Audio"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-street-band",
+      "sourceName": "harmony",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/blob/c0eec31ecdd1fc754245c0d2a94dd61375971474/games/harmony/game/audio.js",
+      "provenance": "community/street-band/provenance.json",
+      "demo": "community/street-band/demo.html"
+    },
+    {
+      "id": "load-bearing",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "physics",
+      "description": "Load-bearing pillars, convex support polygon, center of mass, collapse test and splinter trajectories. 承重柱拆除、支撑多边形、重心失稳与木块反弹。",
+      "entry": "community/load-bearing/index.mjs",
+      "api": "createSupports({posts,loads,height,gravity}) → {marginAfter,breakPost,snapshot,advance}",
+      "exampleCall": [
+        "createSupports",
+        "const deck=createSupports({posts:[[-1,0],[1,0]],loads:[[0,0,5]]});\nconst fallen=deck.breakPost(0).margin<0; const pieces=deck.advance(.1);"
+      ],
+      "effect": "Negative margin means the load toppled. Host draws fragments. Single deck, no mutual collisions.",
+      "tags": [
+        "demolition",
+        "pillar",
+        "collapse",
+        "structural",
+        "balance",
+        "承重",
+        "失稳",
+        "重心",
+        "倒塌",
+        "拆除",
+        "支撑柱"
+      ],
+      "dependencies": [],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-load-bearing",
+      "sourceName": "wreck-it",
+      "sourcePage": "https://github.com/HKUDS/Game-Anything/blob/c0eec31ecdd1fc754245c0d2a94dd61375971474/games/wreck-it/game/rules.js",
+      "provenance": "community/load-bearing/provenance.json",
+      "demo": "community/load-bearing/demo.html"
+    },
+    {
+      "id": "salvage-run",
+      "exampleGame": "reuse/examples/salvage/index.html",
+      "kind": "mechanic",
+      "description": "Risk and reward salvage game. Probe for safe cuts or keep the bonus. Bank each contract before collapse. 拆柱闯关、风险收益、探测安全目标和结算奖金。",
+      "entry": "community/salvage-run/index.mjs",
+      "api": "createSalvage({contracts}) → {step(postId|probe|bank),snapshot,reset,advance}",
+      "exampleCall": [
+        "createSalvage",
+        "const run=createSalvage(); const choices=run.snapshot().remaining;\n// On input render run.step(choices[0].id), run.step('probe') or run.step('bank') when canBank."
+      ],
+      "effect": "Screenshot from Last Post with 3D art. Standalone demo uses a 2D deck. Three stages with five supports each. Removed pillars stay gone. Collapse forfeits the current payout.",
+      "tags": [
+        "salvage",
+        "contracts",
+        "cashout",
+        "push-your-luck",
+        "见好就收",
+        "拆柱",
+        "闯关",
+        "奖金",
+        "拆迁"
+      ],
+      "dependencies": ["community/load-bearing/index.mjs"],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-salvage-run",
+      "sourceName": "Salvage Run",
+      "sourcePage": "harness/reuse/community/salvage-run",
+      "provenance": "community/salvage-run/provenance.json",
+      "demo": "community/salvage-run/demo.html"
     }
   ]
 }

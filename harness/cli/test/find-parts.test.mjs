@@ -213,3 +213,40 @@ test('localized damage leaves solid ice until the last fragment detaches',async(
   assert.equal(wall.hit(80,2),0);
   assert.throws(()=>wall.update(-1),RangeError);
 });
+
+test('workshop extractions match pinned upstream file and license digests',()=>{
+  const base=new URL('../../reuse/community/',import.meta.url);
+  const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
+  for(const id of ['model-tools','shop-interior','hammer-actor','miniature-lens','street-band','load-bearing']){
+    const dir=new URL(id+'/',base);
+    const record=JSON.parse(readFileSync(new URL('provenance.json',dir)));
+    const file=path.join(repo,record.source);
+    assert.equal(digest(file),record.sha256);
+    assert.equal(digest(new URL('LICENSE',dir)),record.licenseSha256);
+    assert.equal(digest(path.join(file,'../../LICENSE')),record.licenseSha256);
+    const lines=readFileSync(file,'utf8').trimEnd().split('\n').length;
+    for(const [start,end] of record.ranges)assert.ok(start>0&&start<=end&&end<=lines,id);
+  }
+});
+
+test('weight shifts change safe cuts, fragments expire, and only banked salvage survives',async()=>{
+  const {createSalvage}=await import('../../reuse/community/salvage-run/index.mjs');
+  const g=createSalvage();
+  assert.throws(()=>g.step('bank'));
+  g.step(0);
+  assert.equal(g.step('probe').remaining[0].safe,false);
+  assert.equal(g.advance(.1).length,8);
+  g.advance(1);
+  assert.equal(g.advance(.6).length,0);
+  assert.equal(g.step(1).status,'lost');
+  assert.equal(g.snapshot().pending,0);
+  assert.throws(()=>g.step(3));
+  g.reset();
+  for(const id of [4,3,'bank',4,3])g.step(id);
+  assert.equal(g.snapshot().status,'lost');
+  assert.equal(g.snapshot().bank,8);
+  g.reset();
+  for(const id of [4,3,'bank',0,1,'bank',0,1,4,'bank'])g.step(id);
+  assert.equal(g.snapshot().status,'won');
+  assert.equal(g.snapshot().bank,33);
+});
