@@ -83,7 +83,7 @@
 
 ## 📰 近况
 
-- **2026-12-21** 🎮 **这一跳，现在更容易了吗？** 在 [0.1.4 源码预览版](integrations/HOSTS.md)里，用一句话告诉编程助手你想做什么游戏。它可以按需查阅专项技能，预览并改写 [GameHub 组件](harness/reuse/COMPONENTS.md)。调完跳跃手感，在浏览器里回放同一组按键，看看落点变了多少。
+- **2026-12-21** 🎮 **这一跳，现在更容易了吗？** 在 [Game-Anything 0.1.4](integrations/HOSTS.md)里，用一句话告诉编程助手你想做什么游戏。它可以按需查阅专项技能，预览并改写 [GameHub 组件](harness/reuse/COMPONENTS.md)。调完跳跃手感，在浏览器里回放同一组按键，看看落点变了多少。
 
 - **2026-12-20** ⚡ **保险丝会熔断，还是电线会起火？**在[待验收版本](https://github.com/HKUDS/Game-Anything/pull/85)中，《点亮小镇》接入商店前就能预览电流变化，推进时间前还能看清是保险丝会熔断，还是电线有起火风险（[@khalad007](https://github.com/khalad007)，[#81](https://github.com/HKUDS/Game-Anything/pull/81)）。《点亮小镇》和《十个冬天》会把键盘焦点移到下一步，手机上的按钮也拉开了间距。
 
@@ -116,9 +116,7 @@
 
 - **2026-12-14** 🎮 **[GameHub 新增五款游戏][gamehub]，现在有 21 款了。** 在[《飞进梵高的画》][play-brushwalk]里，跟着格里格和萨蒂的乐曲飞过十二幅画。想考考自己的耳朵？打开[《章鱼唱给你听》][play-reef]，弹一小段旋律，听听小章鱼唱回来时有没有改掉一个音。
 
-  **当前开发版本 0.1.4（尚未发布）**
-
-  **[Game-Anything npm 包](https://www.npmjs.com/package/game-anything) — 一条命令，两种游戏创作方式。** 在新目录运行 `npx --yes game-anything@latest init`，再用编程助手打开这个目录。当前开发版首次安装会配好 Chromium、专业 Skills 和项目工具。完整安装另提供 Python 环境、音频检查和 FFmpeg。[快速上手](#快速上手) · [v0.1.3 发布说明](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
+  **[v0.1.3 已上线 npm](https://www.npmjs.com/package/game-anything) — 一条命令，两种游戏创作方式。** 在新目录运行 `npx --yes game-anything@latest init`，再用编程助手打开这个目录。安装器会配好 Chromium、独立的 Python 环境、音频检查和 FFmpeg，并保留已有的工作区指令。[快速上手](#快速上手) · [v0.1.3 发布说明](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
   **用同一句需求试试 [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2) 引入的两种模式。** 比如「赶在退潮前把渡轮开回港」。选 [Native 自主创作](modes/native/workflow.md)，AI 从零设计玩家怎么看水位、怎么掌舵、什么时候听到警报。选 [Guided 引导创作](modes/guided/SKILL.md)，你可以先和 AI 定玩法、挑画风，试玩第一幕，再决定后面怎么做。
 

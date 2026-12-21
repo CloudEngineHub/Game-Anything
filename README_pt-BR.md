@@ -83,7 +83,7 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
-- **2026-12-21** 🎮 **Ficou mais fácil acertar o salto?** Na [prévia da versão 0.1.4 disponível no código-fonte](integrations/HOSTS.md), descreva seu jogo em uma frase ao assistente de programação. Ele pode consultar habilidades especializadas, testar [componentes do GameHub](harness/reuse/COMPONENTS.md) e editar o código deles. Depois de ajustar o salto, reproduza os mesmos comandos no navegador e compare os pontos de aterrissagem.
+- **2026-12-21** 🎮 **Ficou mais fácil acertar o salto?** No [Game-Anything 0.1.4](integrations/HOSTS.md), descreva seu jogo em uma frase ao assistente de programação. Ele pode consultar habilidades especializadas, testar [componentes do GameHub](harness/reuse/COMPONENTS.md) e editar o código deles. Depois de ajustar o salto, reproduza os mesmos comandos no navegador e compare os pontos de aterrissagem.
 
 - **2026-12-20** ⚡ **O fusível vai queimar ou o fio vai pegar fogo?** Na [versão em análise](https://github.com/HKUDS/Game-Anything/pull/85) de Light the Town, você pode ver como a corrente vai mudar antes de ligar uma loja. Antes de avançar o relógio, o aviso distingue a queima do fusível do risco de incêndio no fio ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Em Light the Town e Ten Winters, o foco do teclado passa para a próxima ação e os botões ficam mais espaçados no celular.
 
@@ -115,8 +115,6 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
   **Avaliação de agentes.** Corrigimos a pontuação por assento, os empates A/B, as ações do PettingZoo e a execução de tarefas no VecEnv. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
 - **2026-12-14** 🎮 Com [cinco novos jogos][gamehub], chegamos a **21**. Voe por pinturas em [A Flight Through Van Gogh][play-brushwalk] ou invente uma melodia em [Pip Sings][play-reef].
-
-  **Versão em desenvolvimento 0.1.4 (ainda não lançada)**
 
   **[v0.1.3 no npm](https://www.npmjs.com/package/game-anything)**. Execute `npx --yes game-anything@latest init` em uma pasta nova e abra a pasta no assistente de programação. [Notas da versão](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 

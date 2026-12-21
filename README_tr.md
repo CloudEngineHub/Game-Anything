@@ -83,7 +83,7 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
-- **2026-12-21** 🎮 **Bu kez karşıya atlamak daha kolay mı?** [0.1.4 kaynak kodu önizlemesinde](integrations/HOSTS.md) yapmak istediğiniz oyunu kodlama asistanınıza tek cümleyle anlatın. Asistanınız ihtiyaç duyduğu uzmanlık becerilerinden yararlanabilir, [GameHub bileşenlerini](harness/reuse/COMPONENTS.md) önizleyebilir ve kodlarını düzenleyebilir. Zıplamayı ayarladıktan sonra aynı tuş dizisini tarayıcıda yeniden oynatıp karakterin nereye indiğini karşılaştırın.
+- **2026-12-21** 🎮 **Bu kez karşıya atlamak daha kolay mı?** [Game-Anything 0.1.4’te](integrations/HOSTS.md) yapmak istediğiniz oyunu kodlama asistanınıza tek cümleyle anlatın. Asistanınız ihtiyaç duyduğu uzmanlık becerilerinden yararlanabilir, [GameHub bileşenlerini](harness/reuse/COMPONENTS.md) önizleyebilir ve kodlarını düzenleyebilir. Zıplamayı ayarladıktan sonra aynı tuş dizisini tarayıcıda yeniden oynatıp karakterin nereye indiğini karşılaştırın.
 
 - **2026-12-20** ⚡ **Sigorta mı atacak, kablo mu yanacak?** [İncelemedeki sürümde](https://github.com/HKUDS/Game-Anything/pull/85) Light the Town’da bir dükkânı bağlamadan önce akımın nasıl değişeceğini görebilirsiniz. Saati ilerletmeden önce sigortanın atacağı veya kablonun yanabileceği konusunda ayrı uyarılar alırsınız ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town ve Ten Winters’da klavye odağı bir sonraki adıma geçiyor ve telefonda düğmeler arasında daha fazla boşluk bırakılıyor.
 
@@ -115,8 +115,6 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
   **Ajan değerlendirmesi.** Koltuk puanları, eşit A/B sonuçları, PettingZoo hamleleri ve VecEnv görevleri düzeltildi. [@ZiyanZhuang](https://github.com/ZiyanZhuang) · [#59](https://github.com/HKUDS/Game-Anything/pull/59) · [@Egbertjing](https://github.com/Egbertjing) · [#63](https://github.com/HKUDS/Game-Anything/pull/63) · [@Bortlesboat](https://github.com/Bortlesboat) · [#56](https://github.com/HKUDS/Game-Anything/pull/56) · [@Chen17-sq](https://github.com/Chen17-sq) · [#60](https://github.com/HKUDS/Game-Anything/pull/60) · [#61](https://github.com/HKUDS/Game-Anything/pull/61)
 
 - **2026-12-14** 🎮 [Beş yeni oyunla][gamehub] toplam sayı **21** oldu. [A Flight Through Van Gogh][play-brushwalk] ile tablolar arasında uçun ya da [Pip Sings][play-reef] ile ezgiler çalın.
-
-  **Geliştirme sürümü 0.1.4 (henüz yayımlanmadı)**
 
   **[v0.1.3 npm’de](https://www.npmjs.com/package/game-anything)**. Yeni bir klasörde `npx --yes game-anything@latest init` çalıştırıp klasörü kodlama asistanınızda açın. [Sürüm notları](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 

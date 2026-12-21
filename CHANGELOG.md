@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 (unreleased)
+## [0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 2026-12-21
 
 - New workspaces install specialist skills and a project MCP server for game creation. The host handles planning and edits. Existing custom instructions and skills are preserved. Changed managed copies move to a backup outside skill discovery.
 - Default installation prepares browser play. Use `game-anything setup .` for the full Python, audio and Gymnasium environment. Explicit native and guided projects remain supported.

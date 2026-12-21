@@ -83,7 +83,7 @@
 
 ## 📰 소식
 
-- **2026-12-21** 🎮 **이번에는 더 쉽게 뛰어넘을 수 있을까요?** [0.1.4 소스 코드 미리보기 버전](integrations/HOSTS.md)에서 코딩 도우미에게 만들고 싶은 게임을 한 문장으로 설명하세요. 도우미는 필요한 전문 스킬을 참고하고 [GameHub 구성 요소](harness/reuse/COMPONENTS.md)를 미리 본 뒤 코드를 수정할 수 있습니다. 점프를 조정한 뒤 브라우저에서 같은 입력을 재생해 착지 지점을 비교해 보세요.
+- **2026-12-21** 🎮 **이번에는 더 쉽게 뛰어넘을 수 있을까요?** [Game-Anything 0.1.4](integrations/HOSTS.md)에서 코딩 도우미에게 만들고 싶은 게임을 한 문장으로 설명하세요. 도우미는 필요한 전문 스킬을 참고하고 [GameHub 구성 요소](harness/reuse/COMPONENTS.md)를 미리 본 뒤 코드를 수정할 수 있습니다. 점프를 조정한 뒤 브라우저에서 같은 입력을 재생해 착지 지점을 비교해 보세요.
 
 - **2026-12-20** ⚡ **퓨즈가 끊어질까요, 전선에 불이 붙을까요?** [검토 중인 버전](https://github.com/HKUDS/Game-Anything/pull/85)에서는 Light the Town에서 상점을 연결하기 전에 전류 변화를 확인할 수 있습니다. 시간을 넘기기 전에 퓨즈 단선과 전선 화재 위험을 구분해 알려 줍니다([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Light the Town과 Ten Winters에서는 키보드 포커스가 다음 동작으로 이동하고 휴대폰 버튼 사이의 간격도 넓어집니다.
 
@@ -115,8 +115,6 @@
   **에이전트 평가.** `ga arena`는 결과가 다른 순서로 도착해도 좌석 ID별로 각 플레이어를 채점합니다([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)). A/B 점수가 같으면 차이가 정확히 0으로 나옵니다([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo는 매 턴 합법적인 수를 샘플링합니다([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv는 배치를 시작하기 전에 중복 워커를 거부하고, 설정 시간 초과가 이전 작업의 모델 호출을 이어받지 않습니다([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
 
 - **2026-12-14** 🎮 **[GameHub에 새 게임 다섯 종][gamehub]**이 추가돼 모두 **21종**이 됐습니다. [A Flight Through Van Gogh][play-brushwalk]에서는 그리그와 사티의 음악에 맞춰 그림 열두 점 사이를 날고, [Pip Sings][play-reef]에서는 곡을 지어 문어가 바꾼 음을 찾아냅니다.
-
-  **개발 버전 0.1.4 (출시 전)**
 
   **[v0.1.3이 npm에 나왔습니다](https://www.npmjs.com/package/game-anything) — 명령 하나, 게임을 만드는 두 가지 방법.** 새 폴더에서 `npx --yes game-anything@latest init`을 실행한 뒤 코딩 어시스턴트로 여세요. 설치기가 기존 작업 공간 지침은 그대로 두고 Chromium, 격리된 Python 환경, 오디오 검사, FFmpeg를 설치합니다. [빠른 시작](#빠른-시작) · [v0.1.3 릴리스 노트](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 

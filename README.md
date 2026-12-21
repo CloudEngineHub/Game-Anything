@@ -83,7 +83,7 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
-- **2026-12-21** 🎮 **Did that jump get easier?** In the [0.1.4 source preview](integrations/HOSTS.md), describe your game to your coding assistant. It can draw on specialist skills and preview editable [GameHub components](harness/reuse/COMPONENTS.md). After you change the jump, replay the same inputs in a browser and compare where the player lands.
+- **2026-12-21** 🎮 **Did that jump get easier?** In the [Game-Anything 0.1.4](integrations/HOSTS.md), describe your game to your coding assistant. It can draw on specialist skills and preview editable [GameHub components](harness/reuse/COMPONENTS.md). After you change the jump, replay the same inputs in a browser and compare where the player lands.
 
 - **2026-12-20** ⚡ **Will the fuse blow or will the wire catch fire?** The [update under review](https://github.com/HKUDS/Game-Anything/pull/85) previews the current before you connect a shop in Light the Town. It also distinguishes a blown fuse from a wire fire ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Both Light the Town and Ten Winters keep keyboard focus on the next action and give phone controls more room.
 
@@ -116,9 +116,7 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 - **2026-12-14** 🎮 **[Five new games on GameHub][gamehub]** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
 
-  **Development version 0.1.4 (unreleased)**
-
-  **[Game-Anything on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. In the development version, a fresh install sets up Chromium, specialist skills and project tools. Full setup adds Python, audio checks and FFmpeg. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
+  **[v0.1.3 is on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. The installer sets up Chromium, an isolated Python environment, audio checks and FFmpeg while preserving your workspace instructions. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
   **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/SKILL.md), you choose the mechanics, review the art direction and play the first scene before the full build.
 
