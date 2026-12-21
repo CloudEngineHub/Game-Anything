@@ -1,7 +1,6 @@
 import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {createRequire} from 'node:module';
 import {existsSync,mkdirSync,rmSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {homedir,tmpdir} from 'node:os';
 import path from 'node:path';
@@ -16,7 +15,7 @@ else after(()=>rmSync(evidence,{recursive:true,force:true}));
 const {loadReuseCatalog,searchReuse,installReuse,inspectReuse}=await import(pathToFileURL(path.join(pkg,'harness/cli/lib/reuse.mjs')));
 const {offerMedia,resolveMedia,inspectSource}=await import(pathToFileURL(path.join(pkg,'harness/cli/lib/creation/agx.mjs')));
 const {serve}=await import(pathToFileURL(path.join(pkg,'harness/core/runtime.mjs')));
-const {chromium}=createRequire(path.join(pkg,'package.json'))('playwright');
+const {launchPlayBrowser}=await import(pathToFileURL(path.join(pkg,'harness/cli/lib/creation/play-host.mjs')));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=(file,value)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n');
 const folder=name=>mkdtempSync(path.join(evidence,tag+'-'+name+'-'));
@@ -30,7 +29,7 @@ async function browserRun(root,output,check) {
   const server=await serve(root,{scope:'game'});
   let browser;
   try {
-    browser=await chromium.launch({headless:true,chromiumSandbox:true});
+    browser=await launchPlayBrowser();
     const page=await browser.newPage({viewport:{width:900,height:650},serviceWorkers:'block'});
     const errors=[],blocked=[];
     page.on('pageerror',error=>errors.push(error.message));

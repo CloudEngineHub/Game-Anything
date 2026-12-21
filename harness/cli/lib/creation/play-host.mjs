@@ -156,6 +156,23 @@ export async function checkImports(workspace,entry){
 
 // One host owns one browser. Every call still gets a fresh context, storage,
 // routes and page. No game can retain state or permissions in the next play.
+export async function launchPlayBrowser() {
+  const {chromium}=await import('playwright');
+  const options={headless:true,chromiumSandbox:true,timeout:40000};
+  const channel=process.env.GA_CHROMIUM_CHANNEL;
+  if(channel)return chromium.launch({...options,channel});
+  if(process.env.GA_HEADLESS_SHELL!=='1' && process.platform==='darwin' && existsSync(chromium.executablePath()))
+    return chromium.launch({...options,channel:'chromium',args:['--enable-gpu','--use-angle=metal']});
+  try {
+    return await chromium.launch(options);
+  } catch(error) {
+    // Ubuntu may authorize user namespaces only for the system Chrome profile.
+    if(process.platform!=='linux' || !/Chromium sandboxing failed|No usable sandbox/i.test(error.message) ||
+       !existsSync('/opt/google/chrome/chrome'))throw error;
+    return chromium.launch({...options,channel:'chrome'});
+  }
+}
+
 export function createPlayObserver() {
   let browser,launching,closed=false;
   const liveSessions=new Set();
@@ -178,11 +195,7 @@ export function createPlayObserver() {
     if(closed)throw Error('Game observer is closed');
     if(browser?.isConnected())return {browser,reused:true};
     // Discovery should not pay for a browser library before the first observation.
-    launching??=import('playwright').then(({chromium})=>{
-      const renderer=process.env.GA_HEADLESS_SHELL!=='1' && process.platform==='darwin' && existsSync(chromium.executablePath())
-        ? {channel:'chromium',args:['--enable-gpu','--use-angle=metal']} : {};
-      return chromium.launch({headless:true,chromiumSandbox:true,timeout:40000,...renderer});
-    }).finally(()=>{launching=undefined;});
+    launching??=launchPlayBrowser().finally(()=>{launching=undefined;});
     try {browser=await launching;}
     catch(cause){
       const timeout=cause?.name==='TimeoutError';
