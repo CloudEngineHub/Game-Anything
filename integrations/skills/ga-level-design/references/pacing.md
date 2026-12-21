@@ -1,5 +1,8 @@
 # Pacing
 
+Difficulty is how hard a beat is. Pacing is how the experience *feels* over time: intensity,
+novelty, tension and release. They are related, but they are separate curves. Plan both.
+
 ## 1. Intensity curve
 
 Schell (*The Art of Game Design*, 3rd ed., ch. 17 "Experiences Can Be Judged by Their Interest
@@ -8,10 +11,22 @@ its shape. Plan a buildup, a short sustained peak, a fade and 30–45 seconds of
 the next buildup in fast action. Vary the spacing to keep peaks from becoming predictable,
 give players time to recover and avoid a long wait with no decision.
 
-Draw the curve for the whole session before you write the level data: one point per beat, with
+Draw the curve for the whole session before you write `levels.json`: one point per beat, with
 intensity on a 1–5 scale, next to intendedDifficulty.
 
 Shape rules (ours, consistent with the sources above):
+
+- **Hook.** The first 30–60 s holds a small, immediate interest spike (something happens because
+  of the player's first action). It is not a difficulty spike.
+- **Rising peaks.** Each peak is a little higher than the one before. The climax is the highest
+  point, in the last 15–25 % of the session.
+- **Valleys are short.** A rest lasts 30–90 s (or one short beat). Long enough to breathe and see
+  the payoff, short enough not to drift. Booth's relax window is 30–45 s in a fast action game.
+  A turn-based game can afford a little more.
+- **Spacing.** Plan a release every 3–5 minutes of play. Three or more beats at high intensity
+  without release fatigues players, and fatigue shows up as quits in the playtest.
+- **End on a resolution.** After the climax, give a ≤ 60 s denouement: the recap that names the
+  decisive choice and the rule behind it.
 
 Intensity knobs, independent of difficulty: tempo of events, audio density, number of moving
 things on screen, visible stakes (a crowd growing), countdowns, music layer, camera proximity.
@@ -22,6 +37,8 @@ A rest beat can be visually calm while the next threat is foreshadowed (a headli
 - a *rest* can be visually busy (celebration) while being trivially easy;
 - a *teach* beat must be low on both.
 
+## 2. Tension and release
+
 Tension comes from *uncertainty about an outcome the player cares about*. Build it with:
 
 - **Visible stakes:** show what will be lost (coins in the vault, the crowd at the window).
@@ -30,6 +47,9 @@ Tension comes from *uncertainty about an outcome the player cares about*. Build 
 - **Close outcomes:** Lomas et al. (2017) found suspense in close games motivating. Aim for
   informed wins with small margins (see difficulty.md, margins).
 - **Delayed resolution with a clock:** maturities on a known day, a timer the player can see.
+
+Release comes from *resolution plus reward*: the threat is met, the payoff is visible, the
+player gets a moment of control with nothing pressing.
 
 ## 3. Session length planning
 
@@ -55,17 +75,47 @@ length and device). Genre cards assume a 15–20 minute build. Budget:
 - If a session must be interruptible (phone, classroom), end beats at natural save points and
   keep any beat ≤ 3 minutes.
 
-## 4. The first meaningful attempt
+## 4. The first minute
 
-Time the gap between seeing an opportunity and being allowed to act. In a handling game, offer room to try a bad turn before introducing a penalty. In a mystery, an early contradiction can give purpose to a longer period of reading. Check whether players inspect the relevant clue by choice or scroll only to find a way forward.
+From the harness: the player acts on purpose within 30 s, with at most two controls, and learns
+by doing. The `onboarding` gate checks ≤ 4 legal actions at the start and the blind player's
+time to the first purposeful action.
 
-## 5. Watch the next attempt
+Script it second by second in `design.md`:
 
-A lucky first win followed by the same automatic choice can conceal an empty system. Change one readable condition and observe whether the player changes tactics. Compare the moment of recovery, any new cost and how long the player waits before trying again. If expertise eliminates most of the activity, decide whether speed, expression or a new problem should sustain it.
+| Time | What happens | Check |
+|------|--------------|-------|
+| 0–5 s | the opening scene shows the first target and result to aim for | nothing to read longer than one line |
+| 5–20 s | the one thing to do is obvious (highlighted, centred, pulsing) | ≤ 2 controls exist |
+| ≤ 30 s | first purposeful action, which the world answers visibly within 0.2 s | gate: ≤ 30 s |
+| 30–60 s | a second action that varies the first; the first consequence of a knowledge rule appears | the player could say what the rule did |
+
+The opening level of a side-scrolling platformer (as discussed in a 2015 developer interview)
+is the standard reference. The first screen teaches movement, jumping and the first enemy
+without text. Miyamoto has said that a first-time player with no prior knowledge will run into
+the first Goomba and lose a life. That failure is expected, cheap and immediately legible,
+which is exactly what a teach beat's failure should be.
+
+## 5. The first five minutes
+
+By minute 5 the player must have:
+
+1. completed the core loop (observe → decide → act → world answers → read result) at least 3
+   times;
+2. seen one knowledge rule decide something, including one cheap failure caused by its
+   misconception, and recovered from it;
+3. seen the long-term goal and how far they are from it (progress visible);
+4. faced at least one real choice with a cost;
+5. had a first small success celebrated in the world (minute 1–2);
+6. glimpsed something coming (foreshadowing), which gives them a reason to continue.
+
+If the playtest shows the player still reading, still unsure what the goal is, or still without
+a decision at minute 5, the opening is broken. Restructure the first two beats rather than
+adding tutorial text.
 
 ## 6. Goal visibility
 
-- Give the immediate objective a clear priority in the beat. Describe it in the level data.
+- Give the immediate objective a clear priority in the beat. Describe it in `levels.json`.
   Show it at the target, on a matching instrument or in a consistent part of the HUD.
   If the cue uses text, use the active locale and name a checkable outcome, such as
   “Keep both workstations powered.”
@@ -77,3 +127,9 @@ A lucky first win followed by the same automatic choice can conceal an empty sys
   is emphasised.
 - Show the goal *in the world* when possible: three open spaces in a delivery tray, a flag on the map, or a
   target band on an instrument.
+
+## Measure the pause in play
+
+Time the gap between seeing an opportunity and being allowed to act. In a handling game, offer room to try a bad turn before introducing a penalty. In a mystery, an early contradiction can give purpose to a longer period of reading. Check whether players inspect the relevant clue by choice or scroll only to find a way forward.
+
+A lucky first win followed by the same automatic choice can conceal an empty system. Change one readable condition and observe whether the player changes tactics. Compare the moment of recovery, any new cost and how long the player waits before trying again. If expertise eliminates most of the activity, decide whether speed, expression or a new problem should sustain it.

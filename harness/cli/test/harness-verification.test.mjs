@@ -296,7 +296,7 @@ test('RPG preproduction remains usable and explicit vertical-slice exit checks t
   const manifest = { ...pkg.manifest, workflow: 'rpg' };
   cpSync(path.join(repo, 'harness/cli/test/fixtures/toy/game/index.html'), pkg.path(manifest.entry));
   write(pkg.path('ga.json'), manifest);
-  const spec = read(path.join(repo, 'modes/guided/skills', 'ga-production', 'workflows', 'rpg.json'));
+  const spec = read(path.join(repo, 'integrations/skills', 'ga-production', 'workflows', 'rpg.json'));
   writeFileSync(pkg.path('design', 'rpg.md'), Object.keys(spec.documents['design/rpg.md']).map((header) =>
     '## ' + header + '\nThe port council grants access through signed commitments held by recurring allies. Each promise exposes a different route, oath and fallback through the charter.\n').join('\n'));
   write(pkg.path('game/data/archetypes.json'), ['broker', 'scout'].map((id) =>
@@ -335,7 +335,7 @@ test('RPG preproduction remains usable and explicit vertical-slice exit checks t
 });
 
 test('genre index routes settlement and freight to the corresponding cards', () => {
-  const folder = path.join(repo, 'modes/guided/skills/ga-game-design/genres');
+  const folder = path.join(repo, 'integrations/skills/ga-game-design/genres');
   const index = readFileSync(path.join(folder, 'README.md'), 'utf8');
   assert.match(index, /^\| Domain \| Strongest genres/m);
   assert.match(index, /Physical and human geography.*city-builder\.md/);
@@ -343,7 +343,7 @@ test('genre index routes settlement and freight to the corresponding cards', () 
   assert.match(index, /Economics and industrial engineering.*builder-route\.md/);
   assert.match(readFileSync(path.join(folder, 'city-builder.md'), 'utf8'), /^# City builder/);
   assert.match(readFileSync(path.join(folder, 'builder-route.md'), 'utf8'), /held-out layouts/);
-  const workflows = readFileSync(path.join(repo, 'modes/guided/skills/ga-production/workflows/README.md'), 'utf8');
+  const workflows = readFileSync(path.join(repo, 'integrations/skills/ga-production/workflows/README.md'), 'utf8');
   assert.match(workflows, /\[(?:City builder|城市建造|流域建造)\]\([^)]*\/city-builder\.md\)/);
   assert.doesNotMatch(workflows, /\[(?:City builder|城市建造|流域建造)\]\([^)]*\/builder-route\.md\)/);
 });

@@ -34,6 +34,15 @@ startup. Web Audio can use sticky user activation. Check playback on the target 
 [Autoplay policy](https://developer.chrome.com/blog/autoplay#web_audio),
 [User activation in an alternate browser engine](https://webkit.org/blog/13862/the-user-activation-api/).
 
+**Measured in the headless browser (browser automation 1.65.1, 2026-11-30):** with the default launch
+flags, a context created on load reports `suspended`, and becomes `running` after a trusted
+mouse click (`page.mouse.click`). Passing `--autoplay-policy=user-gesture-required` or
+`no-user-gesture-required` made the same context start `running` with no gesture, so tests
+must use the default flags. The automation calls `page.evaluate`, `waitForFunction`,
+`waitForSelector` and `locator.boundingBox` call granted the page user activation (observed
+`navigator.userActivation.hasBeenActive` flipping right after the call), so an autoplay test
+must not run page script before its first trusted click. See `automated-checks.md`.
+
 ## Audio on mobile
 
 - Browser bug reports (237322 and related) describe Web Audio being muted by the iPhone ring /
@@ -48,6 +57,14 @@ startup. Web Audio can use sticky user activation. Check playback on the target 
   `visibilitychange` back to visible.
 - Older versions of the browser expose `webkitAudioContext` on old versions; `window.AudioContext ||
   window.webkitAudioContext`.
+
+## Tab visibility
+
+Suspend the context when `document.hidden` becomes true and resume when visible (the kit does).
+It saves battery, stops music leaking from a background tab, and avoids the beds drifting out
+of sync with a paused `requestAnimationFrame` loop. The headless browser does not report a
+background tab as hidden (measured: `bringToFront` on another page left `visibilityState`
+`visible`), so the A6 check simulates the event.
 
 ## Latency
 
@@ -77,10 +94,12 @@ best practices: stream long tracks via a media element, fetch and decode short s
 buffers. Byte budget (practice, unverified as a norm): keep all audio under ~1.5 MB for a
 15-minute web game so first play starts fast on mobile; synthesis costs zero bytes.
 
-**Provenance**: every file goes into `your attribution record` with `url`, `author`,
+**Provenance**: every file goes into `game/assets/manifest.json` with `url`, `author`,
 `licence` (as stated on the source page: CC0, CC BY with the attribution text, etc.), and
 `requested` quoting the person if it is a pack or generated. CC BY-NC and unclear licences are
 not shipped.
+
+## Sources
 
 - web standards documentation, *Web Audio API 1.1*, Working Draft 2026-09-22 (initial `suspended` state, "allowed to
   start", sticky activation, `latencyHint` categories). w3.org/TR/webaudio-1.1/

@@ -59,11 +59,11 @@ node harness/cli/ga.mjs reuse "$GAME" --feedback
 
 对已分离的投稿本体，给上面两条观测、反馈命令都加上 `--evidence-dir "$EVIDENCE"`，指向同一个包外目录。它必须与游戏目录互不包含。截图和报告写入该目录的 `qa/reuse/`，无需改动投稿包。
 
-保留原包字节、`sources`、作者、许可、`revision` 和审批来源；不要直接修改生成包却沿用旧摘要。观察和截图在投稿时随包外证据交接。导入、输入期间调用、对新规则的有效贡献分别记录，调用成功不替代独立对照。[消费与证据说明](modes/guided/skills/game-anything/references/materials.md)
+保留原包字节、`sources`、作者、许可、`revision` 和审批来源；不要直接修改生成包却沿用旧摘要。观察和截图在投稿时随包外证据交接。导入、输入期间调用、对新规则的有效贡献分别记录，调用成功不替代独立对照。[消费与证据说明](integrations/skills/game-anything/references/materials.md)
 
 ### 自有游戏的增强模组
 
-先按[模组指南](modes/guided/skills/ga-mod/SKILL.md)写 `request.json`，记录自有游戏、版本、平台、加载器和已拥有内容。改动应在正常存档或世界的日常游玩中持续生效。不要提交原游戏本体、私人存档或未经授权的底层模组和素材；源码和复用材料都需提供许可。
+先按[模组指南](integrations/skills/ga-mod/workflow.md)写 `request.json`，记录自有游戏、版本、平台、加载器和已拥有内容。改动应在正常存档或世界的日常游玩中持续生效。不要提交原游戏本体、私人存档或未经授权的底层模组和素材；源码和复用材料都需提供许可。
 
 ```sh
 node harness/cli/ga.mjs mod match request.json
@@ -94,7 +94,7 @@ npx --no-install playwright install chromium
 
 ### 提交流程
 
-游戏还在制作时，请用 `ga next <dir>` 查看[当前步骤](modes/guided/skills/game-anything/SKILL.md#what-i-need-now)。
+游戏还在制作时，请用 `ga next <dir>` 查看[当前步骤](integrations/skills/game-anything/workflow.md#what-i-need-now)。
 游戏准备好加入目录后，再按下面的步骤提交。
 
 1. 用 `node harness/cli/ga.mjs serve "$GAME"` 打印试玩地址，其中 `GAME` 是游戏包路径。开放式游戏完成一轮操作，有结算的游戏玩到结算后重试。分别试 `?lang=zh-CN` 和 `?lang=en`。HTML 入口在 `game/` 下，随包带上脚本、图片、音频和所用的开源库。
@@ -170,13 +170,13 @@ node harness/cli/ga.mjs reuse "$GAME" --observe "$SCENARIO"
 node harness/cli/ga.mjs reuse "$GAME" --feedback
 ```
 
-Preserve original package bytes, `sources`, authors, licenses, `revision` and review provenance. Do not change a generated package while retaining its old digest. Hand off observations and screenshots with the detached submission evidence. Record imports, input-time calls and useful contribution separately; a successful call does not replace independent comparisons. [Consumer and evidence guide](modes/guided/skills/game-anything/references/materials.md)
+Preserve original package bytes, `sources`, authors, licenses, `revision` and review provenance. Do not change a generated package while retaining its old digest. Hand off observations and screenshots with the detached submission evidence. Record imports, input-time calls and useful contribution separately; a successful call does not replace independent comparisons. [Consumer and evidence guide](integrations/skills/game-anything/references/materials.md)
 
 In the hub build, open `hub/reuse/authors.html` and expand the routes under input execution. Each result checks the expected UI outcome, so a correctly predicted loss can pass. The page shows the producer’s failed assertion alongside the call status for that route. A failure before the component ran cannot establish its effect. Older traces without case IDs keep unknown attribution.
 
 ### Mods for games you own
 
-Write `request.json` following the [mod guide](modes/guided/skills/ga-mod/SKILL.md), including the owned game, version, platform, loader and owned content. The change should operate during ordinary play in the player's save or world. Do not submit the base game, private saves, or unlicensed base mods and assets. Include permissions for both source code and reused material.
+Write `request.json` following the [mod guide](integrations/skills/ga-mod/workflow.md), including the owned game, version, platform, loader and owned content. The change should operate during ordinary play in the player's save or world. Do not submit the base game, private saves, or unlicensed base mods and assets. Include permissions for both source code and reused material.
 
 ```sh
 node harness/cli/ga.mjs mod match request.json
@@ -216,7 +216,7 @@ remain advisory. Pack smoke and composition failures still fail CI.
 ### Submission steps
 
 For a game still in development, use `ga next <dir>` and the current
-[workflow stage](modes/guided/skills/game-anything/SKILL.md#what-i-need-now). Follow the
+[workflow stage](integrations/skills/game-anything/workflow.md#what-i-need-now). Follow the
 steps below when the game is ready for catalogue submission.
 
 1. Run `node harness/cli/ga.mjs serve "$GAME"`, with `GAME` set to the package path. Open the printed URL. Complete a loop for open play or reach a result and retry for finite play. Try `?lang=zh-CN` and `?lang=en`. Put the HTML entry under `game/` and ship the scripts, images, audio and open-source libraries it uses.
@@ -292,7 +292,7 @@ path retains its machine checks. Nonempty registry capability IDs require enviro
 determinism, coverage and mastery. Additional `verification.targets` require their
 own passing evidence. CI compares existing targets and review level against its trusted base. Reviewed also requires the independent suites and review records.
 A subset report is diagnostic. Both public levels require genuine
-[play-first acceptance](modes/guided/skills/game-anything/references/acceptance.md#save-the-publication-decision)
+[play-first acceptance](integrations/skills/game-anything/references/acceptance.md#save-the-publication-decision)
 with the current build digest, four grades at B or above and named visual and owner approvals.
 The report binds the package and the detached evidence separately. Save the acceptance decision
 before the final verification run. For Reviewed, place `qa/review.json`, `qa/art-review.json`,

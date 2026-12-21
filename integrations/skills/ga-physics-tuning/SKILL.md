@@ -14,3 +14,5 @@ Use fixed simulation steps and interpolate the picture. Compare identical timed 
 ## Further reading
 
 [tuning](references/tuning.md)
+
+[Physics tuning](workflow.md)

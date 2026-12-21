@@ -16,3 +16,5 @@ Count new demands and recovery time separately. A quiet planning interval can ca
 ## Further reading
 
 [difficulty](references/difficulty.md) · [encounter patterns](references/encounter-patterns.md) · [levels](references/levels.md) · [pacing](references/pacing.md) · [spatial](references/spatial.md)
+
+[Encounter planning, content data and the level editor](workflow.md)

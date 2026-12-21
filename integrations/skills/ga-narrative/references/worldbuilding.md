@@ -14,6 +14,27 @@ feel cheated when the world contradicts itself (Carson 2000). Here, "never break
 the fiction never lets the player escape a knowledge rule through a story exception
 (a miracle donor, a lucky inspector) unless that exception is itself part of the knowledge.
 
+## Method
+
+1. **Copy the rules.** Paste each rule's `statement`, `misconception` and `boundary` from
+   `design/knowledge.json`.
+2. **Translate each rule into a world law**, one sentence, in the voice of someone who lives
+   there. Keep the causal structure; change only the nouns.
+3. **Give the law a body.** Who enforces it, who suffers from it, who profits from ignoring it,
+   and which object on screen carries it (a vault, a queue, a ledger, a levee gauge).
+4. **Show the cost.** What the world visibly does when the law is broken, matching the
+   "feedback" column of the knowledge → mechanic table in `design/design.md`.
+5. **Respect the boundary.** The world law is exactly as true as the rule:
+   - `exact`: state it plainly.
+   - `simplified`: make the simplification a property of the setting (one town, one vault, no
+     securities market) so it is true *here*; name what was dropped in the end note.
+   - `fictionalised`: the world bends it on purpose; declare the bend in the end note and never
+     in a way that would teach the wrong real-world rule.
+   - `contested`: put the disagreement in two characters' mouths and let play show trade-offs;
+     never let the narrator pick a side the sources do not.
+6. **Order.** Laws appear in the world in the `dependsOn` order: a law is visible (taught)
+   before a beat tests it.
+
 ## Worked example: the bank-run prototype (illustrative, since archived)
 
 | Rule | World law (in-fiction) | Embodied by | Seen as | Cost when broken |
@@ -37,6 +58,15 @@ banks also hold securities and follow liquidity rules such as Basel III."
   save), a system (the town, the river, the company), a clock (days, turns, a season). Test: a
   screenshot of the first screen shows all three without any paragraph of text.
 
+## Allegorical distance
+
+Fiction close to a real place, party or company invites real-world readings and legal or
+political risk; fiction far from it can stop transferring to reality. Choose the distance per
+rule: the *mechanism* stays real (reserves, risk, panic), the *names, flags and logos* are
+invented. Record the choice in `narrative.md`. (The phrase "allegorical distance" is attributed
+to Kate Edwards in interviews; the article read for this skill does not use it, so treat the
+attribution as unverified.)
+
 ## Consonance audit
 
 Hocking's 2007 critique of BioShock: the mechanics rewarded self-interest (harvesting yields the
@@ -52,3 +82,15 @@ the term). Run this audit on the design and again on the build:
 | Does the story demand an action the rules punish (or forbid one they reward)? | read every objective line against the mechanic table | the objective conflicts with the rule |
 | Do the stakes the story names actually move with the rule variables? | for each named stake, find the state variable that drives it | a stake no variable touches |
 | Does the character arc follow the player's choices? | a tempting shortcut early and later consequences that change behaviour | the plot resolves without the player facing the decision |
+
+## Sources
+
+- the design essay, "Ludonarrative Dissonance in Bioshock", *Click Nothing*, 2007-10-07,
+  clicknothing.com/2007/10/07/ludonarrative-d/ (opened; summary in own words).
+- Wikipedia, "Ludonarrative dissonance" (coinage, date; "consistency, consonance or harmony"
+  as the opposite term).
+- the environmental storytelling essay, "Environmental Storytelling: Creating Immersive 3D Worlds Using Lessons Learned
+  from the Theme Park Industry", 2000-03-01.
+- Kate Edwards, "Culturalization: the cited article on culturalization",
+  *TRANS. Revista de Traductología*, 2011 (revistas.uma.es).
+- The bank-run prototype's `design/knowledge.json` (rules K1–K4, boundaries and sources; archived outside this repo).

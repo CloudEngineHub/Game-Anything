@@ -13,7 +13,7 @@ Explicit native or guided wins on creation. A saved creationMode is independent
 of polish rounds. Older projects keep Guided. Use `ga next <dir>` to resume.
 
 [Native](../modes/native/workflow.md) starts without assets, an engine or a questionnaire.
-[Guided](../modes/guided/SKILL.md) adds design and approval stages. Both verify
+[Guided](../modes/guided/creation.md) adds design and approval stages. Both verify
 the current build and require independent play evidence before delivery.
 A changed requirement or its cited evidence requires reassessment. A failed scene
 requires correction and a new independent review. A missing audio route is unmeasured.
@@ -70,14 +70,14 @@ Repeat the steps after edits and use `ga verify` for formal verification.
 
 ## Guided workflow
 
-Begin with the [entry skill](../modes/guided/skills/ga-start/SKILL.md). The person says one sentence, such as
+Begin with the [entry skill](../integrations/skills/ga-start/workflow.md). The person says one sentence, such as
 “use ga-start to make a game about bubble sort”, and `ga start` and `ga next` walk the rest;
-the [game-anything skill](../modes/guided/skills/game-anything/SKILL.md) is the reference for each step. A genre
+the [game-anything skill](../integrations/skills/game-anything/workflow.md) is the reference for each step. A genre
 template is an optional, verified shortcut added after the person picks a concept: start from one
 when it carries the concept's dynamics, otherwise build from the genre card and an engine
 template. Every game follows the
-[product rules](../modes/guided/skills/game-anything/references/product-rules.md); every agent follows the
-[working rules](../modes/guided/skills/game-anything/references/working-rules.md).
+[product rules](../integrations/skills/game-anything/references/product-rules.md); every agent follows the
+[working rules](../integrations/skills/game-anything/references/working-rules.md).
 
 At the concept choice in Guided v9, `ga next <dir> --json` includes `pickDraft`
 before the choice is recorded. Write the public card fields in the player's
@@ -97,7 +97,7 @@ is unverified.
 ## Make the first playable build
 
 Run `ga start <dir> "<request>"` for a new game. Run `ga next <dir>` to resume
-and after each step. Read the current row of [What I Need Now](../modes/guided/skills/game-anything/SKILL.md#what-i-need-now).
+and after each step. Read the current row of [What I Need Now](../integrations/skills/game-anything/workflow.md#what-i-need-now).
 The owner chooses the concept. Optional style and first-play reviews can guide iteration.
 Use `ga verify <dir> --profile portfolio --level basic` on the current build for basic delivery.
 Keep unverified items visible. To begin a polish round, run
@@ -109,8 +109,8 @@ Guided projects use flow version 9. Start a new project for earlier flow formats
 shows observed stage intervals in wall-clock minutes, including time waiting for replies.
 Unobserved stages are omitted; this is not active model time or proof that a stage passed.
 
-[Preview materials and adopt a template](../modes/guided/skills/game-anything/references/materials.md)
-· [Review a playable build](../modes/guided/skills/game-anything/references/acceptance.md#shared-play-capture)
+[Preview materials and adopt a template](../integrations/skills/game-anything/references/materials.md)
+· [Review a playable build](../integrations/skills/game-anything/references/acceptance.md#shared-play-capture)
 
 For a game adopted with `--from`, check the public titles before delivery.
 When every GameHub locale overrides the manifest name, `ga init`, `ga next` and
@@ -120,7 +120,7 @@ translations are allowed and the preview does not change the verification result
 
 ### Code2Anything
 
-New Native and Guided projects start empty. The host reads the brief, searches and chooses tools. See the [game tools skill](../modes/native/skills/game-tools/SKILL.md). Ordinary start and next do not fetch candidates or run browser experiments.
+New Native and Guided projects start empty. The host reads the brief, searches and chooses tools. See the [game tools skill](../integrations/skills/game-tools/cli.md). Ordinary start and next do not fetch candidates or run browser experiments.
 Run `ga next <dir> --discover` to revisit candidates. Writing original code is always an option.
 
 The offline library adds nine editable Expedition entries to the reviewed
@@ -479,7 +479,7 @@ comprehension, visual quality, fairness, rule fidelity and reproducible training
 The contract check `spec` verifies the owner's requirements. It flags retained starter fields,
 copy and rule files by path. Request wording can highlight a topic for review. Play and visual
 requirements use the independent verdict and evidence for the current build. Missing verdicts
-are `PENDING` in the default run. The catalogue profile and publishing require them. Default verification also reports the imported experience review separately. Both modes require passing scene observations and a completed requirements review at handover. See [the review workflow](../modes/guided/skills/ga-start/guided.md) for recording details.
+are `PENDING` in the default run. The catalogue profile and publishing require them. Default verification also reports the imported experience review separately. Both modes require passing scene observations and a completed requirements review at handover. See [the review workflow](../integrations/skills/ga-start/guided.md) for recording details.
 
 At the verify step of `ga next`, a `NOT_RUN` check blocks, except `blind`,
 `firstlook` and `mastery`, which need a newcomer, a model host or a `ga trust` review. Use `--details` to see each suite under its headline or `--only <suite>` for one diagnostic.
@@ -600,14 +600,14 @@ keeps the report row's `screenshot` and `sha256`. Set `answers` to
 `{about, goal, firstAction}` for `opening` and `{confirmed, nextAction}` for `after`.
 Re-run the same command or full verification. Keep the PNGs local with the reviewed build.
 An operator can use `--firstlook-provider <host>` to send the screenshots to an
-independent model for the same questions and scoring. [Review hosts](../integrations/HOSTS.md#model-hosts) · [Visual comparison](../modes/guided/skills/ga-art-review/references/visual-judge.md)
+independent model for the same questions and scoring. [Review hosts](../integrations/HOSTS.md#model-hosts) · [Visual comparison](../integrations/skills/ga-art-review/references/visual-judge.md)
 
 ## Learning and agent evidence
 
 1. Open the sources for every rule that decides an outcome. In `design/knowledge.json`, record
    the real number or behaviour, citation, accuracy boundary and verification case. Have a
    domain reviewer check the normal case, the boundary and a tempting mistake on the build.
-   [Domain sourcing](../modes/guided/skills/ga-domain/SKILL.md)
+   [Domain sourcing](../integrations/skills/ga-domain/workflow.md)
 2. For a learning claim, have the same person play five comparable runs. Choose a score
    that improves upward and define the domain mistakes before the first run.
    Register matched informed and comparison replays and randomize a deciding rule input
@@ -669,11 +669,11 @@ fresh session in the same host, then import it with `ga session <kind> <game> --
 
 ## Skills for specific work
 
-- [Game design](../modes/guided/skills/ga-game-design/SKILL.md) chooses the activity and original loop.
-- [Domain sourcing](../modes/guided/skills/ga-domain/SKILL.md) ties rules and their limits to the decisions they change.
-- [Build](../modes/guided/skills/ga-build/SKILL.md) and [environment](../modes/guided/skills/ga-environment/SKILL.md) define the browser and headless interfaces.
-- [Production](../modes/guided/skills/ga-production/SKILL.md) keeps playable milestones easy to resume.
-- [Mods](../modes/guided/skills/ga-mod/SKILL.md) builds always-on enhancements for the player’s own save or world, with template-specific in-game checks and deterministic ZIPs.
-- Use [art direction](../modes/guided/skills/ga-art-direction/SKILL.md), [onboarding](../modes/guided/skills/ga-ux-flow/SKILL.md), [narrative](../modes/guided/skills/ga-narrative/SKILL.md), [audio](../modes/guided/skills/ga-audio/SKILL.md) and [level design](../modes/guided/skills/ga-level-design/SKILL.md) when the build needs that craft.
-- [Art polish](../modes/guided/skills/ga-art-polish/SKILL.md), [art review](../modes/guided/skills/ga-art-review/SKILL.md),
-  [requirements review](../modes/guided/skills/ga-review/SKILL.md) and [first play](../modes/guided/skills/ga-blind-playtest/SKILL.md) have evidence rubrics.
+- [Game design](../integrations/skills/ga-game-design/workflow.md) chooses the activity and original loop.
+- [Domain sourcing](../integrations/skills/ga-domain/workflow.md) ties rules and their limits to the decisions they change.
+- [Build](../integrations/skills/ga-build/workflow.md) and [environment](../integrations/skills/ga-environment/workflow.md) define the browser and headless interfaces.
+- [Production](../integrations/skills/ga-production/workflow.md) keeps playable milestones easy to resume.
+- [Mods](../integrations/skills/ga-mod/workflow.md) builds always-on enhancements for the player’s own save or world, with template-specific in-game checks and deterministic ZIPs.
+- Use [art direction](../integrations/skills/ga-art-direction/workflow.md), [onboarding](../integrations/skills/ga-ux-flow/workflow.md), [narrative](../integrations/skills/ga-narrative/workflow.md), [audio](../integrations/skills/ga-audio/workflow.md) and [level design](../integrations/skills/ga-level-design/workflow.md) when the build needs that craft.
+- [Art polish](../integrations/skills/ga-art-polish/workflow.md), [art review](../integrations/skills/ga-art-review/workflow.md),
+  [requirements review](../integrations/skills/ga-review/workflow.md) and [first play](../integrations/skills/ga-blind-playtest/workflow.md) have evidence rubrics.

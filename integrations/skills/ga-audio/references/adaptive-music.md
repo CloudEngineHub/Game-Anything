@@ -1,3 +1,4 @@
+<!-- package-only -->
 # Adaptive music and ceremony cues
 
 Take the same fishing seed through waiting, a sustained fight and the landed result. The world
@@ -8,7 +9,7 @@ scheduler and volume live in the view and have no effect on hashes, rewards or r
 
 ## Wire the vertical slice
 
-Copy `examples/ga-audio.js` into the playable package and load it before the view. In this fishing
+Copy `kit/ga-audio.js` into the playable package and load it before the view. In this fishing
 example, `lineStrain` is a public normalized value derived from the same state that bends the rod.
 Register the score's startup through the audio-ready callback on the first-gesture binding.
 
@@ -20,7 +21,7 @@ const audio = GAAudio.create({
 audio.bindUnlock(document, () => audio.music.start());
 
 function draw(state) {
-  audio.music.update(state.phase, state.lineStrain);
+  audio.music.update(window.__GA__.phase(), state.lineStrain);
   // Draw the same strain in the rod and line.
 }
 
@@ -57,4 +58,4 @@ function onEpisodeReset() {
 Review one loop from calm to peak to resolution, then repeat the signature action rapidly.
 Listen on a phone speaker and in mono. List which world changes are audible while music is
 at its busiest. Meter a representative 60 s pass and verify seeded ceremony routes with
-A8.
+[A8](automated-checks.md).

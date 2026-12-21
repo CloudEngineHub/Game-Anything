@@ -16,3 +16,5 @@ Inspect a decision while it is still open. Can you read the tradeoff before you 
 ## Further reading
 
 [feel](references/feel.md) · [game feel](references/game-feel.md)
+
+[Design from the player's point of view](workflow.md)

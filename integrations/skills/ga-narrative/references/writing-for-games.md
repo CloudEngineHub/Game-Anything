@@ -67,6 +67,21 @@ lecture. Name the lever the player controls, not a moral.
 - The voice of the misconception barks *before* the tempting choice. The voice of the rule
   speaks *after* the player has felt the consequence.
 
+## UI copy
+
+- **Verbs on buttons**, in the action's own terms: 放贷 / 拒绝 / 结束今天 · Approve / Decline /
+  End day. The label says what the player does, not what will happen ("Get rich").
+- **One word per concept** across the whole game: if it is 金库 once, it is never 保险库 later;
+  if "confidence", never "trust" elsewhere. Keep a glossary in `narrative.md`.
+- **Numbers with units and meaning**: 「信心 −10」 is a number; 「门外又多了三个人」 is a
+  consequence. Show both: world first, number second.
+- **Disabled states explain themselves**: 「金库不足：先收回一笔贷款」 instead of a grey button.
+- **Tone split**: the world's voice may be warm and period-flavoured; controls and settings are
+  plain and literal.
+- **No idioms that do not translate** if the game may be localised; no puns in critical text.
+- **Text is DOM text** (searchable, translatable, readable by screen readers, meets `ga`
+  readability), never baked into images.
+
 ## Walls of text: what to do instead
 
 | Instead of | Do |
@@ -76,6 +91,8 @@ lecture. Name the lever the player controls, not a moral.
 | an explanation after each loss | the consequence line (≤ 40 characters) plus the visual cause highlighted |
 | a lore screen | environmental vignettes and objects discovered through play |
 | a long ending text | an epilogue list of short lines, one per tracked variable (`failure-and-endings.md`) |
+
+## Sources
 
 - Marc Brysbaert, "How many words do we read per minute? A review and meta-analysis of reading
   rate", *the language research journal* 109 (2019) 104047 (PDF read: abstract; Chinese

@@ -15,4 +15,6 @@ Sample anticipation, contact and the first actionable recovery frame. Test an in
 
 [characters](references/characters.md) · [planning](references/planning.md) · [sequences](references/sequences.md) · [vfx](references/vfx.md)
 
-[Actor sampling](examples/actors.js) · [Impact envelopes](examples/feel.js) · [Camera follow](examples/camera.js) · [Timeline](examples/timeline.js). Keep sibling imports together.
+[Actor sampling, impact envelopes, camera follow and timelines](workflow.md#source-examples)
+
+[Animation and VFX](workflow.md)

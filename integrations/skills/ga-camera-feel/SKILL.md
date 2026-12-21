@@ -19,4 +19,6 @@ For a browser camera, check the [3D scene scale and renderer](../ga-threejs/SKIL
 
 [visual](references/visual.md)
 
-[Follow and exposure implementation](../ga-animation/examples/camera.js) includes focus blending and bounded shake.
+[Follow and exposure implementation](../ga-animation/workflow.md#source-examples) includes focus blending and bounded shake.
+
+[Camera and game feel](workflow.md)

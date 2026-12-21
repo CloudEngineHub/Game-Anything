@@ -14,3 +14,5 @@ Test skipping, revisiting and failing. Keep the essential clue available after a
 ## Further reading
 
 [chinese ui copy](references/chinese-ui-copy.md) · [dialogue production](references/dialogue-production.md) · [environmental storytelling](references/environmental-storytelling.md) · [failure and endings](references/failure-and-endings.md) · [worldbuilding](references/worldbuilding.md) · [writing for games](references/writing-for-games.md)
+
+[Narrative](workflow.md)

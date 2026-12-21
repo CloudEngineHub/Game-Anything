@@ -186,7 +186,7 @@ player or NPC role, projected head and pixel height, current pose, pose revision
 action ID for a visible reaction. Return the depth basis from the same projection used to
 draw the world. Anchor portrait dialogue to the visible speaker. The `life` gate samples
 normal-speed play, checks responses within 300 ms, and looks for barks and a reciprocal
-NPC conversation. The witness belongs to the view. [Life kit and witness contract](../../../modes/guided/skills/ga-build/kit/life/README.md#gate-witness)
+NPC conversation. The witness belongs to the view. [Life kit and witness contract](../../../integrations/skills/ga-build/kit/life/README.md#gate-witness)
 
 Use `life.dialogueSampleStartMs` to locate a longer staged opening's dialogue beat.
 It adds a 3,600 ms idle dialogue sample starting at the declared offset on a fresh

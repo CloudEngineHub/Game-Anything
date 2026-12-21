@@ -1,3 +1,4 @@
+<!-- package-only -->
 # Dialogue production
 
 ## Write the scene around a decision
@@ -27,7 +28,7 @@ Run both branches in each locale and verify the scheduler outcomes with the same
 
 Use one physical focal point and a small set of options beside the speaker or their
 object. A short player-paced subtitle is enough for most turns. Keep barks within the
-skill's reading budgets. Let the player discover
+[skill's reading budgets](../workflow.md#6-words-on-screen). Let the player discover
 the underlying rules through what happens in the scene.
 
 ## Author in Ink
@@ -61,6 +62,13 @@ defined in the casting file. Treat Ink as a read-only projection here. The game'
 state selects the knot and supplies every declared variable. Conditions and choices
 are re-evaluated from that state whenever the scene is read.
 
+Use flat keys in the existing `game/i18n/<locale>.json` tables, with `zh-CN` and `en`
+in `ga.json.i18n`. Translate spoken lines, choice captions and accessibility labels.
+Give translators the speaker, addressee, object, intent and available space. Review
+each voice and its subtext in each language. Keep stage directions in the cue sheet.
+The compiler checks all branches and declared locales, plus `life.skip` and
+`dialogue.next`.
+
 ## Use one rules path
 
 Write editable rules in `game/data/rules.source.js`. The build exposes
@@ -71,7 +79,39 @@ action and apply costs, commitments and scene transitions in `apply(state, actio
 Use the existing `tags(state, action)` hook for knowledge tags. For example,
 `start-test` follows the rule with the equipment powered and violates it when the signal path is open.
 
-Base choices on discoverable evidence. Keep private author notes separate from visible text.
+Base choice conditions on information the player could have discovered. Use the
+ordinary public observation and legal-action interfaces, train and held-out task
+splits, and verifier. Keep writer notes, private task data and tags out of public
+observations. Subtitle navigation and voice belong in the view.
+
+```sh
+node integrations/skills/ga-narrative/tools/compile-dialogue.mjs games/<id>
+node integrations/skills/ga-narrative/tools/compile-dialogue.mjs games/<id> --check
+node harness/cli/ga.mjs verify games/<id> --only env,i18n,life
+```
+
+The build embeds the runtime and writes `game/vendor/inkjs-LICENSE.md`. List
+`rules.js` under `reuse` in `game/assets/manifest.json` with version `2.4.0`, the
+the upstream repository and the exact author and licence fields from the bundled notice
+as author. Ship the compiled rules and licence with the game.
+
+## Stage the exchange with H2
+
+Copy `dialogue.js` and H2's `stage.js` from `integrations/skills/ga-build/kit/life/` into the
+package's `game/life/`. Use `makeDialogueBubble(element, { t, portrait, voice })`
+with the H2 markup, a canvas, a `[data-ga-life-line]` text node and
+`aria-live="polite"`. Give the first button `data-ga-dialogue-skip` and the
+second `data-ga-dialogue-next`. The portrait callback receives
+`(canvas, speaker, expression)`. Draw the matching expression from the game's cast.
+
+On scene changes call `say(lines)`. On every frame call
+`draw(anchor, viewport, locale, { voiced })` with the current speaker's projected
+head (read `bubble.active.speaker`). This uses H2's speech witness. Use `clear()` on
+interruption and reconcile the scene on reset or restore. Keep H2's timed queue for
+barks. Call `showDialogueChoices(element, choices, { t, dispatch })` when the legal
+options or language change. Mount the controls by the relevant actor or prop and use
+the normal action dispatcher. Keep legal choices available after the player skips
+speech. Check the anchor and text fit on phone and desktop.
 
 ## Cast and produce voice
 
@@ -105,11 +145,19 @@ skipping, changing locale or replacing the scene stops its speech.
 
 ## Verify the scene
 
-- Replay both sides of every condition. Check each ending
-  and recovery branch through the browser's controls.
+- Compile with `--check` and replay both sides of every condition. Check each ending
+  and recovery branch through the browser's controls and the headless environment.
   Restore a snapshot before a choice and compare state on each step.
 - In each locale, check subtitle pace, expressions, clip-to-line match, layout and
   click targets. Try muted, voiced and skipping. Check that the action remains
   reachable when speech is hidden.
 - Ask a reviewer what each person wanted and what changed in the world. If the
   answer depends on an explanation in the dialogue, revise the staging and acting.
+
+In the source checkout, the dock fixture `harness/cli/test/fixtures/dialogue-dock/` and
+`harness/cli/test/dialogue.test.mjs` exercise the compiled script, H2's display
+and the same trace in the browser and headless runner.
+
+## Player knowledge
+
+Base choices on discoverable evidence. Keep private author notes separate from visible text.

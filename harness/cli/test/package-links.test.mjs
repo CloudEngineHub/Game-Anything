@@ -122,6 +122,13 @@ test('npm run pack:archive ships every README with valid local links', async (t)
   assert.deepEqual(paths.filter(file=>file.includes('/__pycache__/')||file.endsWith('.pyc')),[]);
   assert.ok(paths.includes('integrations/skills/ga-game-design/SKILL.md'));
   assert.ok(!paths.some(file=>file.includes('/ga-craft/')));
+  const entries = paths.filter(file => file.endsWith('/SKILL.md'));
+  assert.ok(entries.every(file => /^integrations\/skills\/[^/]+\/SKILL\.md$/.test(file)));
+  assert.ok(!paths.some(file => /^modes\/[^/]+\/skills\//.test(file)));
+  for (const file of ['ga-production/content/generate.mjs','ga-game-design/structures/validate.mjs',
+    'ga-game-design/examples/pool/play.js','ga-engine-godot/SKILL.md','game-tools/cli.md']) {
+    assert.ok(paths.includes('integrations/skills/'+file),file);
+  }
   const packed = checkLinks(paths, docs.filter((file) => !readmes.has(file)), { read });
   // With site.json repo set, README links point into the repository, so they must name tracked files.
   const front = checkLinks(sourceGitHub ? trackedFiles() : paths, [...readmes], {
@@ -166,7 +173,7 @@ test('packed Markdown uses valid relative links and README file links use absolu
 test('public guide links and README source URLs resolve to tracked files', (t) => {
   const files = trackedFiles();
   const docs = files.filter((file) => markdown.test(file)
-    && /^(?:README(?:_(?:zh|tr|pt-BR|ko))?\.md$|harness\/README\.md$|guide\/|modes\/guided\/skills\/|harness\/core\/schemas\/)/u.test(file));
+    && /^(?:README(?:_(?:zh|tr|pt-BR|ko))?\.md$|harness\/README\.md$|guide\/|integrations\/skills\/|harness\/core\/schemas\/)/u.test(file));
   const { checked, problems } = checkLinks(files, docs);
   t.diagnostic(`Checked ${checked} source links in ${docs.length} tracked Markdown files`);
   assert.equal(problems.join('\n'), '');

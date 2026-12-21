@@ -14,3 +14,5 @@ Try alternating keyboard and touch. Both should reach the same rule transition. 
 [Drag ownership through cancellation](references/implementation.md)
 
 [A hit feels late or a cast seems to disappear](references/response.md)
+
+[Controls and mobile play](workflow.md)

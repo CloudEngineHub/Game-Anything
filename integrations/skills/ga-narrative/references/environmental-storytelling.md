@@ -54,6 +54,8 @@ DOM or canvas labels also available in the DOM (`ga-build`), never baked into im
 the bark budget (≤ 16 Chinese characters, ≤ 40 Latin characters per line). A headline that
 grows with the crowd teaches more than a paragraph about confidence.
 
+## Sources
+
 - the spatial narrative essay, "Game Design as Narrative Architecture", in Wardrip-Fruin & Harrigan (eds.),
   *First Person: New Media as Story, Performance, and Game*, the academic publisher 2004 (text read at
   web.mit.edu/~21fms/People/henry3/games&narrative.html; the four kinds). The page itself does

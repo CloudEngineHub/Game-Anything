@@ -9,6 +9,8 @@ same input from keyboard and touch and compare the action ID.
 
 ## 1. Information hierarchy
 
+Three tiers. Every HUD element gets one in `flow.md` §6.
+
 | Tier | Contains | Visual weight | Where |
 |------|----------|---------------|-------|
 | **1 – act now** | the decision in front of the player, its actions with previews, any meter in warning | largest type (≥ 1.33× body), highest contrast, the only motion | next to the object of the decision, centre-low of the attention area |
@@ -51,7 +53,21 @@ Button anatomy (two lines):
   信心 −30 · 门外人群变多 ⚠        ← the deltas on visible meters, then the main world effect
 ```
 
+- Deltas use the same names and icons as the meters they change, with sign and number:
+  `现金 +8 · 资本 −2`. Uncertain outcomes show a range or a band: `资本 −5…−20`,
+  `违约风险 高 (约 55 %)`.
+- Limits are part of the preview: `今天还可 1 次`, `1/1`. Never let the player discover a limit
+  by the button vanishing (bank-run: bonds and rate changes).
+- Delayed effects are previews too: `每晚利息 −9.1`.
+- **Ghost preview on the meter**: on hover/focus/press of an action, the affected meter draws
+  the after-value as a hatched segment. Desktop bonus; the text preview is the requirement.
+- **Honesty**: for deterministic immediate effects, the shown number equals what `step` applies
+  (checked by snapshot → step → diff → restore; see automated-checks U3).
+- Keep labels short: verb first; the preview line ≤ 3 items.
+
 ## 4. Heavy, fatal and irreversible actions
+
+Classify every action in the action catalogue (`flow.md` §7):
 
 | Class | Definition (house rule) | Required treatment |
 |-------|-------------------------|--------------------|
@@ -116,6 +132,20 @@ Meters must also meet web accessibility criterion 1.4.11: fill vs track ≥ 3:1,
   sounds per key event (game guidance intermediate).
 - Numbers keep one format (decimals, units) across HUD, previews and ledgers, so they can be
   compared and they reconcile (the bank-run end-screen totals did not reconcile with capital).
+
+## 8. Layout grid
+
+- Base unit 8 px (4 px for tight spacing) — house convention; spacing, paddings and sizes are
+  multiples.
+- Safe margins: ≥ 16 px on phones, ≥ 24 px on desktop; respect `env(safe-area-inset-*)` on
+  notched phones (browser API documentation) with `viewport-fit=cover`.
+- Fixed regions, each with a declared owner: **world**, **status strip** (tier 2), **decision
+  panel** (tier 1), **reference** (tier 3), **toast lane** (never over world focus or decision
+  panel).
+- Content never pushes the status strip: a growing card (three clue chips) scrolls inside its
+  own region or wraps, it does not overlap the header (bank-run 390×844).
+- Use CSS grid with named areas per layout; size type with `clamp()`; use `dvh` rather than
+  `vh` on mobile.
 
 ## 9. Responsive layouts
 

@@ -46,12 +46,24 @@ Chinese UI, barks and narrative text. Where sources differ, the choice is stated
 - **Dialect and slang** only with a native reader's review; it reads as caricature quickly.
 - **Numbers with meaning first**: 「门外又多了三个人（信心 −10）」, world first, number second.
 
+## Typography in the browser
+
+- System font stack with CJK fallbacks, for example
+  `"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif`. Self-host a subset only if the art bible needs a
+  specific face (missing glyphs fall back silently, see `ga-build`).
+- Body text ≥ 18 px at 1080p (the `ga` readability gate); CJK text needs more line height than
+  Latin: 1.6–1.8 is common practice (unverified as a standard).
+- `lang="zh-CN"` on the root so fonts and line breaking pick Chinese rules.
+- Never letter-space Chinese for emphasis; use weight or colour.
+
 ## Lint (automatable)
 
 `checklist.md` lists the regular expressions and how to run them over every visible string:
 half-width `,.!?;:` adjacent to a Han character, stacked `！！ ？？ ？！`, `...` or a single `…`
 inside Chinese text, full-width digits, missing space between Han and Latin/digits (warning
 only, house style).
+
+## Sources
 
 - sparanoid, *中文文案排版指北 (Chinese Copywriting Guidelines)*,
   Chinese copywriting conventions.

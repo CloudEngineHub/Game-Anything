@@ -13,7 +13,7 @@ test('pack smoke follows declared looks and shared changes cover every pack', ()
   const multi = registry.find(item => item.looks?.length > 1);
   const full = templatePlan([], true);
   assert.equal(full.checks.length, registry.length);
-  assert.deepEqual(templatePlan(['README.md', 'games/demo/game/app.js', 'modes/native/SKILL.md'], false),
+  assert.deepEqual(templatePlan(['README.md', 'games/demo/game/app.js', 'modes/native/creation.md'], false),
     { checks: [], packs: [], composition: false });
   const pack = multi.looks[0];
   const single = 'modes/guided/style-packs/' + pack + '/paint.js';

@@ -60,18 +60,17 @@ test('a fresh install and refresh deliver the current design methods to Codex an
   }
 });
 
-test('default discovery omits unconfigured player tools and preserves legacy native guidance',t=>{
+test('default discovery omits unconfigured player tools and links to optional CLI guidance',t=>{
   const root=mkdtempSync(path.join(tmpdir(),'ga-player-discovery-'));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
-  for(const mode of ['auto','native']){
-    const dir=path.join(root,mode);
-    mkdirSync(dir);
-    writeFileSync(path.join(dir,'AGENTS.md'),'Project rules');
-    installSkills(dir,{pkg,mode,log:()=>{}});
-    for(const host of ['.agents','.claude']){
-      const entry=readFileSync(path.join(dir,host,'skills/ga-start/SKILL.md'),'utf8');
-      if(mode==='auto')assert.doesNotMatch(entry,/fresh_player|player_report|replay_guest/); else for(const term of ['MCP','fresh_player','player_report','replay_guest'])assert.ok(entry.includes(term),mode+' '+host+' '+term);
-    }
+  installSkills(root,{pkg,log:()=>{}});
+  for (const host of ['.agents','.claude']) {
+    const folder=path.join(root,host,'skills/ga-start');
+    const entry=readFileSync(path.join(folder,'SKILL.md'),'utf8');
+    assert.doesNotMatch(entry,/fresh_player|player_report|replay_guest/);
+    const link=entry.match(/\]\(([^)]+workflow\.md)\)/)[1];
+    const guide=readFileSync(path.resolve(folder,link),'utf8');
+    for(const term of ['MCP','fresh_player','player_report','replay_guest'])assert.ok(guide.includes(term));
   }
 });
 
@@ -80,8 +79,11 @@ test('upgrade removes guided gates from discovery and preserves user content and
   const root=mkdtempSync(path.join(tmpdir(),'ga-upgrade-'));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const opts={pkg,log:()=>{}};
-  installSkills(root,{...opts,mode:'guided'});
   const skills=path.join(root,'.agents/skills');
+  const prior=path.join(skills,'ga-audio');
+  mkdirSync(prior,{recursive:true});
+  writeFileSync(path.join(prior,'.ga-copied-skill'),'previous installation');
+  writeFileSync(path.join(prior,'SKILL.md'),'ga start old project');
   assert.ok(existsSync(path.join(skills,'ga-audio/SKILL.md')));
   mkdirSync(path.join(skills,'mine'));
   writeFileSync(path.join(skills,'mine/SKILL.md'),'my skill');

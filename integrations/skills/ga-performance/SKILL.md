@@ -18,3 +18,5 @@ Compare the first frame with a moving view several frames later. If a reused off
 ## Further reading
 
 [recipes](references/recipes.md)
+
+[Smooth browser play](workflow.md)

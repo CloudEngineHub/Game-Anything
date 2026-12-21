@@ -31,7 +31,7 @@ test('every file path named in an English full stage checklist is available in i
   }
   const english = render(status('concept'), true);
   const refs = files(actions(english)).filter((file) => path.isAbsolute(file));
-  assert.ok(refs.some((file) => file.startsWith(path.join(repo, 'modes/guided/skills/'))), 'exercise resolved ref() absolute paths');
+  assert.ok(refs.some((file) => file.startsWith(path.join(repo, 'integrations/skills/'))), 'exercise resolved ref() absolute paths');
 });
 
 test('Guided art shows the file formats before any template command in both locales', () => {

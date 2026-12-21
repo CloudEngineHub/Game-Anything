@@ -9,7 +9,7 @@ npm install --prefix . --ignore-scripts --no-audit --no-fund /path/to/game-anyth
   bash node_modules/game-anything/scripts/install.sh .
 ```
 
-Open a trusted project in Codex or approve the project server in Claude Code. Describe your game in one sentence. The host owns editing, planning and context. The installer copies independently discoverable specialist skills into host discovery folders and writes project MCP configuration in .codex/config.toml and a new .mcp.json. It leaves existing server entries, custom instructions and host trust alone. Restart the session after an upgrade. Older managed workflow skills are moved outside skill discovery. Explicit legacy installs remain available through scripts/install.sh with --mode native or --mode guided.
+Open a trusted project in Codex or approve the project server in Claude Code. Describe your game in one sentence. The host owns editing, planning and context. The installer copies independently discoverable specialist skills into host discovery folders and writes project MCP configuration in .codex/config.toml and a new .mcp.json. It leaves existing server entries, custom instructions and host trust alone. Restart the session after an upgrade. Every host uses [one specialist library](skills/). Each folder has one SKILL.md for discovery. Open the linked workflow only for the relevant task. Both creation modes use this same source. Installation copies the entries and standalone reading into the workspace. Links to workflows, executable kits and references marked `<!-- package-only -->` resolve inside the installed package so their imports and examples stay together. Edit the library in source and reinstall to refresh managed copies. Select a creation mode with `ga start` only when needed. The installer has no mode switch.
 
 Check game_anything in the host. Other stdio hosts can register node with arguments node_modules/game-anything/scripts/game-anything.mjs and creation-host from the workspace. Without MCP, skills still work. For browser diagnostics developers can run `npx --no-install game-anything check-play`. An existing ga.json at the workspace root enables portfolio basic verification. Keep the full checks required by your submission or release.
 
@@ -92,7 +92,7 @@ both READMEs. `node scripts/sync-hosts.mjs --check` reports drift and runs in th
 
 ## Optional Guided project reviews
 
-Use the [start skill](../modes/guided/skills/ga-start/SKILL.md) and follow the current stage
+Use the [start skill](skills/ga-start/workflow.md) and follow the current stage
 printed by `ga next`. At kickoff, check the host image tools separately from `ga art tier`.
 Check private preview reachability if the owner will play on another device. Loopback
 works only on the serving machine.
@@ -103,7 +103,7 @@ evidence and share the frozen play link in the owner's language. Keep the server
 running while the owner plays. Record only the owner's exact verdict. If a separate
 device cannot reach the preview, use a local launch on that device and keep its
 play evidence pending until observed. Local evidence stays in the workspace.
-[What I Need Now](../modes/guided/skills/game-anything/SKILL.md#what-i-need-now)
+[What I Need Now](skills/game-anything/workflow.md#what-i-need-now)
 
 | Tool | How to start | Show the owner | Tools to check before planning | Fresh session |
 | --- | --- | --- | --- | --- |

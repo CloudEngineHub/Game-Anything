@@ -1,5 +1,11 @@
 # Character motion in code
 
+Use H2 `Cast` for actor position, facing, path, state, age and explicit action cues.
+`castClip(actor, clips)` chooses an action-specific clip before the generic state clip.
+Sample each actor's own `age`. A new `revision` can also restart a cue in the same
+state. Advance H2 once each presentation frame. The renderer owns blend history, rig poses
+and attachments. The rules own collision, reach, rewards and terminal state.
+
 | Treatment | When to choose it | First proof |
 | --- | --- | --- |
 | Sprite atlas | Strong hand-drawn silhouettes or a compatible open pack | One idle, one directional walk and one contact action at intended camera scale. |
@@ -43,6 +49,16 @@ and let go after contact. The solver clamps anatomical reach. Keep contact and c
 the rule engine's authority. `lookAngle` returns a shortest signed bearing clamped to the given
 joint limit. A 15–35° glance often suffices. Pair one glance at a prop with one reaction from
 someone else when it helps players trace a result through the scene.
+
+Replay the same handoff with two visible workers. Each glTF rig needs its own mixer so the first
+can walk while the second finishes an interaction. Select an `AnimationAction` when the H2
+state or revision changes. Set positions from `Cast.at`, attach carried objects at bone sockets
+and feed mixer time in seconds. Start locomotion blends at 80–120 ms. Interrupt a one-shot during
+the replay and stop or reset the old action before handing the worker a new cue.
+For reduced motion, sample a stable contact pose or use a designated still, then keep essential
+actor relocation and hit targets synchronized. For `phaser`, use the atlas animation driver or
+sample a shared elapsed-time clip and set the visible frame. Use the relevant H2 stage adapter
+to project head and object anchors and publish the painted cast.
 
 ## Check the import and the clip
 

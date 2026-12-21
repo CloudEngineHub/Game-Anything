@@ -45,7 +45,7 @@ const RUBRIC = ['experience target', 'dynamics chain', 'real decisions', 'knowle
 const PASS_TOTAL = 13;
 const DECISIONS = 2; // index of "real decisions" in RUBRIC
 const ROUTES = ['gen', 'local', 'open', 'code'];
-const SKILLS = fileURLToPath(new URL('../../../modes/guided/skills', import.meta.url));
+const SKILLS = fileURLToPath(new URL('../../../integrations/skills', import.meta.url));
 
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const delegated = (value) => /^(?:你定|您定|你决定|你来定|听你的|you decide|up to you)[.!。！\s]*$/iu.test(value ?? '');
@@ -1260,7 +1260,7 @@ const artFields = BIBLE_FIELDS.join(', ');
 const artRoutes = ROUTES.join(' / ');
 function artSteps(zh) {
   const art = ref('game-anything/references/generated-art.md');
-  const motion = ref('ga-animation/SKILL.md');
+  const motion = ref('ga-animation/workflow.md');
   return zh ? [
     `阅读 ${art} 和 ${motion}。沿用选定方案与画风，直接写齐以下三份文件，已有内容只补缺项。`,
     `design/art-bible.json 写 ${artFields}、light.key、palette 和 avoid。source 用至少 8 个词说明题材依据，medium 用至少 4 个具体词描述媒介与笔触。palette 用 5–9 个角色名映射到 #rrggbb，avoid 是非空数组。`,
@@ -1338,7 +1338,7 @@ export const STAGES = [
       '                    "scores": [8 numbers], "evidence": [8 distinct quotes of at least 12 characters or 8 Chinese reading units], "reviewer": "..." } ],',
       '    In each card include opening with device, object, cue and choice for the opening-to-first-choice plan.',
       '    For each passing concept record choiceRationale with options [{move, consequence}, {move, consequence}], payoff and why. Quote both moves, their visible consequences and the payoff from design/concept.md. Explain when each move is attractive.',
-      `For each passing card include knowledge with its claim, findable source passage, normal and boundary or misconception cases, visible consequence, rule shape and why the pair fits this topic. Follow ${ref('ga-domain/SKILL.md')} for the passage and sourceReview formats. Ask a separate reviewer to read the source and judge whether it supports this bounded claim.`,
+      `For each passing card include knowledge with its claim, findable source passage, normal and boundary or misconception cases, visible consequence, rule shape and why the pair fits this topic. Follow ${ref('ga-domain/workflow.md')} for the passage and sourceReview formats. Ask a separate reviewer to read the source and judge whether it supports this bounded claim.`,
       '    "conceptDigest": "<SHA-256 of design/concept.md, printed here after the file is written>",',
       '    "recommended": "<id of the passing concept you recommend>" }',
       `Scores are 0, 1 or 2 in this order: ${RUBRIC.join(', ')}.`,
@@ -1381,8 +1381,8 @@ export const STAGES = [
       'Open design/art-plan.json (ga art plan <dir>). Match each asset to a real object or event. Produce and bind the first move first. Use the fallback for unavailable or unapproved tools. Compare the captured action with the chosen look, remake the weakest asset and replay before expanding.',
       'Check `ga art studio --json` for offline actors, props, effects and other assets. For a fitting scene or planned media, add the canvas or media slots described in generated-art.md and run `ga art assemble <dir>`. Inspect the selected frame and remaining issues. Keep the actual game controls visible and replay after changes.',
       'Make the art on the chosen route: gen or local — show the world and main action in the key art and render the title and interface separately; use `ga art prompt` / `ga art gen` / `ga art add`. Open — `ga art family <dir> <id> --only <groups>`. Code — use the bible’s palette and light.',
-      `Follow ${ref('ga-audio/SKILL.md')} to audition the audio palette against the signature event and write the score plan for pressure and rest beats.`,
-      `Follow ${ref('ga-art-direction/SKILL.md')} to capture the actual first move on desktop and each target layout with \`ga shots <dir> --art\`. Record the key-art anchor and decisive live bindings in the asset ledger. Set ga.json art.line to the route (a local model counts as gen).`,
+      `Follow ${ref('ga-audio/workflow.md')} to audition the audio palette against the signature event and write the score plan for pressure and rest beats.`,
+      `Follow ${ref('ga-art-direction/workflow.md')} to capture the actual first move on desktop and each target layout with \`ga shots <dir> --art\`. Record the key-art anchor and decisive live bindings in the asset ledger. Set ga.json art.line to the route (a local model counts as gen).`,
       'On the still and first contact, point out the first term the player needs to understand and the world object it acts on. Show the visible feedback that gives the term its meaning.',
       'Offer a personal style review if requested.',
     ],
@@ -1895,7 +1895,7 @@ const chineseGuidance = {
     '在 design/concept.md 和 design/concept-scores.json 写下方案、八项评分、评审者和当前 conceptDigest。引文逐项对应，各不相同，每条至少 8 个中文阅读单位或 12 个字符。至少两个方案通过。',
     '每张 card 写 role、decision、firstScreenshot、best10s，以及 opening 的 device、object、cue 和 choice。',
     '每个通过方案的 choiceRationale.options 写两组 {move, consequence}。两种行动、各自可见的后果和 payoff 逐项引用 design/concept.md 原文。在 why 解释玩家为何会分别选这两条路线。',
-    `每张入选卡在 knowledge 写明规则主张、可定位的来源段落、常规与边界或误解对照、游戏内可见后果、规则形状及两例为何适用于题目。按 ${ref('ga-domain/SKILL.md')} 记录 passage 和 sourceReview。请独立评审亲自读原文，判断原文是否支持该有边界的主张。`,
+    `每张入选卡在 knowledge 写明规则主张、可定位的来源段落、常规与边界或误解对照、游戏内可见后果、规则形状及两例为何适用于题目。按 ${ref('ga-domain/workflow.md')} 记录 passage 和 sourceReview。请独立评审亲自读原文，判断原文是否支持该有边界的主张。`,
   ],
   pick: ['只发一条消息，给两个或三个通过的方案，标记推荐。每张卡展示两条规则对照及可见后果，私有原文只留在设计记录。「你定」采用推荐。在 design/concept-pick.json 记录问题、回复原话、所选方案 ID 和 cardDigest。optionMap 逐张记录 label、concept、rendered 和 cardDigest。摘要取 JSON.stringify({ id, title, card }, null, 2) 加换行后的 SHA-256。',
     '在本地音频简报中写下所选玩法的代表性声音、核心动作、玩家能看见的压力信号和结果，并写明关闭声音后如何读懂这些信息。在 ga.json 设置所选方案的英文标题，中文标题在导入时用 --title-zh。'],
@@ -1969,7 +1969,7 @@ export function formatNext(status, typed, { all = false } = {}) {
   const native = status.creationMode === 'native' || Boolean(status.stage);
   const local = !all && localPlaySteps(status);
   const title = (stage) => local && stage.id === current.id ? (chinese ? "本地试玩（未验收）" : "Local play (unverified)") : !chinese ? stage.title : stage.id === 'slice' ? '制作并验证可玩版本' : stage.id === 'style' ? '检查画面与首次操作' : polish && stage.id === 'ask' ? '确认本轮修改' : stage.id === 'create' ? '自主创作可玩版本' : chineseTitles[stage.id];
-  const lines = [status.creationMode === 'native' ? 'Native · modes/native/SKILL.md' : 'Guided · modes/guided/SKILL.md', ...(polish ? [chinese ? `第 ${status.round} 轮打磨` : `Polish round ${status.round}`] : []), `${chinese ? '需求' : 'Request'}: ${request}`, ''];
+  const lines = [status.creationMode === 'native' ? 'Native · modes/native/creation.md' : 'Guided · modes/guided/creation.md', ...(polish ? [chinese ? `第 ${status.round} 轮打磨` : `Polish round ${status.round}`] : []), `${chinese ? '需求' : 'Request'}: ${request}`, ''];
   lines.push(...creationLines(status,all).map(line=>line.replaceAll('<dir>',()=>dir)));
   for (const revision of status.revisions ?? []) {
     lines.push(chinese ? '玩家修改意见' : 'Requested changes', revision.note);
@@ -2004,7 +2004,7 @@ export function formatNext(status, typed, { all = false } = {}) {
       'Design the game yourself. Preserve the requested interactions and feedback. You can write game/index.html directly.',
       chinese ? `目标 3–5 分钟内可玩。用 ga serve ${dir} --json 试玩一次真实操作后分享临时链接，注明未验收。`
         : `Aim for local play in 3–5 minutes. Try one real input with ga serve ${dir} --json and share the unverified preview.`,
-      'node_modules/game-anything/modes/'+status.creationMode+'/SKILL.md',
+      'node_modules/game-anything/modes/'+status.creationMode+'/creation.md',
       ...Object.entries(status.loop.tools ?? {}).filter(([name])=>name!=="verify" && name!=="runtime").map(([name,item])=>
         (name==='gameHub'?'GameHub':name)+' · '+item.replaceAll('<dir>',()=>dir)));
     return lines.join('\n');

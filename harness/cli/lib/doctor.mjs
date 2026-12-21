@@ -92,19 +92,12 @@ async function checkBrowser(manifest) {
 
 /** Inspect, for each host, the skills it can load and its instructions file in a workspace. */
 export function skillInventory(cwd) {
-  const marker = path.join(cwd, HOSTS[0].skills, 'ga-start/.ga-copied-skill');
-  const direct = readableFile(marker) && readFileSync(marker, 'utf8').trim() === 'direct';
-  const native = readableFile(marker) && readFileSync(marker, 'utf8').trim() === 'native';
-  const source = path.join(REPO, direct ? 'integrations/skills' : native ? 'modes/native' : 'modes/guided/skills');
-  const names = native ? ['ga-start'] : readdirSync(source).filter((name) => readableFile(path.join(source, name, 'SKILL.md'))).sort();
+  const source = path.join(REPO, 'integrations/skills');
+  const names = readdirSync(source).filter((name) => readableFile(path.join(source, name, 'SKILL.md'))).sort();
   const skills = {};
   for (const entry of HOSTS) {
     const root = path.join(cwd, entry.skills);
     const skill = skills[entry.id] = checkSkills(names, root, { contained: Boolean(entry.ignoresLinks) });
-    if (native && !readableFile(path.join(root, 'ga-start/workflow.md'))) {
-      skill.ok = skill.hasStart = false;
-      skill.missing.push('ga-start/workflow.md');
-    }
     const instructions = path.join(cwd, entry.instructions);
     const readable = readableFile(instructions);
     const importsShared = readable && entry.importLine && readFileSync(instructions, 'utf8').trim() === entry.importLine;
@@ -182,8 +175,7 @@ export async function doctor({ cwd = process.cwd(), pkg, host, requireBrowser = 
     }
     log(`  Desktop entry files: ${discovery.workingEntry ? 'PASS' : 'FAIL'} (ga-start ${discovery.hasStart ? 'readable' : 'missing'}, ${discovery.instructions.file} ${discovery.instructions.ok ? 'readable' : 'missing or incomplete'})`);
     if (!discovery.ok || !discovery.instructions.ok) {
-      if (source.path.endsWith('native')) log('  Fix: run node node_modules/game-anything/scripts/install-skills.mjs . native');
-      else log(localPackage.ok ? '  Fix: run bash node_modules/game-anything/scripts/install.sh .'
+      log(localPackage.ok ? '  Fix: run bash node_modules/game-anything/scripts/install.sh .'
         : '  Fix: run the workspace installer from a source checkout.');
     }
     const { reviewer } = status;

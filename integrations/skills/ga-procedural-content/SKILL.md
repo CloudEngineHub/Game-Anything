@@ -14,3 +14,5 @@ Compare outcomes across seeds. Count repeated layouts, first meaningful choices 
 ## Further reading
 
 [content as data](references/content-as-data.md)
+
+[Procedural content](workflow.md)

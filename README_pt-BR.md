@@ -122,13 +122,13 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
   **[v0.1.3 no npm](https://www.npmjs.com/package/game-anything)**. Execute `npx --yes game-anything@latest init` em uma pasta nova e abra a pasta no assistente de programação. [Notas da versão](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **Experimente os dois modos da [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Deixe o agente criar o jogo em [Native](modes/native/workflow.md) ou revise a primeira cena em [Guided](modes/guided/SKILL.md).
+  **Experimente os dois modos da [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Deixe o agente criar o jogo em [Native](modes/native/workflow.md) ou revise a primeira cena em [Guided](modes/guided/creation.md).
 
   **Compare as versões.** Use `--mode native` e `--mode guided` em projetos separados com o [exemplo da balsa](#escolha-o-modo-de-criação).
 
   **Ferramentas 3D e contribuições da comunidade.** Novos recursos para Three.js, modelos do Blender, exportação web de Godot e Unity e correções para Windows e GameHub. [Histórico](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **84 recursos offline.** Explore 13 categorias com [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio). Use `ga art plan` e `ga art assemble` para preparar a primeira jogada.
+- **2026-12-13** 🎨 **84 recursos offline.** Explore 13 categorias com [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio). Use `ga art plan` e `ga art assemble` para preparar a primeira jogada.
   Também é possível exportar quadros de animação, converter vídeos em folhas de sprites e usar serviços opcionais de imagem e vídeo.
 
 - **2026-12-12** 🛠️ **Onze correções de oito colaboradores.** Corrigimos o reinício, a troca de idioma, os identificadores dos jogos, o desenho da ponte e a sombra em 3D. [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#38](https://github.com/HKUDS/Game-Anything/pull/38) · [#39](https://github.com/HKUDS/Game-Anything/pull/39) · [#40](https://github.com/HKUDS/Game-Anything/pull/40) · [#41](https://github.com/HKUDS/Game-Anything/pull/41) · [@StAr1e](https://github.com/StAr1e) · [#32](https://github.com/HKUDS/Game-Anything/pull/32) · [@Komorebi-GZM](https://github.com/Komorebi-GZM) · [#37](https://github.com/HKUDS/Game-Anything/pull/37) · [@HEOJUNFO](https://github.com/HEOJUNFO) · [#49](https://github.com/HKUDS/Game-Anything/pull/49)
@@ -254,7 +254,7 @@ Clique em uma cena para assistir ao curta, ouvir a trilha sonora ou baixar o có
 
 ### Mods para jogos que você já tem
 
-Os mods acrescentam uma regra de verdade a um jogo que você já joga, no seu próprio save ou mundo. Todo download do GameHub vem marcado como não testado até alguém jogar o mod até o fim no jogo. [Crie e instale um](modes/guided/skills/ga-mod/SKILL.md)
+Os mods acrescentam uma regra de verdade a um jogo que você já joga, no seu próprio save ou mundo. Todo download do GameHub vem marcado como não testado até alguém jogar o mod até o fim no jogo. [Crie e instale um](integrations/skills/ga-mod/SKILL.md)
 
 ## Crie o seu próprio jogo
 
@@ -270,7 +270,7 @@ Em um jogo sobre marés, o jogador deve conduzir um navio por um canal estreito 
 | Modo | O que acontece depois de descrever o jogo |
 | --- | --- |
 | [Native](modes/native/workflow.md) | O agente começa com seu pedido e um projeto vazio. Ele escolhe as regras, a engine, os controles, o visual e o som. |
-| [Guided](modes/guided/SKILL.md) | Revise o design, o estilo e a primeira cena jogável com o agente. Ele pode usar [modelos](modes/guided/templates/) e [pacotes de estilo](modes/guided/style-packs/). |
+| [Guided](modes/guided/creation.md) | Revise o design, o estilo e a primeira cena jogável com o agente. Ele pode usar [modelos](modes/guided/templates/) e [pacotes de estilo](modes/guided/style-packs/). |
 
 Após a [instalação](#início-rápido), execute os comandos no workspace. Para experimentar o Guided, troque `native` por `guided`.
 
@@ -453,7 +453,7 @@ O instalador também baixa o Chromium para que o agente consiga tirar capturas d
 | `ga pack <dir>` | Capas da loja e, com `--gif`, um clipe da jogabilidade. |
 | `ga publish <dir>` | Uma entrada no registro quando o jogo passa nas verificações de lançamento. |
 | `ga hub --root .` | Um catálogo local do GameHub. |
-| `ga mod init\|remix\|release` | Cria uma melhoria sempre ativa para o seu save, ou acrescenta uma ao lado de um mod existente, e a publica para download no GameHub. [Jogos compatíveis e guia de instalação](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | Cria uma melhoria sempre ativa para o seu save, ou acrescenta uma ao lado de um mod existente, e a publica para download no GameHub. [Jogos compatíveis e guia de instalação](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Comandos de agentes, revisão e manutenção</summary>

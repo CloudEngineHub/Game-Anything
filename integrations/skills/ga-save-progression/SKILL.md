@@ -12,3 +12,5 @@ Compare playing straight through with resuming just before a choice. Give both t
 Test missing storage, interrupted writes, old data and an unknown future version. Keep the recoverable copy until migration succeeds. A failed local save should be visible without destroying the current run.
 
 [A resumable reward transaction](references/implementation.md)
+
+[Saves and progression](workflow.md)

@@ -24,14 +24,14 @@ test('npm package includes export templates and skill references with Blender au
     'modes/guided/starters/starter-godot/tools/compress-web.mjs',
     'modes/guided/starters/starter-unity/ga.json',
     'modes/guided/starters/starter-unity/engine/Assets/Plugins/WebGL/GaBridge.jslib',
-    'modes/guided/skills/ga-engine-godot/SKILL.md',
-    'modes/guided/skills/ga-engine-unity/SKILL.md',
+    'integrations/skills/ga-engine-godot/SKILL.md',
+    'integrations/skills/ga-engine-unity/SKILL.md',
     'modes/guided/starters/README.md',
-    'modes/guided/skills/ga-game-design/references/hooks.md',
-    'modes/guided/skills/ga-art-direction/references/code-art-recipes.md',
+    'integrations/skills/ga-game-design/references/hooks.md',
+    'integrations/skills/ga-art-direction/references/code-art-recipes.md',
   ]) assert.ok(files.has(required), required);
-  for (const script of ['modes/guided/skills/ga-assets/modeling/scripts/build_asset.py',
-    'modes/guided/skills/ga-assets/modeling/scripts/shapes.py']) assert.ok(files.has(script), script);
+  for (const script of ['integrations/skills/ga-assets/modeling/scripts/build_asset.py',
+    'integrations/skills/ga-assets/modeling/scripts/shapes.py']) assert.ok(files.has(script), script);
   for (const file of files) {
     assert.doesNotMatch(file, /^docs\//u, file);
     assert.doesNotMatch(file, /^modes\/guided\/templates\/room-management\/design\/[^/]*-target\.md$/u, file);

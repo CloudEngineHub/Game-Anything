@@ -67,7 +67,7 @@ export function makeBlindPack(pkg, repo, out) {
   writeFileSync(path.join(root, 'RUN.md'),
     '# Run the blind playtest\n\nOpen the entry URL and follow PLAYTEST.md.\n',
     { flag: 'wx' });
-  copyFileSync(path.join(repo, 'modes/guided/skills', 'ga-blind-playtest', 'PLAYTEST-V2.md'), path.join(root, 'PLAYTEST.md'));
+  copyFileSync(path.join(repo, 'integrations/skills', 'ga-blind-playtest', 'PLAYTEST-V2.md'), path.join(root, 'PLAYTEST.md'));
   return root;
 }
 

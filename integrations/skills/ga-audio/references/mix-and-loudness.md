@@ -1,5 +1,18 @@
 # Mix and loudness
 
+## Why integrated loudness, not peak
+
+Loudness standards measure perceived level with a K-weighted meter (a high shelf and a
+high-pass that approximate the ear), mean square over 400 ms blocks with 75 % overlap, an
+absolute gate at -70 LKFS and a relative gate 10 LU below the ungated mean. LUFS and LKFS are
+the same unit. True peak is measured on a 4× oversampled signal because the waveform between
+samples can exceed the highest sample, and lossy encoding or a cheap DAC will clip on it.
+
+`ga_harness.audio.loudness` implements exactly that, with the coefficients printed in the November 2023 edition
+(stage 1 shelf and stage 2 high-pass for 48 kHz; the 48-tap, 4-phase interpolating FIR from
+Annex 2). Self-test: a 997 Hz sine at -20 dBFS in one channel reads -23.01 LKFS, matching the
+standard's note that a full-scale 997 Hz sine reads -3.01 LKFS.
+
 ## Targets for a browser game
 
 There is no web-game loudness standard. The nearest published numbers:
@@ -65,6 +78,12 @@ the limiter threshold, never remove the check.
 
 ## Ducking
 
+The stinger stage ducks ambience and music by 8 dB with a 30 ms attack, holds through the
+stinger and releases over 600 ms. The voice stage ducks the same beds by 7 dB with a 40 ms
+attack and a 320 ms release. These are starting values for this kit. Dialogue and stingers
+can coexist without canceling each other’s envelopes. Audition important speech and result
+cues together at representative speaker volume. UI ticks leave the beds alone.
+
 Set the full game’s representative 60 s route to -17 LUFS nominal, within -20 to -14 LUFS
 and at or below -1 dBTP. Also meter a busy route with all cues and voice. Check music and
 action contrast at real event density. The audio packs come with measured reference gains.
@@ -78,6 +97,8 @@ A shipped game’s effects, action rate and speaker treatment determine its fina
   first sound.
 - Ramp every user change over 30 ms (`linearRampToValueAtTime`). `setTargetAtTime` never
   reaches its target: the probe measured a residual -58 dBFS when the kit used it for mute.
+
+## Sources
 
 - November 2023 standard, *Algorithms to measure audio programme loudness and true-peak
   audio level*: K-weighting tables, gating (400 ms, 75 % overlap, -70 LKFS, -10 LU), the -0.691

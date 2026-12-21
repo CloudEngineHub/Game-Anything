@@ -27,8 +27,8 @@ export function nativeStages(flow, shared) {
     steps: [
       ...(flow.engine === 'creation' && flow.creationMode === 'guided' ? [
         step('Use modes/guided/references/README.md as needed. Choose your own design and code.', '可按需查阅 modes/guided/references/README.md，自主设计和编码。')
-      ] : [step('Read modes/native/SKILL.md. Design and implement the game directly. Choose all mechanics, rendering, sound and controls.',
-        '读取 modes/native/SKILL.md。自主设计并实现玩法、画面、声音和操作。')]),
+      ] : [step('Read modes/native/creation.md. Design and implement the game directly. Choose all mechanics, rendering, sound and controls.',
+        '读取 modes/native/creation.md。自主设计并实现玩法、画面、声音和操作。')]),
       step('Build one consequential action first. Start ga serve <dir> --json separately, confirm one real input works and immediately share the provisional URL with its device limits. Continue deeper checks while the person plays. When the budget says finalize, stop tuning and report the gaps.',
         '先做一个有后果的操作。独立运行 ga serve <dir> --json，确认一次真实输入有效，立即分享临时试玩链接并说明设备限制。用户试玩期间继续深入检查。预算进入 finalize 时停止调参，列出未完成项。'),
       step('Inspect the starting points and components shown by ga next. Choose a useful combination or none. After freezing requirements, set the target id and title in ga.json. Use those same values when adopting. ga init <dir> --adopt --from <id> --catalog <index> --id <new-id> --title <title> keeps the request while copying a source; ga reuse <dir> --use <component-id> adds a reviewed component. Retain provenance and change actual decisions and consequences.',

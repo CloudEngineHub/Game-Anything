@@ -16,3 +16,5 @@ Compare the opening, a crowded moment and a failure at normal speed. Squint or r
 [Check a local effect against the playable volume](../ga-assets/references/source-fit.md#local-effects)
 
 [code art craft](references/code-art-craft.md) · [code art recipes](references/code-art-recipes.md) · [staging](references/staging.md)
+
+[Art direction, live framing and style review](workflow.md)

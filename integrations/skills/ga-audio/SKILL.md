@@ -17,4 +17,6 @@ For adaptive music, follow a perceptible signal with separate enter and leave th
 
 [accessibility](references/accessibility.md) · [adaptive music](references/adaptive-music.md) · [genre sfx](references/genre-sfx.md) · [mix and loudness](references/mix-and-loudness.md) · [recipes](references/recipes.md) · [web audio platform](references/web-audio-platform.md)
 
-[Web Audio implementation](examples/ga-audio.js) includes envelopes, voice limits, unlock and mixing. Inspect the recipe before adjusting its attack.
+[Web Audio envelopes, voice limits, unlock and mixing](workflow.md#source-examples)
+
+[Sound design, event maps and mix checks](workflow.md)

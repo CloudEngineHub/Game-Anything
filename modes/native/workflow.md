@@ -1,6 +1,6 @@
 # Native workflow
 
-Use your host to browse the [game tools](skills/game-tools/SKILL.md) and search the local catalog. For creation read First playable below. For improvement replay the failing input on the affected device. For delivery run `ga verify <dir> --profile portfolio --level basic` and follow `ga next <dir>`. Read additional interfaces only for requested capabilities.
+Use your host to browse the [game tools](../../integrations/skills/game-tools/cli.md) and search the local catalog. For creation read First playable below. For improvement replay the failing input on the affected device. For delivery run `ga verify <dir> --profile portfolio --level basic` and follow `ga next <dir>`. Read additional interfaces only for requested capabilities.
 
 Run `ga start <dir> "<request>" --mode native`. Pass the original wording verbatim. Inspect the editable opening if present. Keep only useful controls, rules, media and required credits. The default is empty. Only --opening ID installs an opening. Resume with
 `ga next <dir>`. Start another round with the owner's exact change after delivery.

@@ -19,7 +19,7 @@ Chen (CACM 2007, "Flow in Games (and Everything Else)") brings this to games:
 
 What this means for us:
 
-- The curve is planned for **the intended player**. Write their
+- The curve is planned for **the intended player** (recorded in `knowledge.json.learner`). Write their
   starting skill into the Difficulty section.
 - Build **embedded difficulty choices** into beats: an optional harder customer for a bonus, a
   safe route and a fast route, a stretch goal. These widen the flow channel without a difficulty
@@ -30,13 +30,49 @@ What this means for us:
 
 ## 2. Sawtooth curves
 
-Plot attempts and recoveries alongside objective complexity. A short quiet interval after an expensive choice gives the player time to inspect consequences. A second identical quiet interval can turn into waiting. A rising sequence can work when each attempt tests a different hypothesis and failure is cheap. In endurance play a sustained plateau may be the entire point.
+One way to teach several skills is a sawtooth curve. It rises while the player practises a
+set of skills, and it drops when a new skill arrives, because the new skill is taught on easy
+material. Then it rises again, ending a little higher than the previous peak. Linehan et al.
+(2014) found this pattern in all four puzzle games they analysed: difficulty climbs until a new
+skill is introduced, then the cycle restarts with a simple puzzle.
 
-Example. Ask for one accurate placement, then one on a moving surface. Follow it with a slower surface and a tighter gap. Watch whether the player adjusts aim or appears to abandon a control they just learned. If errors cluster at the jump, hold speed constant while introducing the gap. Comparing those attempts tells you more than lowering every speed. Try ending on a use of mastery rather than a spike if the intended emotion is relief.
+Planning rules (ours):
+
+- Each tooth is one rule's teach → practise → test (→ twist). Its peak is 1 band above the
+  previous tooth's peak, or equal for the first two teeth.
+- A drop after a peak is 1–2 bands. Never drop to 1 after the opening, because that reads as
+  filler.
+- A beat that introduces a new concept sits at difficulty ≤ 2, or no harder than the beat
+  before it. New material is taught on easy content.
+- No more than 3 rises in a row (each beat harder than the last) without a plateau or drop.
+  After any peak of 4 or more, the next beat drops, unless that peak is the climax.
+- The climax is the unique maximum (5, or 4 in a gentle game). The last tooth must be the
+  highest.
+- A jump of ≥ 2 bands between adjacent beats needs a reason in `design.md` (usually a twist that
+  reuses mastered atoms). A jump that also introduces a new concept is a **wall**: split it.
 
 ## 3. Measurable difficulty
 
 "Hard" must mean a number. These are the measures `ga` and the playtest can produce.
+
+| Measure | Definition | Source of data |
+|---------|------------|----------------|
+| clear rate of beat *b* for agent *A* | P(the game is still `playing` or `won` when the phase leaves *b*, given *A* entered *b*) | agent episodes with `phase()` |
+| hazard of *b* | 1 − clear rate: the share of entries that end in a loss inside *b* | same. This is what the `difficulty` gate uses for the random agent |
+| restart clear rate | clear rate of *A* when started from a healthy snapshot taken at *b*'s entry (removes damage carried over from earlier beats) | snapshot / restore |
+| skill-ladder rung | the weakest agent in a ladder (random → depth-1 greedy → informed with 1 rollout → informed) that clears *b* ≥ 80 % | ladder runs |
+| win margin | how far past the win line the informed agent finishes (for example capital 63 vs. needed 50 = +26 %) | final state |
+| decision sharpness | the gap in rollout value between the best and the median legal action at decision points in *b* | search agent internals |
+| attempts per clear, time per attempt | per beat, from humans | blind playtest log |
+
+Survival analysis is the professional framing for hazard. Isaksen, Gopstein and Nealen (FDG
+2015, and their 2018 extension) estimate difficulty curves from the hazard of losing, using
+simulated players. Published studies from 2018 and 2020 predict per-level pass rates with
+automated play before release, using calibration against millions of human attempts. The
+Game-Anything gate checks consistency between the plan and agent measurements. A blind
+playtest supplies the human evidence.
+
+Known biases of the random-agent hazard (the current gate):
 
 1. **Delayed consequences are attributed late.** If over-lending in beat 2 sinks the bank in beat
    4, the death counts against beat 4. In a knowledge game with delayed consequences (common:
@@ -50,6 +86,17 @@ Example. Ask for one accurate placement, then one on a moving surface. Follow it
 
 **Target bands.** For the *intended player*, which we approximate with a mid-ladder agent
 (informed with 1 rollout, or ε-noisy informed), and for first-time humans in the playtest:
+
+| kind | target clear rate | why |
+|------|-------------------|-----|
+| teach | ≥ 95 % | failure here teaches only if it is cheap and rare |
+| practise | 80–95 % | near the "85 % rule" sweet spot for learning (below) |
+| test | 65–85 % | real pressure; the misconception must bite |
+| twist | 60–85 % | same, plus surprise |
+| rest | ≥ 95 % | release |
+| climax | 50–75 % (per attempt) | highest stakes; retries expected and cheap |
+| whole game, informed agent | ≥ 60 % (current `outcome` gate) | winnable by rule-following play |
+| whole game, random | ≤ 5 % (current gate) | the knowledge, not luck, wins |
 
 Two anchors behind these bands, with their limits:
 
@@ -73,7 +120,7 @@ in the first third of the game, the remaining two thirds have no tension.
 
 ## 4. Difficulty knobs
 
-Identify which parameter changes the decision before combining changes.
+Name the knob for every rise in `design.md`. Prefer the knowledge knobs.
 
 **Knowledge knobs** (difficulty comes from understanding the rule):
 
@@ -87,6 +134,12 @@ Identify which parameter changes the decision before combining changes.
 - the share of decisions where the rule matters, compared with neutral ones
 
 **Load knobs** (use sparingly, never as the only source of difficulty):
+
+- volume: customers, enemies or pieces per beat
+- tempo: actions per minute required, timers
+- simultaneous threats or parallel queues
+- branching: legal actions per decision (keep ≤ 4 at the start, per the `onboarding` gate)
+- required lookahead (steps of planning)
 
 **Economy knobs:** starting resources, income rate, cost of mistakes, recovery tools (loans,
 undo, shields), and the size of random variance.
@@ -115,6 +168,8 @@ designer's intent; it can be exploited (play badly to get help); when noticed, i
 success; it makes outcome measurement meaningless if it reacts to the same signal it is meant to
 measure.
 
+**Policy for Game-Anything** (the gates depend on it):
+
 | Allowed | Not allowed |
 |---------|-------------|
 | player-chosen assists that are visible and recorded in state (slower tempo, previews, undo) | hidden adjustments in `test`, `twist` or `climax` beats |
@@ -122,11 +177,26 @@ measure.
 | between attempts: offer an easier retry of a failed beat, recorded in state | rubber-banding that rescues a failing player |
 | embedded difficulty choices (optional harder goals) | randomness from wall-clock time or anything outside seed + actions (breaks `determinism`) |
 
+Why: an adjustment that rescues a flailing human also rescues the random agent and the
+misconception agent. It raises random win rates (the `outcome` gate) and shrinks the learning
+gap (the `groundTruth` gate). It is also the honest reason: if the game forgives the misconception,
+it stops teaching the rule.
+
 ## 6. Failure cost proportional to frequency
 
 If a beat fails with probability *p* per attempt and each failure costs *L* seconds of replay,
 the expected replay overhead per clear is *L · p / (1 − p)*. At *p* = 0.5 a player spends as
 long replaying as playing. Rules (ours):
+
+- Expected replay overhead per beat ≤ 50 % of the beat's own `minutes`. Across the whole
+  session, ≤ 25 % of `sessionMinutes`.
+- Beats with a planned clear rate < 80 % restart at the beat's start (a checkpoint), never at
+  the game's start. The retry is one click and under 3 s to playable.
+- The rarer a failure, the more it may cost (a climax loss may cost the climax; a teach-beat
+  slip costs seconds).
+- Every loss screen names the cause and the moment ("Day 7, 10:40: the vault could not pay
+  Mrs. Li, 3 customers waiting"). This is what the blind playtest checks as P1 "cannot
+  understand why it lost".
 
 ## 7. Recovery
 
@@ -139,3 +209,11 @@ long replaying as playing. Rules (ours):
   the damage using the rule. That is a twist or a rest with a goal, not dead time.
 - **Keep the comeback honest.** Recovery must still require following the rules. A comeback
   that random play also gets is rubber-banding.
+
+## When to change the curve
+
+Plot attempts and recoveries alongside objective complexity. A short quiet interval after an expensive choice gives the player time to inspect consequences. A second identical quiet interval can turn into waiting. A rising sequence can work when each attempt tests a different hypothesis and failure is cheap. In endurance play a sustained plateau may be the entire point.
+
+Example. Ask for one accurate placement, then one on a moving surface. Follow it with a slower surface and a tighter gap. Watch whether the player adjusts aim or appears to abandon a control they just learned. If errors cluster at the jump, hold speed constant while introducing the gap. Comparing those attempts tells you more than lowering every speed. Try ending on a use of mastery rather than a spike if the intended emotion is relief.
+
+Identify which parameter changes the decision before combining changes.

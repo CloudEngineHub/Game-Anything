@@ -62,6 +62,15 @@ The player places, connects and tests a working object or network. The test shou
 
 Use this table for templates that lack a family-specific recipe, such as fishing, exploration and tactics. Start with the practitioner and copy the visible structure into the game's own world.
 
+| Pattern | Situation and decision | Measure in play | Avoid |
+|---|---|---|---|
+| Safe opening | Start within reach of the tool and goal. Give a quick cue at the object. Let a bad attempt fail cheaply and a good one visibly change the scene. | Seconds to purposeful action and success, repeated prompt use, and cost to retry. | A mandatory explanation screen before control starts. |
+| Ramp | Repeat the verb in a slightly more demanding situation. Increase one pressure variable and keep the effect readable. | Clear rate, completion time and the main error on the same seed set. | More repetition with the same decision and stakes. |
+| Twist | Change the visible context so the old tactic no longer works everywhere. Leave a contrasting safe case for comparison. | Adaptation on the next attempt and whether players can identify the difference. | A surprise exception with no cue. |
+| Combination | Make two familiar rules matter at once through position, resource or timing. Leave two defensible lines. | Strategy variety and differences in result by route or loadout. | Checks passed by one rote input chain across all cases. |
+| Finale | Make the stakes clear, then ask for a known skill under pressure and show the consequence in the world. | Completion, why players think they won or lost, and voluntary retry. | A new essential input, rule or icon in the decisive moment. |
+| Optional mastery | Offer a detour, stricter contract or rarer target with a legible cost and a path back or retry. Reward precision or exploration. | Take rate and completion by prior experience, and return time to the main route. | Locking core progress behind the detour. |
+
 **Curve.** Plot decision pressure and recovery separately from spectacle. A scene can be dramatic while decision pressure falls. Aim for a rising envelope with a trough before the largest peak. When a new idea needs another safe attempt, put that attempt in the trough.
 
 **Rewards.** Use strong immediate feedback for the verb, a concrete result at the end of the encounter, and progression at a natural break. Space durable rewards so each gives the player time to try it before the next arrives. Play two fixed seeds without bonus resources and check for stock, health or currency shortages introduced by the reward schedule.

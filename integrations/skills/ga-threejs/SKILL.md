@@ -1,6 +1,6 @@
 ---
 name: ga-threejs
-description: Build an offline Three.js or WebGL game with playable scale, readable depth, local modules, lighting, procedural scenery and reliable camera movement. 三维场景、3D 网页游戏、离线依赖、空间辨识。
+description: Build an offline Three.js or WebGL game with playable scale, readable depth, local modules, lighting, procedural scenery and reliable camera movement. 三维场景、3D 网页游戏、离线依赖、空间辨识。 Not for unrelated server development.
 ---
 
 # Make the next move legible in 3D

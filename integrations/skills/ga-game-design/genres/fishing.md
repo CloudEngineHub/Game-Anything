@@ -1,70 +1,56 @@
 # Fishing
 
-## Choose waters and tackle before committing to a catch
+- **Core verb** Read the water, pick a bait and depth, cast, strike on the bite and play the fish.
+- **Fantasy** Work a familiar stretch of river at dawn and find the fish that make the trip worth it.
+- **Knowledge fits** Freshwater ecology and hydrology determine which species can feed at a
+  location, depth and time. Seasonal temperature, current and cover shift fish activity. A bait
+  and depth that work along a slow reed margin can drift past fish holding deep in the channel.
+  Use documented local species and model their behavior within the selected watershed.
+- **Screen** Choose a bank-side view, depth cutaway or boat follow camera. Put bite and tension cues on the float, line or rod.
+- **Examples**
+  - Ice fish for perch in a short present-day lake session. Choose a hole, a depth and jig movement.
+  - Run a 1930s mountain-reservoir angling circuit across seasons. Lure choice, temperature and fish depth change the best route.
+- **First minute** Bait the hook and cast beside an eddy within 30 seconds. The float rides upright
+  at depth, twitches once, then dives on a committed bite. Bring the first fish to the bank or see
+  it slip away and have the rig back in hand for a new cast.
+- **Ask** Waters (one seasonal river) · pace (quiet wait and short fight) · stakes (land a target
+  catch before the trip ends) · progression (catch log and new water access).
+- **Tension** Stay in water with visible feeding activity or walk to deeper water with a chance at
+  a different species. A bait swap spends fishing time. Pulling harder can win line while the fish
+  is tired or snap it during a surge.
+- **Feel** The float leans with current, dips briefly at a nibble and disappears with a splash on
+  a bite. Line angle, rod bend and reel sound change together as the fish pulls.
+- **Ceremonies**
+  - On a committed bite, the camera holds on the float for the splash and the rod tip bends into
+    frame. The line stays visible while the player strikes.
+  - On landing a first species or personal record, pan with the fish to the bank as the angler
+    holds it briefly above the water. Enter its size, habitat and season in the catch log after the
+    release, with a distinct sound for a new entry.
+- **Playable trial — Reservoir sampling trip**
+  - **Decision.** Choose a reed edge or the old channel and set bait depth. A warm surface layer can move the target species down while cover changes where it feeds.
+  - **Evidence.** On the same trip seed, switch only the bait depth and log encounters. At the same bite, replay taking line in a lull and through a surge. Show the difference at the float and rod. Include the first meaningful choice and finish through a result and retry with ordinary controls.
+  - **Environment.** Expose visible water and tackle cues only. Verify the landed species on held-out weather and water combinations. Compare informed and baseline runs with matching seeds.
+  - [Design evidence and paired play examples](../teardowns/fishing.md)
+- **Design examples**
+  - Give different waters distinct groups of fish so a new catch rewards exploring.
 
-1. Set the first trip in a reservoir with float, lure and bottom fishing. Give species different spots and day/night windows, including a reason to fish at night.
-2. Cast, wait, set, adjust drag and reel. Over minutes, change bait, hook or method to test a water read. Use outposts and tasks to find new spots on a full trip.
-3. Let time, location and hook size narrow the catch. Offer a longer night session or more tackle space as distinct investments.
-4. Put casting and the first catch before shopping, bait changes and drag adjustment. Add four hands-on tasks to expand those options.
-5. Fit outpost tasks to spawn conditions. Add daily and weekly returns that demand different times of day and hook choices.
-6. Pay for catches so money follows play. Test where gold and diamond tiers appear with player feedback and tune both spawn rates and locations.
-7. Use haptics to communicate pull and give different catch sizes distinct landing reactions.
-8. Frame the water and shore before adding tools. Keep the tackle handbook separate, and brighten night enough to read the water while preserving different conditions.
-9. Invite a small player council to test day/night, interface and onboarding changes. Trim opening steps that delay the first cast.
-10. Compare several casts at two spots and ask what makes moving worthwhile.
+    Reference: Call of the Wild: The Angler’s waters with distinct species.
 
-Reference: The Angler’s spot and tackle choice across day and night.
+  - Show line tension at the rod and let rig choice affect the fish’s visible response.
 
-## The weakest part of the rig
-
-1. Put rod, fish and water in the first-person sightline. Let water motion, fish behavior and material stress affect the same retrieve.
-2. Cast and watch the rig through the retrieve. Over minutes, vary depth, line or method. Travel to new water, pursue a target or compete and take home a record catch.
-3. Give float, spinning and bottom methods different presentations. Model the fish and limits of the line, rod and reel so the weakest part matters.
-4. Teach one basic float-fishing action with a clean landing view and a recoverable line break.
-5. Move from testing another spot to new waters, equipment and competitions. Keep the long run about trophies while making a relocation quick.
-6. Keep basic and specialized gear in the same constraints. If specialized gear has a price, test that the target and water still determine which gear works.
-7. Show equipment damage and use the rod and line to convey tension in front of the water.
-8. Keep the landing spot and pull at the center, with secondary indicators at the edge.
-9. Expand by waterway after proving one lake. Test a shared boat when adding offshore trips.
-10. Change the target at fixed budget and check that the better rig can change as well.
-
-Reference: Fishing Planet’s tension and tackle limits.
-
-## A catch that has to fit before you sail home
-
-1. Set out from a research pier to harvest specimens. Explore farther waters at increasing risk and offer a low-pressure option for players who want collection and travel alone.
-2. Catch and pack one specimen in seconds. Plan space, stops and the return over minutes. Sell at the pier, refit and travel farther over repeat outings.
-3. Give equipment and hull damage the same grid cells as catch. Damage can destroy cargo. A new rig consumes space and a detour consumes daylight.
-4. Start with a place to fish and a nearby market. Let residents' requests draw the next outing farther away.
-5. Spend the same day/night clock on the catch and the journey home. Let refits open new waters and shortcuts across familiar routes. Preserve collection in low-pressure play.
-6. Trade sale value, remaining slots and new capabilities. Have testers pack an odd shape into the last few cells.
-7. Fill the slots visibly when a catch fits, and show damage immediately as missing sections of the same hold.
-8. Compose the boat and water as the main shot and keep unknown shorelines distinct in silhouette. Show gear, cargo and damage together in the hold.
-9. Prototype grid packing by hand before investing in it. Test whether a difficult-to-aim first-person boat tool justifies its implementation and whether shared tools work on several waters.
-10. Compare a detour to one more spot with returning immediately. Time, risk of loss and the value of the next catch should compete.
-
-Reference: DREDGE’s shared cargo and damage grid.
-
-## Our rules
-
-Use these checks in greybox and slice playtests.
-
-1. **first-cast** Provide a ready-to-fish starting rig and a visible spot to cast. Let players make a cast on their own within 30 seconds of entering.
-2. **spots-differ** Set up two distinguishable spots at the same time of day. With the same rig, check that bites or species differ.
-3. **bait-depth** Changing bait or depth should change where bait and fish can meet. Replay at the other spot and check that the better rig changes.
-4. **true-bite** Distinguish a nibble from a firm bite on the float, rod tip or line. Check that early and late hook sets differ.
-5. **reel-fight** With the same fish and gear, compare reeling during a pause against pulling through a run. Check for different landing or line-break outcomes.
-6. **wait-and-recast** While waiting, allow observation, moving and recasting. After a miss or an empty cast, return quickly to water the player can fish.
-7. **trip-cost** Give moving, changing rigs and waiting for another bite at least one visible cost. Play a trip in each of two promising spots.
-8. **catch-show** Reveal a first or record catch at the water with fish movement and sound, then log the landed fish.
-9. **tackle-progression** Give new gear access to a new depth or method. Use two species to verify that a costlier piece of gear can lose its advantage.
-10. **water-first** Give most of the frame to water, fish, rod and line. Check that both languages on desktop and phone keep contact points legible and that firm bites read without sound.
-11. **one-water-first** Finish the loop for catches and empty casts in one waterway. Have newcomers play it and find the cast where they stall before quitting. Expand species and maps afterward.
-
-### How to judge the playable slice
-
-Watch a newcomer go from reading the water to landing a fish, then compare a wrong bait or a premature hook set. Check whether they can say whether to move, change bait or change timing, and whether the float, line and fish read on a phone. Compare landing rates for skilled and random rig choices on held-out samples.
-
-## How domain rules determine the catch
-
-Choose two species from local sources for the selected water. Record seasons, habitat, depth and suitable methods. Make the waterline, current, cover and time of day visible cues. Spot and rig determine whether the bait reaches a feeding layer, fish behavior determines contacts and bites, and line handling decides the landing. On the same seed, swap rigs between flowing shallows and still deep water and verify that available species or bite rates change. Record the size of those effects in the game's own tuning data. [Waters and habitat guidance](https://tpwd.texas.gov/fishboat/fish/didyouknow/inland/bass_spots_fall06.phtml)
+    Reference: Fishing Planet’s line response to fish and rig choice.
+- **Traps** Identical catches across habitats, a float with unreadable states, or a catch log that
+  awards the same entries before the player lands anything.
+- **Edu trap** A species ID prompt that awards a catch bypasses angling. Make habitat, bait, depth
+  and strike timing change the catch itself. The log records what the player landed.
+- **Scale**
+  - **Vertical slice** At least 60 minutes across waters and seasons that change habitat,
+    tackle, hook timing and the fight. Catches fill the log and open trips with different
+    conditions. A brief for one species can be a complete minigame around one short trip.
+  - **Full content** For a whole freshwater ecology brief, prove a second seasonal pattern, then
+    build 6–10 waters, 25+ documented species and 12–25 hours of trips and collection.
+- **Agent challenge** Habitat inference and action timing under partial observation. Vary current,
+  temperature and bite cues. Verify the landed catch before the trip ends. Hold out site and
+  season combinations and keep the fish's hidden state out of observations.
+- **Later** Add the second water when changing a rig or fishing at a different depth already
+  changes which fish the player can reliably land at the first.

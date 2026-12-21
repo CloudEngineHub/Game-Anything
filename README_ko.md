@@ -122,13 +122,13 @@
 
   **[v0.1.3이 npm에 나왔습니다](https://www.npmjs.com/package/game-anything) — 명령 하나, 게임을 만드는 두 가지 방법.** 새 폴더에서 `npx --yes game-anything@latest init`을 실행한 뒤 코딩 어시스턴트로 여세요. 설치기가 기존 작업 공간 지침은 그대로 두고 Chromium, 격리된 Python 환경, 오디오 검사, FFmpeg를 설치합니다. [빠른 시작](#빠른-시작) · [v0.1.3 릴리스 노트](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **[v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2)에서 나온 두 모드를 써 보세요.** 에이전트에게 같은 브리프를 두 번 주세요. "물이 빠지기 전에 페리를 집으로 데려가라." [Native](modes/native/workflow.md)에서는 에이전트가 플레이어가 물을 읽고, 배를 몰고, 경고를 듣는 방식을 직접 설계합니다. [Guided](modes/guided/SKILL.md)에서는 여러분이 메커니즘을 고르고, 아트 디렉션을 검토하고, 전체 빌드 전에 첫 장면을 플레이합니다.
+  **[v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2)에서 나온 두 모드를 써 보세요.** 에이전트에게 같은 브리프를 두 번 주세요. "물이 빠지기 전에 페리를 집으로 데려가라." [Native](modes/native/workflow.md)에서는 에이전트가 플레이어가 물을 읽고, 배를 몰고, 경고를 듣는 방식을 직접 설계합니다. [Guided](modes/guided/creation.md)에서는 여러분이 메커니즘을 고르고, 아트 디렉션을 검토하고, 전체 빌드 전에 첫 장면을 플레이합니다.
 
   **두 빌드를 비교해 보세요.** `--mode native`와 `--mode guided`로 프로젝트를 따로 시작하세요. 두 모드 모두 같은 도구로 지는 플레이를 녹화하고, 키보드·터치 조작을 확인하고, 처음 하는 사람이 무엇을 보고 듣는지 검토합니다. 각 프로젝트는 다시 열어도 자기 모드를 기억합니다. [페리 예시 해 보기](#제작-모드-고르기)
 
   **3D 도구와 커뮤니티 수정.** Three.js 스타터에 절차적 소품, 조명, 물리 헬퍼가 추가됐습니다. Blender에서 모델을 가져오거나 Godot·Unity 프로젝트를 웹으로 내보낼 수 있습니다. 이번 릴리스에는 병합된 PR 30개와 기여자 18명의 작업이 들어 있고, Windows 설치, GameHub 키보드 포커스, 게임 내 언어 전환 수정이 포함됩니다. [변경 기록](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **첫 플레이 장면을 위한 오프라인 에셋 84종** — [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio)로 애니메이션 캐릭터부터 3D 소품, 효과음까지 13개 분류를 둘러보세요. `ga art plan`으로 첫 수에 필요한 것을 나열한 뒤 `ga art assemble`로 에셋을 게임에 연결하고 장면 스크린샷을 검토합니다.
+- **2026-12-13** 🎨 **첫 플레이 장면을 위한 오프라인 에셋 84종** — [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio)로 애니메이션 캐릭터부터 3D 소품, 효과음까지 13개 분류를 둘러보세요. `ga art plan`으로 첫 수에 필요한 것을 나열한 뒤 `ga art assemble`로 에셋을 게임에 연결하고 장면 스크린샷을 검토합니다.
   고정 프레임 위치로 애니메이션 시트를 내보내거나, FFmpeg로 동영상 클립을 스프라이트 시트로 바꾸거나, 이미지(Nano Banana 3), 동영상(HappyWan, Seedance), 시각 피드백(MiniMax M4)용 선택 제공자를 쓸 수도 있습니다.
 
 - **2026-12-12** 🛠️ **기여자 여덟 명의 커뮤니티 수정 11건** — Street Band의 다시 하기는 이전 결과 없이 시작하고, Twelve Months at the Bank와 Auntie Chen's Pills는 환자 이름까지 모든 문장을 새 언어로 바꿉니다([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#38](https://github.com/HKUDS/Game-Anything/pull/38), [#39](https://github.com/HKUDS/Game-Anything/pull/39), [#40](https://github.com/HKUDS/Game-Anything/pull/40), [#41](https://github.com/HKUDS/Game-Anything/pull/41). #41은 `ga init`이 소문자 슬러그가 아닌 게임 ID를 거부하게도 합니다). Truss Me!는 에이전트가 한 번의 수 묶음 안에서 다음 현장으로 넘어가도 계속 그립니다([@StAr1e](https://github.com/StAr1e), [#32](https://github.com/HKUDS/Game-Anything/pull/32); [@Komorebi-GZM](https://github.com/Komorebi-GZM), [#37](https://github.com/HKUDS/Game-Anything/pull/37)). 3D 스타터에서 달리는 캐릭터의 그림자가 경사로에 평평하게 놓입니다([@HEOJUNFO](https://github.com/HEOJUNFO), [#49](https://github.com/HKUDS/Game-Anything/pull/49)).
@@ -254,7 +254,7 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 
 ### 이미 가진 게임을 위한 모드
 
-모드는 이미 플레이하는 게임에 여러분의 저장 파일이나 월드 안에서 실제 규칙 하나를 더합니다. GameHub의 다운로드는 누군가 게임에서 끝까지 플레이해 보기 전까지 미검증으로 표시됩니다. [모드 만들고 설치하기](modes/guided/skills/ga-mod/SKILL.md)
+모드는 이미 플레이하는 게임에 여러분의 저장 파일이나 월드 안에서 실제 규칙 하나를 더합니다. GameHub의 다운로드는 누군가 게임에서 끝까지 플레이해 보기 전까지 미검증으로 표시됩니다. [모드 만들고 설치하기](integrations/skills/ga-mod/SKILL.md)
 
 ## 나만의 게임 만들기
 
@@ -270,7 +270,7 @@ Game-Anything은 단순한 학습 루프를 따릅니다.
 | 모드 | 게임을 설명한 뒤 일어나는 일 |
 | --- | --- |
 | [Native](modes/native/workflow.md) | 에이전트가 여러분의 브리프와 빈 프로젝트로 시작합니다. 규칙, 엔진, 조작, 비주얼, 사운드를 에이전트가 고릅니다. |
-| [Guided](modes/guided/SKILL.md) | 에이전트와 함께 설계, 스타일, 첫 플레이 장면을 검토합니다. 에이전트는 [템플릿](modes/guided/templates/)과 [스타일 팩](modes/guided/style-packs/)을 활용할 수 있습니다. |
+| [Guided](modes/guided/creation.md) | 에이전트와 함께 설계, 스타일, 첫 플레이 장면을 검토합니다. 에이전트는 [템플릿](modes/guided/templates/)과 [스타일 팩](modes/guided/style-packs/)을 활용할 수 있습니다. |
 
 [설치](#빠른-시작) 후 작업 공간에서 다음 명령을 실행하세요. Guided로 해 보려면 `native`를 `guided`로 바꾸세요.
 
@@ -453,7 +453,7 @@ Windows에서는 Git Bash나 WSL에서 실행하세요. 모든 도구로 게임�
 | `ga pack <dir>` | 스토어 표지, 그리고 `--gif`를 주면 플레이 영상 |
 | `ga publish <dir>` | 게임의 릴리스 검사를 통과하면 레지스트리 항목 |
 | `ga hub --root .` | 로컬 GameHub 카탈로그 |
-| `ga mod init\|remix\|release` | 내 저장 파일용 상시 적용 확장을 만들거나 기존 모드 옆에 하나를 더한 뒤, GameHub 다운로드용으로 공개합니다. [지원 게임과 설치 안내](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | 내 저장 파일용 상시 적용 확장을 만들거나 기존 모드 옆에 하나를 더한 뒤, GameHub 다운로드용으로 공개합니다. [지원 게임과 설치 안내](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>에이전트, 리뷰, 유지 관리 명령</summary>

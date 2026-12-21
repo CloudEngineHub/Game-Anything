@@ -14,3 +14,5 @@ Try muted audio, grayscale, magnification and reduced motion. Watch for a missin
 ## Further reading
 
 [canvas equivalents](references/canvas-equivalents.md) · [palettes](references/palettes.md)
+
+[Accessibility by default](workflow.md)

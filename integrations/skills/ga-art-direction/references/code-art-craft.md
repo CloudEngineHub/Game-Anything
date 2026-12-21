@@ -4,6 +4,12 @@ A working handbook for art that is drawn by code (2D canvas, SVG or a browser 3D
 in short rounds against real references. It is written for the agent that draws, and for the
 independent reviewer who has to say why something looks cheap.
 
+Use the [art-direction checklist](../workflow.md#code-art-craft)
+for the order of work. §§2–14 give implementation techniques, and §15 applies them to a bank lobby.
+The [review rubric](../../ga-art-review/references/rubric.md) describes the live checks. §16 lists the sources. Numbers marked *house* are our own starting
+values, not taken from a source. Calibrate them on the reference board and change them in
+`design/art.md` when the references disagree.
+
 All recipes are plain JavaScript for `CanvasRenderingContext2D`. They are written to be copied
 into a game's `art.js` and adapted, not imported.
 
@@ -27,6 +33,8 @@ Code art looks cheap for the same few reasons almost every time:
 ---
 
 ## 2. Value structure and composition
+
+### Numbers (*house*, calibrate on `design/refs/`)
 
 - Greyscale range of the play area, using the perceptual lightness channel: 2nd percentile ≤ 0.25 and 98th percentile
   ≥ 0.85. This guarantees a real black and a real light somewhere.
@@ -63,6 +71,20 @@ function debugView(ctx, mode) {
 ```
 
 ---
+
+## 3. Colour
+
+### Numbers (*house*)
+
+- A ramp has 5 steps: deep shadow, shadow, base, light, highlight. Perceptual lightness steps of about
+  0.08–0.12, with hue shifted 8–20° per step toward the light colour going up and toward the
+  ambient colour going down. Chroma peaks at the base or light step and drops 30–50% at the
+  highlight.
+- The number of hue families is set by the references, not by a fixed rule. The owner's bank
+  reference has 10–12 15° bins above 2% of chromatic pixels (§13.1). Consistency comes from role
+  organisation and shared ramps, not from few hues. Stay within ±2 bins of the board (§17 A5).
+- High-chroma pixels (perceptual chroma > 0.12): ≤ 10% of the frame, and most of them in the focal
+  region and the signal elements.
 
 ### Recipe: perceptual palette ramp (outputs sRGB hex, so it works in every canvas)
 
@@ -112,6 +134,8 @@ function ramp(baseHex, { lightHue = 75, ambientHue = 265, dL = 0.1, shift = 0.12
 
 ---
 
+## 4. Light and material in canvas 2D
+
 ### The light model to draw (from the classic academic sequence)
 
 Every lit object shows, in this order from the light: **highlight → light (local colour) →
@@ -122,6 +146,16 @@ or form shadow, contact shadow) turns a sticker into an object. The cited render
 (2014) is the usual reference for this sequence.
 
 Rules we apply:
+
+- **One key light direction for the whole frame**, written in `art.md` as a unit vector, used by
+  every shading function. A second, colder fill (the ambient light) colours the shadows.
+- **Shadows are hue-shifted and multiplied, never black at an alpha.** Use the ambient ramp's
+  deep step with `globalCompositeOperation = 'multiply'`.
+- **Every object that stands on something gets a contact shadow.** A tight dark core plus a wide
+  soft falloff.
+- **Rim light separates characters from the background.** Give each role a recognizable silhouette
+  first, then use rim highlights for separation from the scene.
+- **Material is mostly in the highlight**:
 
 | Material | Value range | Highlight | Texture | Notes |
 |---|---|---|---|---|
@@ -219,6 +253,8 @@ function applyLight(ctx, lc) {
 ```
 
 ---
+
+## 5. Texture via noise
 
 ### Recipe: seeded noise, fBm, and baking
 
@@ -347,12 +383,22 @@ function taperStroke(ctx, pts, w0, w1, color) {
 Pick one stylisation and commit to it; mixing (vector characters on a painterly background,
 pixel icons in a vector UI) is the most common source of "not one game" incoherence.
 
-Use the three studies in art direction §4
+| Style | Looks finished when… | Costs in code | Pick it when the brief… |
+|---|---|---|---|
+| **Flat vector with painted light** (shapes plus gradients, form and contact shadows, noise texture) | values are planned, every shape is shaded, line weight is varied | Low–medium. Canvas 2D or SVG. Characters drawn from a parts kit | asks for "illustrated", "cosy", "pretty". Not a default for anything: there is no house style |
+| **Painterly 2D** (soft edges, brush-like texture, lost-and-found edges) | edges vary (hard at the focus, soft elsewhere), there is colour noise inside planes | Medium–high. Needs many baked textured brush stamps | is moody or atmospheric, has few moving parts, and is mostly about mood |
+| **Pixel art** (fixed low internal resolution, integer scaling) | there is a strict pixel grid, limited palette ramps, clean clusters, no mixed pixel sizes | Low per asset but needs discipline. Render to a small canvas, then scale by an integer with `imageSmoothingEnabled = false` | is retro, arcade or roguelike, or needs a very fast pipeline at small sizes |
+| **Low-poly or toon 3D**, including the cutaway isometric diorama (§13.3) | the light is designed (key, fill, rim, AO), there are fog layers, the silhouette reads from the camera | Medium–high. Geometry, shaders, performance tiers | needs a camera that moves, real depth, or many units in space |
+| **Diagrammatic or infographic** | the typography and grid are excellent, motion explains | Low | never as the whole game (Game-Anything always promises a world); only as the skin of an in-world instrument, map or blueprint |
+
+Use the three studies in [art direction §4](../workflow.md#4-explore-at-style-review-then-develop-the-approved-look)
 to choose a style that serves the brief and whose finish can be proved on the selected art
 line. For an expressive cast, test the motion early. Use a constructed parts kit, a compatible
 open rig or anchor-derived poses according to what holds up in the playable proof.
 
 ---
+
+## 8. Character construction from a parts kit
 
 ### Principles
 
@@ -417,7 +463,7 @@ Pose with a few angles (head tilt, torso lean, arm rotation) driven by state, an
 **When to stop building and reuse**: if the brief needs many expressive, animated characters
 (walk, sit, gesture, react) at more than about 120 px tall, evaluate a mature open-source
 character or animation system before investing rounds in a hand-built kit. Record the decision
-and licence in `your attribution record`.
+and licence in `game/assets/manifest.json`.
 
 ---
 
@@ -541,6 +587,8 @@ function walkPose(phase) {           // phase in cycles
 
 ---
 
+## 11. Depth and effects
+
 ### Depth
 
 - **Atmospheric perspective.** Distant things get lighter, lower in contrast, lower in
@@ -650,6 +698,30 @@ like a generic web app.
 | Ceremony | A dice check takes over the bottom panel: two big dice, a "?" for the unknown, and a large red difficulty number | **Turn the key calculation into a moment** with build-up, a reveal and a result. |
 
 ### 13.2 Building an identity for a new game
+
+1. **Pick one concept from the theme**, not from another game. Ask: what object or medium does
+   this world live in? (A ledger, a newspaper, a banknote, a board game, a stage play, a
+   security monitor, a shop window, a museum diorama.) What is the most characteristic graphic
+   craft of the period and place? (Woodblock, engraving, Art Deco, enamel signage, comic,
+   risograph.)
+2. **Derive the four layers from the concept**, and write them into `design/art.md` under
+   `## Identity`:
+   - the **frame** (what device surrounds the play: the page, the monitor, the stage);
+   - the **background** (the pattern family and how its colours map to game states);
+   - the **UI skin** (panel shape, outline weight, shadow type, tab or label shape, button
+     press, type);
+   - the **character conceit** (the material the people are "made of", their border, texture
+     and silhouette rule).
+3. **Share three things across all layers**: the same small UI palette (an ink, a paper and one
+   accent, plus the role colours), the same line weight and shadow style, and the same angle or
+   corner language (rounded vs slanted vs scalloped).
+4. **Map state to the identity**, not to overlays: calm, tension, crisis and night are different
+   background colourways and light maps (§4), never a translucent rectangle.
+5. **Design the two or three ceremonies**: the moments the game is about (for bank-run: approving
+   a risky loan, the night's ledger, the run starting, the central bank call). Each gets
+   staging, anticipation, a reveal and an aftermath (§9, §11).
+6. **Check identity with crops.** Cut ten random 10% crops from the shots. Each should be
+   recognisable as this game, and none should look like a default web component.
 
 **Visual directions for a bank-management game**
 
@@ -823,6 +895,14 @@ function speech(ctx, { x, y, w, h, tail, ink, paper, portrait, name }) {   // ta
 
 **Ceremony moment** (the structure, for any key check or reveal):
 
+| Beat | Duration (*house*) | What happens |
+|---|---|---|
+| Hush | 150–250 ms | The world dims through the light map (§4), the background switches to its tension colourway, and the camera pushes in |
+| Build-up | 400–900 ms | The object of chance or judgement appears big (dice shaking, a ledger page turning, a stamp hovering), with the odds or difficulty shown large |
+| Reveal | 80–150 ms | A snap: overshoot (easeOutBack), a flash for 1–2 frames, a sound |
+| Result | 600–1200 ms | The outcome in the role colour, a short line of text, and characters reacting in the world |
+| Release | 200–300 ms | Back to the play view, with the consequence visible in the world (coins move, the crowd grows) |
+
 Always skippable after the first time, and never longer than about 2.5 s in total.
 
 ---
@@ -891,6 +971,18 @@ the same camera and test the outcome with the real HUD and both locales.
   go dark blue; lamp shades and lit windows stay emissive.
 - Evidence: check A3 (L spread ≥ 0.55, dominant group ≥ 45%), check A7 (night chroma ratio ≥ 0.4), and the squint view.
 
+**Materials and texture**
+- Generate ramps from the `art.md` base colours with `ramp()`. Shift the rug off the danger hue
+  (toward a deep teal or desaturated wine) or move red out of the danger role.
+- Bake textures: plaster with lamp falloff, planks with grain and staggered ends, marble veins,
+  brushed brass with banded highlights and dark reflections on the grille and vault door, and
+  coins with a rim highlight.
+- Give the vault a real round door (seen three-quarter, with its thickness, bolts and hinge)
+  as the brightest metal in the scene. Jitter every repeated element and add prop clusters on
+  the counter (ledger, inkwell, bell, stamp, nameplate).
+- Evidence: check A5 and A6, plus 100% crops of the counter and the vault against the
+  references.
+
 **Characters**
 - Build the parts kit (§8): 3 body types, 4 head shapes, hands and feet, neck, brows and mouth
   sets, and props by intent (a full purse held in front, an empty bag held high, a scroll
@@ -928,6 +1020,10 @@ the same camera and test the outcome with the real HUD and both locales.
 - Tonal organization study (2012):
   https://gurneyjourney.blogspot.com/2012/06/loomiss-scheme-for-tonal-organization.html
 
+Owner-supplied reference (looked at directly; principles only):
+the 81 bank-heist reference frames, kept outside this repo (frames 01, 12, 20, 25, 30, 35, 40, 45, 60 and 75 examined, plus the contact
+sheet).
+
 Located via search (bibliographic details confirmed from search results; full text not
 reread):
 - Character silhouette and rim lighting study (2007), DOI 10.1145/1281500.1281666.
@@ -952,3 +1048,6 @@ Well-known books and talks, cited by author and title:
 - Action feedback and screen motion (2013, venue unverified)
 - Ken Perlin, *An Image Synthesizer* (1985) and *Improving Noise* (2002).
   The quintic fade attribution is from knowledge.
+
+Unverified, and marked where used: the exact trauma-to-shake mapping in Eiserloh's talk, and
+every *house* number in this document (calibrate them on `design/refs/`).

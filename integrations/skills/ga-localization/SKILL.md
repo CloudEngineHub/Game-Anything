@@ -14,3 +14,5 @@ Change language mid-choice. Check the selected option and elapsed time survive. 
 ## Further reading
 
 [complex text](references/complex-text.md) · [native reader review](references/native-reader-review.md)
+
+[Game localization](workflow.md)

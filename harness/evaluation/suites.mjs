@@ -1159,7 +1159,7 @@ export async function onboarding(ctx) {
 }
 
 // Difficulty: beat mortality by default, or measured campaign pressure at matched turns.
-// Thresholds follow modes/guided/skills/ga-level-design/references/levels-json-and-gates.md.
+// Thresholds follow integrations/skills/ga-level-design/references/levels-json-and-gates.md.
 const MIN_RHO = (n) => (n <= 4 ? 0.9 : n === 5 ? 0.8 : n === 6 ? 0.66 : n === 7 ? 0.57 : n === 8 ? 0.55 : 0.5);
 
 function validTurnPressure(plan) {

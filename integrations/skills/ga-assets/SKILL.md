@@ -1,6 +1,6 @@
 ---
 name: ga-assets
-description: Choose and integrate editable GameHub code, models and audio, check ownership, imports, rendering cost and offline portability. 素材选用与源码接入。
+description: Choose and integrate editable GameHub code, models and audio, check ownership, imports, rendering cost and offline portability. 素材选用与源码接入。 Not for publishing or project administration.
 ---
 
 # Check the part at the point of use
@@ -12,3 +12,5 @@ When available, find_parts searches by behavior. Online lookup sends the search 
 For models, check scale against the player's reach, pivot against the contact point, material color space, transparent edges and the cost of repeated instances. Check source permission for changes and redistribution including textures, typefaces and music. Keep notices and dependencies alongside the editable source. Run without the network and verify a missing optional decoration does not remove the only cue.
 
 [Source fit experiments](references/source-fit.md) compare cues, camera movement, limited capacity and spatial effects. The local index includes metadata about downloadable components. An indexed match needs a separate online download.
+
+[Import art and sound](workflow.md)

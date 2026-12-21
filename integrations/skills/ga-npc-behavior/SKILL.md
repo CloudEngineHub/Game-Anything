@@ -18,3 +18,5 @@ Block the route after intent is visible. Watch for a legible change of plan and 
 [characters](references/characters.md)
 
 [Perception, hysteresis and blocked plans](references/implementation.md)
+
+[NPCs and opponents](workflow.md)

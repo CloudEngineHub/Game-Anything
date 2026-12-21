@@ -122,13 +122,13 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
   **[v0.1.3 is on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. The installer sets up Chromium, an isolated Python environment, audio checks and FFmpeg while preserving your workspace instructions. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/SKILL.md), you choose the mechanics, review the art direction and play the first scene before the full build.
+  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/creation.md), you choose the mechanics, review the art direction and play the first scene before the full build.
 
   **Compare the two builds.** Start separate projects with `--mode native` and `--mode guided`. Both use the same tools to record a losing run, check keyboard and touch controls, and review what newcomers see and hear. Each project remembers its mode when you come back. [Try the ferry example](#choose-a-creation-mode)
 
   **3D tools and community fixes.** The Three.js starter gains procedural props, lighting and physics helpers. Import models from Blender or export Godot and Unity projects to the web. This release brings together 30 merged PRs and work from 18 contributors, including fixes for Windows installation, GameHub keyboard focus and in-game language switching. [Changelog](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
+- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
   You can also export animation sheets with fixed frame positions, turn video clips into sprite sheets with FFmpeg, or use optional providers for images (Nano Banana 3), video (HappyWan and Seedance) and visual feedback (MiniMax M4).
 
 - **2026-12-12** 🛠️ **Eleven community fixes from eight contributors** — Street Band's Play again starts with no leftover result, and Twelve Months at the Bank and Auntie Chen's Pills now switch every line to the new language, patient names included ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#38](https://github.com/HKUDS/Game-Anything/pull/38), [#39](https://github.com/HKUDS/Game-Anything/pull/39), [#40](https://github.com/HKUDS/Game-Anything/pull/40), [#41](https://github.com/HKUDS/Game-Anything/pull/41), which also makes `ga init` refuse game ids that are not lowercase slugs). Truss Me! keeps drawing when an agent crosses into the next site within one move batch ([@StAr1e](https://github.com/StAr1e), [#32](https://github.com/HKUDS/Game-Anything/pull/32); [@Komorebi-GZM](https://github.com/Komorebi-GZM), [#37](https://github.com/HKUDS/Game-Anything/pull/37)), and the runner's shadow in the 3D starter lies flat on the ramp ([@HEOJUNFO](https://github.com/HEOJUNFO), [#49](https://github.com/HKUDS/Game-Anything/pull/49)).
@@ -254,7 +254,7 @@ Click a scene to watch the film, listen to its soundtrack or download the source
 
 ### Mods for Games You Already Own
 
-Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](modes/guided/skills/ga-mod/SKILL.md)
+Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](integrations/skills/ga-mod/SKILL.md)
 
 ## Make Your Own Game
 
@@ -270,7 +270,7 @@ Suppose you want a game about tides. Should the player steer a ship through a na
 | Mode | What happens after you describe the game |
 | --- | --- |
 | [Native](modes/native/workflow.md) | The agent starts with your brief and an empty project. It chooses the rules, engine, controls, visuals and sound. |
-| [Guided](modes/guided/SKILL.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
+| [Guided](modes/guided/creation.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
 
 After [installation](#quick-start), run these commands in your workspace. To try Guided instead, replace `native` with `guided`.
 
@@ -453,7 +453,7 @@ Describe a game in your coding assistant and open its local preview. Try “Make
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
-| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Agent, review and maintenance commands</summary>

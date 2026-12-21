@@ -1,6 +1,29 @@
 # Animation planning
 
+Freeze the interaction and the camera before polishing the clip. A scene can have music, weather
+and several actors, but reserve the strongest silhouette change for the person or thing that
+made the result happen. Name the relevant visual constraint from `design/art.md` for each
+game event. Specify the event, the actor, the prop, the visual/material treatment and the
+contact sound in one row.
+
 ## Feedback for the first playable
+
+Put these three rows in `design/animation.md`. Keep the row IDs and use the project's language
+for the scenes. Start with the target in view, show the state change there, and leave the outcome
+readable in reduced motion. Describe both branches in the ending row.
+
+| Scene | Target | Visible before | Visible after | Reduced equivalent |
+| --- | --- | --- | --- | --- |
+| decision | Sluice latch | Latch raised, water held | Latch seats and water crosses the threshold | Seated latch with a continuous waterline |
+| mistake | Same latch and its obstruction | Latch raised, debris in the track | Latch stops against the debris and water stays above the sill | Braced latch with a fixed obstruction mark |
+| ending | Channel and stop gate | Water one step from the marked line, exit closed | Water at the line opens the exit on a win. Overflow jams it on a loss | Hold the resulting gate and water positions through the result |
+
+In `design/art-play.json`, keep the seed, first moves and both ending routes from the same
+starting state. Use `outcomes.platform` and `outcomes.locale` for the representative
+preview. Add `motion.reject` as a live-input witness with an explicit `expect.equals` state,
+such as the rejection reason or a value that stays unchanged when a placement is blocked.
+The accepted route uses `firstMove[platform]` by default. Set `motion.accept` in the same
+format if the representative decision needs different input. For example:
 
 ```json
 {
@@ -14,7 +37,15 @@
 }
 ```
 
+`ga checkpoint <dir> greybox` prints the motion evidence index after replaying the actual
+inputs on the frozen play URL. Check the no-input view against the accepted and rejected
+frames, then compare acceptance at the same target with reduced motion enabled. The two
+sampled ending clips start just before the deciding input and hold the result. Keep the
+existing independent art review in `design/slice-scores.json` and use the same owner verdict.
+
 ## State and transition chart
+
+This lockkeeper example uses the H2 state names. Elsewhere, name states for the local craft.
 
 | From | Trigger | To | Blend or cut | Interrupt and resume |
 | --- | --- | --- | --- | --- |
@@ -39,6 +70,11 @@ the impact. Use the same contact time to align prop, character and sound.
 | 112 | Latch seats and water starts answering | One spray, projected ripple and metal contact cue. |
 | 160–320 | Character follows through as the mechanism settles. | Ring widens and fades around the persistent outcome shape. |
 | 520 | Recovery complete | Restore gameplay framing. |
+
+For a world-originated warning, add a 100–300 ms anticipation or a full turn of telegraph.
+Reserve 50–120 ms hit-stop for large impacts and cap ordinary mandatory resolution at 1 s.
+Record key times in milliseconds. At 60 Hz, 1 frame is about 16.7 ms, but a sprite exposure
+can last several frames. Time action and hold by elapsed time so it reads on a slow phone.
 
 ## Twelve principles at play size
 

@@ -49,10 +49,39 @@ a consistent origin or scale for a device they inspect, and route cues for large
 - **Use leading lines** (roads, light, colour gradients, moving particles) toward the node that
   matters now.
 
+## 4. Gating
+
+| Gate type | Opens when | Use for |
+|-----------|-----------|---------|
+| hard gate (lock and key) | an item or state is reached | sequencing beats strictly |
+| skill gate | the player can perform an atom | checking a practised atom before moving on |
+| knowledge gate | the player applies the rule correctly (the door opens only for the right classification or a balanced budget) | the preferred gate in Game-Anything: the rule *is* the key |
+| soft gate (pressure) | the player chooses to accept risk | tests and optional challenges |
+| time gate | a day, turn or event arrives | management and sim games; foreshadowed in advance |
+
+Every gate shows what opens it. A gate the player cannot read is a P1 defect.
+
 ## 5. Readability
 
 Dan Taylor's GDC 2013 talk "Ten Principles for Good Level Design" opens with a principle that a
 good level is fun to navigate: the player should always know where to go. Concretely:
+
+- **One visual language.** The same colour, shape and motion mean the same function everywhere
+  (a distinctive outline for interaction, a reserved motion or symbol for danger). Write the table into the
+  art bible (`ga-art-direction`) so art and level design agree.
+- **Silhouette and contrast first.** Interactive objects separate from the background at a
+  glance: value contrast before hue. The `readability` gate checks text contrast ≥ 4.5:1. Hold
+  interactive objects to the same intent.
+- **Affordances are honest.** What looks clickable is clickable (`data-ga-action`), and what is
+  not does not look clickable.
+- **Density.** At most 3–4 things competing for attention in a teach beat. Raise density as a
+  difficulty knob only in tests and the climax.
+- **State is visible in the world.** The rule-relevant quantity (an order queue, opening width or troop count) is drawn as a physical amount, not only as a number in a panel.
+- **Layout stability.** Keep each cue anchored to its object, instrument or screen region. If the camera
+  or play layout changes, show where the cue moved before the next decision.
+- **Screen budget.** At each supported viewport, make the target, forecast and likely result
+  readable together. Reserve the relevant part of the frame for motion and input. Place score or
+  progress on an instrument, context cue or small overlay where it leaves that area usable.
 
 ## 6. Spatial pacing
 

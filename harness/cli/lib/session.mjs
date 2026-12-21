@@ -46,7 +46,7 @@ const SOUND = 'Use the audio probes and recording spectrogram to assess loudness
 const KINDS = {
   review: {
     cwd: (ctx) => ctx.pkg.root, out: 'qa/review.json',
-    prompt: (ctx, { file, stale } = {}) => `You are the INDEPENDENT REQUIREMENTS REVIEWER. Follow "${path.join(ctx.repo, 'modes/guided/skills', 'ga-review', 'SKILL.md')}" for the rubric.
+    prompt: (ctx, { file, stale } = {}) => `You are the INDEPENDENT REQUIREMENTS REVIEWER. Follow "${path.join(ctx.repo, 'integrations/skills', 'ga-review', 'workflow.md')}" for the rubric.
 Allowed materials: brief.md, requirements.json, design/knowledge.json, the playable preview, matching qa/shots and qa/video, and qa/audio.json. Read additional evidence below when the frozen requirement calls for it.
 - production/milestones.json, production/STATE.md and the milestone plans under production/. Check that the plan covers the frozen scope and that playable increments have deliverables and exit criteria. Check actual play separately from planned work.
 - RUN.md for requirements about launch instructions, content boundaries or safety disclosures. Check the required wording in the actual shipped instructions.
@@ -58,7 +58,7 @@ ${SOUND}`,
   },
   'art-review': {
     cwd: (ctx) => ctx.pkg.root, out: 'qa/art-review.json',
-    prompt: (ctx) => `Review the current build as described in "${path.join(ctx.repo, 'modes/guided/skills', 'ga-art-review', 'SKILL.md')}". Get the visual reviewer's actual decision on the listed screenshots. Record visualReviewerDecided, visualEvidence, verdict and summary. If there is no decision, report it as pending.`,
+    prompt: (ctx) => `Review the current build as described in "${path.join(ctx.repo, 'integrations/skills', 'ga-art-review', 'workflow.md')}". Get the visual reviewer's actual decision on the listed screenshots. Record visualReviewerDecided, visualEvidence, verdict and summary. If there is no decision, report it as pending.`,
   },
   blind: {
     cwd: (ctx) => ctx.pack, out: 'playtest.json',
@@ -85,7 +85,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
     const dirs = browserDirectories();
     if (studio) dirs.push(readRoot);
     dirs.push(path.join(repo, 'harness/cli', 'lib'));
-    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'integrations/skills'), path.join(repo, 'harness/cli'));
     const tools = 'Bash,Read,Write,Edit,Glob,Grep';
     bin = host === 'claude' ? 'claude' : WORKBUDDY_BIN;
     args = ['-p', '--allowedTools', tools, '--add-dir', ...dirs];
@@ -97,7 +97,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
   } else if (host === 'gemini') {
     const dirs = [...browserDirectories(), path.join(repo, 'harness/cli', 'lib')];
     if (studio) dirs.push(readRoot);
-    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'integrations/skills'), path.join(repo, 'harness/cli'));
     // Headless mode cannot ask for approval, so the session may run its tools; `-p` takes the prompt last.
     args = ['--approval-mode', 'yolo', '--skip-trust', '--include-directories', dirs.join(',')];
     if (model) args.push('-m', model);
@@ -106,7 +106,7 @@ export function sessionCommand(host, cwd, promptFile, outFile, repo, kind, model
   } else if (host === 'agy') {
     const dirs = [...browserDirectories(), path.join(repo, 'harness/cli', 'lib')];
     if (studio) dirs.push(readRoot);
-    if (kind !== 'blind') dirs.push(path.join(repo, 'modes/guided/skills'), path.join(repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(repo, 'integrations/skills'), path.join(repo, 'harness/cli'));
     // Headless mode soft-denies any tool it cannot ask about, so the session approves its own tools; `-p` takes the prompt last.
     args = ['--dangerously-skip-permissions', ...dirs.flatMap((dir) => ['--add-dir', dir])];
     if (model) args.push('--model', model);

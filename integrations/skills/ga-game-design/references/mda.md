@@ -1,3 +1,4 @@
+<!-- package-only -->
 # Experience first: Mechanics, Dynamics, Aesthetics
 
 A designer builds rules (mechanics). Rules in motion make patterns of play (dynamics). Those
@@ -5,6 +6,9 @@ patterns are what the player feels (aesthetics). The player meets them in the op
 they feel the game first and discover the rules last. So design backwards: decide the experience,
 then the dynamics that produce it, then the smallest set of rules that produce those dynamics.
 A design that starts from the topic's procedure and adds buttons produces a stepper, not a game.
+
+Run this twice: once on the concept before any template or build (the early loop), and once on
+the playable slice (the late loop). Both use the rubric below.
 
 ## 1. Aesthetic targets
 
@@ -52,7 +56,7 @@ minute, and the next goal on screen after each beat.
 Aesthetics includes what the screen looks like. Write: the place (a location and era, never a
 blank panel), who is in it and how they react, the first screenshot, and the payoff shot (the
 best ten seconds). These four become the subjects of the art bible and the style still in
-art direction. Tokens on a plain background with counters
+[art direction](../../ga-art-direction/workflow.md). Tokens on a plain background with counters
 across the top is a template look, not an art direction.
 
 ## Plays-itself red flags
@@ -71,6 +75,8 @@ Any one of these sends the design back:
 - Progress is a counter going up; nothing in the world changes.
 - The topic could be swapped for another with the same buttons and the play would feel the same.
 
+## Rubric (score 0, 1 or 2)
+
 | # | Dimension | 0 | 1 | 2 |
 |---|---|---|---|---|
 | 1 | Experience target | adjectives ("fun, educational") | a named type, no moment | a concrete moment a player would retell |
@@ -83,6 +89,39 @@ Any one of these sends the design back:
 | 8 | Replay | same run every time | variety in content only | a reason to try a different strategy next run |
 
 **Pass:** at least 13 of 16, no zero, and dimension 3 scores 2.
+
+## The early loop (concept, before any template)
+
+1. Write the experience targets, dynamics and mechanics for at least three concepts.
+2. **Calibrate the scorer.** Write the obvious design for the topic in three lines (for example,
+   "click adjacent pairs to bubble-sort a row; a hint shows the next pair"). Score it. It must fail,
+   with dimension 3 at 0. If it passes, the scoring is too generous: rescore everything more
+   strictly before going on.
+3. **Score with fresh eyes.** Use a separate reviewer (another session, a fresh agent or a person)
+   given only the design text and this file. The reviewer's job is to find the lowest defensible
+   score per dimension and quote the line that justifies it. The reviewer must be separate: the
+   author's own pass does not count, and `ga next` refuses a reviewer named "self".
+4. Revise the weakest dimension and rescore, up to three rounds. A concept that still fails is
+   dropped, not padded. At least two concepts must pass. Record the final scores and the quoted
+   evidence in `design/concept.md` and `design/concept-scores.json`.
+5. Show the owner two or three passing concepts as cards (who you play, the decision, the first
+   screen, the best ten seconds) with the one you recommend marked. The owner picks one before
+   any template is chosen.
+
+## The late loop (playable slice)
+
+Score the same rubric again against the build, not the document: play it, and read the opening,
+mid-play and result shots and a recorded run. For each dimension quote what is on screen. Every
+dimension that drops from the concept score is a defect with a fix and a retest. A slice that
+scores below the pass line is not ready for the owner's play session.
+
+Before the owner's session, ask a fresh player to use the
+[blind playtest protocol](../../ga-blind-playtest/PLAYTEST-V2.md) on the frozen build.
+Keep the Opening, Middle and Ending judgments independent. Use the
+[shared play capture](../../game-anything/references/acceptance.md#shared-play-capture)
+to record what they can act on, what they predict before the fork and which visible
+consequences explain each result. A high rubric total does not settle an unobserved
+first action, an unclear consequence or a missing retry opportunity.
 
 ## Worked example: bubble sort
 

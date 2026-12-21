@@ -1,8 +1,16 @@
 # Nine code-reachable looks
 
+Code reliably reaches the rendering rules of a beautiful scene: palette, light, fog, composition and
+UI area. Figurative characters and intricate buildings often need assets modelled in an external 3D editor. Choose or combine these
+optional starting points according to the activity and medium. Numbers marked *start* are starting thresholds
+not yet calibrated on healthy samples; calibrate both sides (the best reference must not trip,
+a known-bad frame must) before turning one into a gate.
+
 Choose one observable trait from each work you study. In published design notes, describe
 the genre and rendering mechanism. Keep the title, version and exact frame in local review notes. Design the new game's silhouettes, camera, interface and level layouts
 around its own activity.
+
+## Rendering recipes
 
 ### 1. Warm-fog low poly
 

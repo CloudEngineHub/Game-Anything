@@ -1,4 +1,7 @@
+<!-- package-only -->
 # Player flow (动线)
+
+Four flows, each designed on purpose and written into `design/flow.md`:
 
 1. **Screen flow**: which screens and states exist and how the player moves between them.
 2. **Interaction flow**: the physical cost of the core loop (clicks, keys, pointer travel, choices).
@@ -6,6 +9,8 @@
 4. **Information flow**: what the player must know at each moment, and where it is.
 
 ---
+
+## 1. Screen flow and state diagram
 
 ### Inventory
 
@@ -28,6 +33,20 @@ Skip `title` unless the person asked for one: the game accessibility guidance (b
 the game can be started "without the need to navigate through multiple levels of menus".
 
 ### Rules for the diagram
+
+- **Every state has an exit**, reachable by keyboard and by touch. No dead ends, no soft locks
+  (also proved by `ga verify` coreLoop for rule states; the diagram covers the UI states).
+- **Ending → new run in 1 click**, and the replay button is inside the viewport at every
+  layout (the bank-run win modal clipped it at 1280×720).
+- **At most one layer over play.** Interrupts queue; they never stack modals. A toast never
+  covers the decision area or the meters (bank-run's night report covered the counter all day).
+- **Pause and settings ≤ 2 levels deep** (progressive disclosure, NN/g: more than two levels
+  "typically have low usability").
+- **Esc / Back always goes up one level**; it never ends a run.
+- **Resolve never blocks input.** A click during `play.resolve` fast-forwards the animation
+  (the state is already final; ga-build "animate toward state").
+- **Unknown-length waits show progress**; anything over 1 s is a flow break (Nielsen's 1 s
+  limit), over 10 s loses attention.
 
 Write the diagram as Mermaid so it lives in the repo and diffs:
 
@@ -52,7 +71,11 @@ Under the diagram, a transition table: `from | trigger | to | what the player se
 
 ---
 
+## 2. Interaction flow: the cost of the core loop
+
 ### Count it
+
+For each core action fill one row (this table goes into `flow.md` §2):
 
 | Action | Trigger | Clicks | Keys | Pointer travel (px, from last action) | Options in view | Words to read first | Feedback ≤ 100 ms? |
 |--------|---------|--------|------|------|------|------|------|
@@ -142,6 +165,17 @@ the competition for attention: the thing the player should act on now.**
 
 Tools, from strongest to subtlest:
 
+| Tool | Use | Do not |
+|------|-----|--------|
+| **Motion** | the only moving thing at t0 is the thing to act on (a customer walking in) | idle-animate the background as much as the target |
+| **Light / value contrast** | the actionable area is the brightest or the highest-contrast region | light decorative areas brighter than the decision area |
+| **Colour** | one consistent hue for "interactive", one for "danger"; consistency teaches function  | use the danger hue for decoration |
+| **Leading lines** | counters, queues, rails, paths that point at the decision area; they only guide where the player has a choice  | lines that lead off-screen or to nothing |
+| **Landmarks** | a big, distinct goal visible from far away (vault, gate, finish) to show the long-term aim and progress | several landmarks of equal weight |
+| **Breadcrumbs** | coins/marks along the intended route, for spatial games | breadcrumbs that become the only guidance |
+| **Sound** | a cue from the side where the event happens | sound-only information (game guidance basic) |
+| **Framing** | start the player facing the way to go, with the path visible  | starting at a wall or with the target off-screen |
+
 Checks you can do on a screenshot:
 - **Squint/blur test.** Blur the t0 screenshot (Gaussian σ ≈ 8 px at 1080p, house rule). The
   region that still stands out should contain the primary action. If the logo, a decorative
@@ -151,6 +185,13 @@ Checks you can do on a screenshot:
 - **First-fixation guess.** Ask a person what they look at first in the t0 shot after 1 s;
   it should be the thing to do.
 
+Avatar games add:
+- Camera leads in the direction of motion; the next objective or its landmark stays in frame.
+- Show the path or reach before committing (highlight reachable tiles, draw the projected arc).
+- Forks: one branch lit or marked as the main path; optional branches clearly smaller.
+- Teach a new ability in a safe space, then in a gate that requires it (level-design guidance; a developer interview on
+  World 1-1: players should "gradually and naturally understand what they're doing").
+
 ---
 
 ## 4. Information flow
@@ -158,6 +199,15 @@ Checks you can do on a screenshot:
 For every moment in the core loop, list what the player must know to make the decision well.
 Six questions; each answer must be **on screen at the moment of decision**, not in a manual,
 not in an end screen:
+
+| Question | Typical form | Rule |
+|----------|--------------|------|
+| What am I trying to do now? | one goal line, near the world (`design/levels.json` beat goal) | always visible; changes with the beat |
+| What can I do? | the visible actions | ≤ 4 kinds at start, ≤ 7 later |
+| What will it cost / do? | the preview on each button | before the click, without hover |
+| What is at risk? | meters with thresholds and warnings | warn ≥ 1 decision before failure |
+| What just happened and why? | world reaction + delta chips + a cause line | within 100 ms; the cause names the rule |
+| What is coming? | forecast (tonight's interest, the queue, a rumour) | telegraph threats ≥ 1 decision ahead |
 
 Rules:
 - **Recognition over recall** (Nielsen heuristic 6): the player never has to remember a number,
@@ -172,3 +222,5 @@ Rules:
   ~4 words/s reading rate), never over the decision area, and a scrollable log keeps them.
 - **The cause of every loss is visible at the moment it happens** (ga-game-design); the ending
   screen repeats it and points at the decision where it started.
+
+Write the per-moment table into `flow.md` §3 (template in `flow-doc-template.md`).

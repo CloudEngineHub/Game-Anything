@@ -1,6 +1,6 @@
 ---
 name: ga-playtest-research
-description: Interpret playtests, independent player reports, missed interactions and replay differences. 玩家心理、重玩性、试玩评审与盲玩迭代。
+description: Interpret playtests, independent player reports, missed interactions and replay differences. 玩家心理、重玩性、试玩评审与盲玩迭代。 Not for publishing or project administration.
 ---
 
 # Reconstruct the decision
@@ -16,3 +16,5 @@ Use an available independent report to see the player's intention. A route compa
 ## Further reading
 
 [play review](references/play-review.md) · [review and testing](references/review-and-testing.md)
+
+[First-play research](workflow.md)

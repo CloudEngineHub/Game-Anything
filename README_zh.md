@@ -122,13 +122,13 @@
 
   **[v0.1.3 已上线 npm](https://www.npmjs.com/package/game-anything) — 一条命令，两种游戏创作方式。** 在新目录运行 `npx --yes game-anything@latest init`，再用编程助手打开这个目录。安装器会配好 Chromium、独立的 Python 环境、音频检查和 FFmpeg，并保留已有的工作区指令。[快速上手](#快速上手) · [v0.1.3 发布说明](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **用同一句需求试试 [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2) 引入的两种模式。** 比如「赶在退潮前把渡轮开回港」。选 [Native 自主创作](modes/native/workflow.md)，AI 从零设计玩家怎么看水位、怎么掌舵、什么时候听到警报。选 [Guided 引导创作](modes/guided/SKILL.md)，你可以先和 AI 定玩法、挑画风，试玩第一幕，再决定后面怎么做。
+  **用同一句需求试试 [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2) 引入的两种模式。** 比如「赶在退潮前把渡轮开回港」。选 [Native 自主创作](modes/native/workflow.md)，AI 从零设计玩家怎么看水位、怎么掌舵、什么时候听到警报。选 [Guided 引导创作](modes/guided/creation.md)，你可以先和 AI 定玩法、挑画风，试玩第一幕，再决定后面怎么做。
 
   **两版可以直接对比。** 分别用 `--mode native` 和 `--mode guided` 建两个项目，用同一套工具录下失败的一局，检查键盘和触屏操作，再请新玩家独立试玩，看看画面和声音有没有把危险提示清楚。下次修改时，每个项目都会沿用原来的模式。[跟着渡轮示例试一遍](#选择创作模式)
 
   **3D 制作和社区修复。** Three.js 起步项目新增程序化道具、灯光和物理工具，还可以从 Blender 导入模型，或把 Godot、Unity 工程导出到网页。本版汇集了 18 位贡献者的工作，合并了 30 个 PR，修复了 Windows 安装、GameHub 键盘焦点和游戏中途切换语言等问题。[完整更新日志](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **用 84 个离线素材搭出第一个可玩场景** — [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio) 可以浏览 13 类素材，包括角色动画、3D 道具和音效。用 `ga art plan` 列出玩家第一次操作需要的素材，再用 `ga art assemble` 把素材接进游戏，查看场景截图。
+- **2026-12-13** 🎨 **用 84 个离线素材搭出第一个可玩场景** — [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio) 可以浏览 13 类素材，包括角色动画、3D 道具和音效。用 `ga art plan` 列出玩家第一次操作需要的素材，再用 `ga art assemble` 把素材接进游戏，查看场景截图。
   还可以导出每帧位置固定的动画图集，或用 FFmpeg 把视频转成精灵图。可选服务包括用 Nano Banana 3 生成图片、用 HappyWan 和 Seedance 生成视频，以及用 MiniMax M4 评审画面。
 
 - **2026-12-12** 🛠️ **八位贡献者的十一个社区修复** — Street Band 点「再玩一次」不再留着上一局的结果，Twelve Months at the Bank 和 Auntie Chen's Pills 切换语言后每一行都换成新语言，病人名字也一样（[@XAE-A-Xii](https://github.com/XAE-A-Xii)，[#38](https://github.com/HKUDS/Game-Anything/pull/38)、[#39](https://github.com/HKUDS/Game-Anything/pull/39)、[#40](https://github.com/HKUDS/Game-Anything/pull/40)、[#41](https://github.com/HKUDS/Game-Anything/pull/41)；其中 [#41](https://github.com/HKUDS/Game-Anything/pull/41) 让 `ga init` 拒绝不是小写短名的游戏 id）。智能体在一批操作里跨进下一个工地时，Truss Me! 的画面照常绘制（[@StAr1e](https://github.com/StAr1e)，[#32](https://github.com/HKUDS/Game-Anything/pull/32)；[@Komorebi-GZM](https://github.com/Komorebi-GZM)，[#37](https://github.com/HKUDS/Game-Anything/pull/37)）；3D 起步模板里跑者的影子平贴在坡面上（[@HEOJUNFO](https://github.com/HEOJUNFO)，[#49](https://github.com/HKUDS/Game-Anything/pull/49)）。
@@ -254,7 +254,7 @@ Game-Anything 是一个简单的学习循环：
 
 ### 给你已经在玩的游戏装模组
 
-模组给你已经在玩的游戏加一条真实规则，直接作用在你自己的存档或世界里。GameHub 上的每个下载，在有人进游戏实际玩通之前都标为"未测试"。[怎么做、怎么装](modes/guided/skills/ga-mod/SKILL.md)
+模组给你已经在玩的游戏加一条真实规则，直接作用在你自己的存档或世界里。GameHub 上的每个下载，在有人进游戏实际玩通之前都标为"未测试"。[怎么做、怎么装](integrations/skills/ga-mod/SKILL.md)
 
 ## 做一款自己的游戏
 
@@ -270,7 +270,7 @@ Game-Anything 是一个简单的学习循环：
 | 模式 | 说出需求后会发生什么 |
 | --- | --- |
 | [Native 自主创作](modes/native/workflow.md) | AI 从空项目开始，自行设计规则，选择引擎，制作画面、操作和声音。 |
-| [Guided 引导创作](modes/guided/SKILL.md) | 你和 AI 一起确认玩法、画风和第一段可玩场景，还能参考[类型模板](modes/guided/templates/)和[风格包](modes/guided/style-packs/)。 |
+| [Guided 引导创作](modes/guided/creation.md) | 你和 AI 一起确认玩法、画风和第一段可玩场景，还能参考[类型模板](modes/guided/templates/)和[风格包](modes/guided/style-packs/)。 |
 
 [安装完成](#快速上手)后，在工作区运行下面两条命令。想从引导创作开始，把 `native` 换成 `guided`。
 
@@ -453,7 +453,7 @@ Windows 上请在 Git Bash 或 WSL 里运行。每个工具都能做游戏；有
 | `ga pack <dir>` | 商店封面。加 `--gif` 可做实机片段。 |
 | `ga publish <dir>` | 游戏满足发布条件时，写入目录登记。 |
 | `ga hub --root .` | 本地游戏大厅。 |
-| `ga mod init\|remix\|release` | 为自己的存档制作持续生效的增强 Mod，也可以搭配已有的 Mod，再发布到 GameHub 供人下载。 [支持的游戏与安装指南](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | 为自己的存档制作持续生效的增强 Mod，也可以搭配已有的 Mod，再发布到 GameHub 供人下载。 [支持的游戏与安装指南](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>智能体、评审和维护命令</summary>

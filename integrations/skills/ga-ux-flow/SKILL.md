@@ -1,6 +1,6 @@
 ---
 name: ga-ux-flow
-description: Design onboarding, HUD hierarchy, navigation and retry flow. 新手引导、信息层级、暂停和重试。
+description: Design onboarding, HUD hierarchy, navigation and retry flow. 新手引导、信息层级、暂停和重试。 Not for publishing or project administration.
 ---
 
 # Follow one attempt
@@ -12,3 +12,5 @@ A paused game should return to the same intent. Test keyboard focus, held input,
 ## Further reading
 
 [hud ui](references/hud-ui.md) · [onboarding](references/onboarding.md) · [player flow](references/player-flow.md)
+
+[UX flow, onboarding, HUD and feel](workflow.md)

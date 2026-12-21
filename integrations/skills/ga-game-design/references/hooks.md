@@ -17,6 +17,16 @@ that surprises the player and gives someone watching a reason to react.
 5. **Make the hook fair on repeat play.** Communicate the odds and difficulty honestly.
    A successful run must be attainable through play. Keep ads and paid skips out of retries.
 
+## Method (concept stage, before the vetoes in `../workflow.md`)
+1. **Friction list.** At least 3 items for each of the 8 kinds, each traceable to the domain ground
+   truth: what insiders complain about most; unwritten rules and tricks; the domain's objects
+   (forms, tools, tickets, labels, gauges); numbers insiders judge at a glance; funny mistakes and
+   serious mistakes; who is against whom (two sides at least); where time pressure comes from;
+   rules that surprise outsiders.
+2. **Ban the obvious.** Write the five most obvious game concepts for this domain and ban them.
+   A hook with the same viewpoint and the same verb as a banned one is void.
+3. **At least 22 hooks: two per lens.**
+
 | Lens | Question |
 |---|---|
 | A Life structure | Which step of the activity already is matching, unlocking, collecting or sorting? |
@@ -30,6 +40,27 @@ that surprises the player and gives someone watching a reason to react.
 | I Real interface | What interface do insiders really use (forms, search box, radio, recordings)? Make it the play. |
 | J Restraint | Once a day? Five minutes a run? Only one chance? |
 | K Failure as content | Can the moment it goes wrong be the best moment to watch? What does failure leave behind? |
+
+4. **Four-line card per hook.** A hook that cannot fill a line is not ready.
+   - Friend sentence: how a player would tell a friend (one short line).
+   - Rule twist: the one rule that goes against common sense or the usual game.
+   - First screenshot: what is on screen and what is obviously happening.
+   - Best 10 seconds: the moment a streamer or player would clip.
+5. **Score 0–2 on eight tests; 10 of 16 passes to the vetoes.**
+   1. Retell: does the friend sentence make someone laugh, freeze or say "wait, what?"
+   2. Twist: is there a rule against common sense or the usual fantasy?
+   3. Screenshot: is the first screenshot unusual and readable at a glance?
+   4. Shoulder: can a watcher follow it in 10 seconds and shout advice?
+   5. Funny moments: can you list five "wouldn't it be funny if" moments?
+   6. Insider nod: would a practitioner say "yes, that is exactly how it goes"? Does the tension come from the real rules?
+   7. Shareable result: does a run end in something to show (score card, replay, verdict, catch photo)?
+   8. Together (multiplayer) or failure worth watching (single player).
+6. **Test the core action before writing the story.** At the first playable, after the owner has
+   approved the style still, run a two-minute test of the core action.
+   Try one verb plus one twist. Continue only if it makes someone laugh or tense up within two minutes.
+
+Surviving hooks go on to the vetoes and the separate reviewer's rubric; the owner picks among
+the passing concepts, shown as cards, before any build.
 
 ## Anti-patterns
 1. A job as menus and numbers: the player clicks "take case / go to trial / settle" and watches stats.

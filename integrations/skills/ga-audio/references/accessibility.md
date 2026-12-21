@@ -45,6 +45,8 @@ position. Include a separate voice volume for spoken lines.
   informed, not mocked.
 - Respect `prefers-reduced-motion` for screen shake; the sound of an impact stays.
 
+## Sources
+
 - game accessibility guidance, full list (gameaccessibilityguidelines.com/full-list/): the
   guideline titles and levels quoted above.
 - Game-platform accessibility guidance 104, Subtitles and captions (

@@ -1,4 +1,11 @@
+<!-- package-only -->
 # Synthesis recipes
+
+Every recipe below is implemented in `kit/ga-audio.js` (`GAAudio.recipes`). Levels were measured
+by rendering each recipe once through the kit's default buses and master chain in an
+`OfflineAudioContext` at 48 kHz in a headless browser, then metering with `ga_harness.audio.loudness`
+(BS.1770-5). From the repo root, run `python -m ga_harness.audio.measure_kit` to reproduce.
+Momentary loudness integrates 400 ms, so very short sounds read low on it; judge them by peak.
 
 Notation: `env(a, peak, hold, d)` = linear attack `a` s to `peak` (dB, pre-bus), hold, then
 exponential decay over `d` s to -80 dB. Frequencies in Hz. `p` = per-play pitch factor
@@ -72,7 +79,7 @@ Four vertically layered parts on one clock, A minor, Am–F–C–G, 96 BPM, eig
 `music.update(phase, tension)` combines the phase floor and an observable pressure signal.
 The layer gains settle over about 2 s. A 25 ms lookahead loop schedules notes that fall
 within the next 100 ms of `AudioContext.currentTime`. For section changes, author a
-transition on a shared bar grid. See adaptive music.
+transition on a shared bar grid. See [adaptive music](adaptive-music.md).
 
 Replace the stock progression per game: a calm management sim wants major-mode, slower
 (70–90 BPM), more pad; a timing arcade wants 120–140 BPM and a stronger pulse. Tempo and key
@@ -96,7 +103,7 @@ function consume(S) {                                 // world answers: on the i
     if (e.kind === 'default') audio.play('thud', { caption: '[a loan goes bad]' });
     if (e.kind === 'shortfall') audio.play('deny', { bus: 'sfx', caption: '[the till is empty]' });
   }
-  audio.music.update(S.phase, clamp01(S.queue.length / S.vaultCapacity));
+  audio.music.update(window.__GA__.phase(), clamp01(S.queue.length / S.vaultCapacity));
 }
 ```
 
@@ -107,8 +114,10 @@ function consume(S) {                                 // world answers: on the i
 - Use a preset synthesizer for short pickup, laser, explosion, power-up, hit, jump and selection cues.
   Tune duration and pitch around the game's action timing.
 
-Record either in `your attribution record` as `{ "kind": "code", "url", "author", "licence" }`
+Record either in `game/assets/manifest.json` as `{ "kind": "code", "url", "author", "licence" }`
 even though no file asset ships.
+
+## Sources
 
 - Measurements from the kit recipe probe on 2026-11-30, headless browser automation (browser automation 1.65.1),
   48 kHz. Numbers vary by about ±0.5 dB between runs because noise buffers are random.

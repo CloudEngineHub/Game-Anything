@@ -25,3 +25,5 @@ Keep the opening and inputs fixed across builds. Locate the first different cons
 ## Further reading
 
 [gameplay](references/gameplay.md) · [genres](references/genres.md) · [hooks](references/hooks.md) · [mda](references/mda.md)
+
+[First attempts, genre choices and staged design](workflow.md)

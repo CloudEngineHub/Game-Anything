@@ -38,6 +38,8 @@ characters’ story so returning feels like part of the run.
   with one character line acknowledging the last attempt.
 - **Never auto-dismiss the recap.** The player closes it.
 
+## Endings computed from choices
+
 ### Track the right variables
 
 From day one, record in state (rules layer, deterministic) the variables the ending will read:
@@ -80,6 +82,8 @@ threshold, so two players who did different things read different endings:
   world words, and the end note says where the world simplified reality
   (`accuracy-and-culture.md`).
 - **Offer a replay hook**: a different role, a harder town, or "try the other path".
+
+## Sources
 
 - Jesper Juul, *the study of failure in games: An Essay on the Pain of Playing Video Games*, the academic publisher,
   2013 (book; general argument, chapter not cited).

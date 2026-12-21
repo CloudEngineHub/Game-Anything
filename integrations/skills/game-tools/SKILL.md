@@ -14,3 +14,5 @@ An independent player, where available, sees the playable surface without the so
 Check the final files with the intended inputs. Offline browser evidence covers only the observed route. Retain any project-specific acceptance or submission checks.
 
 Compare different decisions with compare_routes, using a common opening and two short routes. inspect_scene samples an expensive moment and media errors without inviting another player. Calls in a physical input window might belong to an ongoing animation. Compare an idle run and an action run before attributing a change.
+
+[CLI recipes for an existing project](cli.md)

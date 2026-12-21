@@ -8,3 +8,5 @@ Start from [what the player came to do](../ga-game-design/SKILL.md). Which uncer
 For a game about conducting, a missed beat might change the next entrance or simply sound wrong. Try a late cue and listen for a reason to adjust. If the pleasure comes from shaping a phrase, scoring every tap might get in the way. Choose what fits this brief.
 
 Ask which detail could change the cost of a mistake. Braking before a blind corner depends on [sight lines](../ga-camera-feel/SKILL.md) as well as [traction](../ga-physics-tuning/SKILL.md). A promise that matters later depends on [what the character remembers](../ga-npc-behavior/SKILL.md).
+
+[CLI projects and existing checkpoints](workflow.md)

@@ -18,3 +18,5 @@ If the rich always snowball, compare a recurring expense with diminishing margin
 [Compare interruption and waiting under scarce capacity](../ga-assets/references/source-fit.md#scarce-capacity)
 
 [balance and economy](references/balance-and-economy.md)
+
+[Economy and balance](workflow.md)

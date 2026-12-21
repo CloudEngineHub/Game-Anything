@@ -7,7 +7,7 @@ import { contributorProblems, readCatalogConfig } from '../harness/cli/lib/regis
 import { playableIdentity } from '../harness/cli/lib/blind.mjs';
 import { localeConfig as packageLocales, shippedLocale } from '../harness/cli/lib/presentation.mjs';
 import { gameReady, openPackageFile } from '../harness/core/runtime.mjs';
-import { ruleSourceProblems } from '../modes/guided/skills/ga-domain/rule-sources.mjs';
+import { ruleSourceProblems } from '../integrations/skills/ga-domain/rule-sources.mjs';
 import { applyTitleFallback, entryPattern, gameHeaders, listing, localeConfig, statsOrigin } from './policy.mjs';
 import copy from './launch-copy.mjs';
 import { buildDigestPattern, matchesDownloadReceipt } from './strings.mjs';

@@ -6,9 +6,9 @@ import { STAGES } from '../lib/flow.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const doc = (file) => readFileSync(new URL(file, root), 'utf8');
-const workflow = doc('modes/guided/skills/game-anything/SKILL.md');
+const workflow = doc('integrations/skills/game-anything/workflow.md');
 const handbook = doc('harness/README.md');
-const entry = doc('modes/guided/skills/ga-start/SKILL.md');
+const entry = doc('integrations/skills/ga-start/workflow.md');
 const check = (text) => {
   const stages = [...text.matchAll(/^\| (\d+) \| ([^|]+) \| /gm)]
     .map(([, step, title]) => [Number(step), title.trim()]);
@@ -38,12 +38,12 @@ test('handbook routes through the current CLI stages, commands and links', () =>
     .some((step) => step.includes(`--profile portfolio --level basic`)));
   // The repository README keeps the owner's 12-06 layout; the entry docs carry the routing link.
   for (const file of ['harness/README.md',
-    'modes/guided/skills/ga-start/SKILL.md', 'integrations/HOSTS.md']) {
-    assert.match(doc(file), /SKILL\.md#what-i-need-now/, file);
+    'integrations/skills/ga-start/workflow.md', 'integrations/HOSTS.md']) {
+    assert.match(doc(file), /workflow\.md#what-i-need-now/, file);
   }
-  assert.match(doc('modes/guided/skills/ga-roles/README.md'), /SKILL\.md#craft-routing/);
+  assert.match(doc('integrations/roles/README.md'), /workflow\.md#craft-routing/);
   for (const match of workflow.matchAll(/\]\(([^)#]+)(?:#([^)]+))?\)/g)) {
-    const target = new URL(match[1], new URL('modes/guided/skills/game-anything/SKILL.md', root));
+    const target = new URL(match[1], new URL('integrations/skills/game-anything/workflow.md', root));
     assert.ok(existsSync(target), target.pathname);
     if (match[2]) {
       const slugs = [...readFileSync(target, 'utf8').matchAll(/^#+ (.*)$/gm)]
@@ -109,8 +109,8 @@ test('contribution forms route whole games, reusable code and mods through real 
   assert.match(renderHelp('mod release'), /--into/);
   assert.match(renderHelp('mod release'), /--preview/);
   for (const flag of ['--list', '--use', '--observe', '--feedback']) assert.ok(renderHelp('reuse').includes(flag), flag);
-  for (const file of ['scripts/build-reuse-bundle.mjs', 'modes/guided/skills/ga-mod/SKILL.md',
-    'modes/guided/skills/game-anything/references/materials.md']) {
+  for (const file of ['scripts/build-reuse-bundle.mjs', 'integrations/skills/ga-mod/workflow.md',
+    'integrations/skills/game-anything/references/materials.md']) {
     assert.ok(contributing.includes(`](${file})`), file);
     assert.ok(existsSync(new URL(file, root)), file);
   }

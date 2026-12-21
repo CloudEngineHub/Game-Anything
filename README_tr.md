@@ -122,13 +122,13 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
   **[v0.1.3 npm’de](https://www.npmjs.com/package/game-anything)**. Yeni bir klasörde `npx --yes game-anything@latest init` çalıştırıp klasörü kodlama asistanınızda açın. [Sürüm notları](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **[v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2) ile gelen iki modu deneyin.** [Native](modes/native/workflow.md) ile tasarımı ajana bırakın veya [Guided](modes/guided/SKILL.md) ile ilk sahneyi birlikte değerlendirin.
+  **[v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2) ile gelen iki modu deneyin.** [Native](modes/native/workflow.md) ile tasarımı ajana bırakın veya [Guided](modes/guided/creation.md) ile ilk sahneyi birlikte değerlendirin.
 
   **İki sürümü karşılaştırın.** [Feribot örneğini](#oluşturma-modunu-seçin) ayrı projelerde `--mode native` ve `--mode guided` ile deneyin.
 
   **3B araçları ve topluluk katkıları.** Three.js araçları, Blender modelleri, Godot ve Unity web çıktıları ile Windows ve GameHub düzeltmeleri eklendi. [Değişiklikler](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **84 çevrimdışı varlık.** [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio) ile 13 kategoriyi inceleyin. İlk hamle için `ga art plan` ve `ga art assemble` kullanın.
+- **2026-12-13** 🎨 **84 çevrimdışı varlık.** [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio) ile 13 kategoriyi inceleyin. İlk hamle için `ga art plan` ve `ga art assemble` kullanın.
   Animasyon karelerini dışa aktarabilir, videolardan sprite sayfaları oluşturabilir ve isteğe bağlı görsel hizmetlerini kullanabilirsiniz.
 
 - **2026-12-12** 🛠️ **Sekiz kişiden on bir düzeltme.** Yeniden oynama, dil değiştirme, oyun kimlikleri, köprü çizimi ve 3B gölgeler düzeltildi. [@XAE-A-Xii](https://github.com/XAE-A-Xii) · [#38](https://github.com/HKUDS/Game-Anything/pull/38) · [#39](https://github.com/HKUDS/Game-Anything/pull/39) · [#40](https://github.com/HKUDS/Game-Anything/pull/40) · [#41](https://github.com/HKUDS/Game-Anything/pull/41) · [@StAr1e](https://github.com/StAr1e) · [#32](https://github.com/HKUDS/Game-Anything/pull/32) · [@Komorebi-GZM](https://github.com/Komorebi-GZM) · [#37](https://github.com/HKUDS/Game-Anything/pull/37) · [@HEOJUNFO](https://github.com/HEOJUNFO) · [#49](https://github.com/HKUDS/Game-Anything/pull/49)
@@ -254,7 +254,7 @@ Kısa filmi izlemek, müziğini dinlemek veya kaynak kodunu indirmek için bir s
 
 ### Zaten Sahip Olduğunuz Oyunlar İçin Modlar
 
-Modlar, halihazırda oynadığınız bir oyuna gerçek bir kural ekler. Her GameHub indirmesi, birisi oyunda sonuna kadar oynayana dek test edilmedi olarak işaretlenir. [Bir tane yapın ve kurun](modes/guided/skills/ga-mod/SKILL.md)
+Modlar, halihazırda oynadığınız bir oyuna gerçek bir kural ekler. Her GameHub indirmesi, birisi oyunda sonuna kadar oynayana dek test edilmedi olarak işaretlenir. [Bir tane yapın ve kurun](integrations/skills/ga-mod/SKILL.md)
 
 ## Kendi Oyununuzu Yapın
 
@@ -270,7 +270,7 @@ Gelgitlerle ilgili bir oyunda oyuncu dar bir kanalda gemiyi mi yönetsin, yoksa 
 | Mod | Oyunu tarif ettikten sonra ne olur? |
 | --- | --- |
 | [Native](modes/native/workflow.md) | Ajan boş bir projeyle başlar. Tanımınıza göre kuralları, motoru, kontrolleri, görselleri ve sesi seçer. |
-| [Guided](modes/guided/SKILL.md) | Tasarımı, tarzı ve ilk oynanabilir sahneyi ajanla inceleyin. Ajan [şablonları](modes/guided/templates/) ve [stil paketlerini](modes/guided/style-packs/) kullanabilir. |
+| [Guided](modes/guided/creation.md) | Tasarımı, tarzı ve ilk oynanabilir sahneyi ajanla inceleyin. Ajan [şablonları](modes/guided/templates/) ve [stil paketlerini](modes/guided/style-packs/) kullanabilir. |
 
 [Kurulumdan](#hızlı-başlangıç) sonra bu komutları çalışma alanınızda çalıştırın. Guided için `native` yerine `guided` yazın.
 
@@ -453,7 +453,7 @@ Kurucu ayrıca ajanın yaptıklarını ekran görüntüsüyle denetleyebilmesi i
 | `ga pack <dir>` | Mağaza kapakları ve `--gif` ile bir oynanış klibi. |
 | `ga publish <dir>` | Oyunun sürüm kontrolleri geçtiğinde bir kayıt defteri girdisi. |
 | `ga hub --root .` | Yerel bir GameHub kataloğu. |
-| `ga mod init\|remix\|release` | Kaydınız için her zaman açık bir iyileştirme yapın veya mevcut modun yanına bir tane ekleyin, sonra GameHub indirmeleri için yayımlayın. [Desteklenen oyunlar ve kurulum kılavuzu](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | Kaydınız için her zaman açık bir iyileştirme yapın veya mevcut modun yanına bir tane ekleyin, sonra GameHub indirmeleri için yayımlayın. [Desteklenen oyunlar ve kurulum kılavuzu](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Ajan, inceleme ve bakım komutları</summary>

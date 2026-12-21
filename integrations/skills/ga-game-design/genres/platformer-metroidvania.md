@@ -1,38 +1,50 @@
 # Platformer / metroidvania
 
-## A short room worth trying again
+- **Core verb** Run, jump and use movement abilities to reach new terrain and reopen old routes.
+- **Fantasy** Master movement through terrain that makes new routes possible.
+- **Knowledge fits** Mechanics and geometry determine reach, airtime, changing surfaces and
+  physically accessible space. Maintaining horizontal speed can cross a long gap but overshoot a
+  narrow ledge. Graph structure drives persistent shortcuts and return routes.
+- **Screen** Choose side-scrolling, single-screen rooms or a follow camera. Frame the next landing before commitment.
+- **Examples**
+  - A 1920s stagehand climbs counterweight ropes to reset a theatre backdrop in one vertical room.
+  - An alien climber crosses linked canyons using wall grip, glide and return shortcuts across several regions.
+- **First minute** Cross one small gap above a safe lower path within 30 seconds. A route sign and
+  visible tall ledge suggest the later move that will reach it.
+- **Ask** Structure (connected rooms) · fall (fast checkpoint retry) · first unlock (wall grip).
+- **Tension** A fast jump reaches the far lip but risks losing a safe landing. The lower recovery
+  route costs time and reveals a shortcut anchor.
+- **Feel** Launch, grab and landing have separate silhouettes and materials. Show the destination
+  before a jump and keep the camera steady through it.
+- **Ceremonies**
+  - The new grip tool locks onto the courier's gloves, followed immediately by its first climb in
+    the same frame.
+  - A switch opens a long-seen shortcut as the camera pans across both connected floors.
+- **Playable trial — Glassworks inspection**
+  - **Decision.** Choose how to cross a catwalk and revisit an upper duct after acquiring a heat shield. Hot surfaces and unstable planks change the safe route.
+  - **Evidence.** Keep the jump and landing commands fixed and replace a firm landing with a moving one. At the first obvious heat barrier, show why the later shield matters. Include the first meaningful choice and finish through a result and retry with ordinary controls.
+  - **Environment.** Capture reachable landings and collected inspection marks. Verify routes on held-out layouts without giving the policy the route. Compare informed and baseline runs with matching seeds.
+  - 案例、领域落地和试玩评审见[类型拆解](../teardowns/platformer-metroidvania.md)。
+- **Design examples**
+  - Give the player a safe first jump, then combine it with a harder crossing. Retry from the room entrance immediately.
 
-Reference: Celeste’s forgiving jump input and quick room retries.
+    Reference: Celeste’s fast room retries and staged jumps.
 
-## A district worth revisiting
+  - Let a new movement ability reopen a shortcut the player saw earlier.
 
-- Have a maintenance runner jump, clear obstacles and read exits in an old cistern network. Over minutes, decide whether to explore one more room, face a hazard or return to a rest point. Over the session, bring a route clue, newly unlocked movement or a discovered connection back to an earlier district. Allow alternate routes to bypass part of the main sequence.
-- Give equipment perks multiple styles of play. Let maps, landmarks and abilities make a return cheaper. Use drawn foreground surfaces, atmosphere, colour and landmark shapes to make each district recognizable on return. Test the opening by moving a hazard or adjusting light before adding prompts.
-- Draw the room graph on paper, block terrain without finished art and test spacing immediately. Time a full traversal, including wrong turns. If a known route was estimated at 30–45 minutes and takes even a tester who knows it 90 minutes, cut or shrink areas with few worthwhile reconnections.
-
-Reference: Hollow Knight’s movement unlocks that reopen familiar routes.
-
-## A dependable jump through a changing room
-
-Reference: Super Mario Bros. Wonder’s temporary terrain transformations.
-
-## Our rules
-
-1. `first-gap` Fit the first required jump in one readable screen. Give misses a safe landing or instant restart. Introduce a second constraint after a newcomer makes the jump.
-2. `forgiving-jump` Test inputs just before the jump and just after leaving the edge. Keep the forgiveness consistent. If precision is the challenge, give players a safe place to calibrate that boundary first.
-3. `look-ahead` Make the landing recognizable before players commit. For a blind drop, show how to probe safely or recover immediately.
-4. `movement-grammar` Build three terrain setups for the same move, a simple version, a variation and a sequence. Check the same jump distances and contact rules under the same conditions.
-5. `lock-before-key` In a Metroidvania, show a distinctive obstacle before giving players an ability that feels good to use and opens the way. In a linear platformer, put the payoff in move combinations and optional mastery routes.
-6. `shortcut-memory` In an exploration slice, use a new move to revisit an old area. Check that opening the shortcut saves playable time or reduces risk.
-7. `retry-rhythm` Time the gap between a failure and the next meaningful attempt. Remove repeated waits. Vary the rhythm to raise the challenge without steadily shrinking every safety margin.
-8. `optional-mastery` Introduce high difficulty through visible branches and goals. Show distinct rewards for the main route and the hard branch.
-9. `surface-read` In the busiest, darkest and narrowest views, check that landing edges, failed surfaces and the next motion cue remain visible. Turn off color or audio and check that key contacts are still distinguishable.
-10. `motion-ceremony` Let players use an ability immediately after the reveal. When it opens a passage, frame the old landmark and new connection together.
-11. `graybox-route` Draw required and return routes using measured jump distances. Replay opposite exits in greybox to find one-way traps, scale mismatches or abilities locked behind themselves.
-12. `domain-loop` For climbing maintenance, keep the intended foothold and change the contact material, slope or inertia. Check that reach and landing follow the model. Keep input forgiveness clearly bounded.
-
-## How domain rules enter the loop
-
-A maintenance climber checks landing points, handholds and moving rails → builds up speed or picks the route with better footing → moves and grabs on → reads footholds, slip and landing sounds → opens a return anchor and collects inspection records. Input forgiveness changes when a press counts. The domain model determines whether contact holds, how far the climber can reach and whether a surface bears the load. [Contact and friction model](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction)
-
-The environment trains movement planning and route memory across rooms. Progress from one contact to combinations of surfaces and movement states. Hold out whole room layouts and motion phases. Record the actual route, arrival and inspection status.
+    Reference: Hollow Knight’s traversal abilities and reopened shortcuts.
+- **Traps** Checkpoint geometry that invalidates the planned jump and a required ability behind its
+  own lock.
+- **Edu trap** Word problems that open doors turn traversal into a hallway. Make the move's physical
+  reach and timing determine which routes can be taken.
+- **Scale**
+  - **Vertical slice** At least 60 minutes across linked room sets with distinct traversal
+    pressures, two ability gates, shortcuts and a finale. Each acquired move opens a route with
+    fresh platforming decisions.
+  - **Full content** Expand the measured room graph to 5–7 regions, 60+ rooms and a 12–20 hour
+    critical path with optional challenges.
+- **Agent challenge** Movement planning and route memory. Vary transfer timing and the order in
+  which paths become usable. Verify that the courier reaches the exit through the required
+  gates. Hold out room graphs and moving-platform patterns.
+- **Later** Add chained movement gates after measuring actual jump and grab distances and verifying
+  every one-way return.

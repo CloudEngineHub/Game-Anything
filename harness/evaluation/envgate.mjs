@@ -29,7 +29,7 @@ const statePath = (path) => Array.isArray(path) && path.length > 0
 
 function declarationProblems(decl) {
   const p = [];
-  if (!decl) return ['ga.json has no "env" block (observation and action spaces, capabilities, tasks): see modes/guided/skills/ga-environment'];
+  if (!decl) return ['ga.json has no "env" block (observation and action spaces, capabilities, tasks): see integrations/skills/ga-environment'];
   if (![1, 2].includes(decl.version)) p.push('env.version must be 1 or 2');
   if (!decl.observationSpace) p.push('env.observationSpace is missing');
   if (!decl.actionSpace || typeof decl.actionSpace !== 'object') p.push('env.actionSpace is missing');
