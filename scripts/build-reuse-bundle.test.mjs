@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
+import { moduleFiles } from '../harness/cli/lib/reuse-files.mjs';
 import { moduleTree, REVIEW_FILES, reviewSnapshot, writeReviewedBundle } from './build-reuse-bundle.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -81,7 +82,7 @@ test('changed review ledger and an existing destination are preserved and refuse
   assert.equal(readFileSync(path.join(out, 'keep.txt'), 'utf8'), 'existing work');
 });
 
-test('shipped bundle contains all 71 unchanged reviewed packages and their detached review ledgers', async () => {
+test('shipped bundle contains all 71 reviewed packages and their detached review ledgers', async () => {
   const directory = path.join(root, 'harness/reuse'), index = read(path.join(directory, 'index.json'));
   assert.equal(index.version, 1);
   assert.equal(index.modules.length, 71);
@@ -91,6 +92,16 @@ test('shipped bundle contains all 71 unchanged reviewed packages and their detac
   for (const review of reviews.files) assert.equal(sha(readFileSync(path.join(directory, 'reviews', review.path))), review.sha256);
   for (const module of index.modules) {
     assert.equal(moduleTree(path.join(directory, path.posix.dirname(module.entry))), module.revision, module.id);
+    if (module.sceneDigest) {
+      // The source review predates the scene digest field rename. Verify that
+      // reversing only that metadata change recovers the reviewed tree.
+      const folder = path.join(directory, path.posix.dirname(module.entry));
+      const origin = readFileSync(path.join(folder, 'origin.json'), 'utf8');
+      assert.equal(JSON.parse(origin).sceneDigest, module.sceneDigest);
+      const files = moduleFiles(folder);
+      files['origin.json'] = sha(origin.replace('"sceneDigest":', '"sceneKey":'));
+      assert.equal(sha(JSON.stringify(files)), module.sourceRevision, module.id);
+    }
     assert.ok(existsSync(path.join(directory, path.posix.dirname(module.entry), 'LICENSE')), module.id);
   }
   const mixed = index.modules.find(({ id }) => id === 'hanzi-audio-audio');

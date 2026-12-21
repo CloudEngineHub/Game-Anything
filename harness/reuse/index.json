@@ -486,8 +486,9 @@
       ],
       "description": "2灯·#fff6e2/#ffe0a8。原作初始布光，可对任意一组主体自动取景。",
       "api": "m.arrange([{item:可放置模块实例,size:正数,depth:0,yaw:0},...]) 按相对尺寸排布并取景，返回 anchors 数组供交互定位。自由布局则自己摆放，再用 m.frame([物体.root,自建Three对象],[0,0.32,1],1.2) 传非空 Object3D 数组、从焦点指向相机的方向、留白倍数1至5，自动布光并取景，返回 {center,radius,distance}。只在布景或宽高比改变后调用。m.light(强度倍数0至4) 可单独布光或调光。避免叠加其他主光。",
-      "revision": "76678016b9258ab2efd9853fa2c0ee0ecd916d9d654641c8b2a8d2527adfcb16",
-      "verified": true
+      "revision": "a0bcf3a7bb6818f01fd56085941e6510e42efc1a66f53faa38212359068285fa",
+      "verified": true,
+      "sourceRevision": "76678016b9258ab2efd9853fa2c0ee0ecd916d9d654641c8b2a8d2527adfcb16"
     },
     {
       "id": "brushwalk-orchard",
@@ -2100,8 +2101,9 @@
       ],
       "description": "2灯·#efe2ff/#fff0d6 34°。原作初始布光，可对任意一组主体自动取景。",
       "api": "m.arrange([{item:可放置模块实例,size:正数,depth:0,yaw:0},...]) 按相对尺寸排布并取景，返回 anchors 数组供交互定位。自由布局则自己摆放，再用 m.frame([物体.root,自建Three对象],[0,0.32,1],1.2) 传非空 Object3D 数组、从焦点指向相机的方向、留白倍数1至5，自动布光并取景，返回 {center,radius,distance}。只在布景或宽高比改变后调用。m.light(强度倍数0至4) 可单独布光或调光。避免叠加其他主光。",
-      "revision": "4f2051ed8dfc18de06c521781d3fab54499a0004ed250bab10a7e4930f1aca5a",
-      "verified": true
+      "revision": "69c57eab4f78d405d585e989c671a49d696dfaf896df3a6d3128718cc6fc7cc2",
+      "verified": true,
+      "sourceRevision": "4f2051ed8dfc18de06c521781d3fab54499a0004ed250bab10a7e4930f1aca5a"
     },
     {
       "id": "glider-sailplane",
@@ -2860,8 +2862,9 @@
       ],
       "description": "2灯·#fff4dc/#fff1d6 30°。原作初始布光，可对任意一组主体自动取景。",
       "api": "m.arrange([{item:可放置模块实例,size:正数,depth:0,yaw:0},...]) 按相对尺寸排布并取景，返回 anchors 数组供交互定位。自由布局则自己摆放，再用 m.frame([物体.root,自建Three对象],[0,0.32,1],1.2) 传非空 Object3D 数组、从焦点指向相机的方向、留白倍数1至5，自动布光并取景，返回 {center,radius,distance}。只在布景或宽高比改变后调用。m.light(强度倍数0至4) 可单独布光或调光。避免叠加其他主光。",
-      "revision": "cd84a2a200b36fb6daf512587cb2e0e5c87e09964e3ec7b06cf9e2cb7bde881e",
-      "verified": true
+      "revision": "5b163c1cb68bfd7cfeeaf19a147833a60bfb87b79f65fb1371b87e01914365a0",
+      "verified": true,
+      "sourceRevision": "cd84a2a200b36fb6daf512587cb2e0e5c87e09964e3ec7b06cf9e2cb7bde881e"
     },
     {
       "game": "orbit",
@@ -3910,8 +3913,9 @@
       ],
       "description": "4灯·#99bdda/#d5eeff/#ffbd7b/#ffcb87 58° 雾景。原作初始布光，可对任意一组主体自动取景。",
       "api": "m.arrange([{item:可放置模块实例,size:正数,depth:0,yaw:0},...]) 按相对尺寸排布并取景，返回 anchors 数组供交互定位。自由布局则自己摆放，再用 m.frame([物体.root,自建Three对象],[0,0.32,1],1.2) 传非空 Object3D 数组、从焦点指向相机的方向、留白倍数1至5，自动布光并取景，返回 {center,radius,distance}。只在布景或宽高比改变后调用。m.light(强度倍数0至4) 可单独布光或调光。避免叠加其他主光。",
-      "revision": "d599be0d6d67ae780a34de8ed14cf88f34fac7950da42d45f8e35ec223b1caf5",
-      "verified": true
+      "revision": "c2285f176ce44e4cd3b6709162016893c85c972b6b0106be3ca0b57a39641e6e",
+      "verified": true,
+      "sourceRevision": "d599be0d6d67ae780a34de8ed14cf88f34fac7950da42d45f8e35ec223b1caf5"
     },
     {
       "id": "relay-navigation",
@@ -5538,8 +5542,9 @@
       ],
       "description": "2灯·#cfe2f0/#ffc9a0 26°。原作初始布光，可对任意一组主体自动取景。",
       "api": "m.arrange([{item:可放置模块实例,size:正数,depth:0,yaw:0},...]) 按相对尺寸排布并取景，返回 anchors 数组供交互定位。自由布局则自己摆放，再用 m.frame([物体.root,自建Three对象],[0,0.32,1],1.2) 传非空 Object3D 数组、从焦点指向相机的方向、留白倍数1至5，自动布光并取景，返回 {center,radius,distance}。只在布景或宽高比改变后调用。m.light(强度倍数0至4) 可单独布光或调光。避免叠加其他主光。",
-      "revision": "beab49f9a80a06d6a3826a006679beec8949819778d6ac92de815025321e19e7",
-      "verified": true
+      "revision": "c16b6534898f347dc50cd1eec4d2c141bb64f8733943ff8250bd678e9a644bc7",
+      "verified": true,
+      "sourceRevision": "beab49f9a80a06d6a3826a006679beec8949819778d6ac92de815025321e19e7"
     },
     {
       "id": "traffic-pedestrian",
