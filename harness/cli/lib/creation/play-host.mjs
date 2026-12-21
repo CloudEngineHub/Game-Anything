@@ -241,6 +241,25 @@ export async function observe(workspace,args) {
   finally {await observer.close();}
 }
 
+// A continuous WebGL scene can starve a forced screenshot on software
+// renderers. Start a new stream only after the last input, never reuse an
+// earlier frame. A static scene may emit nothing, so keep the screenshot path.
+async function referenceFrame(page) {
+  let session, timer;
+  try {
+    session=await page.context().newCDPSession(page);
+    const next=new Promise(resolve=>session.once('Page.screencastFrame',resolve));
+    await session.send('Page.startScreencast',{format:'jpeg',quality:68});
+    const frame=await Promise.race([next,new Promise(resolve=>{timer=setTimeout(resolve,4000);})]);
+    if(frame?.data)return Buffer.from(frame.data,'base64');
+  } catch {
+    // Fall back to Playwright within the remaining capture budget.
+  } finally {
+    clearTimeout(timer);
+    if(session)await session.detach().catch(()=>{});
+  }
+}
+
 async function observeScene(workspace,{entry,reference,steps,frame=false,device='desktop',profile=false},acquire,live,longHolds=false) {
   if((entry!==undefined)===(reference!==undefined))throw Error('Supply entry or reference, choosing one');
   if(reference!==undefined&&!referenceIds.has(reference))throw Error('Choose reference garden, bridge or glider');
@@ -499,7 +518,9 @@ async function observeScene(workspace,{entry,reference,steps,frame=false,device=
     // Software rendering may still be compiling a reference scene's shaders.
     // Keep the overall browser deadline and intermediate frame budget intact.
     timing.inputsDoneMs=Date.now()-started;
-    const image=await shoot('Final',reference===undefined?6000:18000);
+    const captureStart=Date.now();
+    const image=reference===undefined ? await shoot('Final') :
+      await referenceFrame(page) ?? await shoot('Final',Math.max(1,18000-(Date.now()-captureStart)));
     if(new URL(page.url()).origin!==origin&&errors.length<6)errors.push('The observed page left the game entry.');
     if(!live&&failedLines.size&&!expired){
       // Missing diagnostic details must never invalidate a captured play.

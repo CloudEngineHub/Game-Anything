@@ -194,10 +194,11 @@ test('installed references use trusted files, and stdio returns labelled interme
   const probe=await observe(dir,{entry:'probe.html',steps:[250]});
   assert.equal(probe.observations.states.at(-1).text,'404');
   for(const reference of ['garden','bridge','glider']) {
-    const {observations:r}=await observe(dir,{reference,steps:[600]});
+    const {observations:r,image}=await observe(dir,{reference,steps:[600],frame:true});
     assert.equal(r.reference,reference);
-    assert.deepEqual(r.errors,[]);
+    assert.deepEqual(r.errors,[],reference+': '+r.errors.join('; '));
     assert.ok(r.jpeg,reference);
+    assert.ok(Buffer.from(image,'base64').length>1024,reference);
     assert.ok(r.states.at(-1).text.length>20,reference);
     assert.doesNotMatch(r.states.at(-1).text,/Workspace copy/);
   }
