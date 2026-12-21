@@ -179,3 +179,37 @@ test('local GameHub releases keep executable hashes and usable call examples',as
     assert.ok(!readFileSync(new URL('demo.html',dir),'utf8').includes('new Worker'));
   }
 });
+
+test('Frostline and the three scene examples retain MIT notices and pinned source bytes',()=>{
+  for(const name of ['playcraft','earcraft','raincourt','hub-town','hub-troupe','fracture']){
+    const base=new URL('../../reuse/community/'+name+'/',import.meta.url);
+    const read=file=>readFileSync(new URL(file,base));
+    const check=(file,hash)=>assert.equal(createHash('sha256').update(read(file)).digest('hex'),hash,name+'/'+file);
+    const receipt=JSON.parse(read(name.startsWith('hub-')?'receipt.json':'provenance.json'));
+    assert.equal(receipt.license,'MIT');
+    assert.match(read('LICENSE').toString(),/Permission is hereby granted/);
+    if(name==='fracture')continue;
+    if(name.startsWith('hub-')){
+      for(const file of ['LICENSE',receipt.entry])check(file,receipt.files[file]);
+    }else if(name==='playcraft'){
+      check(receipt.download.archive,receipt.sha256);
+      for(const file of receipt.files.filter(f=>['LICENSE','scheduler.mjs','original/game/rules.js'].includes(f.path)))check(file.path,file.sha256);
+    }else{
+      for(const file of receipt.files)check(file.path==='LICENSE'?'LICENSE':'original/'+path.basename(file.path),file.sha256);
+      for(const file of receipt.adaptedFiles??[])check(file.path,file.sha256);
+    }
+  }
+});
+
+test('localized damage leaves solid ice until the last fragment detaches',async()=>{
+  const {createSlab}=await import('../../reuse/community/fracture/fracture.mjs');
+  const wall=createSlab();
+  assert.equal(wall.hit(-1,3),0);
+  assert.equal(wall.hit(80,2),2);
+  assert.equal(wall.solid,true);
+  wall.update(.05);
+  assert.equal(wall.hit(80,2),6);
+  assert.equal(wall.solid,false);
+  assert.equal(wall.hit(80,2),0);
+  assert.throws(()=>wall.update(-1),RangeError);
+});

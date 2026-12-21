@@ -599,3 +599,75 @@ test('scene examples match movement and setting while keeping caller-owned mecha
   assert.equal(engine.localImports.modules[0].id,'hub-troupe');
   assert.ok(!existsSync(join(ws,'game/part-hub-troupe')));
 });
+
+test('Frostline resolves editable rules and sound without a renderer',async t=>{
+  const {ws,call}=client(t);
+  const game=join(ws,'game');
+  mkdirSync(game);
+  const html=readFileSync(new URL('../../reuse/examples/frostline/index.html',import.meta.url),'utf8');
+  for(const query of ['抢修任务插队','音效','冰墙受击破碎']){
+    const {items}=await call('find_parts',{query});
+    assert.ok(items[0].import&&html.includes(items[0].import),items[0].id);
+  }
+  writeFileSync(join(game,'index.html'),html);
+  const first=await call('play_game',{steps:['#tick','#tick']});
+  assert.match(first.after.text,/Signal lost/);
+  assert.equal(first.resolved.length,3);
+  for(const part of first.resolved){
+    assert.equal(part.license,'MIT');
+    assert.ok(first.components.some(c=>c.original&&c.selectedEntry&&c.file.startsWith('part-'+part.id+'/')&&
+      c.inputWindows.some(w=>w.step===0&&w.functions>0)),part.id);
+  }
+  const win=await call('play_game',{steps:['#preempt','#tick','#dispatch-0','#tick','#tick']});
+  assert.deepEqual(win.errors,[]);
+  assert.match(win.after.text,/Both rescued/);
+  const rules=join(game,first.components.find(c=>c.file.endsWith('/scheduler.mjs')).file);
+  writeFileSync(rules,readFileSync(rules,'utf8').replace('urgentPenalty:2','urgentPenalty:1'));
+  const edited=await call('play_game',{replay:first.runId});
+  assert.deepEqual(edited.errors,[]);
+  assert.match(edited.after.text,/Turn 3/);
+  assert.equal(edited.components.find(c=>c.file.endsWith('/scheduler.mjs')).original,false);
+  assert.equal(edited.resolved,undefined);
+  assert.deepEqual(first.errors,[]);
+  assert.ok(!existsSync(join(game,'part-three')));
+});
+
+test('six design needs lead to working, isolated, interactive examples',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  const sceneParts=[];
+  for(const [query,id,steps] of [
+    ['冰墙受击破碎','frostline-slab',['#hit','#hit']],
+    ['procedural music','earcraft-cue-player',['[data-cue=tide]']],
+    ['抢修任务插队','playcraft-preemptive-queue',['#preempt']],
+    ['角色行走动画','hub-troupe',['[data-action]']],
+    ['街区红绿灯','hub-town',['[data-action]']],
+    ['雨幕着色器','raincourt-rain',['#density']]
+  ]){
+    const [part]=(await call('find_parts',{query})).items;
+    assert.equal(part.id,id);
+    assert.ok(part.preview&&part.import&&part.use,id);
+    if(part.dependencies.some(d=>d.startsWith('Three.js')))sceneParts.push(part);
+    assert.deepEqual(part.tryPreview,{id,steps});
+    const preview=await call('preview_part',part.tryPreview);
+    assert.deepEqual(preview.errors,[],id);
+    assert.ok(preview.after.text,id);
+    assert.equal(preview.license,'MIT');
+    assert.ok(!existsSync(join(ws,'game')));
+  }
+  assert.equal(sceneParts.length,3);
+  const engine=await call('use_part',{id:'three'});
+  writeFileSync(join(ws,'game/index.html'),`<button>Build</button><script type=module>
+    ${engine.api};
+    ${sceneParts.map(p=>p.import).join('\n')}
+    document.querySelector('button').onclick=event=>{
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(),dt=.1,seconds=1;
+      ${sceneParts.map(p=>p.use).join('\n')}
+      event.target.textContent=scene.children.length+' systems';
+    };
+  </script>`);
+  const play=await call('play_game',{steps:['button']});
+  assert.deepEqual(play.errors,[]);
+  assert.match(play.after.text,/3 systems/);
+  for(const part of sceneParts)assert.ok(play.components.some(c=>c.selectedEntry&&c.original&&
+    c.file.startsWith('part-'+part.id+'/')&&c.inputWindows.some(w=>w.step===0&&w.first>0)),part.id);
+});

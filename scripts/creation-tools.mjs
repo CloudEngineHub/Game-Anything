@@ -17,7 +17,7 @@ const shelf=communityParts();
 const byId=new Map(shelf.map(row=>[row.id,row]));
 const extensionIds=[...byId.keys()];
 const parts=[
-  {name:'find_parts',description:'Search editable GameHub behavior, interaction, rendering and sound code by design need. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({query:{type:'string',maxLength:120},online:{type:'boolean'}})},
+  {name:'find_parts',description:'Search editable GameHub behavior, interaction, rendering and sound code by design need. Pass tryPreview to preview_part. Copy import into your entry and follow resolve. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({query:{type:'string',maxLength:120},online:{type:'boolean'}})},
   {name:'use_part',description:'Install editable source with license, dependencies and imports in game/. Offline Three.js is available as three or scene (with physics). Returns optional GameHub imports resolved locally on play. Only remote IDs require network. Never overwrites files.',
     inputSchema:schema({
       id:{type:'string',maxLength:120,description:'three, scene or an ID from find_parts'},
@@ -47,9 +47,9 @@ rain.wind.set(0.5,0); rain.update(seconds);`],
   'raincourt-camera':['sampleShot','sampleShot({THREE,camera,shot:{from,to,lookFrom,lookTo},progress,seconds,sway:0});'],
   'canal-complete-scene':['createCanalStage','const stage=createCanalStage({THREE,renderer,width,height}); stage.render({seconds,progress});'],
   'canal-authored-camera':['sampleCanalCamera','sampleCanalCamera({camera,progress,seconds,from,to,lookFrom,lookTo});'],
-  'earcraft-cue-player':['createCuePlayer',"const cues=createCuePlayer({context}); cues.play('good',{pitch:1,volume:0.7});"],
+  'earcraft-cue-player':['createCuePlayer',"// Inside a user gesture, reuse the same player for later cues.\nconst context=new AudioContext(); const cues=createCuePlayer({context}); cues.play('tide'); // or 'good'"],
   'earcraft-result-feedback':['createFeedback',"const feedback=createFeedback({element,stage}); feedback.show(text,'good');"],
-  'playcraft-preemptive-queue':['createScheduler',"const queue=createScheduler({jobs,stations:2}); queue.step(queue.actions()[0].id); const state=queue.snapshot();"]
+  'playcraft-preemptive-queue':['createScheduler',"const queue=createScheduler({jobs:[{id:'A',work:3,patience:6,state:'running',station:0},{id:'B',work:1,urgent:true,patience:2}]});\n// Make a button per queue.actions() entry. On click render queue.step(action.id)."]
 };
 const sheet=new URL('../harness/reuse/community/looks.jpg',import.meta.url);
 // With no design context, prefer standalone objects over entire authored scenes.
@@ -98,7 +98,7 @@ async function find({query='',online=false}){
   rows.splice(6-extra.length,0,...extra);
   const engines=matches.map(({match,...item})=>({...item,license:'MIT',take:{tool:'use_part',id:item.id}}));
   const items=rows.slice(0,6).map(({id,entry,description,api,license,source,sourceName,dependencies,notes,demo,sourceId})=>({
-    id,entry,...(bundles.has(sourceId)&&{archiveId:sourceId,sha256:bundles.get(sourceId).sha256}),origin:sourceId?'GameHub':'local',sourceName,dependencies,description,
+    id,entry,...(bundles.has(sourceId)&&{archiveId:sourceId,sha256:bundles.get(sourceId).sha256}),origin:sourceId&&!sourceId.startsWith('local-')?'GameHub':'local',sourceName,dependencies,description,
     api:String(api??'').slice(0,260),license,source,...(demo&&{preview:true}),...(notes&&{limits:notes.slice(0,190)})}));
   const result={query,items,...(engines.length&&{engines})};
   if(!online){
@@ -309,8 +309,8 @@ export function creationTools(ws){
     return {...receipt,reused:true};
   }
   async function resolveImports(){
-    if(!context.selected('game/part-three')&&!context.selected('game/part-scene'))return;
-    if(!lstatSync(join(ws,'game','part-three'),{throwIfNoEntry:false})?.isDirectory())return;
+    const rendererReady=(context.selected('game/part-three')||context.selected('game/part-scene'))&&
+      lstatSync(join(ws,'game','part-three'),{throwIfNoEntry:false})?.isDirectory();
     function read(name){
       try{
         const file=regularFile(ws,'game/'+name);
@@ -327,6 +327,7 @@ export function creationTools(ws){
     const resolved=[];
     for(const url of new Set(urls)){
       const row=directImports.get(url);
+      if(!rendererReady&&row?.dependencies?.some(d=>/^Three\.js/i.test(d)))continue;
       if(!row||lstatSync(join(ws,'game','part-'+row.id),{throwIfNoEntry:false}))continue;
       try{
         const part=await take(ws,row.id);
@@ -363,6 +364,13 @@ export function creationTools(ws){
             const source=byId.get(row.id);
             if(!source)continue;
             row.effect=source.effect;
+            if(source.previewSteps)row.tryPreview={id:row.id,steps:source.previewSteps};
+            const usage=examples[row.id]??source.exampleCall;
+            if(usage){
+              row.import=`import {${usage[0]}} from './part-${row.id}/${source.entry}';`;
+              row.resolve=source.dependencies?.some(d=>/^Three\.js/i.test(d))?'use_part three or scene first':'Static import in game/index.html or sibling module installs on play_game or inspect_scene';
+              if(hits.has(row.id)||result.query===row.id)row.use=usage[1];
+            }
             row.frames=inspectSource({entry:previewPath(row.id)});
           }
           if(hits.size||!result.engines?.length)recentNeeds=hits;

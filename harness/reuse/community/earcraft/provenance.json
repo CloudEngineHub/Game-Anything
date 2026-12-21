@@ -56,6 +56,7 @@
     }
   ],
   "adaptations": [
+    "Game-Anything added the original tide bass and melody generator and its preview button.",
     "cue-player.mjs extracts main.js lines 38-90, injects the caller AudioContext/output, adds adjustable pitch, duration, level, mute and cleanup. Original cue frequencies, waves, envelopes and per-occurrence supersession retained.",
     "feedback.mjs extracts burst/kick/shake from main.js lines 99-106. Element/stage and message, visual kind, motion choice are caller-owned. feedback.css adapts original stamp/shake styles to scoped class selectors.",
     "demo.html is a new independent playground. It contains no original game rules."
@@ -63,7 +64,7 @@
   "adaptedFiles": [
     {
       "path": "cue-player.mjs",
-      "sha256": "352b331ad6a230434115b9f8c023ef528c582e40f3f4e2e7e1aa89ccc9a69d0f"
+      "sha256": "9c5d05d1c25a117e5e11fb7ddcf4cc078a142ef97e63b3ef76d3cc1203fefd6e"
     },
     {
       "path": "feedback.mjs",
@@ -75,7 +76,7 @@
     },
     {
       "path": "demo.html",
-      "sha256": "d7f19e40c16bb68cab38cbcdfa843346205ab378c7e743389a8397d60bf4bf40"
+      "sha256": "21153434419bd5884b9c059d7da2a786a37fddb4439e4199987458217b0e9e00"
     }
   ]
 }
