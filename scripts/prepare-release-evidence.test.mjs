@@ -23,7 +23,9 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const registry = json(path.join(repo, 'registry.json'));
   const index = json(path.join(repo, 'gamehub/evidence/index.json'));
-  const game = index.games[0];
+  const game = index.games.find(row => row.id === 'os-clinic');
+  index.games = [game];
+  registry.games = registry.games.filter(row => row.id === game.id);
   game.files = game.files.filter((row) => ['qa/verification.json', 'qa/acceptance.json'].includes(row.path));
   game.references = [];
   for (const row of game.files) {
@@ -63,6 +65,18 @@ function inventory(root, prefix = '', files = new Map()) {
   }
   return files;
 }
+
+test('each published game has a pinned release report for its registered package', () => {
+  const {games} = json(path.join(repo, 'registry.json'));
+  const evidence = json(path.join(repo, 'gamehub/evidence/index.json')).games;
+  assert.deepEqual(evidence.map(row => row.id).sort(), games.map(row => row.id).sort());
+  for (const game of games) {
+    const record = evidence.find(row => row.id === game.id);
+    assert.equal(record.packageDigest, game.digest);
+    const report = record.files.find(row => row.path === game.verification.report);
+    assert.equal(sha(readFileSync(path.join(repo, report.source))), report.sha256);
+  }
+});
 
 test('stages only declared pinned files and accepts the report schema without evidenceDigest', async (t) => {
   const f = fixture(t);
@@ -223,7 +237,7 @@ test('rejects redirects, remote hash/byte changes and unsafe URLs without leftov
   });
 });
 
-test('live clinic output matches the legacy helper byte for byte and passes registry admission', {
+test('live evidence matches both legacy listings byte for byte and passes registry admission', {
   skip: process.env.GA_RELEASE_EVIDENCE_LIVE !== '1', timeout: 120_000,
 }, async (t) => {
   const trial = mkdtempSync(path.join(os.tmpdir(), 'ga-release-live-'));
@@ -232,9 +246,13 @@ test('live clinic output matches the legacy helper byte for byte and passes regi
   const current = path.join(trial, 'current');
   await execute(process.execPath, [path.join(repo, '.github/prepare-clinic-evidence.mjs'), old], { timeout: 60_000 });
   const result = await prepareReleaseEvidence(current, { root: repo });
-  assert.equal(result.games, 1);
-  assert.equal(result.files, 38);
-  assert.deepEqual(inventory(current), inventory(old));
-  const checked = checkRegistry(repo, { evidenceRoot: current });
+  assert.equal(result.games, json(path.join(repo, 'registry.json')).games.length);
+  assert.equal(result.files, inventory(current).size);
+  for (const id of ['os-clinic', 'ai-under-the-hood']) {
+    assert.deepEqual(inventory(path.join(current, id)), inventory(path.join(old, id)));
+  }
+  const standaloneRoot = path.join(trial, 'standalone');
+  await execute(process.execPath, [path.join(repo, '.github/verify-games.mjs'), 'fetch', repo, standaloneRoot], { timeout: 45_000 });
+  const checked = checkRegistry(repo, { evidenceRoot: current, standaloneRoot });
   assert.equal(checked.ok, true, checked.problems.join('\n'));
 });

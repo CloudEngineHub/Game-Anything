@@ -247,6 +247,68 @@
           "steamApp": "868360"
         }
       ]
+    },
+    {
+      "id": "ai-under-the-hood",
+      "packageDigest": "sha256:68bf2df7648ef1c981f6e49e653ebe143fc0aa268bc128e03498389efc166adf",
+      "buildDigest": "sha256:21142de94cef4b68801b8ece91be654730ad26e0ba51e5d59bd47cd566e7bc5e",
+      "files": [
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/consequence-win-en.png",
+          "path": "pr-shots/consequence-win-en.png",
+          "sha256": "26a57fd287e7b3cce296b0134d8476041d36bae7b465f90743b07582b9848b5e",
+          "bytes": 171473
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/midplay-en.png",
+          "path": "pr-shots/midplay-en.png",
+          "sha256": "a3ee4e8a60888d197b3c57164a086557196297bc6a675f2a3848abcd1dfb690f",
+          "bytes": 222564
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/opening-1280x800-en.png",
+          "path": "pr-shots/opening-1280x800-en.png",
+          "sha256": "bf7f197a0dee6a20f424fa40bc4fc1e44266d0bd89b9a416e76575bc3bf76796",
+          "bytes": 129505
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/opening-1280x800-zh-CN.png",
+          "path": "pr-shots/opening-1280x800-zh-CN.png",
+          "sha256": "47cc4032755f74772f741533566b15f0a681f50ce5301189f6ca41051be979a3",
+          "bytes": 140702
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/opening-390x844-en.png",
+          "path": "pr-shots/opening-390x844-en.png",
+          "sha256": "0faaa30d9f1140d6d9b6933fbc6e24d430b7eac31eeca352a5140e3749f20acd",
+          "bytes": 87374
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/pr-shots/opening-390x844-zh-CN.png",
+          "path": "pr-shots/opening-390x844-zh-CN.png",
+          "sha256": "11a165105b6e5ba08a6788a309599fb43d985afd58822c5f6f1a940e4806055e",
+          "bytes": 105927
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/qa/acceptance.json",
+          "path": "qa/acceptance.json",
+          "sha256": "e9fc5e807217ed2afa4fd02da5e01044ddedba464db528224c4d218d79fe51b9",
+          "bytes": 375
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/qa/audio-route.json",
+          "path": "qa/audio-route.json",
+          "sha256": "d11efdf1c5c35c8e377dd2f4f1814fdbb7eade33a88a4ed6c4cb783a00fe52bd",
+          "bytes": 1384
+        },
+        {
+          "source": "gamehub/evidence/ai-under-the-hood/qa/verification.json",
+          "path": "qa/verification.json",
+          "sha256": "cf3702af782fe4efe86b9d30ef99907bdea572721ef97809b3f262206f3965f8",
+          "bytes": 25352
+        }
+      ],
+      "references": []
     }
   ]
 }
