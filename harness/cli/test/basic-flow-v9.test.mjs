@@ -26,6 +26,10 @@ body{font:24px system-ui;background:linear-gradient(125deg,#f6eedf,#cfb58e);colo
 main{max-width:850px}#world{padding:40px;background:#d9b978;border:8px solid #6a503b;min-height:160px}
 button{font:inherit;padding:18px;margin:12px}.won #world{background:#75b38b}.lost #world{background:#d88772}
 .crate{display:inline-block;margin:8px;padding:22px;border:4px solid #463b28;background:#c29b58}
+@media(max-width:500px){
+  body{font-size:18px;margin:16px}h1{font-size:24px}
+  #world{padding:14px}.crate{padding:10px;margin:4px}button{padding:14px;margin:6px}
+}
 </style><main><h1>Load two crates, then dispatch</h1><section id="world"><div id="crates"></div><p id="status"></p></section>
 <button id="load">Load a crate</button><button id="dispatch">Dispatch truck</button><button id="retry" hidden>Retry</button></main>
 <script>let crates=0,phase='ready';

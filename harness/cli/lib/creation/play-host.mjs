@@ -320,7 +320,11 @@ async function observeScene(workspace,{entry,reference,steps,frame=false,device=
   const timer=setTimeout(()=>{expired=true;void (context??browser).close().catch(()=>{});},budgetMs);
   try {
     if(!continuing) {
-    context=await browser.newContext({viewport,hasTouch:phone,isMobile:phone,serviceWorkers:'block',acceptDownloads:false});
+    // Bound raster work for bundled 3D previews on software-rendered Linux.
+    // Preserve CSS coordinates and full resolution for authored game sessions.
+    const previewScale=reference && !phone && process.platform==='linux' ? 0.75 : 1;
+    context=await browser.newContext({viewport,deviceScaleFactor:previewScale,
+      hasTouch:phone,isMobile:phone,serviceWorkers:'block',acceptDownloads:false});
     timing.contextReadyMs=Date.now()-started;
     await context.routeWebSocket('**/*',socket=>socket.close());
     await context.route('**/*',route=>{
