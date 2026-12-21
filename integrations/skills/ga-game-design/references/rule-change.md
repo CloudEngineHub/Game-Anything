@@ -11,6 +11,8 @@ For a game about [fishing](../genres/fishing.md), decide what the player is lear
 
 Choose the one that best fits the brief. Combining both immediately makes it hard to tell whether the cast or the retrieve lost the fish. In a turn-based planning game, let the player place the lure, preview the drift and watch the path resolve. Preserve the reasoning about water even when timing is optional.
 
+Try [潭影 · Pool Shadows](../examples/pool/index.html). Click downstream to miss, then aim at the upstream ripple. Space or the cast button bypasses aiming so you can isolate the fight. Hold through the first burst, retry without reeling, then release on the tail flick and resume when the splash clears. The last fish shortens the interval before its second burst. Check whether you follow the fish or the previous rhythm.
+
 ## Change the relationship
 
 For a stealth game where hiding always wins, let sound open a path. A thrown stone draws a sentry away but wakes a sleeping dog. Place the dog near one passage and leave another out of earshot. Play both routes with and without the throw. If the same throw solves both, check hearing range and arrival times. If neither works, give the sentry longer to investigate before offering more stones.

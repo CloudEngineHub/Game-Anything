@@ -122,3 +122,48 @@ test('play the early and tuned UI through installed design references', async t 
   await play('daaddada');
   await score(21);
 });
+
+test('Pool Shadows distinguishes an unopposed run, an overloaded line and a timed retrieve', async t => {
+  const browser = await chromium.launch({args:['--use-mock-keychain']});
+  t.after(()=>browser.close());
+  const page = await browser.newPage({viewport:{width:390,height:800},hasTouch:true});
+  await page.clock.install();
+  await page.goto(new URL('pool/index.html',game).href);
+  await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now()+500)));
+  const title = () => page.textContent('h2');
+  await page.touchscreen.tap(370,335);
+  await page.clock.runFor(2500);
+  assert.equal(await title(),'漂远了');
+  await page.touchscreen.tap(200,370);
+  await page.clock.runFor(800);
+  assert.equal(await title(),'收线');
+  await page.clock.runFor(5500);
+  assert.equal(await title(),'鱼游远了');
+  async function retry() {
+    await page.touchscreen.tap(195,755);
+    await page.clock.runFor(150);
+    await page.keyboard.press('Space');
+    await page.clock.runFor(800);
+    assert.equal(await title(),'收线');
+  }
+  await retry();
+  await page.keyboard.down('Space');
+  await page.clock.runFor(3500);
+  await page.keyboard.up('Space');
+  assert.equal(await title(),'线断了');
+  for (const result of ['钓到了 · 红白','钓到了 · 山吹','三尾归潭']) {
+    await retry();
+    let holding=false;
+    for(let step=0;step<90 && await title()!==result;step++) {
+      const reel=await title()==='收线';
+      if(reel!==holding) {
+        if(reel) await page.keyboard.down('Space');
+        else await page.keyboard.up('Space');
+        holding=reel;
+      }
+      await page.clock.runFor(200);
+    }
+    await page.keyboard.up('Space');
+    assert.equal(await title(),result);
+  }
+});
