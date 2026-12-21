@@ -68,6 +68,15 @@ test('play the early and tuned UI through installed design references', async t 
     const design = new URL('../ga-game-design/SKILL.md',entry);
     assert.ok(read(entry).includes('](../ga-game-design/SKILL.md)'));
     const links = [...read(design).matchAll(/\]\(([^)]+)\)/g)].map(m=>new URL(m[1],design));
+    // Follow the installed genre route and check the complete offline sprint on every host.
+    let page = design;
+    for (const target of ['references/genres.md', '../genres/racing.md', '../examples/cape/index.html']) {
+      assert.ok(read(page).includes('](' + target + ')'), page.href + ' to ' + target);
+      page = new URL(target, page);
+    }
+    for (const file of ['index.html', 'race.js', 'scene.js', 'game.js']) {
+      assert.equal(read(new URL(file, page)), read(new URL('cape/' + file, game)), folder + '/' + file);
+    }
     for (const topic of topics) {
       const ref = links.find(url=>url.pathname.endsWith('/references/'+topic+'.md'));
       assert.ok(ref,topic);

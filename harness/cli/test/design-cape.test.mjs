@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { copySkills } from '../../../scripts/install-skills.mjs';
 import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
 
@@ -41,14 +45,19 @@ test('both routes remain recoverable on the shoulder and reward controlled slide
   }
 });
 
-test('keyboard sprint, pause, turbo, finish, mirror and restart', async () => {
+test('installed sprint supports keyboard play, pause, turbo, finish, mirror and restart', async t => {
+  const workspace = mkdtempSync(join(tmpdir(), 'ga-cape-'));
+  t.after(() => rmSync(workspace, { recursive: true, force: true }));
+  const skills = join(workspace, '.agents/skills');
+  copySkills(fileURLToPath(new URL('../../../', import.meta.url)), skills, () => {});
+  const installed = pathToFileURL(join(skills, 'ga-game-design/examples/cape/index.html'));
   const browser = await chromium.launch({ args: ['--use-mock-keychain'] });
   try {
     const page = await browser.newPage({ viewport: { width: 880, height: 550 } });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.clock.install();
-    await page.goto(game.href);
+    await page.goto(installed.href);
     await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 300)));
     await page.keyboard.press('Enter');
     await page.clock.runFor(500);
