@@ -1,6 +1,15 @@
 // Adapted from Goldfish in the Machine, MIT. See LICENSE and provenance.json.
   const V = (f, d, type = 'sine', vol = 0.08, slide = 0, delay = 0) => [f, d, type, vol, slide, delay];
+// Original two-bar accompaniment. Interleave a bass pulse with a rising motif.
+function phrase(root=196,beat=.28){
+  return [0,5,9,7].flatMap((step,i)=>{
+    const f=root*2**(step/12),t=i*beat*2;
+    return [V(f/2,beat*2,'sine',.08,0,t),V(f*2,beat,'triangle',.035,0,t+beat/2),
+      V(f*3,beat,'sine',.03,0,t+beat)];
+  });
+}
 export const CUES = {
+    tide: phrase(),
     add: [V(520, 0.08, 'triangle', 0.06)],
     remove: [V(360, 0.08, 'triangle', 0.05)],
     send: [V(300, 0.25, 'sine', 0.06, 500)],

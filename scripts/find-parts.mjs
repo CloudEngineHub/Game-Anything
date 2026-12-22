@@ -23,7 +23,8 @@ const vocabulary={
   'raincourt-camera':'pan zoom dolly transition camera 运镜 推镜 变焦 镜头切换 转场 相机',
   'canal-complete-scene':'waterfront canal reflections 河道 水巷 水乡 运河 石桥 河岸 水面反射',
   'canal-authored-camera':'framing tracking 取景 视野 机位',
-  'earcraft-cue-player':'sound sounds sfx audio cue 短音 提示音 音效 试听 听觉反馈',
+  'frostline-slab':'fracture destructible shatter breakable destruction 破碎 破坏 冰墙 碎裂',
+  'earcraft-cue-player':'music melody soundtrack 配乐 音乐 sound sounds sfx audio cue 短音 提示音 音效 试听 听觉反馈',
   'earcraft-result-feedback':'feedback shake stamp confirm 反馈 震动 印章 动作确认 结果提示',
   'playcraft-preemptive-queue':'queue scheduling scheduler preemption priority dispatch 等候 排队 优先级 队列 排程 调度 加急 插队 抢占'
 };
@@ -114,9 +115,9 @@ export function matchCatalog(items,query){
     .sort((a,b)=>b[1].weight-a[1].weight).map(([row])=>row);
 }
 function summarize(row){
-  return {id:row.id,version:row.version,revision:row.revision,kind:row.kind,entry:row.entry,description:row.description,api:row.api,license:row.license,...(row.exampleCall&&{exampleCall:row.exampleCall,effect:row.effect}),
+  return {id:row.id,version:row.version,revision:row.revision,kind:row.kind,entry:row.entry,description:row.description,api:row.api,license:row.license,...(row.exampleCall&&{exampleCall:row.exampleCall,effect:row.effect,exampleGame:row.exampleGame}),
     ...(row.exports?.length&&{exports:row.exports}),...(row.dependencies&&{dependencies:row.dependencies}),
-    ...(row.demo&&{demo:row.demo}),...(row.notes&&{notes:row.notes}),
+    ...(row.demo&&{demo:row.demo}),...(row.previewSteps&&{previewSteps:row.previewSteps}),...(row.notes&&{notes:row.notes}),
     source:row.sourcePage||row.sourceFile||'Game-Anything',...(row.sourceName&&{sourceName:row.sourceName}),
     ...(row.sourceId&&{sourceId:row.sourceId}),...(row.provenance&&{provenance:row.provenance}),
     copy:'Copy the containing directory with its LICENSE, provenance and original files; inspect imports for further dependencies.'};

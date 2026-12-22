@@ -6,7 +6,7 @@ The source archive is AGX asset `ab3792c10a3a69a0`, version `0.2.0`. Its SHA-256
 
 ## Try the example
 
-Serve this folder with a local static HTTP server and open [demo.html](demo.html). The example needs no dependencies or media downloads. Press one of the three cue buttons, then adjust pitch, volume or mute. A waveform and a result stamp show the response. Audio starts after the first gesture.
+Serve this folder with a local static HTTP server and open [demo.html](demo.html). The example needs no dependencies or media downloads. Press one of the four cue buttons, then adjust pitch, volume or mute. A waveform and a result stamp show the response. Audio starts after the first gesture.
 
 ## Audio
 
@@ -23,7 +23,7 @@ sound.dispose();
 
 The caller owns the AudioContext and chooses which game outcome causes each cue. `dispose()` stops and disconnects this instance’s voices and gains. It leaves the caller’s context open. Several instances can share one context. An optional `output` AudioNode supports an existing mixer or analyser. Nothing plays on import or construction.
 
-`CUES` exports 21 editable source presets including `add`, `remove`, `send`, `good`, `bad`, `ask`, `tool`, `retry`, `coin`, `combo`, `win` and `lose`. Every voice is `[frequencyHz, durationSeconds, oscillatorType, amplitude, frequencySlideHz, delaySeconds]`. These names carry the source’s labels, and the caller assigns their use in the new game. Pass a different `cues` map to use other sounds.
+`CUES` exports 22 editable presets including `add`, `remove`, `send`, `good`, `bad`, `ask`, `tool`, `retry`, `coin`, `combo`, `win` and `lose`. Every voice is `[frequencyHz, durationSeconds, oscillatorType, amplitude, frequencySlideHz, delaySeconds]`. The local addition `tide` generates a two-bar phrase with 12 voices. Edit `phrase(root,beat)` to change its key or pulse. The other names carry the source’s labels. Pass a different `cues` map to use other sounds.
 
 | Control | Effect |
 | --- | --- |

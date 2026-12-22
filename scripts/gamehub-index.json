@@ -36,7 +36,8 @@
       "sha256": "c9bdae24086dd2f94cc2cd892dc7e756ddca28000ba81e3965954bf608422c87",
       "dependencies": [
         "JavaScript structuredClone; no external packages"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "606400e44c876c84",
@@ -75,7 +76,8 @@
       "sha256": "d6d63e60ae142a7456e188478d1d3ef7f4dbb415dd71dfd3fc15c5571990b752",
       "dependencies": [
         "JavaScript structuredClone; no external packages"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "6ef67a304f074f1e",
@@ -111,7 +113,8 @@
       "dependencies": [
         "Three.js r187 (caller injection)",
         "WebGL2 for the preview"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "427a40915ee8d5ee",
@@ -147,7 +150,8 @@
       "dependencies": [
         "Three.js r187 (caller injection)",
         "WebGL2 for the preview"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "9b75ef9215a894e0",
@@ -183,7 +187,8 @@
       "dependencies": [
         "Three.js r187 Data3DTexture (caller injection)",
         "WebGL2 sampler3D for rendering the texture"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "b726237d7278dccf",
@@ -222,7 +227,8 @@
       "dependencies": [
         "Web Audio API",
         "ES modules"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "5c483d90e78a6890",
@@ -259,7 +265,8 @@
       "dependencies": [
         "Web Audio API",
         "ES modules"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "baf9753d7ff6a5cd",
@@ -518,7 +525,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "773cb3c34bde7f55",
@@ -559,7 +567,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "f0fcb01846a4b67a",
@@ -602,7 +611,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "be8cfcbf3095ca2e",
@@ -643,7 +653,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "c1d203ccfd40b142",
@@ -685,7 +696,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "3129b7aa3e2b8e51",
@@ -726,7 +738,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "24deee640453e2e9",
@@ -756,7 +769,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "3fdd1240866cb5c0",
@@ -795,7 +809,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "aecb38b5de39d3c9",
@@ -833,7 +848,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "e74f8fc49fadf16f",
@@ -874,7 +890,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "3ed54ddb4b62ff91",
@@ -904,7 +921,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "9fd54efefed5ab35",
@@ -945,7 +963,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "f9ce8ff9915cbbb2",
@@ -974,7 +993,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "520e085a3881fd29",
@@ -1016,7 +1036,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "50ec26e0ce73e7cc",
@@ -1056,7 +1077,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "03b5ecfb6b152521",
@@ -1098,7 +1120,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "e572129167d3727c",
@@ -1142,7 +1165,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "92a708bf57772940",
@@ -1171,7 +1195,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "a86e27d6fd2572c0",
@@ -1212,7 +1237,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "60b4dedc9a9cbc23",
@@ -1253,7 +1279,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "6efb806795c71431",
@@ -1294,7 +1321,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "d6560bd5e1e15c9c",
@@ -1333,7 +1361,8 @@
       "dependencies": [
         "ECMAScript modules",
         "Browser module workers for the example"
-      ]
+      ],
+      "unlisted": true
     },
     {
       "id": "9fb2f75c6cfba842",
@@ -1988,6 +2017,159 @@
         "Browser with WebGL2"
       ],
       "bundledOnly": true
+    },
+    {
+      "id": "c1648018f43fe8c3",
+      "name": {
+        "zh": "月桥水乡 · 动态倒影场景",
+        "en": "Moon Bridge · living river landscape"
+      },
+      "use": {
+        "zh": "程序生成远山、柳岸、拱桥、临水楼阁与灯塔。水面倒影随风破碎，点击落雨，前后景分层安放船与角色。",
+        "en": "Build a moonlit riverside town with a stone arch bridge, willow branches and a lantern pagoda. Wind distorts the water reflections. Inject rain rings between layers."
+      },
+      "tags": [
+        "江南",
+        "水乡",
+        "河岸",
+        "月夜",
+        "水面",
+        "倒影",
+        "涟漪",
+        "拱桥",
+        "石桥",
+        "灯塔",
+        "月亮",
+        "柳树",
+        "夜景",
+        "河流",
+        "山水",
+        "场景",
+        "moonlit",
+        "river",
+        "riverside",
+        "town",
+        "landscape",
+        "pagoda",
+        "arch bridge",
+        "willow",
+        "reflections",
+        "water",
+        "ripples",
+        "rain",
+        "parallax layers",
+        "canvas"
+      ],
+      "license": "MIT",
+      "bytes": 10543,
+      "sha256": "d0acc9c6f861051ed2c3dbcf7074eac3c7e29ede926e691c4e8c7abb88605ac8",
+      "version": "1.0.0",
+      "api": "createReach({seed,palette,wind,moonX,shore}) → {draw,foreground,update,ripple,snapshot,dispose}",
+      "entry": "reach.mjs",
+      "dependencies": [
+        "Canvas 2D",
+        "ink.mjs (bundled)"
+      ]
+    },
+    {
+      "id": "b86d352f00ce222a",
+      "name": {
+        "zh": "乌篷船 · 惯性操控与尾流",
+        "en": "Lantern skiff · inertia, oars and wake"
+      },
+      "use": {
+        "zh": "带船夫、斗笠、篷顶和船灯的小船。连续划桨、反向制动、横向漂移、俯仰和分离尾迹随操控联动。",
+        "en": "Pilot a covered wooden boat with a rowing ferryman, lantern, momentum, braking, bobbing, drift and a spreading wake. Read the moving lamp position."
+      },
+      "tags": [
+        "小船",
+        "船夫",
+        "划船",
+        "船只",
+        "乌篷船",
+        "木船",
+        "惯性",
+        "划桨",
+        "驾驶",
+        "尾迹",
+        "尾流",
+        "船灯",
+        "漂移",
+        "boat",
+        "rowing",
+        "skiff",
+        "ferryman",
+        "paddle",
+        "inertia",
+        "steer",
+        "drift",
+        "wake",
+        "oars",
+        "boat controls",
+        "lantern",
+        "brake",
+        "canvas"
+      ],
+      "license": "MIT",
+      "bytes": 9247,
+      "sha256": "cc767ee1eaff11d88a410d8d69bde3cc9073107cddcf24ac088dc89987391521",
+      "version": "1.0.0",
+      "api": "createSkiff({x,y,tint,speed,scale,bounds,onRipple}) → {update,draw,lamp,snapshot,dispose}",
+      "entry": "skiff.mjs",
+      "dependencies": [
+        "Canvas 2D",
+        "ink.mjs (bundled)"
+      ]
+    },
+    {
+      "id": "c8fdac1c5d5e1bcc",
+      "name": {
+        "zh": "萤火虫群 · 诱引、绕灯与收集",
+        "en": "Fireflies · lure, orbit and collect"
+      },
+      "use": {
+        "zh": "发光萤火虫分群飞舞，靠近光源后趋近、环绕并上浮。支持收集回调、一次性捕获和重生。",
+        "en": "Render glowing firefly swarms with separation, pulsing light, attraction, orbit dwell, collection events and rising motes."
+      },
+      "tags": [
+        "萤火虫",
+        "萤火",
+        "虫群",
+        "飞舞",
+        "粒子",
+        "吸引",
+        "聚拢",
+        "光点",
+        "上浮",
+        "环绕",
+        "收集",
+        "趋近",
+        "捕捉",
+        "firefly",
+        "fireflies",
+        "swarm",
+        "glowing",
+        "particles",
+        "flock",
+        "attract",
+        "orbit",
+        "lure",
+        "collect",
+        "collection",
+        "rising",
+        "motes",
+        "canvas"
+      ],
+      "license": "MIT",
+      "bytes": 8769,
+      "sha256": "0d0c4120a7c7948ca09d7dcd0c00003f270d3bb870e06954e11bcf5a1cb9cc76",
+      "version": "1.0.0",
+      "api": "createSwarm({seed,count,homes,radius,dwell,color,respawn,limit,onCatch}) → {update,draw,snapshot,dispose}",
+      "entry": "swarm.mjs",
+      "dependencies": [
+        "Canvas 2D",
+        "ink.mjs (bundled)"
+      ]
     }
   ],
   "catalogSha256": "5aca30db8fe099bb0706bfe792a81f318b49499919d7104a6d9c9950a5842c2a",

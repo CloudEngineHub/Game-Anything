@@ -17,7 +17,7 @@ const shelf=communityParts();
 const byId=new Map(shelf.map(row=>[row.id,row]));
 const extensionIds=[...byId.keys()];
 const parts=[
-  {name:'find_parts',description:'Search editable GameHub behavior, interaction, rendering and sound code by design need. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({query:{type:'string',maxLength:120},online:{type:'boolean'}})},
+  {name:'find_parts',description:'Optional editable GameHub code. By default, try the skill-designed game first. Search for a specific shortcoming, a comparison candidate or an explicitly requested part. Replay the same inputs before keeping a change. Pass tryPreview to preview_part. Copy import into your entry and follow resolve. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({query:{type:'string',maxLength:120},online:{type:'boolean'}})},
   {name:'use_part',description:'Install editable source with license, dependencies and imports in game/. Offline Three.js is available as three or scene (with physics). Returns optional GameHub imports resolved locally on play. Only remote IDs require network. Never overwrites files.',
     inputSchema:schema({
       id:{type:'string',maxLength:120,description:'three, scene or an ID from find_parts'},
@@ -27,7 +27,7 @@ const parts=[
 ];
 const previewTool={name:'preview_part',description:'Try a bundled GameHub example in a temporary browser before choosing it. Accepts localImports module IDs or search results with preview:true. Optional play_game steps. Nothing installed into the game.',
   inputSchema:schema({id:{type:'string',maxLength:120},steps:{type:'array',maxItems:32}},['id'])};
-const mediaTool={name:'game_media',description:'Find licensed images, GLB models or audio in the public AGX catalog. An online request fetches the index, query stays local. Supply a returned id alone to recheck and install with attribution.',
+const mediaTool={name:'game_media',description:'Find licensed images, GLB models or audio in AGX for a playtest gap, a comparison or a direct request. An online request fetches the index, query stays local. Supply a returned id alone to recheck and install with attribution.',
   inputSchema:schema({query:{type:'string',maxLength:120},kind:{enum:['image','model','audio'],type:'string'},id:{type:'string',pattern:'^[a-f0-9]{16}$'}})};
 const verify={name:'verify_project',description:'Run the existing portfolio basic checks for this workspace’s ga.json project. Other release requirements still apply.',inputSchema:schema({})};
 
@@ -47,13 +47,10 @@ rain.wind.set(0.5,0); rain.update(seconds);`],
   'raincourt-camera':['sampleShot','sampleShot({THREE,camera,shot:{from,to,lookFrom,lookTo},progress,seconds,sway:0});'],
   'canal-complete-scene':['createCanalStage','const stage=createCanalStage({THREE,renderer,width,height}); stage.render({seconds,progress});'],
   'canal-authored-camera':['sampleCanalCamera','sampleCanalCamera({camera,progress,seconds,from,to,lookFrom,lookTo});'],
-  'earcraft-cue-player':['createCuePlayer',"const cues=createCuePlayer({context}); cues.play('good',{pitch:1,volume:0.7});"],
+  'earcraft-cue-player':['createCuePlayer',"// Inside a user gesture, reuse the same player for later cues.\nconst context=new AudioContext(); const cues=createCuePlayer({context}); cues.play('tide'); // or 'good'"],
   'earcraft-result-feedback':['createFeedback',"const feedback=createFeedback({element,stage}); feedback.show(text,'good');"],
-  'playcraft-preemptive-queue':['createScheduler',"const queue=createScheduler({jobs,stations:2}); queue.step(queue.actions()[0].id); const state=queue.snapshot();"]
+  'playcraft-preemptive-queue':['createScheduler',"const queue=createScheduler({jobs:[{id:'A',work:3,patience:6,state:'running',station:0},{id:'B',work:1,urgent:true,patience:2}]});\n// Make a button per queue.actions() entry. On click render queue.step(action.id)."]
 };
-const sheet=new URL('../harness/reuse/community/looks.jpg',import.meta.url);
-// With no design context, prefer standalone objects over entire authored scenes.
-const scenePriority=item=>['model','surface','lighting','material'].includes(item.role)?0:1;
 const directImports=new Map(shelf.filter(r=>examples[r.id]||r.exampleCall).map(row=>['./part-'+row.id+'/'+row.entry,row]));
 const renderer=new URL('../modes/guided/starters/3d/renderer-min/',import.meta.url);
 const bundled=[
@@ -98,13 +95,13 @@ async function find({query='',online=false}){
   rows.splice(6-extra.length,0,...extra);
   const engines=matches.map(({match,...item})=>({...item,license:'MIT',take:{tool:'use_part',id:item.id}}));
   const items=rows.slice(0,6).map(({id,entry,description,api,license,source,sourceName,dependencies,notes,demo,sourceId})=>({
-    id,entry,...(bundles.has(sourceId)&&{archiveId:sourceId,sha256:bundles.get(sourceId).sha256}),origin:sourceId?'GameHub':'local',sourceName,dependencies,description,
+    id,entry,...(bundles.has(sourceId)&&{archiveId:sourceId,sha256:bundles.get(sourceId).sha256}),origin:sourceId&&!sourceId.startsWith('local-')?'GameHub':'local',sourceName,dependencies,description,
     api:String(api??'').slice(0,260),license,source,...(demo&&{preview:true}),...(notes&&{limits:notes.slice(0,190)})}));
   const result={query,items,...(engines.length&&{engines})};
   if(!online){
     const language=/\p{Script=Han}/u.test(subject)?'zh':'en';
     const indexed=hits
-      .filter(row=>!row.bundledOnly&&!bundles.has(row.id)&&!items.some(item=>item.api.startsWith(row.api.split('(')[0]+'(')))
+      .filter(row=>!row.unlisted&&!row.bundledOnly&&!bundles.has(row.id)&&!items.some(item=>item.api.startsWith(row.api.split('(')[0]+'(')))
       .slice(0,3).map(({id,name,use,api,license,bytes,version,dependencies,sha256})=>
         ({id,name:name[language],use:use[language].slice(0,170),api:api.slice(0,185),license,version,bytes,dependencies,sha256}));
     if(indexed.length)result.agx={state:'indexed',asOf:gameHub.fetchedAt,downloadRequired:true,items:indexed};
@@ -147,7 +144,9 @@ function localExample(ws,kit,row,three){
     const file=posix.join(posix.dirname(row.demo),'example.json');
     const data=JSON.parse(readFileSync(regularFile(kit,file),'utf8'));
     html=html.replace(fixture,()=>JSON.stringify(data).replaceAll('<','\\u003c'));
-  }else if(!three)return 'game/'+path;
+  }else if(!three&&!row.dependencies?.some(d=>d.startsWith('community/')&&posix.dirname('reuse/'+d)!==posix.dirname(row.demo))){
+    return 'game/'+path;
+  }
   const game=gameFolder(ws),name='preview-'+row.id+'.html';
   html=html.replaceAll("from './","from './"+posix.dirname(path)+"/");
   if(three)html=html.replaceAll('../../../assets/three/three.module.js',three);
@@ -196,14 +195,19 @@ async function take(ws,id,expectedHash){
 export function creationTools(ws){
   const context=studioContext(ws);
   const media=browserMedia(ws);
-  const shown=new Set();
   const offers=new Map();
-  let recentNeeds;
+  let recentNeeds=new Map();
   const illustrated=new Set();
   const systemFirst=(a,b)=>Number(!!byId.get(b)?.effect)-Number(!!byId.get(a)?.effect);
   // Rank by what the export actually produces. A shared noun like "camera"
   // or "particles" doesn't imply a matching update rule.
   const specializations={
+    'shop-interior':/furniture|interior|bakery|café|cafe|aquarium|家具|内景|室内|咖啡馆|甜品|鱼缸/i,
+    'hammer-actor':/hammer|worker|builder|挥锤|工人|锤子|敲击/i,
+    'miniature-lens':/tilt.shift|depth of field|bokeh|lens blur|vignette|景深|移轴|焦外|微缩|暗角/i,
+    'street-band':/jazz|saxophone|brass band|applause|爵士|乐队|掌声|萨克斯/i,
+    'load-bearing':/load.bearing|pillars?|collapse|demolition|center of mass|承重|倒塌|失稳|重心|拆除/i,
+    'salvage-run':/salvage|cash.out|push.your.luck|拆柱|拆迁|见好就收|风险收益/i,
     'hub-flight':/\b(glider|gliding|soaring|thermals?)\b|滑翔|热气流|盘旋/i,
     'hub-town':/\b(city|town|traffic|junctions?|taxi|streets?|intersection|neighborhood)\b|街道|城市|车流|街区|小镇|红绿灯|路口|交通/i,
     'hub-troupe':/\b(actors?|characters?|gestures?|npcs?|crew|crowd|people|performers?)\b|角色|行人|人物|演员|队员|人群/i,
@@ -279,22 +283,6 @@ export function creationTools(ws){
       return 'game/GameHub.md';
     }catch{} // Optional guide, never replace project files.
   }
-  function relevant(o){
-    if(o.entry!=='game/index.html'||o.errors.length)return [];
-    const text=[o.display?.title,...o.states.map(state=>state.text)].join(' ').slice(0,500);
-    const hits=[];
-    for(const [id,match] of needMatches(text)){
-      if(shown.has(id)||existsSync(join(ws,'game','part-'+id)))continue;
-      const row=byId.get(id);
-      if(!row||row.dependencies?.some(d=>/^Three\.js/i.test(d))&&!o.display?.engines?.includes('three'))continue;
-      const item={id,matched:match,role:row.kind,api:row.api.slice(0,140),preview:!!row.demo,inspect:inspectSource(row)};
-      recall(item,archiveKey(bundles.get(row.sourceId)??row));
-      hits.push(item);
-    }
-    const choices=hits.sort(observedFirst).slice(0,2);
-    for(const row of choices)shown.add(row.id);
-    return choices;
-  }
   // Adding modules after inspecting the renderer must not reinstall it.
   function existingPart(id){
     const directory='game/part-'+id;
@@ -309,8 +297,8 @@ export function creationTools(ws){
     return {...receipt,reused:true};
   }
   async function resolveImports(){
-    if(!context.selected('game/part-three')&&!context.selected('game/part-scene'))return;
-    if(!lstatSync(join(ws,'game','part-three'),{throwIfNoEntry:false})?.isDirectory())return;
+    const rendererReady=(context.selected('game/part-three')||context.selected('game/part-scene'))&&
+      lstatSync(join(ws,'game','part-three'),{throwIfNoEntry:false})?.isDirectory();
     function read(name){
       try{
         const file=regularFile(ws,'game/'+name);
@@ -327,6 +315,7 @@ export function creationTools(ws){
     const resolved=[];
     for(const url of new Set(urls)){
       const row=directImports.get(url);
+      if(!rendererReady&&row?.dependencies?.some(d=>/^Three\.js/i.test(d)))continue;
       if(!row||lstatSync(join(ws,'game','part-'+row.id),{throwIfNoEntry:false}))continue;
       try{
         const part=await take(ws,row.id);
@@ -338,7 +327,7 @@ export function creationTools(ws){
   }
   const formal=existsSync(join(ws,'ga.json'));
   return {
-    ...context,relevant,resolveImports,
+    ...context,resolveImports,
     tools:[...parts,previewTool,mediaTool,...(formal?[verify]:[])],
     async call(name,args,observer){
       try{
@@ -363,11 +352,18 @@ export function creationTools(ws){
             const source=byId.get(row.id);
             if(!source)continue;
             row.effect=source.effect;
+            if(source.exampleGame)row.exampleGame=inspectSource({entry:source.exampleGame});
+            if(source.previewSteps)row.tryPreview={id:row.id,steps:source.previewSteps};
+            const usage=examples[row.id]??source.exampleCall;
+            if(usage){
+              row.import=`import {${usage[0]}} from './part-${row.id}/${source.entry}';`;
+              row.resolve=source.dependencies?.some(d=>/^Three\.js/i.test(d))?'use_part three or scene first':'Static import in game/index.html or sibling module installs on play_game or inspect_scene';
+              if(hits.has(row.id)||result.query===row.id)row.use=usage[1];
+            }
             row.frames=inspectSource({entry:previewPath(row.id)});
           }
-          if(hits.size||!result.engines?.length)recentNeeds=hits;
+          recentNeeds=hits;
           for(const row of result.items){
-            shown.add(row.id);
             row.inspect=inspectSource(row);
             delete row.entry;
             recall(row,archiveKey(row));
@@ -403,14 +399,14 @@ export function creationTools(ws){
             const needs=args.query?needMatches(args.query):recentNeeds;
             result.localImports={
               resolution:'Optional static imports in game/index.html or a sibling entry module. play_game or inspect_scene installs only imported local files with notices. No fetch.',
-              modules:[...directImports].filter(([,r])=>needs?needs.has(r.id):r.dependencies?.some(d=>/^Three\.js/i.test(d))).map(([path,r])=>{
-                const item={id:r.id,matched:needs?.get(r.id),inspect:inspectSource(r),role:r.kind,
+              modules:[...directImports].filter(([,r])=>needs.has(r.id)).map(([path,r])=>{
+                const item={id:r.id,matched:needs.get(r.id),inspect:inspectSource(r),role:r.kind,
                   license:r.license,frames:inspectSource({entry:previewPath(r.id)}),effect:r.effect??r.description?.slice(0,138),
                   import:`import {${(examples[r.id]??r.exampleCall)[0]}} from '${path}';`,use:(examples[r.id]??r.exampleCall)[1]};
                 recall(item,archiveKey(bundles.get(r.sourceId)??r));
                 return item;
-              }).sort((a,b)=>(needs?systemFirst(a.id,b.id):0)||observedFirst(a,b)||
-                (needs?[...needs.keys()].indexOf(a.id)-[...needs.keys()].indexOf(b.id):scenePriority(a)-scenePriority(b))).slice(0,needs?3:4)
+              }).sort((a,b)=>systemFirst(a.id,b.id)||observedFirst(a,b)||
+                [...needs.keys()].indexOf(a.id)-[...needs.keys()].indexOf(b.id)).slice(0,3)
             };
           }
         }
@@ -426,20 +422,15 @@ export function creationTools(ws){
         const content=[{type:'text',text:JSON.stringify(result)}];
         // A frozen render avoids starting a second browser during dependency setup.
         const candidates=menu?.modules??(name==='find_parts'?result.items:[]);
-        if(menu?.modules.length&&!menu.modules.some(row=>row.matched)&&existsSync(sheet)){
-          try{content.push({type:'image',mimeType:'image/jpeg',data:readFileSync(sheet,'base64')});}
-          catch{} // The installed code remains usable without its sample sheet.
-        }else{
-          for(const {id} of candidates){
-            if(illustrated.has(id)||!byId.has(id))continue;
-            try{
-              const image=readFileSync(new URL('../harness/'+previewPath(id),import.meta.url));
-              if(image.length>48000)continue;
-              content.push({type:'image',mimeType:'image/jpeg',data:image.toString('base64')});
-              illustrated.add(id);
-              break;
-            }catch{} // Source links and usage remain available to text-only hosts.
-          }
+        for(const {id} of candidates){
+          if(illustrated.has(id)||!byId.has(id))continue;
+          try{
+            const image=readFileSync(new URL('../harness/'+previewPath(id),import.meta.url));
+            if(image.length>48000)continue;
+            content.push({type:'image',mimeType:'image/jpeg',data:image.toString('base64')});
+            illustrated.add(id);
+            break;
+          }catch{} // Source links and usage remain available to text-only hosts.
         }
         return {content};
       }catch(e){return {isError:true,content:[{type:'text',text:JSON.stringify({...failure(e),message:(e.stdout||e.message).slice(-1200)})}]};}

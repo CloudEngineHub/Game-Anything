@@ -5,7 +5,7 @@
 </style><main><small>GAMEHUB　 /　可编辑声音与交互反馈</small><h1>同一个动作，可以有不同的回声</h1>
 <p>点击试听程序音效，同时查看结果印章。调整音高、音量或静音，画面提示仍可独立使用。声音在首次操作后启用。</p>
 <div id="panel"><div id="display"><strong id="label">等待试听</strong><span id="stamp" role="status" aria-live="polite"></span></div><canvas id="wave" width="800" height="115" aria-label="实时音频波形"></canvas></div>
-<div class="controls"><button data-cue="good" data-kind="good">上行双音</button><button data-cue="bad" data-kind="bad">下行低音</button><button data-cue="ask" data-kind="plum">短促提示</button></div>
+<div class="controls"><button data-cue="good" data-kind="good">上行双音</button><button data-cue="bad" data-kind="bad">下行低音</button><button data-cue="tide" data-kind="good">潮汐配乐</button><button data-cue="ask" data-kind="plum">短促提示</button></div>
 <div><label>音量 <input id="volume" type="range" min="0" max="1" value="0.7" step="0.05"></label><label>音高 <input id="pitch" type="range" min="0.5" max="2" value="1" step="0.05"><output id="pitch-value">1.00×</output></label><button id="mute" aria-pressed="false">静音</button></div>
 <output id="state">尚未开始</output><footer>改编自 <a href="https://github.com/Matzo02/goldfish-in-the-machine/tree/7e33c7e04f784694ea1f016815ae23dd05a72f6d">《机器里的金鱼》</a>，MIT 许可。原始源码与来源信息随目录保存。示例只展示音效与反馈，所有含义由使用者决定。</footer></main>
 <script type="module">

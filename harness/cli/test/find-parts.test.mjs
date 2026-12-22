@@ -179,3 +179,74 @@ test('local GameHub releases keep executable hashes and usable call examples',as
     assert.ok(!readFileSync(new URL('demo.html',dir),'utf8').includes('new Worker'));
   }
 });
+
+test('Frostline and the three scene examples retain MIT notices and pinned source bytes',()=>{
+  for(const name of ['playcraft','earcraft','raincourt','hub-town','hub-troupe','fracture']){
+    const base=new URL('../../reuse/community/'+name+'/',import.meta.url);
+    const read=file=>readFileSync(new URL(file,base));
+    const check=(file,hash)=>assert.equal(createHash('sha256').update(read(file)).digest('hex'),hash,name+'/'+file);
+    const receipt=JSON.parse(read(name.startsWith('hub-')?'receipt.json':'provenance.json'));
+    assert.equal(receipt.license,'MIT');
+    assert.match(read('LICENSE').toString(),/Permission is hereby granted/);
+    if(name==='fracture')continue;
+    if(name.startsWith('hub-')){
+      for(const file of ['LICENSE',receipt.entry])check(file,receipt.files[file]);
+    }else if(name==='playcraft'){
+      check(receipt.download.archive,receipt.sha256);
+      for(const file of receipt.files.filter(f=>['LICENSE','scheduler.mjs','original/game/rules.js'].includes(f.path)))check(file.path,file.sha256);
+    }else{
+      for(const file of receipt.files)check(file.path==='LICENSE'?'LICENSE':'original/'+path.basename(file.path),file.sha256);
+      for(const file of receipt.adaptedFiles??[])check(file.path,file.sha256);
+    }
+  }
+});
+
+test('localized damage leaves solid ice until the last fragment detaches',async()=>{
+  const {createSlab}=await import('../../reuse/community/fracture/fracture.mjs');
+  const wall=createSlab();
+  assert.equal(wall.hit(-1,3),0);
+  assert.equal(wall.hit(80,2),2);
+  assert.equal(wall.solid,true);
+  wall.update(.05);
+  assert.equal(wall.hit(80,2),6);
+  assert.equal(wall.solid,false);
+  assert.equal(wall.hit(80,2),0);
+  assert.throws(()=>wall.update(-1),RangeError);
+});
+
+test('workshop extractions match pinned upstream file and license digests',()=>{
+  const base=new URL('../../reuse/community/',import.meta.url);
+  const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
+  for(const id of ['model-tools','shop-interior','hammer-actor','miniature-lens','street-band','load-bearing']){
+    const dir=new URL(id+'/',base);
+    const record=JSON.parse(readFileSync(new URL('provenance.json',dir)));
+    const file=path.join(repo,record.source);
+    assert.equal(digest(file),record.sha256);
+    assert.equal(digest(new URL('LICENSE',dir)),record.licenseSha256);
+    assert.equal(digest(path.join(file,'../../LICENSE')),record.licenseSha256);
+    const lines=readFileSync(file,'utf8').trimEnd().split('\n').length;
+    for(const [start,end] of record.ranges)assert.ok(start>0&&start<=end&&end<=lines,id);
+  }
+});
+
+test('weight shifts change safe cuts, fragments expire, and only banked salvage survives',async()=>{
+  const {createSalvage}=await import('../../reuse/community/salvage-run/index.mjs');
+  const g=createSalvage();
+  assert.throws(()=>g.step('bank'));
+  g.step(0);
+  assert.equal(g.step('probe').remaining[0].safe,false);
+  assert.equal(g.advance(.1).length,8);
+  g.advance(1);
+  assert.equal(g.advance(.6).length,0);
+  assert.equal(g.step(1).status,'lost');
+  assert.equal(g.snapshot().pending,0);
+  assert.throws(()=>g.step(3));
+  g.reset();
+  for(const id of [4,3,'bank',4,3])g.step(id);
+  assert.equal(g.snapshot().status,'lost');
+  assert.equal(g.snapshot().bank,8);
+  g.reset();
+  for(const id of [4,3,'bank',0,1,'bank',0,1,4,'bank'])g.step(id);
+  assert.equal(g.snapshot().status,'won');
+  assert.equal(g.snapshot().bank,33);
+});

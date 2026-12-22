@@ -23,7 +23,7 @@ function client(t,existing=false,memory=history(t)){
   const lines=createInterface({input:proc.stdout})[Symbol.asyncIterator]();
   t.after(()=>{proc.stdin.end();rmSync(ws,{recursive:true,force:true});});
   let id=0;
-  const call=async(name,args={})=>{
+  const call=async(name,args={},expectedPreview)=>{
     proc.stdin.write(JSON.stringify({jsonrpc:'2.0',id:++id,method:name?'tools/call':'tools/list',params:{name,arguments:args}})+'\n');
     const {result}=JSON.parse((await lines.next()).value);
     if(!name){
@@ -33,13 +33,17 @@ function client(t,existing=false,memory=history(t)){
     if(name==='use_part'&&args.id==='three'&&!args.include&&!result.isError){
       const image=result.content.find(c=>c.type==='image');
       const modules=JSON.parse(result.content[0].text).localImports.modules;
-      if(!modules.length||modules.some(x=>x.matched)){
-        if(image)assert.ok(image.data.length<65536,'matched frames are bounded');
-        if(!modules.length)assert.equal(image,undefined);
-        return JSON.parse(result.content[0].text);
+      assert.ok(modules.every(x=>x.matched),'only explicitly matched modules belong in the renderer menu');
+      if(!modules.length)assert.equal(image,undefined);
+      if(image){
+        assert.ok(image.data.length<65536,'matched frames are bounded');
+        assert.equal(image.mimeType,'image/jpeg');
+        assert.deepEqual([...Buffer.from(image.data,'base64').subarray(0,3)],[255,216,255]);
       }
-      assert.equal(image.mimeType,'image/jpeg');
-      assert.deepEqual([...Buffer.from(image.data,'base64').subarray(0,3)],[255,216,255]);
+    }
+    if(expectedPreview){
+      const image=result.content.find(c=>c.type==='image');
+      assert.equal(image?.data,readFileSync(new URL('../../reuse/community/previews/'+expectedPreview+'.jpg',import.meta.url),'base64'));
     }
     if(name==='play_game'&&result.isError)throw Error(result.content[0].text);
     return JSON.parse(result.content[0].text);
@@ -340,7 +344,7 @@ test('a temporary preview never writes game files or teaches reuse; only a repai
   assert.ok(!JSON.stringify(receipt).includes('accepted'));
 });
 
-test('a visible design term can surface a local example once without forcing an import or network lookup',async t=>{
+test('normal play leaves design terms alone until an explicit comparison search',async t=>{
   const {ws,call}=client(t);
   mkdirSync(join(ws,'game'));
   const file=join(ws,'game/index.html');
@@ -351,9 +355,11 @@ test('a visible design term can surface a local example once without forcing an 
   writeFileSync(file,'<meta charset="utf-8"><button>排队</button>');
   const first=await call('play_game',{steps:['button']});
   assert.equal(first.after.text,'排队');
-  assert.deepEqual(first.check.localGameHubMatches.map(c=>c.id),['playcraft-preemptive-queue']);
+  assert.equal(first.check.localGameHubMatches,undefined);
   const record=JSON.parse(readFileSync(join(ws,first.check.evidence,'record.json')));
-  assert.deepEqual(record.localGameHubMatches,first.check.localGameHubMatches);
+  assert.equal(record.localGameHubMatches,undefined);
+  assert.ok((await call('find_parts',{query:'排队'})).items.some(row=>row.id==='playcraft-preemptive-queue'));
+  assert.equal((await call('find_parts',{query:'抢修任务插队'})).items[0].id,'playcraft-preemptive-queue');
   assert.equal((await call('play_game')).check.localGameHubMatches,undefined);
   assert.ok(!existsSync(join(ws,'game/part-playcraft-preemptive-queue')));
   writeFileSync(file,'<button>Use paint</button>');
@@ -362,7 +368,10 @@ test('a visible design term can surface a local example once without forcing an 
 
 test('offline discovery separates indexed downloads from installed code and engines',async t=>{
   const {ws,call}=client(t);
-  for(const [query,id] of [['育花','c1d203ccfd40b142'],['orbital deliveries with fuel','9fd54efefed5ab35']]){
+  for(const query of ['育花','orbital deliveries with fuel']){
+    assert.equal((await call('find_parts',{query})).agx,undefined);
+  }
+  for(const [query,id] of [['乌篷船','b86d352f00ce222a'],['萤火虫群','c8fdac1c5d5e1bcc']]){
     const {agx,items}=await call('find_parts',{query});
     assert.equal(agx.state,'indexed');
     assert.equal(agx.downloadRequired,true);
@@ -473,7 +482,7 @@ test('adding GameHub parts after first choosing Three keeps the verified rendere
 test('renderer add-ons resolve only exact static entry imports and retain normal receipts',async t=>{
   const memory=history(t);
   const {ws,call}=client(t,false,memory);
-  const engine=await call('use_part',{id:'three'});
+  const engine=await call('use_part',{id:'three',query:'dusk lighting and water reflections'});
   const spec=fn=>engine.localImports.modules.find(row=>row.import.includes('{'+fn+'}')).import;
   const file=join(ws,'game/index.html');
   const local=join(ws,'game/part-hub-lighting');
@@ -502,7 +511,7 @@ test('renderer add-ons resolve only exact static entry imports and retain normal
   assert.equal(r.check.parts.find(p=>p.id==='hub-water').status,'loaded, no call observed');
   assert.equal((await call('play_game',{replay:r.runId})).resolved,undefined);
   const next=client(t,false,memory);
-  const menu=(await next.call('use_part',{id:'three'})).localImports.modules;
+  const menu=(await next.call('use_part',{id:'three',query:'water reflections and dusk lighting'})).localImports.modules;
   assert.equal(menu[0].id,'hub-lighting');
   assert.equal(menu[0].observedDuringInputOn,r.build);
   assert.equal(menu.find(row=>row.id==='hub-water').observedDuringInputOn,undefined);
@@ -559,16 +568,20 @@ test('renderer keeps needs local, prioritizes relevant imports, and never auto-s
   assert.equal(actual.after.text,'placed');
 });
 
-test('first scene inspection surfaces compatible local source once, even with canvas-only UI',async t=>{
+test('renderer setup and scene titles leave the initial design free of unsolicited assets',async t=>{
   const {ws,call}=client(t);
   const part=await call('use_part',{id:'three'});
   const file=join(ws,'game/index.html');
+  assert.deepEqual(part.localImports.modules,[]);
+  assert.equal(part.localImports.guide,undefined);
+  assert.ok(!existsSync(join(ws,'game/GameHub.md')));
   const head='<meta charset="utf-8"><title>雷雨</title><canvas></canvas>';
   writeFileSync(file,head);
   assert.equal((await call('inspect_scene')).localGameHubMatches,undefined);
   writeFileSync(file,head+'<script type="module">'+part.api+';console.log(THREE.REVISION)</script>');
   const check=await call('inspect_scene');
-  assert.equal(check.localGameHubMatches[0].id,'raincourt-rain');
+  assert.equal(check.localGameHubMatches,undefined);
+  assert.equal((await call('find_parts',{query:'雨幕着色器'})).items[0].id,'raincourt-rain');
   assert.equal((await call('play_game')).check.localGameHubMatches,undefined);
   assert.ok(!existsSync(join(ws,'game/part-raincourt-rain')));
 });
@@ -598,4 +611,107 @@ test('scene examples match movement and setting while keeping caller-owned mecha
   const engine=await call('use_part',{id:'three',query:'actors with changing gestures'});
   assert.equal(engine.localImports.modules[0].id,'hub-troupe');
   assert.ok(!existsSync(join(ws,'game/part-hub-troupe')));
+});
+
+test('Frostline resolves editable rules and sound without a renderer',async t=>{
+  const {ws,call}=client(t);
+  const game=join(ws,'game');
+  mkdirSync(game);
+  const html=readFileSync(new URL('../../reuse/examples/frostline/index.html',import.meta.url),'utf8');
+  for(const query of ['抢修任务插队','音效','冰墙受击破碎']){
+    const {items}=await call('find_parts',{query});
+    assert.ok(items[0].import&&html.includes(items[0].import),items[0].id);
+  }
+  writeFileSync(join(game,'index.html'),html);
+  const first=await call('play_game',{steps:['#tick','#tick']});
+  assert.match(first.after.text,/Signal lost/);
+  assert.equal(first.resolved.length,3);
+  for(const part of first.resolved){
+    assert.equal(part.license,'MIT');
+    assert.ok(first.components.some(c=>c.original&&c.selectedEntry&&c.file.startsWith('part-'+part.id+'/')&&
+      c.inputWindows.some(w=>w.step===0&&w.functions>0)),part.id);
+  }
+  const win=await call('play_game',{steps:['#preempt','#tick','#dispatch-0','#tick','#tick']});
+  assert.deepEqual(win.errors,[]);
+  assert.match(win.after.text,/Both rescued/);
+  const rules=join(game,first.components.find(c=>c.file.endsWith('/scheduler.mjs')).file);
+  writeFileSync(rules,readFileSync(rules,'utf8').replace('urgentPenalty:2','urgentPenalty:1'));
+  const edited=await call('play_game',{replay:first.runId});
+  assert.deepEqual(edited.errors,[]);
+  assert.match(edited.after.text,/Turn 3/);
+  assert.equal(edited.components.find(c=>c.file.endsWith('/scheduler.mjs')).original,false);
+  assert.equal(edited.resolved,undefined);
+  assert.deepEqual(first.errors,[]);
+  assert.ok(!existsSync(join(game,'part-three')));
+});
+
+test('six design needs lead to working, isolated, interactive examples',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  const sceneParts=[];
+  for(const [query,id,steps] of [
+    ['冰墙受击破碎','frostline-slab',['#hit','#hit']],
+    ['procedural music','earcraft-cue-player',['[data-cue=tide]']],
+    ['抢修任务插队','playcraft-preemptive-queue',['#preempt']],
+    ['角色行走动画','hub-troupe',['[data-action]']],
+    ['街区红绿灯','hub-town',['[data-action]']],
+    ['雨幕着色器','raincourt-rain',['#density']]
+  ]){
+    const [part]=(await call('find_parts',{query})).items;
+    assert.equal(part.id,id);
+    assert.ok(part.preview&&part.import&&part.use,id);
+    if(part.dependencies.some(d=>d.startsWith('Three.js')))sceneParts.push(part);
+    assert.deepEqual(part.tryPreview,{id,steps});
+    const preview=await call('preview_part',part.tryPreview);
+    assert.deepEqual(preview.errors,[],id);
+    assert.ok(preview.after.text,id);
+    assert.equal(preview.license,'MIT');
+    assert.ok(!existsSync(join(ws,'game')));
+  }
+  assert.equal(sceneParts.length,3);
+  const engine=await call('use_part',{id:'three'});
+  writeFileSync(join(ws,'game/index.html'),`<button>Build</button><script type=module>
+    ${engine.api};
+    ${sceneParts.map(p=>p.import).join('\n')}
+    document.querySelector('button').onclick=event=>{
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(),dt=.1,seconds=1;
+      ${sceneParts.map(p=>p.use).join('\n')}
+      event.target.textContent=scene.children.length+' systems';
+    };
+  </script>`);
+  const play=await call('play_game',{steps:['button']});
+  assert.deepEqual(play.errors,[]);
+  assert.match(play.after.text,/3 systems/);
+  for(const part of sceneParts)assert.ok(play.components.some(c=>c.selectedEntry&&c.original&&
+    c.file.startsWith('part-'+part.id+'/')&&c.inputWindows.some(w=>w.step===0&&w.first>0)),part.id);
+});
+
+test('workshop search leads to six working standalone previews',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  for(const [query,id] of Object.entries({
+    咖啡馆室内家具:'shop-interior',工人挥锤:'hammer-actor',移轴景深:'miniature-lens',
+    拆除承重柱:'load-bearing',拆柱闯关:'salvage-run',爵士乐队:'street-band'
+  })){
+    const [part]=(await call('find_parts',{query},id)).items;
+    assert.equal(part.id,id);
+    assert.ok(part.use&&part.import&&part.tryPreview);
+    const r=await call('preview_part',part.tryPreview);
+    assert.deepEqual(r.errors,[],id+JSON.stringify(r.errors??r));
+    assert.ok(!existsSync(join(ws,'game')));
+  }
+});
+
+test('Last Post uses the six retained modules in a new installed game',{timeout:90000},async t=>{
+  const {call,ws}=client(t);
+  await call('use_part',{id:'three'});
+  const html=readFileSync(new URL('../../reuse/examples/salvage/index.html',import.meta.url),'utf8');
+  writeFileSync(join(ws,'game/index.html'),html);
+  const run=await call('play_game',{steps:['#post4','#post3','#bank']});
+  assert.deepEqual(run.errors,[]);
+  assert.match(run.after.text,/Contract 2\/3/);
+  assert.equal(run.resolved.length,6);
+  for(const {id} of run.resolved){
+    const entry=run.components.find(c=>c.selectedEntry&&c.file.startsWith('part-'+id+'/'));
+    assert.ok(entry?.original&&entry.called>0,id);
+    assert.ok(entry.inputWindows?.some(w=>w.functions>0),id);
+  }
 });

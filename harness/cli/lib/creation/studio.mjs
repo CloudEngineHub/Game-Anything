@@ -103,7 +103,7 @@ export function studioContext(ws,env=process.env){
       (result.cleared??=[]).push(hint.signature);
     }
   }
-  async function played(o,image,replay,relevant){
+  async function played(o,image,replay){
     const offline=clean(o);
     const prior=histories.get(key(o));
     const sameRoute=prior&&same(o.steps,prior.steps);
@@ -231,10 +231,6 @@ export function studioContext(ws,env=process.env){
     const authorReplay=replayAuthor();
     if(!guests?.latest())await authorReplay;
     await Promise.all([authorReplay,replayPlayer().catch(()=>{result.player='Player check unavailable. Author play retained.';})]);
-    try{
-      const examples=relevant?.(o);
-      if(examples?.length)result.localGameHubMatches=examples;
-    }catch{} // An optional shelf lookup cannot invalidate browser evidence.
     result.version=o.version;
     result.evidence=record('play',{...o,...result},image);
     if(image)result.frame=result.evidence+'/frame.jpg';

@@ -4,6 +4,10 @@ Choose a component by reading its implementation and API. Use your host's file s
 
 The [community index](community/index.json) lists editable source files, dependencies, demos and licenses. Follow an entry from this directory or use the exported kit’s `catalog.txt`. Serve the kit locally and open the listed demo before copying or adapting code. Keep the license, source attribution and any required dependencies with the files you use.
 
+In the installed creation host, search with `find_parts`. Pass a result’s `tryPreview` to `preview_part` for a sample input in an isolated browser. Follow `resolve` and paste the static `import` into `game/index.html` or its sibling entry module. On `play_game` or `inspect_scene`, the host copies matching bundled code and notices into `game/part-<id>/` if absent. Three.js parts still require `use_part` with `three` or `scene`. See [Frostline](examples/frostline/README.md) for a playable combination and replay checks. [Last Post](examples/salvage/README.md) combines procedural shops, a rigged actor, breakable supports, a tilt-shift shader, risk and reward contracts and synthesized jazz.
+
+[Valley Notes / 山谷手记](examples/valley/README.md) has seven playable rule comparisons and an expandable solution browser for level design. Start with a bridge repair, a peak load puzzle or a character printing lesson.
+
 | Need | Entry | What it provides |
 | --- | --- | --- |
 | Movable objects and bounded storage | [object-storage](components/storage/index.mjs) | One location per object, capacity checks, reversible moves, detached state snapshots |
