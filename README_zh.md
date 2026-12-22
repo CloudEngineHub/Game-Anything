@@ -83,6 +83,10 @@
 
 ## 📰 近况
 
+- **2026-12-22** 🧠 **让 AI 更懂游戏设计。** 我们将 [38 个专业 Skills](integrations/skills) 整合为统一的技能库，并围绕核心玩法、操作手感、关卡设计、敌人行为、经济平衡和重玩性六大设计问题，加入了[可试玩的案例](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)。Agent 可以[在不同规则下重放同一组操作](integrations/skills/ga-game-design/references/tide-review.md)，对比结果，逐步打磨游戏体验。
+
+  **🧩 先设计，再按需复用。** 只有当 Agent 主动搜索特定素材时，才会看到相关推荐，让创意自由展开。探索 [6 个支持交互预览的可编辑组件](harness/reuse/examples/salvage/README.md)，以及用 20 个可复用代码素材搭建的 [7 组可玩关卡设计案例](harness/reuse/examples/valley/README.md)。[浏览 GameHub 素材库](https://agx.cool/#/gamehub/assets)
+
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 从一句话到一款可玩的游戏。** 我们围绕专业 Skills 和原生 MCP 工具，重构了整个游戏创作 Harness。说出你想象中的游戏，剩下的交给你的编程 Agent。
 
   **🎨 Code to Anything。** 为什么每次都要从零开始？Agent 可以从 [GameHub](https://agx.cool/#/gamehub/assets) 发现、预览和改造可编辑的源码，从程序化 3D 世界、角色动画，到光影、视觉特效和玩法机制。

@@ -83,6 +83,10 @@
 
 ## 📰 소식
 
+- **2026-12-22** 🧠 **AI가 더 나은 게임을 설계하도록 가르칩니다.** [전문 Skills 38개](integrations/skills)를 하나의 라이브러리로 통합했습니다. [직접 플레이할 수 있는 예제](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)는 핵심 메커니즘, 조작감, 레벨 진행, 적의 행동, 게임 경제의 균형, 반복 플레이의 재미라는 여섯 가지 설계 과제를 다룹니다. 에이전트는 [규칙을 바꿔 가며 같은 조작을 재현하고](integrations/skills/ga-game-design/references/tide-review.md) 결과를 비교해 게임을 다듬을 수 있습니다.
+
+  **🧩 먼저 설계하고 필요할 때 재사용하세요.** 자유롭게 아이디어를 구상할 수 있도록 이제 에이전트가 특정 에셋을 검색할 때만 관련 항목을 추천합니다. [인터랙티브 미리보기를 지원하는 편집 가능한 컴포넌트 6개](harness/reuse/examples/salvage/README.md)와 재사용 가능한 코드 에셋 20개로 만든 [플레이 가능한 레벨 설계 사례 7개](harness/reuse/examples/valley/README.md)를 살펴보세요. [GameHub 에셋 라이브러리 둘러보기](https://agx.cool/#/gamehub/assets)
+
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 한 문장에서 플레이할 수 있는 게임까지.** 전문 Skills와 네이티브 MCP 도구를 중심으로 게임 제작 환경을 새롭게 설계했습니다. 상상하는 게임을 설명하고 코딩 에이전트에게 맡겨 보세요.
 
   **🎨 Code to Anything.** 매번 처음부터 만들 필요가 있을까요? 에이전트는 [GameHub](https://agx.cool/#/gamehub/assets)에서 절차적으로 생성한 3D 세계와 캐릭터 애니메이션부터 조명, 시각 효과, 게임 규칙까지 소스 코드를 찾아 미리 보고 자유롭게 수정하고 조합할 수 있습니다.

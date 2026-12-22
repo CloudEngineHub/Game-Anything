@@ -83,6 +83,10 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-22** 🧠 **Yapay zekâya daha iyi oyunlar tasarlamayı öğretiyoruz.** [38 uzmanlık modülünü (Skills)](integrations/skills) ortak bir kütüphanede bir araya getirdik. [Oynanabilir örnekler](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) altı tasarım konusunu ele alıyor. Bunlar temel mekanikler, kontrol hissi, bölüm ilerleyişi, düşman davranışları, oyun ekonomisinin dengesi ve tekrar oynanabilirlik. Ajanınız [aynı hamleleri farklı kurallarla tekrarlayarak](integrations/skills/ga-game-design/references/tide-review.md) sonuçları karşılaştırabilir ve oynanışı iyileştirebilir.
+
+  **🧩 Önce tasarla, ihtiyaç duyduğunda yeniden kullan.** Özgün fikirlere alan açmak için ajanınız artık yalnızca belirli bir oyun varlığı aradığında öneri görüyor. [Etkileşimli önizleme sunan altı düzenlenebilir bileşeni](harness/reuse/examples/salvage/README.md) ve yeniden kullanılabilir 20 kod parçasıyla hazırlanan [yedi oynanabilir bölüm tasarımı örneğini](harness/reuse/examples/valley/README.md) keşfedin. [GameHub varlık kütüphanesine göz atın](https://agx.cool/#/gamehub/assets)
+
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — Tek cümleden oynanabilir bir oyuna.** Oyun geliştirme ortamını uzmanlaşmış Skills ve yerel MCP araçları etrafında yeniden tasarladık. Hayalinizdeki oyunu anlatın, gerisini kodlama ajanınıza bırakın.
 
   **🎨 Code to Anything.** Neden her seferinde sıfırdan başlayasınız? Ajanınız [GameHub](https://agx.cool/#/gamehub/assets) üzerinde düzenlenebilir kodları bulabilir, önizleyebilir ve birleştirebilir. Bunlara algoritmalarla üretilen 3B dünyalar, animasyonlu karakterler, aydınlatma, görsel efektler ve oyun mekanikleri de dahil.

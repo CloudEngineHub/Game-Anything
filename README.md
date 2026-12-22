@@ -83,6 +83,10 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-22** 🧠 **Teaching AI to design better games.** We've unified [38 specialist Skills](integrations/skills) in a shared library. [Playable examples](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) cover six design challenges across core mechanics, control feel, level progression, enemy behavior, economy balance and replayability. Your agent can [replay the same moves under different rules](integrations/skills/ga-game-design/references/tide-review.md), compare outcomes and refine the gameplay.
+
+  **🧩 Design first, remix when needed.** Your agent now sees asset suggestions only when it searches for something specific, giving original ideas room to develop. Explore [six editable components with interactive previews](harness/reuse/examples/salvage/README.md) and [seven playable level design studies](harness/reuse/examples/valley/README.md) built from 20 reusable code assets. [Browse the GameHub asset library](https://agx.cool/#/gamehub/assets)
+
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — From one sentence to a playable game.** We've rebuilt the game creation harness around specialist Skills and native MCP tools. Describe the game you imagine and let your coding agent take it from there.
 
   **🎨 Code to Anything.** Why build everything from scratch? Your agent can discover, preview and remix editable code from [GameHub](https://agx.cool/#/gamehub/assets), from procedural 3D worlds and animated characters to lighting, visual effects and gameplay mechanics.

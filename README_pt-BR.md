@@ -83,6 +83,10 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-22** 🧠 **Ensinando a IA a criar jogos melhores.** Reunimos [38 Skills especializadas](integrations/skills) em uma única biblioteca. Os [exemplos jogáveis](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) abordam seis desafios de design que envolvem mecânicas centrais, resposta dos controles, progressão das fases, comportamento dos inimigos, equilíbrio da economia e rejogabilidade. Seu agente pode [repetir as mesmas jogadas com regras diferentes](integrations/skills/ga-game-design/references/tide-review.md), comparar resultados e ajustar a jogabilidade.
+
+  **🧩 Primeiro crie, depois reutilize o que precisar.** Para dar espaço a ideias originais, o agente agora só recebe sugestões de recursos quando faz uma busca específica. Explore [seis componentes editáveis com prévias interativas](harness/reuse/examples/salvage/README.md) e [sete estudos jogáveis de design de fases](harness/reuse/examples/valley/README.md) criados com 20 módulos de código reutilizáveis. [Conheça a biblioteca de recursos do GameHub](https://agx.cool/#/gamehub/assets)
+
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — De uma frase a um jogo pronto para jogar.** Reformulamos o ambiente de criação de jogos com Skills especializadas e ferramentas MCP nativas. Descreva o jogo que você imagina e deixe o resto com seu agente de programação.
 
   **🎨 Code to Anything.** Por que começar sempre do zero? Seu agente pode encontrar, testar e combinar código editável do [GameHub](https://agx.cool/#/gamehub/assets), de mundos 3D gerados por algoritmos e personagens animados a iluminação, efeitos visuais e mecânicas de jogo.
