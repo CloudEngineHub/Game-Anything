@@ -590,13 +590,8 @@ async function dispatch(ws,method,params,book,observer,studio,internalReplay=fal
       if(Object.keys(extra).length)throw Error('Use only entry, steps and device for a scene sample.');
       const resolved=entry==='game/index.html'?await studio.resolveImports?.():undefined;
       const {observations:o,image}=await observer.observe(ws,{entry,steps:splitWaits(steps),device,profile:true,frame:true},true);
-      // An inspection can be the first actual frame, before any play request.
-      try{
-        const hits=studio.relevant?.(o);
-        if(hits?.length)o.localGameHubMatches=hits;
-      }catch{} // Discovery is optional. Always return the captured scene.
       const evidence=studio.record('scene',o,image);
-      const result={build:o.build,resolved,localGameHubMatches:o.localGameHubMatches,viewport:o.viewport,display:o.display,timing:o.timing,after:o.states.at(-1),
+      const result={build:o.build,resolved,viewport:o.viewport,display:o.display,timing:o.timing,after:o.states.at(-1),
         errors:o.errors,blocked:o.blocked,evidence,note:'Short end-of-route browser sample. Compare on the same host. No player invited.'};
       return {content:[{type:'text',text:JSON.stringify(result)},...(image?[{type:'image',mimeType:'image/jpeg',data:image}]:[])]};
     }
@@ -616,7 +611,7 @@ async function dispatch(ws,method,params,book,observer,studio,internalReplay=fal
     const observations=book.record(sample,args.replay,work,image,captures);
     if(studio){
       const check=await studio.played(observations,image,req=>
-        dispatch(ws,'tools/call',{name:'play_game',arguments:req},book,observer,undefined,true),studio.relevant);
+        dispatch(ws,'tools/call',{name:'play_game',arguments:req},book,observer,undefined,true));
       const {runId,build,errors,diagnoses,comparison,states,components,timing,blocked}=observations;
       const summary={runId,build,resolved,check,errors,diagnoses,blocked,components:components?.map(({inputWindows,...item})=>({
           ...item,...(item.selectedEntry&&inputWindows?.length&&{inputWindows:inputWindows.slice(0,3)})})),comparison,ms:timing.totalMs,

@@ -33,13 +33,13 @@ function client(t,existing=false,memory=history(t)){
     if(name==='use_part'&&args.id==='three'&&!args.include&&!result.isError){
       const image=result.content.find(c=>c.type==='image');
       const modules=JSON.parse(result.content[0].text).localImports.modules;
-      if(!modules.length||modules.some(x=>x.matched)){
-        if(image)assert.ok(image.data.length<65536,'matched frames are bounded');
-        if(!modules.length)assert.equal(image,undefined);
-        return JSON.parse(result.content[0].text);
+      assert.ok(modules.every(x=>x.matched),'only explicitly matched modules belong in the renderer menu');
+      if(!modules.length)assert.equal(image,undefined);
+      if(image){
+        assert.ok(image.data.length<65536,'matched frames are bounded');
+        assert.equal(image.mimeType,'image/jpeg');
+        assert.deepEqual([...Buffer.from(image.data,'base64').subarray(0,3)],[255,216,255]);
       }
-      assert.equal(image.mimeType,'image/jpeg');
-      assert.deepEqual([...Buffer.from(image.data,'base64').subarray(0,3)],[255,216,255]);
     }
     if(expectedPreview){
       const image=result.content.find(c=>c.type==='image');
@@ -344,7 +344,7 @@ test('a temporary preview never writes game files or teaches reuse; only a repai
   assert.ok(!JSON.stringify(receipt).includes('accepted'));
 });
 
-test('a visible design term can surface a local example once without forcing an import or network lookup',async t=>{
+test('normal play leaves design terms alone until an explicit comparison search',async t=>{
   const {ws,call}=client(t);
   mkdirSync(join(ws,'game'));
   const file=join(ws,'game/index.html');
@@ -355,9 +355,11 @@ test('a visible design term can surface a local example once without forcing an 
   writeFileSync(file,'<meta charset="utf-8"><button>排队</button>');
   const first=await call('play_game',{steps:['button']});
   assert.equal(first.after.text,'排队');
-  assert.deepEqual(first.check.localGameHubMatches.map(c=>c.id),['playcraft-preemptive-queue']);
+  assert.equal(first.check.localGameHubMatches,undefined);
   const record=JSON.parse(readFileSync(join(ws,first.check.evidence,'record.json')));
-  assert.deepEqual(record.localGameHubMatches,first.check.localGameHubMatches);
+  assert.equal(record.localGameHubMatches,undefined);
+  assert.ok((await call('find_parts',{query:'排队'})).items.some(row=>row.id==='playcraft-preemptive-queue'));
+  assert.equal((await call('find_parts',{query:'抢修任务插队'})).items[0].id,'playcraft-preemptive-queue');
   assert.equal((await call('play_game')).check.localGameHubMatches,undefined);
   assert.ok(!existsSync(join(ws,'game/part-playcraft-preemptive-queue')));
   writeFileSync(file,'<button>Use paint</button>');
@@ -480,7 +482,7 @@ test('adding GameHub parts after first choosing Three keeps the verified rendere
 test('renderer add-ons resolve only exact static entry imports and retain normal receipts',async t=>{
   const memory=history(t);
   const {ws,call}=client(t,false,memory);
-  const engine=await call('use_part',{id:'three'});
+  const engine=await call('use_part',{id:'three',query:'dusk lighting and water reflections'});
   const spec=fn=>engine.localImports.modules.find(row=>row.import.includes('{'+fn+'}')).import;
   const file=join(ws,'game/index.html');
   const local=join(ws,'game/part-hub-lighting');
@@ -509,7 +511,7 @@ test('renderer add-ons resolve only exact static entry imports and retain normal
   assert.equal(r.check.parts.find(p=>p.id==='hub-water').status,'loaded, no call observed');
   assert.equal((await call('play_game',{replay:r.runId})).resolved,undefined);
   const next=client(t,false,memory);
-  const menu=(await next.call('use_part',{id:'three'})).localImports.modules;
+  const menu=(await next.call('use_part',{id:'three',query:'water reflections and dusk lighting'})).localImports.modules;
   assert.equal(menu[0].id,'hub-lighting');
   assert.equal(menu[0].observedDuringInputOn,r.build);
   assert.equal(menu.find(row=>row.id==='hub-water').observedDuringInputOn,undefined);
@@ -566,16 +568,20 @@ test('renderer keeps needs local, prioritizes relevant imports, and never auto-s
   assert.equal(actual.after.text,'placed');
 });
 
-test('first scene inspection surfaces compatible local source once, even with canvas-only UI',async t=>{
+test('renderer setup and scene titles leave the initial design free of unsolicited assets',async t=>{
   const {ws,call}=client(t);
   const part=await call('use_part',{id:'three'});
   const file=join(ws,'game/index.html');
+  assert.deepEqual(part.localImports.modules,[]);
+  assert.equal(part.localImports.guide,undefined);
+  assert.ok(!existsSync(join(ws,'game/GameHub.md')));
   const head='<meta charset="utf-8"><title>雷雨</title><canvas></canvas>';
   writeFileSync(file,head);
   assert.equal((await call('inspect_scene')).localGameHubMatches,undefined);
   writeFileSync(file,head+'<script type="module">'+part.api+';console.log(THREE.REVISION)</script>');
   const check=await call('inspect_scene');
-  assert.equal(check.localGameHubMatches[0].id,'raincourt-rain');
+  assert.equal(check.localGameHubMatches,undefined);
+  assert.equal((await call('find_parts',{query:'雨幕着色器'})).items[0].id,'raincourt-rain');
   assert.equal((await call('play_game')).check.localGameHubMatches,undefined);
   assert.ok(!existsSync(join(ws,'game/part-raincourt-rain')));
 });
