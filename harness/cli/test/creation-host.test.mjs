@@ -664,6 +664,7 @@ test('six design needs lead to working, isolated, interactive examples',{timeout
     const preview=await call('preview_part',part.tryPreview);
     assert.deepEqual(preview.errors,[],id);
     assert.ok(preview.after.text,id);
+    if(id==='hub-town')assert.match(preview.after.text,/Main 25%/);
     assert.equal(preview.license,'MIT');
     assert.ok(!existsSync(join(ws,'game')));
   }
