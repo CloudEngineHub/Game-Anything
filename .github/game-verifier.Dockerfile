@@ -13,6 +13,7 @@ ENV GA_PYTHON=/opt/ga-python/bin/python
 COPY harness/cli/ ./harness/cli/
 COPY harness/agent-api/ ./harness/agent-api/
 COPY modes/ ./modes/
+COPY integrations/ ./integrations/
 COPY harness/core/ ./harness/core/
 COPY harness/tools/ ./harness/tools/
 COPY harness/feedback/ ./harness/feedback/

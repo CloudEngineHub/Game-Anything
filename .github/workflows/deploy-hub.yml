@@ -107,7 +107,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ga-build/harness/cli"
           cp -R harness/cli/ga.mjs harness/cli/lib "$RUNNER_TEMP/ga-build/harness/cli/"
           cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
-          cp -R modes "$RUNNER_TEMP/ga-build/"
+          cp -R modes integrations "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
           docker build --platform linux/amd64 --tag ga-game-verifier \
