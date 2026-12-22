@@ -40,6 +40,7 @@ before(() => {
   const mirror = path.join(scratch, 'checkout');
   cpSync(path.join(repo, 'harness'), path.join(mirror, 'harness'), { recursive: true });
   cpSync(path.join(repo, 'modes'), path.join(mirror, 'modes'), { recursive: true });
+  cpSync(path.join(repo, 'integrations'), path.join(mirror, 'integrations'), { recursive: true });
   cpSync(path.join(repo, 'package.json'), path.join(mirror, 'package.json'));
   symlinkSync(realpathSync(path.join(repo, 'node_modules')), path.join(mirror, 'node_modules'), 'junction');
   symlinkSync(path.join(repo, 'gamehub'), path.join(mirror, 'gamehub'), 'junction');
