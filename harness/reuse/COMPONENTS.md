@@ -8,8 +8,22 @@ In the installed creation host, search with `find_parts`. Pass a result’s `try
 
 [Valley Notes / 山谷手记](examples/valley/README.md) has seven playable rule comparisons and an expandable solution browser for level design. Start with a bridge repair, a peak load puzzle or a character printing lesson.
 
+For original hand-modelled Three.js art, look up [ramen stall](community/ember-ramen/index.mjs), [jewel beetle](community/iris-beetle/index.mjs), [observatory](community/pocket-orbit/index.mjs), [whale airship](community/cloud-liner/index.mjs), [koi pond](community/lotus-koi/index.mjs), [mushroom cottage](community/moss-house/index.mjs), [fox mask](community/fennec-mask/index.mjs), [film camera](community/mint-camera/index.mjs), [terrarium](community/glass-garden/index.mjs) or [shrine waterfall](community/spring-gate/index.mjs). Each factory accepts the local Three.js namespace. Retain the [shared modelling helpers](community/atelier/sculpt.mjs). The separate studio viewer is optional.
+
+[Ten interactive art scenes](community/printroom/README.md) combine live drawing, vertex geometry, shader effects, audio and input. Each example exposes its own game state and a sample objective.
+
 | Need | Entry | What it provides |
 | --- | --- | --- |
+| Tear a hanging fabric | [silk-lab](community/silk-lab/index.mjs) | Wind, sphere collision, link failure and updated mesh indices |
+| Steer dye around obstacles | [vortex-ink](community/vortex-ink/index.mjs) | Face velocities, pressure projection, vorticity and three dye channels |
+| Race on uneven ground | [rally-rig](community/rally-rig/index.mjs) | Pitch, unsprung wheels, suspension, slip and brake torque |
+| Plant feet on a ridge | [ridge-walker](community/ridge-walker/index.mjs) | Tripod gait, terrain following and six two-link IK chains |
+| Trigger a progressive collapse | [fault-frame](community/fault-frame/index.mjs) | Damaged braces, redistribution and secondary fractures |
+| Predict a deadline before committing | [turn-ledger](community/turn-ledger/index.mjs) | Compare cloned transitions and render the change in remaining resources |
+| Distinguish arrivals and hazards | [harbor-bells](community/harbor-bells/index.mjs) | Gesture-unlocked stereo signals with separate bronze and horn timbres |
+| Show the direction of a landmark | [watchtower](community/watchtower/index.mjs) | [Blender generator](community/watchtower/build.py), GLB, moving beam and blackout |
+| Communicate changing water depth | [tidal-docks](community/tidal-docks/index.mjs) | Floating hulls and a physical gate for each berth |
+| Make a tow line break under load | [rescue-line](community/rescue-line/index.mjs) | Wind, spool controls and a split drawing path with two free ends |
 | Movable objects and bounded storage | [object-storage](components/storage/index.mjs) | One location per object, capacity checks, reversible moves, detached state snapshots |
 | Divisible resources | [object-storage](components/storage/index.mjs) | Transfer quantities between reservoirs, preserve the total, stop at empty or full |
 | Dragging, target snapping and tap controls | [pointer-drag](components/pointer-drag/index.mjs) | Pointer capture, target selection, cancel, source-then-target activation |

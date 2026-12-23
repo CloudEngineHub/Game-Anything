@@ -1648,6 +1648,767 @@
       "sourcePage": "harness/reuse/community/folio-vespers",
       "provenance": "community/folio-vespers/provenance.json",
       "demo": "community/folio-vespers/demo.html"
+    },
+    {
+      "id": "watchtower",
+      "kind": "model",
+      "entry": "community/watchtower/index.mjs",
+      "description": "Blender procedural lighthouse GLB with a directional rotating beacon. 灯塔建模、旋转光束、航标。",
+      "api": "loadBeacon(THREE,url?) → Promise<{object,aim(radians,on),dispose}>",
+      "exampleCall": [
+        "loadBeacon",
+        "const tower=await loadBeacon(THREE); scene.add(tower.object); tower.aim(Math.PI/4,true);"
+      ],
+      "effect": "Single joined Blender mesh with a visual beam. Use the included build.py for geometry edits.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-watchtower",
+      "sourceName": "watchtower",
+      "sourcePage": "harness/reuse/community/watchtower",
+      "provenance": "community/watchtower/provenance.json",
+      "demo": "community/watchtower/demo.html"
+    },
+    {
+      "id": "tidal-docks",
+      "kind": "scene",
+      "entry": "community/tidal-docks/index.mjs",
+      "description": "Tidal docks with floating boats and draft gates for depth and clearance. 潮汐码头、吃水、涨潮、泊位。",
+      "api": "createDocks(THREE,{depths,draft}) → {object,update(tide,seconds),dispose}",
+      "exampleCall": [
+        "createDocks",
+        "const port=createDocks(THREE,{depths:[1.2,2.4,1.7],draft:1.6}); scene.add(port.object); const berths=port.update(-.45,0);"
+      ],
+      "effect": "The bar rises when the available depth meets draft. Use tides from -0.45 to +0.6.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-tidal-docks",
+      "sourceName": "tidal-docks",
+      "sourcePage": "harness/reuse/community/tidal-docks",
+      "provenance": "community/tidal-docks/provenance.json",
+      "demo": "community/tidal-docks/demo.html"
+    },
+    {
+      "id": "harbor-bells",
+      "kind": "audio",
+      "entry": "community/harbor-bells/index.mjs",
+      "description": "Procedural bronze bells and stereo foghorn danger signals. 程序化音效、船笛、警报、靠岸钟声、声音反馈。",
+      "api": "createHarborBells(context,{output,volume}) → {play(event,pan),mute,dispose}",
+      "exampleCall": [
+        "createHarborBells",
+        "const ctx=new AudioContext(); const cues=createHarborBells(ctx); // In a user gesture: await ctx.resume(); cues.play(\"risk\",-.5);"
+      ],
+      "effect": "Four voices. Select, dock, risk and lost are distinct events. Pair with visible feedback.",
+      "dependencies": [
+        "Web Audio"
+      ],
+      "previewSteps": [
+        "button",
+        90
+      ],
+      "license": "MIT",
+      "sourceId": "local-harbor-bells",
+      "sourceName": "harbor-bells",
+      "sourcePage": "harness/reuse/community/harbor-bells",
+      "provenance": "community/harbor-bells/provenance.json",
+      "demo": "community/harbor-bells/demo.html"
+    },
+    {
+      "id": "rescue-line",
+      "kind": "physics",
+      "entry": "community/rescue-line/index.mjs",
+      "description": "Verlet tow rope with wind, winch, tension and break threshold. 拖绳、绞盘、断裂、绳索、张力。",
+      "api": "createTow({a,b,length,gravity,segments,limit}) → {reel(delta),update(seconds,wind)}",
+      "exampleCall": [
+        "createTow",
+        "const tow=createTow({a:{x:30,y:60},b:{x:250,y:60},length:260}); const {points,strain,gap}=tow.update(1/60);"
+      ],
+      "effect": "Move endpoint objects in place. Draw links except gap. Recreate to reconnect. Kinematic anchors.",
+      "dependencies": [
+        "JavaScript"
+      ],
+      "previewSteps": [
+        "button",
+        "button",
+        320
+      ],
+      "license": "MIT",
+      "sourceId": "local-rescue-line",
+      "sourceName": "rescue-line",
+      "sourcePage": "harness/reuse/community/rescue-line",
+      "provenance": "community/rescue-line/provenance.json",
+      "demo": "community/rescue-line/demo.html"
+    },
+    {
+      "id": "turn-ledger",
+      "kind": "strategy",
+      "entry": "community/turn-ledger/index.mjs",
+      "description": "Turn preview compares deadline risk, resource changes and action consequences. 回合预判、行动后果、资源变化、决策预览、风险提示、剩余回合。",
+      "api": "forecast(state,choices,advance,measure) → rows; renderLedger(root,rows,{choose,label,unit})",
+      "exampleCall": [
+        "forecast,renderLedger",
+        "const rows=forecast({fuel:2},[1,2],(s,c)=>({fuel:s.fuel-c}),s=>s); renderLedger(root,rows,{choose:cost=>console.log(cost)});"
+      ],
+      "effect": "Use positive values for remaining margins. A zero crossing marks a deadline. Supply pure transitions and cloneable state.",
+      "dependencies": [
+        "DOM"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-turn-ledger",
+      "sourceName": "turn-ledger",
+      "sourcePage": "harness/reuse/community/turn-ledger",
+      "provenance": "community/turn-ledger/provenance.json",
+      "demo": "community/turn-ledger/demo.html"
+    },
+    {
+      "id": "silk-lab",
+      "kind": "physics",
+      "entry": "community/silk-lab/index.mjs",
+      "description": "Tearable cloth simulation with sphere collision, structural links and wind. 可撕裂布料、剪切、球体碰撞、风场。",
+      "api": "createSilk({cols,rows,width,gravity,iterations}) → {nodes,indices,update,cut}",
+      "exampleCall": [
+        "createSilk",
+        "const fabric=createSilk({cols:48,rows:34}); fabric.cut(0,0,.15); fabric.update(1/60,{wind:7,ball:{x:0,y:0,z:-.5,r:.9}});"
+      ],
+      "effect": "Pin row, shear and bending links. Update mesh positions and rebuild indices on tears. No self contact.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        400
+      ],
+      "license": "MIT",
+      "sourceId": "local-silk-lab",
+      "sourceName": "silk-lab",
+      "sourcePage": "harness/reuse/community/silk-lab",
+      "provenance": "community/silk-lab/provenance.json",
+      "demo": "community/silk-lab/demo.html"
+    },
+    {
+      "id": "vortex-ink",
+      "kind": "physics",
+      "entry": "community/vortex-ink/index.mjs",
+      "description": "Interactive incompressible dye flow with vortices, pressure projection and obstacles. 流体涡旋、染料、不可压缩流、烟雾、绕流。",
+      "api": "createInk(width,height) → {jet,obstacle,step,u,v,ink,solid}",
+      "exampleCall": [
+        "createInk",
+        "const flow=createInk(160,96); flow.jet(24,40,80,0,[1,.2,.3],12,5); flow.step(1/48);"
+      ],
+      "effect": "Inject a jet or spin per input. Upload the three dye arrays to the display. Grid units per second.",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        320
+      ],
+      "license": "MIT",
+      "sourceId": "local-vortex-ink",
+      "sourceName": "vortex-ink",
+      "sourcePage": "harness/reuse/community/vortex-ink",
+      "provenance": "community/vortex-ink/provenance.json",
+      "demo": "community/vortex-ink/demo.html"
+    },
+    {
+      "id": "rally-rig",
+      "kind": "physics",
+      "entry": "community/rally-rig/index.mjs",
+      "description": "Independent suspension and slipping tires for a side view rally car. 独立悬挂、越野赛车、减震、轮胎抓地、驱动扭矩。",
+      "api": "createRally({height,x,mass,wheelMass,radius}) → {update,body,wheels}",
+      "exampleCall": [
+        "createRally",
+        "const car=createRally({height:x=>.3*Math.sin(x)}); const {body,wheels}=car.update(1/60,{throttle:1,grip:.92});"
+      ],
+      "effect": "Two axles in a vertical plane. Use height in metres. Includes slip saturation, pitch and wheel lift.",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        850
+      ],
+      "license": "MIT",
+      "sourceId": "local-rally-rig",
+      "sourceName": "rally-rig",
+      "sourcePage": "harness/reuse/community/rally-rig",
+      "provenance": "community/rally-rig/provenance.json",
+      "demo": "community/rally-rig/demo.html"
+    },
+    {
+      "id": "ridge-walker",
+      "kind": "actor",
+      "entry": "community/ridge-walker/index.mjs",
+      "description": "Multi-legged inverse kinematics with tripod stance and slope adaptation. 多足生物、逆运动学、足端锁定、越障、爬坡、地形适配。",
+      "api": "createWalker({ground,x,scale,speed}) → {walkTo,update}",
+      "exampleCall": [
+        "createWalker",
+        "const bot=createWalker({ground:x=>310+28*Math.sin(x/67)}); bot.walkTo(440); const pose=bot.update(1/60);"
+      ],
+      "effect": "Six legs with planted feet, terrain samples and joint angles. Positive Y down. Height fields only.",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        850
+      ],
+      "license": "MIT",
+      "sourceId": "local-ridge-walker",
+      "sourceName": "ridge-walker",
+      "sourcePage": "harness/reuse/community/ridge-walker",
+      "provenance": "community/ridge-walker/provenance.json",
+      "demo": "community/ridge-walker/demo.html"
+    },
+    {
+      "id": "fault-frame",
+      "kind": "physics",
+      "entry": "community/fault-frame/index.mjs",
+      "description": "Progressive truss failure with axial strain, load transfer, blast damage and falling floors. 桁架、应力、建筑连续坍塌、爆破、结构断裂。",
+      "api": "createFrame({bays,stories,pitch,gravity,strength}) → {nodes,members,blast,update}",
+      "exampleCall": [
+        "createFrame",
+        "const frame=createFrame({stories:12,strength:.037}); frame.blast(2,1,1.2,7); const result=frame.update(1/60,{load:4});"
+      ],
+      "effect": "Axial links and nodal contacts. Game simulation only. Floor load is a gravity multiplier.",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        1100
+      ],
+      "license": "MIT",
+      "sourceId": "local-fault-frame",
+      "sourceName": "fault-frame",
+      "sourcePage": "harness/reuse/community/fault-frame",
+      "provenance": "community/fault-frame/provenance.json",
+      "demo": "community/fault-frame/demo.html"
+    },
+    {
+      "id": "ember-ramen",
+      "kind": "model",
+      "entry": "community/ember-ramen/index.mjs",
+      "description": "宵夜食堂 · 拉面摊 日式屋台 木屋 红灯笼 ramen street food stall · 手工建模 Three.js 3D 美术素材",
+      "api": "createRamen(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createRamen",
+        "const piece=createRamen(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-ember-ramen",
+      "sourceName": "宵夜食堂",
+      "sourcePage": "harness/reuse/community/ember-ramen",
+      "provenance": "community/ember-ramen/provenance.json",
+      "demo": "community/ember-ramen/demo.html"
+    },
+    {
+      "id": "iris-beetle",
+      "kind": "model",
+      "entry": "community/iris-beetle/index.mjs",
+      "description": "金翠圣甲 · 珠宝甲虫 金属昆虫 iridescent scarab beetle · 手工建模 Three.js 3D 美术素材",
+      "api": "createBeetle(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createBeetle",
+        "const piece=createBeetle(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-iris-beetle",
+      "sourceName": "金翠圣甲",
+      "sourcePage": "harness/reuse/community/iris-beetle",
+      "provenance": "community/iris-beetle/provenance.json",
+      "demo": "community/iris-beetle/demo.html"
+    },
+    {
+      "id": "pocket-orbit",
+      "kind": "model",
+      "entry": "community/pocket-orbit/index.mjs",
+      "description": "逐星台 · 天文台 望远镜 浮岛 observatory floating island · 手工建模 Three.js 3D 美术素材",
+      "api": "createOrbit(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createOrbit",
+        "const piece=createOrbit(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-pocket-orbit",
+      "sourceName": "逐星台",
+      "sourcePage": "harness/reuse/community/pocket-orbit",
+      "provenance": "community/pocket-orbit/provenance.json",
+      "demo": "community/pocket-orbit/demo.html"
+    },
+    {
+      "id": "cloud-liner",
+      "kind": "model",
+      "entry": "community/cloud-liner/index.mjs",
+      "description": "鲸空邮局 · 鲸鱼 飞艇 热气球 whale airship · 手工建模 Three.js 3D 美术素材",
+      "api": "createLiner(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createLiner",
+        "const piece=createLiner(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-cloud-liner",
+      "sourceName": "鲸空邮局",
+      "sourcePage": "harness/reuse/community/cloud-liner",
+      "provenance": "community/cloud-liner/provenance.json",
+      "demo": "community/cloud-liner/demo.html"
+    },
+    {
+      "id": "lotus-koi",
+      "kind": "model",
+      "entry": "community/lotus-koi/index.mjs",
+      "description": "双锦 · 锦鲤 荷花 鱼池 koi pond lotus · 手工建模 Three.js 3D 美术素材",
+      "api": "createKoi(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createKoi",
+        "const piece=createKoi(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-lotus-koi",
+      "sourceName": "双锦",
+      "sourcePage": "harness/reuse/community/lotus-koi",
+      "provenance": "community/lotus-koi/provenance.json",
+      "demo": "community/lotus-koi/demo.html"
+    },
+    {
+      "id": "moss-house",
+      "kind": "model",
+      "entry": "community/moss-house/index.mjs",
+      "description": "苔帽小屋 · 蘑菇屋 森林精灵 mushroom cottage · 手工建模 Three.js 3D 美术素材",
+      "api": "createCottage(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createCottage",
+        "const piece=createCottage(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-moss-house",
+      "sourceName": "苔帽小屋",
+      "sourcePage": "harness/reuse/community/moss-house",
+      "provenance": "community/moss-house/provenance.json",
+      "demo": "community/moss-house/demo.html"
+    },
+    {
+      "id": "fennec-mask",
+      "kind": "model",
+      "entry": "community/fennec-mask/index.mjs",
+      "description": "稻荷之面 · 狐狸面具 狐面 fox mask kitsune · 手工建模 Three.js 3D 美术素材",
+      "api": "createMask(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createMask",
+        "const piece=createMask(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-fennec-mask",
+      "sourceName": "稻荷之面",
+      "sourcePage": "harness/reuse/community/fennec-mask",
+      "provenance": "community/fennec-mask/provenance.json",
+      "demo": "community/fennec-mask/demo.html"
+    },
+    {
+      "id": "mint-camera",
+      "kind": "model",
+      "entry": "community/mint-camera/index.mjs",
+      "description": "薄荷半格 · 复古相机 胶片相机 retro film camera · 手工建模 Three.js 3D 美术素材",
+      "api": "createCamera(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createCamera",
+        "const piece=createCamera(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-mint-camera",
+      "sourceName": "薄荷半格",
+      "sourcePage": "harness/reuse/community/mint-camera",
+      "provenance": "community/mint-camera/provenance.json",
+      "demo": "community/mint-camera/demo.html"
+    },
+    {
+      "id": "glass-garden",
+      "kind": "model",
+      "entry": "community/glass-garden/index.mjs",
+      "description": "温室标本 · 玻璃花房 多肉盆栽 terrarium succulent greenhouse · 手工建模 Three.js 3D 美术素材",
+      "api": "createGarden(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createGarden",
+        "const piece=createGarden(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-glass-garden",
+      "sourceName": "温室标本",
+      "sourcePage": "harness/reuse/community/glass-garden",
+      "provenance": "community/glass-garden/provenance.json",
+      "demo": "community/glass-garden/demo.html"
+    },
+    {
+      "id": "spring-gate",
+      "kind": "model",
+      "entry": "community/spring-gate/index.mjs",
+      "description": "花见瀑布 · 鸟居 樱花瀑布 shrine sakura waterfall · 手工建模 Three.js 3D 美术素材",
+      "api": "createShrine(THREE) → {object,update(seconds),dispose}",
+      "exampleCall": [
+        "createShrine",
+        "const piece=createShrine(THREE); scene.add(piece.object); piece.update(1);"
+      ],
+      "effect": "Orbit to inspect the silhouette. Pass elapsed seconds to animate the model.",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button"
+      ],
+      "license": "MIT",
+      "sourceId": "local-spring-gate",
+      "sourceName": "花见瀑布",
+      "sourcePage": "harness/reuse/community/spring-gate",
+      "provenance": "community/spring-gate/provenance.json",
+      "demo": "community/spring-gate/demo.html"
+    },
+    {
+      "id": "cloud-scroll",
+      "kind": "scene",
+      "entry": "community/cloud-scroll/index.mjs",
+      "description": "江上有山 · 水墨长卷。向左拖动画卷，寻找三段山水。Ink landscape · fractal ridgelines, brush pines and scroll exploration",
+      "api": "createScroll(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),visited}",
+      "exampleCall": [
+        "createScroll",
+        "const art=createScroll(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.visited===7;"
+      ],
+      "effect": "向左拖动画卷，寻找三段山水",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-cloud-scroll",
+      "sourceName": "江上有山",
+      "sourcePage": "harness/reuse/community/cloud-scroll",
+      "provenance": "community/cloud-scroll/provenance.json",
+      "demo": "community/cloud-scroll/demo.html"
+    },
+    {
+      "id": "neon-express",
+      "kind": "scene",
+      "entry": "community/neon-express/index.mjs",
+      "description": "七号线末班车 · 像素列车。按住左半屏刹车，右半屏加速，在亮色站台停稳。Pixel city · parallax train and scanline water reflections",
+      "api": "createExpress(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),speed}",
+      "exampleCall": [
+        "createExpress",
+        "const art=createExpress(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.stops>0;"
+      ],
+      "effect": "按住左半屏刹车，右半屏加速，在亮色站台停稳",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-neon-express",
+      "sourceName": "七号线末班车",
+      "sourcePage": "harness/reuse/community/neon-express",
+      "provenance": "community/neon-express/provenance.json",
+      "demo": "community/neon-express/demo.html"
+    },
+    {
+      "id": "pulp-strike",
+      "kind": "scene",
+      "entry": "community/pulp-strike/index.mjs",
+      "description": "一拳打出画框 · 漫画重拳。按住蓄力，瞄准后松开出拳。Cel punch · articulated mechanical gauntlet and halftone impact",
+      "api": "createStrike(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),hits}",
+      "exampleCall": [
+        "createStrike",
+        "const art=createStrike(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.hits>=1;"
+      ],
+      "effect": "按住蓄力，瞄准后松开出拳",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-pulp-strike",
+      "sourceName": "一拳打出画框",
+      "sourcePage": "harness/reuse/community/pulp-strike",
+      "provenance": "community/pulp-strike/provenance.json",
+      "demo": "community/pulp-strike/demo.html"
+    },
+    {
+      "id": "lantern-dragon",
+      "kind": "scene",
+      "entry": "community/lantern-dragon/index.mjs",
+      "description": "灯下游龙 · 皮影游龙。拖动火珠引导龙头，观察龙身逐节跟随。Shadow puppet · articulated Chinese dragon follows a moving pearl",
+      "api": "createDragon(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),turns}",
+      "exampleCall": [
+        "createDragon",
+        "const art=createDragon(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.turns>=2;"
+      ],
+      "effect": "拖动火珠引导龙头，观察龙身逐节跟随",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-lantern-dragon",
+      "sourceName": "灯下游龙",
+      "sourcePage": "harness/reuse/community/lantern-dragon",
+      "provenance": "community/lantern-dragon/provenance.json",
+      "demo": "community/lantern-dragon/demo.html"
+    },
+    {
+      "id": "prism-rose",
+      "kind": "scene",
+      "entry": "community/prism-rose/index.mjs",
+      "description": "借一束光 · 彩窗光路。点击圆镜旋转 90°，把光束导向星形接收器。Stained glass · mirror optics, spectral rays and receivers",
+      "api": "createPrism(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),lit}",
+      "exampleCall": [
+        "createPrism",
+        "const art=createPrism(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.lit;"
+      ],
+      "effect": "点击圆镜旋转 90°，把光束导向星形接收器",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-prism-rose",
+      "sourceName": "借一束光",
+      "sourcePage": "harness/reuse/community/prism-rose",
+      "provenance": "community/prism-rose/provenance.json",
+      "demo": "community/prism-rose/demo.html"
+    },
+    {
+      "id": "disk-palace",
+      "kind": "scene",
+      "entry": "community/disk-palace/index.mjs",
+      "description": "万花筒没有尽头 · 双曲镶嵌。拖动圆盘移动中心，点击改变拼花。Hyperbolic tessellation · Poincare disk and Mobius transformations",
+      "api": "createPalace(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),pattern}",
+      "exampleCall": [
+        "createPalace",
+        "const art=createPalace(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.pattern===2;"
+      ],
+      "effect": "拖动圆盘移动中心，点击改变拼花",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-disk-palace",
+      "sourceName": "万花筒没有尽头",
+      "sourcePage": "harness/reuse/community/disk-palace",
+      "provenance": "community/disk-palace/provenance.json",
+      "demo": "community/disk-palace/demo.html"
+    },
+    {
+      "id": "wave-orchestra",
+      "kind": "scene",
+      "entry": "community/wave-orchestra/index.mjs",
+      "description": "星环唱机 · 音画合成器。先播放，再点圆环上的节拍编曲，拖动改变音色。Polyphonic sequencer · synthetic strings, bells and orbital harmonics",
+      "api": "createOrchestra(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),notes}",
+      "exampleCall": [
+        "createOrchestra",
+        "const art=createOrchestra(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.notes>=16;"
+      ],
+      "effect": "先播放，再点圆环上的节拍编曲，拖动改变音色",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-wave-orchestra",
+      "sourceName": "星环唱机",
+      "sourcePage": "harness/reuse/community/wave-orchestra",
+      "provenance": "community/wave-orchestra/provenance.json",
+      "demo": "community/wave-orchestra/demo.html"
+    },
+    {
+      "id": "clay-maw",
+      "kind": "scene",
+      "entry": "community/clay-maw/index.mjs",
+      "description": "只吃甜甜圈 · 黏土生物。点击空中糖果，捕捉移动目标。Clay stop motion · hand-shaped creature and elastic tongue",
+      "api": "createMaw(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),eaten}",
+      "exampleCall": [
+        "createMaw",
+        "const art=createMaw(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.eaten>=2;"
+      ],
+      "effect": "点击空中糖果，捕捉移动目标",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-clay-maw",
+      "sourceName": "只吃甜甜圈",
+      "sourcePage": "harness/reuse/community/clay-maw",
+      "provenance": "community/clay-maw/provenance.json",
+      "demo": "community/clay-maw/demo.html"
+    },
+    {
+      "id": "abbey-vault",
+      "kind": "scene",
+      "entry": "community/abbey-vault/index.mjs",
+      "description": "玫瑰窗下 · 哥特穹顶。左右拖动视角，上下拖动改变拱顶高度。Gothic architecture · rib vaults, lancets and rose tracery",
+      "api": "createAbbey(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),bay}",
+      "exampleCall": [
+        "createAbbey",
+        "const art=createAbbey(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.bay===4;"
+      ],
+      "effect": "左右拖动视角，上下拖动改变拱顶高度",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-abbey-vault",
+      "sourceName": "玫瑰窗下",
+      "sourcePage": "harness/reuse/community/abbey-vault",
+      "provenance": "community/abbey-vault/provenance.json",
+      "demo": "community/abbey-vault/demo.html"
+    },
+    {
+      "id": "paper-migration",
+      "kind": "scene",
+      "entry": "community/paper-migration/index.mjs",
+      "description": "南渡 · 折纸群鸟。拖动引领鸟群，点击令纸鸟展开和聚合。Origami flock · folding facets and local steering in three dimensions",
+      "api": "createFlock(THREE) → {scene,camera,input(type,x,y),update(dt,seconds),render(renderer),dispose(),formation}",
+      "exampleCall": [
+        "createFlock",
+        "const art=createFlock(THREE); art.input('action',600,360); art.update(1/60,1); art.render(renderer); const goalReached=()=>art.formation===1;"
+      ],
+      "effect": "拖动引领鸟群，点击令纸鸟展开和聚合",
+      "dependencies": [
+        "Three.js",
+        "WebGL2"
+      ],
+      "previewSteps": [
+        "button",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-paper-migration",
+      "sourceName": "南渡",
+      "sourcePage": "harness/reuse/community/paper-migration",
+      "provenance": "community/paper-migration/provenance.json",
+      "demo": "community/paper-migration/demo.html"
     }
   ]
 }
