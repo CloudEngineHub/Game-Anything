@@ -1853,7 +1853,8 @@ async function main() {
         }
         return 0;
       }
-      const files = await capturePath({ pkg, browser, base: server.base, shotsDir, thresholds: pkg.thresholds });
+      const files = await capturePath({ pkg, browser, base: server.base, shotsDir, thresholds: pkg.thresholds,
+        progress: (message) => console.error(`[ga] ${message}`) });
       console.log(files.join('\n'));
     } finally { await Promise.all([browser.close(), server?.close()]); }
     return 0;
