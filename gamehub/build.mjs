@@ -1,3 +1,4 @@
+import { publishScenes } from './community-scenes.mjs';
 import {publishedAssets} from './published-assets.mjs';
 import { createHash } from 'node:crypto';
 import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
@@ -275,15 +276,16 @@ async function build() {
   }
   copy(path.join(root, 'THIRD_PARTY_NOTICES.md'), path.join(site, 'THIRD_PARTY_NOTICES.md'));
   let browser;
+  const openBrowser = async () => browser ??= await chromium.launch({ headless: true, timeout: 30000,
+    args: ['--use-mock-keychain', '--enable-unsafe-swiftshader'] });
   try {
+    if (process.env.GA_AGX_ARCHIVES) await publishScenes(root, hub, openBrowser);
     for (const card of games) {
       const item = downloads.get(card.id);
       if (!item) continue;
       Object.assign(card, { buildDigest: item.buildDigest, version: item.manifest.version });
       const assets=publishedAssets(path.join(output,'game-origins',card.id),card.contributors);
       if(assets.length) card.assets=assets;
-      const openBrowser = async () => browser ??= await chromium.launch({ headless: true, timeout: 30000,
-        args: ['--use-mock-keychain', '--enable-unsafe-swiftshader'] });
       await writeDownloads(item, hub, card, openBrowser);
       if (process.env.GA_AGX_ARCHIVES) {
         card.engine = item.manifest.engine;

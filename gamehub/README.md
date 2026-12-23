@@ -196,3 +196,17 @@ The Pages build with GA_AGX_BUNDLE enabled stages desktop ZIPs in GA_AGX_ARCHIVE
 The catalog binds agxArchive to the playable digest, ZIP SHA-256, entry and size. The edge sync verifies the file from agx/<sha256>.zip before adding the download URL. Unchanged files can be reused across releases.
 
 Authors can provide a Chinese pitch through i18n.copy.zh-CN.pitch. Missing Chinese pitches are translated on the build runner with pinned OPUS-MT English to Chinese weights. The workflow sends no game content to a translation service. The localized AGX catalog marks generated descriptions with pitchSourceZh. Translation is optional and AGX can still use its category-based description if the model is unavailable.
+
+## Community scenes in AGX Assets
+
+The official main Pages build scans scenes in `harness/reuse/community/index.json` when AGX archives are enabled.
+Use `folio-whalefall` as the example. Supply the source name, description, effect, API, dependencies,
+entry, demo and provenance paths, and `previewSteps` with a button selector and delay in milliseconds.
+The receipt needs the GitHub contributor profile, version, source ID and path, MIT license and SHA-256
+inventory of LICENSE, demo.html, index.mjs and imported modules. Shared module folders need their own MIT notice.
+
+The build bundles the inline module using only verified files and opens the standalone example offline.
+It requires a nonblank canvas and a visible text change after clicking, with an idle copy for comparison.
+Look for `Verified offline scene` or `Skipped community scene` in Deploy GameHub. Only passing entries
+produce scene records in the AGX bundle. AGX imports these alongside existing assets, retaining the last
+verified edition if a later submission fails. Coordinate withdrawals with the AGX operator.
