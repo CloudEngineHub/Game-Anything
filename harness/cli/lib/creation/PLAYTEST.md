@@ -111,3 +111,5 @@ GameHub previews use a temporary directory. A normal play records selected entry
 Across projects the private author history returns build digests for observed execution, execution during input, or a successful same-input transition from loaded-only to executed. It shares no screenshots, code, player messages or game labels. The delivery project retains its own full records. A disabled or isolated history cannot recall other projects.
 
 A continuous player receives the number of remaining input slots. If a batch no longer fits after elapsed waits, it can be shortened on the same page. Only a fully exhausted history or interrupted input needs a new attempt.
+
+On desktop, `{"hover":[420,300]}` moves the pointer without clicking. Capture that frame before using `{"point":[420,300]}` to commit. A touchscreen needs its own preview gesture. After layout changes, compare the original hit with the new frame before attributing an unchanged result to a game rule.

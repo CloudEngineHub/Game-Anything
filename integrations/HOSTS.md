@@ -31,9 +31,13 @@ Leave both settings unset for interactive host approval and no additional model 
 | Setting | Effect |
 | --- | --- |
 | `GA_CODEX_LOCAL_TOOLS=1` | Preapprove local play, comparison, scene sampling, component preview, search and use tools for this project's Codex sessions, including selected component downloads and explicitly requested online searches. No global trust change. If a player budget is also set, the same player can be requested, reviewed and replayed directly. Media requests and formal verification stay under host approval. |
-| `GA_CODEX_PLAYER_SECONDS=60` | Authorize one separate Codex player per project history, billed to the configured model provider. Choose 10–120 seconds. Requires a Codex CLI provider with a simple HTTPS base URL and environment key at installation and a usable environment credential at play time. |
+| `GA_CODEX_PLAYER_SECONDS=60` | By default authorize one separate Codex player per project history, billed to the configured model provider. Choose 10–120 seconds. Requires a Codex CLI provider with a simple HTTPS base URL and environment key at installation and a usable environment credential at play time. |
 | `GA_LESSON_WORKSPACE` | Host runtime path for an isolated author history shared across chosen projects. Defaults to the local Game-Anything workspace cache. Keep it private and outside the served game. |
 | `GA_LESSONS_DISABLED=1` | Explicitly disable cross-project experience sharing. Local play records remain available. |
+
+Set `GA_CODEX_PLAYER_RETEST=1` alongside the seconds setting at installation to authorize a second paid session with the same per-player time allowance. Only the first invitation is automatic. Call `fresh_player` after changing the build. An unchanged snapshot consumes no second invitation. Both sessions respect the overall host deadline.
+
+For a trusted local adapter, start `game-anything creation-host --player-runner /absolute/path/to/runner --retest` in the project. Omit `--retest` for one invitation. This replaces the provider adapter. The executable is trusted author-side infrastructure with filesystem access. It receives one JSON line on stdin with `command`, `args`, an empty `brief`, an advisory `frameBudget` (default 16, host setting `GA_PLAYER_MAX_FRAMES=2..32`, includes the opening view, allow voluntary stops) and a deadline in epoch milliseconds or null. Launch that command with those arguments as a private stdio MCP server. Give a new context only its `play_game` surface, without files, shell, author conversation, previous reports or runner arguments. Start with empty steps and return the player's account on stdout within 1,200 characters. A scripted adapter checks plumbing only. For manifest projects, keep the author in charge of `ga blind-pack` and expose only the playable surface. Formal blind review still uses its own report.
 
 For example, after installing the archive above, the equivalent first-time workspace configuration for a trusted unattended Codex project with an authorized player is
 
@@ -186,3 +190,59 @@ host for model calls such as first-look and arena policies. Use `inherit` to
 name any additional environment variables the adapter needs.
 Existing screenshot integrations can also use `GA_REVIEW_COMMAND` and
 `GA_REVIEW_OUT`.
+
+### From a brief to a tested action
+
+Describe the game in ordinary language. Skill IDs such as `ga-start` and `ga-threejs` identify optional readings in host discovery. The CLI command for an explicit Native project is `ga start`. For a direct workspace, `design_reading` exposes the installed genre list and specialties in its schema. For example, `{"genre":"logic-puzzle","specialty":"input-controls"}` returns the core design text, puzzle examples and input guidance. Use the closest activity and the implementation question at hand. Without MCP the same texts are available in the skill folders.
+
+Use `inspect_scene` and `compare_routes` to test a small working action without spending the first invitation. Compare alternatives from the same opening, including a plausible miss, failure, successful play and recovery. Validate actual imports and costs before extending the scene. Use `play_game` for independent review when the first complete loop works.
+
+`inspect_scene`, `play_game` in creation-host and `replay_guest` return inputEvidence. Optional JSON gameState may declare outcome as playing, won or lost. Other values and incomplete observations yield unknown. For games with single-credit undo, publish action as move or undo and integer undoRemaining. Warnings flag suspicious transitions for inspection. The unchanged list indexes inputs without text or published state changes, starting at zero. Canvas effects may still be visible. Always inspect the endpoint and the relevant frames before concluding that a player achieved a goal.
+
+### Checking whether a tactic transfers
+
+When the player names several candidates, `find_parts` accepts `{"titles":["prism-rose","南渡"]}` for one offline lookup by exact installed display name or ID. It returns a short description, license and preview request where available. Use a separate query for missing names or open-ended discovery. No downloads or selections happen in this lookup.
+
+Use `compare_routes` with two setups and two nonempty routes when the actions mean the same thing in both situations. For instance, on a race screen with a rain switch:
+
+```json
+{"entry":"game/index.html","setups":[[],["#rain"]],"routes":[["#sprint"],["#brake"]]}
+```
+
+Each of the four plays starts afresh. Rows are setups, columns are tactics. The tool returns game-published outcomes and the ordinary paired route receipts with replay handles. It defaults to text for this matrix. Pass frame:true for four endpoint images, or replay one row with its replayRequest and frame:true. Check visible outcomes. Comparable indicates matching builds and matching recorded branch points within each pair, subject to the observation limits. It cannot tell whether a setup activated the intended condition. An unknown outcome, a stale click or a setup which failed to advance cannot demonstrate a strategy change. If controls move, use separate pairs with equivalent actions instead. Guest observations still require player_report and a new first impression after revision.
+
+### Design checks during author play
+
+For a brief with strategic progression use `design_reading` with the nearest genre, optional specialty and `"focus":["strategy","levels"]`. This loads the relevant design examples, level skill and transfer reference. Set `minActions` only when the brief asks for a discrete minimum. Zero clears it. The same author workspace restores genre, focus and minimum across connections. Reading another specialty for that genre keeps omitted goals. Set focus to [] and minActions to 0 to clear them. Browser results must be observed again. Switching genre clears them.
+
+Before inviting a guest, use `inspect_scene` for the cheapest win and `compare_routes` for two tactics under two conditions. Short wins and repeated solutions automatically surface the relevant bundled skill section in `design.guidance`. The author receives `design.next` with checks for the most recently observed entry, device and loaded file digest. Recheck after edits. These notes never enter the guest context. Browser inputs include setup and navigation. Waits, captures and hover previews do not count. A published win may end a chapter. Confirm the objective visually. More inputs cannot establish more decisions.
+
+A crossed comparison reports whether the same or different columns win or increase numeric level. Confirm level numbering, actual cue and tactic identity. Incomplete observations, indistinguishable starts or missing progress signals can leave the answer inconclusive. When the game publishes the same nonempty string `solutionKey` at wins on different numeric levels along one route, inspect the repeated solution. Omit this field if no meaningful comparison exists.
+
+For a comparable milestone, expose a flat `gameState.payoff` object of up to eight finite numeric benefits, all higher-is-better. The two-route result reports the fields each side leads on. A crossed result keeps one comparison per situation. A dominance warning concerns declared benefits only. A missing field, different objective, lost run or incomplete observation cannot prove the advantage. Check the actual consequences and whether both runs have reached the intended milestone.
+
+An author receiving `player_report` can cross-check `behavior.timeline` against the numbered attempts. The host includes only completed physical inputs from the current batch with a matching build and frame. Optional `published` fields (level, turn, score, undoRemaining, chapterClear and outcome) describe that frame according to the game. They are kept out of the player response. During play, wait for completion before diagnosing. Treat the author’s interpretation as unverified until supported by a frame or action.
+
+For untimed, turn-based builds only, set GA_PLAYER_TIMING=turns on the host. The live page keeps running. The private record retains elapsed gaps separately and replay_guest repeats only actions and explicit waits. Do not infer timing fidelity from this replay. Default live mode counts elapsed gaps against the 32-step history. Both modes keep the per-call deadlines, physical input validation and bounded replay.
+
+### Focused author review
+
+Selecting strategy or levels in design_reading enables a desktop two-situation comparison before automatic or explicit guest invitations. Levels requires two numbered starts. Interactive assets focus adds a matched replay with the registered instance input muted. Hosts can pin requirements with GA_DESIGN_REVIEW=strategy,levels,assets (choose only requested areas). No focus means ordinary play. Run compare_routes then play_game on game/index.html. Results are private to the connection and invalidated on file changes. A fresh connection must check again. This checks specific routes and game-published benefits. It cannot establish optimality, verify the semantics of a custom adapter or infer player preference. Use the assets specialty alone for decorative parts. Review is independent of the player invitation budget.
+
+For focused level comparisons the host also probes up to two fixed inputs from a fresh opening. Each probe repeats the first point or unheld key of a candidate route up to 12 times. A recorded win after playing across multiple numbered levels requires rework even if the local rewards reversed. These probes do not search every opening, hold duration, moving control or longer sequence. The muted input returns undefined. Read state from the instance after the call. An exception invalidates the control.
+
+After a first guest, the next desktop play_game action on an unmeasured revision repeats the most recent qualifying comparison inputs for this workspace if available. No old scores carry over. Inspect repeatedComparison and review. An explicit comparison on the current revision takes priority. If controls changed, submit an equivalent new matrix using current inputs.
+
+When two distinct starts are confirmed but a comparison is inconclusive, review.isolateChoice can propose an additional test using the author's first actions. It keeps both opening sequences and compares one action against the same action with preparation. Submit that request only if its controls still mean the intended tactics. A proposed comparison never earns a pass.
+
+For short deterministic desktop tactics with numeric rewards, include depth in design_reading.focus or GA_DESIGN_REVIEW (e.g. strategy,levels,assets,depth). This adds a two-start comparison and a complete play_game win with clicks or brief keys. Publish outcome on each step and a compact numeric settlement at the end. Keep controls fixed. Up to four matched replays try the most common control, one exception and a two-control cycle in both orders. A win matching or improving every reward requires rework or a stronger winning plan. Selected imperative answer labels in playing screen text also trigger rework until a file change. This heuristic can miss canvas text, different wording or moving targets and can flag quoted advice. Check the pixels and the player's reasoning as well. These probes do not establish optimal play.
+
+With depth enabled, two different inputs alone cannot establish a repeated policy. Such a short win requests more evidence unless a single repeated control already matches its payout. Use depth for multi-decision games. Keep outcome playing through intermissions and submit the whole win.
+
+When levels and depth are both selected, the tested winning route must visit both numbered starts of the successful matrix. A missed intermission click can leave a chapter victory on screen.
+
+### Short browser sessions
+
+An independent player retains up to 96 inputs per continuous attempt, including waits, in batches of at most 32. The ordinary author call still accepts 32. Only the recorded guest replay gets the larger route allowance. Timing ceilings, frame budgets, snapshot checks and restart behavior still apply. A long wait-heavy history can still exceed replay time. A rejected batch applies no actions. Read retryEvidence in the guest behavior report as a prompt to inspect the frames. Two retries of a lost level sharing at least two opening actions can signal avoidable busywork.
+
+For a short prototype in OpenCode, optionally add the installed file URL for `node_modules/game-anything/harness/cli/lib/creation/short-author.mjs` to the project plugin array. In that session it pauses repeated standalone interpreter runs after one before the first browser test and after two between subsequent tests. Use play_game with actual controls or compare_routes on game/index.html to return to script work. It does not restrict editing the game. This is a workflow cue for supported shell commands, not a security boundary. The shared depth check also tries omitting one consecutive repeated input where present.

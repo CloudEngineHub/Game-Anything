@@ -1,3 +1,4 @@
+import {historyLimit} from '../harness/cli/lib/creation/player-history.mjs';
 import {fileURLToPath} from 'node:url';
 // Start in the project directory, registered only for an independent player.
 // No arbitrary entry, file access, shell, author state or diagnostic channel.
@@ -14,12 +15,12 @@ const point=value=>Array.isArray(value)&&value.length===2&&value.every(Number.is
 function physicalStep(step){
   if(duration(step))return true;
   if(!step||typeof step!=='object'||Array.isArray(step))return false;
-  const kinds=['point','key','keys','drag','wait'].filter(key=>Object.hasOwn(step,key));
+  const kinds=['point','hover','key','keys','drag','wait'].filter(key=>Object.hasOwn(step,key));
   if(kinds.length!==1)return false;
   const kind=kinds[0],allowed=[kind,...(['key','keys'].includes(kind)?['hold']:kind==='drag'?['duration']:[])];
   if(Object.keys(step).some(key=>!allowed.includes(key)))return false;
   if((step.hold!==undefined&&!duration(step.hold))||(step.duration!==undefined&&!duration(step.duration)))return false;
-  if(kind==='point')return point(step.point);
+  if(kind==='point'||kind==='hover')return point(step[kind]);
   if(kind==='key')return validChord([step.key]);
   if(kind==='keys')return validChord(step.keys);
   if(kind==='wait')return duration(step.wait);
@@ -28,14 +29,14 @@ function physicalStep(step){
 const errorResult=(status,note,extra={})=>({isError:true,content:[{type:'text',text:JSON.stringify({status,note,...extra})}]});
 // The trusted host chooses the project and runs one session per guest.
 // Standalone hosts can pass an immutable copy without a GA manifest.
-export async function servePlayerView(directory=process.cwd(),onAttempt=()=>{}){
+export async function servePlayerView(directory=process.cwd(),onAttempt=()=>{},{turns=false}={}){
 const root=realpathSync(directory),book=replayBook(),observer=createPlayObserver();
 let player;
 const active=hostWorkspace(root,entry);
 const pinned=active?pinPlayerBuild(active):undefined;
 const tool={
   name:'play_game',
-  description:'Play at 1100×720. Each call continues the same page, so send only your next inputs. No steps looks at the current screen. Set restart:true to start a fresh attempt on the same build. The page keeps running between calls. Steps can be a wait in ms, {point:[x,y]}, {key:"ArrowRight",hold:300}, {keys:["Shift","ArrowRight"],hold:400}, or {drag:[[x,y],[x,y]],duration:400}. Use the screen to choose what to try. Each attempt can retain up to 32 inputs, including waits between calls. If the history is full or an observation is interrupted, restart:true opens a fresh attempt on the same version.',
+  description:'Play at 1100×720. Each call continues the same page, so send only your next inputs. No steps looks at the current screen. Set restart:true to start a fresh attempt on the same build. The page keeps running between calls. Steps can be a wait in ms, {point:[x,y]} to click, {hover:[x,y]} to move without clicking, {key:"ArrowRight",hold:300}, {keys:["Shift","ArrowRight"],hold:400}, or {drag:[[x,y],[x,y]],duration:400}. Use the screen to choose what to try. Each attempt can retain up to '+historyLimit+' inputs in batches of at most 32, including explicit waits.'+(turns?' Thinking time is logged separately and omitted from replay.':' Time between calls also uses slots.')+' If the history is full or an observation is interrupted, restart:true opens a fresh attempt on the same version.',
   annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:false},
   inputSchema:{type:'object',properties:{restart:{type:'boolean'},steps:{type:'array',maxItems:32,items:{anyOf:[{type:'integer'},{type:'object'}]}}},additionalProperties:false}
 };
@@ -58,17 +59,17 @@ async function respond({method,params}) {
   let sample;
   try {
     if(restart&&player) {await player.close();player=undefined;}
-    player??=observer.openSession(pinned?.directory??root,{entry});
+    player??=observer.openSession(pinned?.directory??root,{entry,turns});
     sample=await player.observe({steps,frame:true});
   } catch(error) {
     if(error.code==='BATCH_TOO_LONG'){
       const status=error.code;
       onAttempt({steps,completed:0,errors:[error.message],frame:false,status});
-      return errorResult(status,'No input from this batch was applied. The same page is open. Try a shorter sequence. Thinking time also uses slots.',
+      return errorResult(status,'No input from this batch was applied. The same page is open. Try a shorter sequence.'+(turns?'':' Thinking time also uses slots.'),
         {frame:false,completed:0,requestedCompleted:0,remainingInputs:error.remaining,restartRequired:false});
     }
     const startup=['BROWSER_START_FAILED','BROWSER_START_TIMEOUT'].includes(error.code);
-    const full=/^Continuous input history reached 32 inputs\./.test(error.message);
+    const full=error.code==='HISTORY_FULL';
     const interrupted=/^The last input did not complete\./.test(error.message);
     const status=startup?error.code:full?'HISTORY_FULL':interrupted?'ATTEMPT_INTERRUPTED':'OBSERVATION_FAILED';
     onAttempt({steps,completed:0,errors:[error.message.slice(0,200)],frame:false,status});
@@ -83,14 +84,24 @@ async function respond({method,params}) {
   const result=book.record(observations,undefined,work,image,captures);
   const completed=Math.max(0,(result.states.at(-1)?.step??-1)+1);
   const requestedCompleted=Math.max(0,Math.min(steps.length,completed-(result.steps.length-steps.length)));
-  const progress={sessionId:result.sessionId,steps:result.steps,requestedSteps:steps,completed,requestedCompleted,
-    continuing:observations.continuing,restart,frame:!!image,remainingInputs:32-result.steps.length,
+  const progress={...(turns&&{timingMode:"turns"}),sessionId:result.sessionId,steps:result.steps,requestedSteps:steps,completed,requestedCompleted,
+    continuing:observations.continuing,restart,frame:!!image,remainingInputs:historyLimit-result.steps.length,
     ...(requestedCompleted<steps.length&&{status:'INPUTS_INCOMPLETE',restartRequired:true,
       note:'Some requested inputs could not be observed completing. Use restart:true for a fresh attempt.'}),
     ...(!image&&{observation:'Frame unavailable. Do not infer game results.'}),
     replayable:observations.replayable,...(observations.replayReason&&{replayReason:observations.replayReason})};
   // Game exceptions can contain implementation details. Keep them in the author record.
-  onAttempt({...progress,errors:result.errors,endpoint:result.states.at(-1)?.text?.slice(-500),build:result.build,timing:observations.timing,interCallWaits:observations.interCallWaits},image);
+  // These narrow, game-published fields stay in the author's record only.
+  let published;
+  const end=result.states.at(-1);
+  if(image&&!result.errors.length&&!end?.stateTruncated&&!end?.stateError&&end?.observed!==false)try{
+    const state=JSON.parse(end.state);
+    published={};
+    for(const k of ['level','undoRemaining','score','turn'])if(Number.isSafeInteger(state[k]))published[k]=state[k];
+    if(['playing','lost','won'].includes(state.outcome))published.outcome=state.outcome;
+    if(typeof state.chapterClear==='boolean')published.chapterClear=state.chapterClear;
+  }catch{}
+  onAttempt({...progress,published,errors:result.errors,endpoint:result.states.at(-1)?.text?.slice(-500),build:result.build,timing:observations.timing,interCallWaits:observations.interCallWaits},image);
   return {content:[{type:'text',text:JSON.stringify(progress)},
     ...(image?[{type:'image',mimeType:'image/jpeg',data:image}]:[])]};
 }

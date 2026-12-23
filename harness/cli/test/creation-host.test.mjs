@@ -12,14 +12,16 @@ function history(t){
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   return dir;
 }
-function client(t,existing=false,memory=history(t)){
+function client(t,existing=false,memory=history(t),runner){
   const ws=mkdtempSync(join(tmpdir(),'ga-browser-'));
   installSkills(ws,{log(){}});
   if(existing)writeFileSync(join(ws,'ga.json'),'{}');
   const config=readFileSync(join(ws,'.codex/config.toml'),'utf8');
   const field=name=>JSON.parse(config.match(new RegExp('^'+name+' = (.*)$','m'))[1]);
   const env={...process.env,GA_LESSON_WORKSPACE:memory,GA_CODEX_PLAYER_SECONDS:'0'};
-  const proc=spawn(field('command'),field('args'),{cwd:field('cwd'),env,stdio:['pipe','pipe','inherit']});
+  const args=field('args');
+  if(runner)args.push('--player-runner',runner,'--retest');
+  const proc=spawn(field('command'),args,{cwd:field('cwd'),env,stdio:['pipe','pipe','inherit']});
   const lines=createInterface({input:proc.stdout})[Symbol.asyncIterator]();
   t.after(()=>{proc.stdin.end();rmSync(ws,{recursive:true,force:true});});
   let id=0;
@@ -53,7 +55,12 @@ function client(t,existing=false,memory=history(t)){
 
 test('project verification is scoped to existing projects',async t=>{
   const {call}=client(t,true);
-  assert.deepEqual(await call(),['play_game','find_parts','use_part','preview_part','game_media','verify_project','compare_routes','inspect_scene']);
+  assert.deepEqual(await call(),['play_game','find_parts','use_part','preview_part','game_media','verify_project','compare_routes','inspect_scene','design_reading']);
+  const {readings}=await call('design_reading',{genre:'logic-puzzle',specialty:'input-controls'});
+  assert.equal(readings.length,3);
+  assert.match(readings[0].body,/core action/);
+  assert.match(readings[1].body,/Examples/);
+  assert.match(readings[2].body,/name: ga-input-controls/);
   const failure=await call('verify_project');
   assert.equal(failure.state,'unavailable');
 });
@@ -61,7 +68,7 @@ test('project verification is scoped to existing projects',async t=>{
 test('installed host separates imported and called code, preserves faults, and replays the input', {timeout:90000},async t=>{
   const memory=history(t);
   const {ws,call}=client(t,false,memory);
-  assert.deepEqual(await call(),['play_game','find_parts','use_part','preview_part','game_media','compare_routes','inspect_scene']);
+  assert.deepEqual(await call(),['play_game','find_parts','use_part','preview_part','game_media','compare_routes','inspect_scene','design_reading']);
   await assert.rejects(call('play_game',{entry:'game/index.html',reference:'garden'}),/omit reference/);
   const found=await call('find_parts',{query:'朱门入秋'});
   const choice=found.items.find(i=>i.id==='raincourt-camera');
@@ -75,9 +82,11 @@ test('installed host separates imported and called code, preserves faults, and r
   const html=`<button id="go">move</button><script type="module">
     import * as THREE from '${camera.three}';
     import {sampleShot} from '${camera.imports[0]}';
+    window.gameState={partEffect:{id:'raincourt-camera',signal:0,rule:false}};
     document.querySelector('#go').onclick=e=>{
       const camera=new THREE.PerspectiveCamera();
       sampleShot({camera,THREE,shot:{from:[0,0,4],to:[4,0,4],lookFrom:[0,0,0],lookTo:[0,1,0]},progress:1,sway:0});
+      window.gameState.partEffect={id:'raincourt-camera',signal:camera.position.x,rule:camera.position.x>=4};
       e.target.textContent='x='+camera.position.x;
     };
   </script>`;
@@ -92,6 +101,7 @@ test('installed host separates imported and called code, preserves faults, and r
     createRain({THREE,clock:{value:0},count:10}).update(1);
   </script>`);
   const sibling=await call('play_game');
+  assert.match(sibling.design.next.join(' '),/No verified entry call/);
   assert.deepEqual(sibling.check.parts,[{id:choice.id,status:'not loaded on this route'}]);
   assert.ok(sibling.components.some(i=>i.file.endsWith('rain.mjs')&&i.called>0&&!i.selectedEntry));
   assert.equal(await prior(),undefined);
@@ -106,6 +116,7 @@ test('installed host separates imported and called code, preserves faults, and r
   assert.equal(initial.check.parts[0].status,'loaded, no call observed');
   const after=await call('play_game',{replay:broken.runId});
   assert.ok(coverage(after).inputWindows.some(w=>w.step===0 && w.first>0 && w.names.includes('sampleShot')));
+  assert.deepEqual(after.design.partLinks[0].changes,[{step:0,signal:[0,4],rule:[false,true]}]);
   assert.equal(after.check.offline,true);
   assert.equal(initial.check.replayed.after,'x=4');
   assert.deepEqual(initial.check.replayed.cleared,['script-extra-directory']);
@@ -640,6 +651,8 @@ test('Frostline resolves editable rules and sound without a renderer',async t=>{
   assert.deepEqual(edited.errors,[]);
   assert.match(edited.after.text,/Turn 3/);
   assert.equal(edited.components.find(c=>c.file.endsWith('/scheduler.mjs')).original,false);
+  assert.ok(edited.check.parts.some(p=>p.status==='called, source unverified'));
+  assert.match(edited.design.next.join(' '),/Entry executed/);
   assert.equal(edited.resolved,undefined);
   assert.deepEqual(first.errors,[]);
   assert.ok(!existsSync(join(game,'part-three')));
@@ -715,4 +728,213 @@ test('Last Post uses the six retained modules in a new installed game',{timeout:
     assert.ok(entry?.original&&entry.called>0,id);
     assert.ok(entry.inputWindows?.some(w=>w.functions>0),id);
   }
+});
+
+test('named local shortlist is compact and never installs or downloads',async t=>{
+  const {ws,call}=client(t);
+  const hits=await call('find_parts',{titles:['借一束光','paper-migration','missing sample','借一束光']});
+  assert.deepEqual(hits.items.map(x=>x.id),['prism-rose','paper-migration']);
+  assert.deepEqual(hits.missing,['missing sample']);
+  assert.equal(hits.items[0].tryPreview.id,'prism-rose');
+  assert.ok(!existsSync(join(ws,'game')));
+  const invalid=await call('find_parts',{titles:['paper-migration'],online:true});
+  assert.match(invalid.message,/only titles/);
+});
+
+test('crossed routes separate a change in strategy from a longer path or unknown outcome',async t=>{
+  const {ws,call}=client(t);
+  mkdirSync(join(ws,'game'));
+  const run=async condition=>{
+    writeFileSync(join(ws,'game/index.html'),`<body>
+      <button id="rain" onclick="wet=true;this.textContent='Wet'">Rain</button>
+      <button id="fast" onclick="finish(false)">Sprint</button>
+      <button id="slow" onclick="finish(true)">Brake</button>
+      <output id="score"></output><script>
+      let wet=false;
+      function finish(brake){
+        const won=${condition};
+        score.textContent=won?'Home':'Crash';
+        if(won!==undefined) window.gameState={outcome:won?'won':'lost'};
+      }</script>`);
+    return call('compare_routes',{setups:[[],['#rain']],routes:[['#fast'],['#slow']]});
+  };
+  const changed=await run('wet===brake');
+  assert.equal(changed.comparable,true);
+  assert.equal(changed.contrast.pattern,'switched-progress');
+  assert.deepEqual(changed.matrix,[['won','lost'],['lost','won']]);
+  const stable=await run('brake');
+  assert.equal(stable.contrast.pattern,'shared-progress');
+  assert.match(stable.design.guidance[0].body,/old solution/);
+  assert.deepEqual(stable.matrix,[['lost','won'],['lost','won']]);
+  const unknown=await run('undefined');
+  assert.equal(unknown.contrast.pattern,'inconclusive');
+  assert.deepEqual(unknown.matrix,[['unknown','unknown'],['unknown','unknown']]);
+});
+
+test('installed author keeps design goals across skills and drops evidence after a game edit',async t=>{
+  const {ws,call}=client(t);
+  mkdirSync(join(ws,'game'));
+  const {readings}=await call('design_reading',{genre:'logic-puzzle',specialty:'level-design',focus:['strategy','levels'],minActions:4});
+  assert.equal(readings.filter(r=>r.path.endsWith('ga-level-design/SKILL.md')).length,1);
+  assert.ok(readings.some(r=>r.path.endsWith('transfer.md')));
+  assert.ok(readings.some(r=>r.path.endsWith('rule-change.md')));
+  await call('design_reading',{genre:'logic-puzzle',specialty:'input-controls'});
+  const file=join(ws,'game/index.html');
+  writeFileSync(file,`<button id="a" onclick="gameState.level=2">Cross</button>
+    <button id="b" onclick="if(gameState.level===2)gameState.outcome='won'">Land</button>
+    <script>window.gameState={level:1,outcome:'playing'}</script>`);
+  const x=await call('compare_routes',{setups:[[],['#a']],routes:[['#a'],['#b']]});
+  assert.equal(x.contrast.pattern,'switched-progress');
+  assert.equal(x.design.minActions,4);
+  assert.equal(x.design.fewestWinningInputs,2);
+  assert.match(x.design.guidance[0].body,/cheapest plausible win/);
+  assert.match(x.design.next.join(' '),/fewer inputs/);
+  const play=await call('play_game',{steps:[],frame:false});
+  assert.equal(play.design.contrast.pattern,'switched-progress');
+  writeFileSync(file,'<body>Changed<script>window.gameState={level:1,outcome:"playing"}</script>');
+  const scene=await call('inspect_scene');
+  assert.equal(scene.design.contrast,undefined);
+  assert.equal(scene.design.fewestWinningInputs,undefined);
+  assert.match(scene.design.next.join(' '),/compare_routes/);
+});
+
+test('design goals survive a new author connection without carrying play results or crossing workspaces',async t=>{
+  const {studioContext}=await import('../lib/creation/studio.mjs');
+  const env={GA_LESSON_WORKSPACE:history(t),GA_CODEX_PLAYER_SECONDS:'0'};
+  const root=history(t);
+  const first=studioContext(root,env).design;
+  first.configure({genre:'racing',focus:['strategy'],minActions:3});
+  first.observe('game/index.html','desktop','build',[{outcome:'won',progress:{firstWin:1}}]);
+  const second=studioContext(root,env).design;
+  assert.deepEqual(second.goals(),{genre:'racing',focus:['strategy'],minActions:3});
+  assert.equal(second.observe('game/index.html','desktop','build',[]).fewestWinningInputs,undefined);
+  assert.equal(studioContext(history(t),env).design.goals().genre,undefined);
+  second.configure({genre:'racing',focus:[],minActions:0});
+  assert.deepEqual(studioContext(root,env).design.goals(),{genre:'racing',focus:[],minActions:0});
+});
+
+test('paid delivery and reserve charge distinguish a real tradeoff from a dominated route',async t=>{
+  const {ws,call}=client(t);
+  mkdirSync(join(ws,'game'));
+  writeFileSync(join(ws,'game/index.html'),`<canvas width="1200" height="720" style="width:1100px;height:720px"></canvas>
+    <script>window.gameState={level:1,outcome:'playing'};
+    document.onclick=e=>{const k=Math.floor(e.clientX/100);
+      window.gameState={level:1,outcome:'won',settlement:{tips:k===4?1:2,medals:k===4?2:1},payoff:{deliveries:k===1?1:2,reserve:k===3?0:1}}}</script>`);
+  const route=k=>[{point:[100*k+20,100]}];
+  const compare=(a,b)=>call('compare_routes',{frame:false,routes:[route(a),route(b)]});
+  assert.equal((await compare(1,2)).payoff.pattern,'right-dominates');
+  const tie=await compare(1,3);
+  assert.equal(tie.payoff.pattern,'tradeoff');
+  assert.equal(tie.settlement.pattern,'equal');
+  assert.match(tie.design.next[0],/wash out/);
+  assert.equal((await compare(1,4)).settlement.pattern,'tradeoff');
+  const play=await call('play_game',{steps:route(1),frame:false});
+  assert.equal(play.canvasRects[0].width,1100);
+  assert.deepEqual(play.canvasRects[0].buffer,[1200,720]);
+});
+
+test('focused review requires changed tactics, an actual part effect and evidence for the current revision',async t=>{
+  const {ws,call}=client(t);
+  await call('design_reading',{genre:'turn-strategy',focus:['strategy','levels','assets']});
+  const part=await call('use_part',{id:'paper-migration'});
+  const file=join(ws,'game/index.html');
+  function build({switchPlan=false,linked=false}={}){
+    writeFileSync(file,`<button id="next">stage</button><button id="a">a</button><button id="b">b</button>
+      <script type=module>
+      import * as T from '${part.three}';
+      import {createFlock} from '${part.imports[0]}';
+      const flock=createFlock(T);
+      window.__GA__={parts:{'paper-migration':flock}};
+      const s=window.gameState={outcome:'playing',level:1};
+      document.getElementById('next').onclick=()=>s.level=2;
+      for(const btn of ['a','b'])document.getElementById(btn).onclick=()=>{
+        flock.input('action');
+        s.outcome='won';
+        const best=(${switchPlan}&&s.level===2)?'b':'a';
+        s.settlement={food:btn===best?(${linked}?flock.formation*3:3):1};
+      };
+      </script>`);
+  }
+  const matrix=()=>call('compare_routes',{setups:[[],['#next']],routes:[['#a'],['#b']]});
+  const play=()=>call('play_game',{steps:['#a'],frame:false});
+  build();
+  assert.equal((await matrix()).review.checks.matrix.issue,'dominated tactic');
+  const old=await play();
+  assert.equal(old.review.checks.asset.status,'rework',JSON.stringify(old.review));
+  build({switchPlan:true,linked:true});
+  const updated=await play();
+  assert.equal(updated.review.checks.asset.status,'observed',JSON.stringify(updated.review));
+  assert.equal(updated.review.checks.matrix.status,'needs-test');
+  assert.equal((await matrix()).review.status,'ready');
+  build({linked:true});
+  assert.equal((await play()).review.status,'needs-test');
+  const src=join(ws,'game',part.imports[0]);
+  writeFileSync(src,readFileSync(src,'utf8')+'\n// local variant');
+  const changed=(await play()).review.checks.asset;
+  assert.equal(changed.status,'needs-test');
+  assert.equal(changed.issue,'called, source unverified');
+  assert.match(changed.next,/adapter/);
+});
+
+test('a shared solution stops both guest entry paths, edits invalidate a pass and blocked attempts spend no seat',{skip:process.platform==='win32'},async t=>{
+  const memory=history(t),runner=join(memory,'player');
+  writeFileSync(runner,'#!/usr/bin/env node\nprocess.stdin.resume();process.stdin.on("end",()=>console.log("test runner"));',{mode:0o700});
+  const {ws,call}=client(t,false,memory,runner);
+  await call('design_reading',{genre:'racing',focus:['strategy','levels']});
+  mkdirSync(join(ws,'game'));
+  const build=split=>writeFileSync(join(ws,'game/index.html'),`<button id="stage">stage</button>
+    <button id="left">left</button><button id="right">right</button><script>
+    const s=window.gameState={outcome:'playing',level:1};
+    stage.onclick=()=>s.level=2;
+    left.onclick=()=>s.outcome=${split}&&s.level===2?'lost':'won';
+    right.onclick=()=>s.outcome=${split}&&s.level===1?'lost':'won';
+    </script>`);
+  const matrix=()=>call('compare_routes',{setups:[[],['#stage']],routes:[['#left'],['#right']]});
+  const play=()=>call('play_game',{steps:['#left'],frame:false});
+  build(false);
+  assert.equal((await call('fresh_player')).status,'needs-test');
+  assert.equal((await matrix()).review.checks.matrix.issue,'shared solution');
+  assert.equal((await play()).check.player,'rework');
+  assert.equal((await call('fresh_player')).status,'rework');
+  build(true);
+  assert.equal((await matrix()).review.status,'needs-test');
+  assert.equal((await play()).review.status,'ready');
+  assert.equal((await call('player_report',{player:1})).status,'reported');
+  build(false);
+  assert.equal((await call('fresh_player')).status,'needs-test');
+  const retest=await play();
+  assert.deepEqual(retest.repeatedComparison.matrix,[['won','won'],['won','won']]);
+  assert.equal(retest.review.status,'rework');
+  assert.equal((await matrix()).review.status,'rework');
+  assert.equal((await call('fresh_player')).status,'rework');
+});
+
+test('a local reward reversal cannot hide a constant click that wins across stages',async t=>{
+  const {ws,call}=client(t);
+  await call('design_reading',{genre:'turn-strategy',focus:['strategy','levels']});
+  mkdirSync(join(ws,'game'));
+  const build=fix=>writeFileSync(join(ws,'game/index.html'),`<script>
+    const s=window.gameState={level:1,outcome:'playing',turn:0};
+    document.onclick=e=>{
+      if(s.outcome!=='playing')return;
+      if(e.clientX===300){s.level=2;return}
+      const best=(e.clientX===100)===(s.level===1);
+      s.payoff={coins:best?2:1};
+      if(${fix}&&s.turn>0&&!best)s.outcome='lost';
+      else if(++s.turn===3)s.level=2;
+      else if(s.turn===6)s.outcome='won';
+    };
+    </script>`);
+  const action=x=>[{point:[x,80]}];
+  const matrix=()=>call('compare_routes',{setups:[[],action(300)],routes:[action(100),action(200)]});
+  build(false);
+  const result=await matrix();
+  assert.deepEqual(result.review.checks.matrix.preferred,[0,1]);
+  assert.equal(result.review.checks.shortcut.steps,6);
+  assert.equal(result.review.status,'rework');
+  build(true);
+  const healthy=await matrix();
+  assert.equal(healthy.review.checks.shortcut,undefined);
+  assert.equal(healthy.review.status,'needs-test');
+  assert.equal((await call('play_game',{steps:action(100)})).review.status,'ready');
 });
