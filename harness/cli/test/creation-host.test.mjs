@@ -697,6 +697,7 @@ test('workshop search leads to six working standalone previews',{timeout:90000},
     assert.ok(part.use&&part.import&&part.tryPreview);
     const r=await call('preview_part',part.tryPreview);
     assert.deepEqual(r.errors,[],id+JSON.stringify(r.errors??r));
+    if(id==='miniature-lens')assert.match(r.after.text,/Focus lower/);
     assert.ok(!existsSync(join(ws,'game')));
   }
 });

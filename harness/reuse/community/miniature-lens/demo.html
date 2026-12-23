@@ -21,7 +21,6 @@ function size(){
  camera.top=h;camera.bottom=-h;camera.left=-h*ratio;camera.right=h*ratio
  camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false)
 }
-size();onresize=size
 const plinth=new THREE.Mesh(new THREE.CylinderGeometry(2.7,2.6,.35,64),new THREE.MeshStandardMaterial({color:0xe3a370}))
 plinth.position.y=-.18;plinth.receiveShadow=true;scene.add(plinth)
 import {createLens} from './index.mjs'
@@ -33,7 +32,25 @@ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
  trunk.position.set(i,.21,j);scene.add(trunk)
 }
 let high=false,enabled=true
-buttons[0].onclick=()=>lens.set({focus:(high=!high)?.74:.32,band:.07,amount:2})
-buttons[1].onclick=()=>enabled=!enabled
-renderer.setAnimationLoop(()=>enabled?lens.render(scene,camera):renderer.render(scene,camera))
+// The orchard is static. Draw only when the view or lens changes.
+function draw(){
+ if(enabled)lens.render(scene,camera)
+ else renderer.render(scene,camera)
+}
+buttons[0].onclick=()=>{
+ high=!high
+ lens.set({focus:high ? .74 : .32,band:.07,amount:2})
+ draw()
+ buttons[0].textContent=high?'Focus lower':'Focus higher'
+}
+buttons[1].onclick=()=>{
+ enabled=!enabled
+ buttons[0].disabled=!enabled
+ buttons[1].textContent=enabled?'Bypass':'Enable lens'
+ draw()
+}
+onresize=()=>{size();draw()}
+canvas.addEventListener('webglcontextrestored',draw)
+size()
+draw()
 </script></html>
