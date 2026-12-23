@@ -9,7 +9,9 @@ can use the browser play route directly. Use the agent and policy interfaces
 when requested or when preserving an existing game contract.
 For older staged Guided projects continue with [the Game-Anything workflow](../game-anything/workflow.md#what-i-need-now).
 
-Once the main action works in `game/index.html`, look for `fresh_player` in the host’s MCP tool search. Use the host to call it, never the shell. Keep working, then check `player_report` before finishing and retest edits with `replay_guest`. If unavailable, try a plausible mistake yourself and label it as author play.
+Once the main action works in `game/index.html`, check the host's `play_game` feedback. An authorized first player may already be playing. Use MCP `player_report` to review the opening and first action by attempt. If needed, invite the first player with `fresh_player` through the host. Without these tools, label your own attempt as author play.
+
+Follow [first-play research](../ga-playtest-research/SKILL.md). Find a concrete mismatch, change the game itself and call `replay_guest` on the relevant input. When a second invitation is authorized, call `fresh_player` on the edit and compare reports. Keep the original player, author replay and new player separate. Leave missing checks pending.
 
 For a change after delivery use `ga start <existing-dir> "<change>"`.
 See [Guided setup and checkpoints](guided.md) only for Guided projects.

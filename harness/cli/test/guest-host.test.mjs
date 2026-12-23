@@ -11,7 +11,7 @@ test('an optional host delivers an isolated player report and replays the exact 
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const game=path.join(root,'game'),records=path.join(root,'records'),runner=path.join(root,'runner');
   mkdirSync(game);
-  const edit=label=>writeFileSync(path.join(game,'index.html'),`<button style="width:260px;height:120px" onclick="this.textContent='${label}'">Start</button>`);
+  const edit=label=>writeFileSync(path.join(game,'index.html'),`<button style="width:260px;height:120px" onclick="this.textContent='${label}';window.gameState={level:2,undoRemaining:1}">Start</button>`);
   edit('before');
   writeFileSync(runner,`#!/usr/bin/env node
 const {spawnSync}=require('node:child_process');
@@ -19,7 +19,7 @@ const {command,args}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 const msg={id:1,method:'tools/call',params:{name:'play_game',arguments:{steps:[{point:[45,35]}]}}};
 const p=spawnSync(command,args,{input:JSON.stringify(msg)+'\\n',encoding:'utf8',maxBuffer:3e6});
 const c=JSON.parse(p.stdout).result.content;
-if(!c.some(x=>x.type==='image')||c[0].text.includes('before'))process.exit(1);
+if(!c.some(x=>x.type==='image')||/before|undoRemaining|published/.test(c[0].text))process.exit(1);
 console.log('I tried the visible button.');
 `);
   chmodSync(runner,0o700);
@@ -36,6 +36,7 @@ console.log('I tried the visible button.');
   }
   assert.equal(r.status,'reported');
   assert.equal(r.authorChanged,true);
+  assert.deepEqual(r.behavior.timeline[0].published,{level:2,undoRemaining:1});
   assert.equal(JSON.parse(guest.takeFeedback()).report,r.report);
   assert.equal(guest.takeFeedback(),undefined);
   const observer=createPlayObserver();
@@ -56,6 +57,17 @@ console.log('I tried the visible button.');
   }
   const original=JSON.parse(readFileSync(path.join(records,'guest1/calls.jsonl'),'utf8'));
   assert.deepEqual(replay.steps,original.steps);
+  assert.equal(replay.inputEvidence.outcome,'unknown');
+  writeFileSync(path.join(game,'index.html'),`<button style="margin-left:400px" onclick="this.textContent='won'">Start</button>`);
+  const missed=await guest.call('replay_guest',r.replay_guest,async args=>{
+    const {observations,image}=await observer.observe(root,args);
+    return {content:[{type:'text',text:JSON.stringify(observations)},{type:'image',data:image}]};
+  });
+  const stale=JSON.parse(missed.content[0].text);
+  assert.equal(stale.completed,true);
+  assert.equal(stale.endpoint,'Start');
+  assert.equal(stale.inputEvidence.outcome,'unknown');
+  assert.deepEqual(stale.inputEvidence.unchanged,[0]);
   assert.equal((await call('fresh_player')).status,'no invitation budget');
 });
 
@@ -189,4 +201,143 @@ test('a running player remains available across hosts without another invitation
   assert.equal(report.status,'playing');
   assert.equal(report.observed,false);
   assert.equal(host.takeFeedback(),undefined);
+});
+
+test('creation host reserves the optional second seat for an edited build and compares observed batches',{skip:process.platform==='win32'},async t=>{
+  const {studioContext}=await import('../lib/creation/studio.mjs');
+  const {root}=feedbackFixture(t);
+  const runner=path.join(root,'trusted-runner');
+  writeFileSync(runner,`#!/usr/bin/env node
+const fs=require('fs');
+const req=JSON.parse(fs.readFileSync(0,'utf8'));
+if(req.brief||JSON.stringify(req).includes('private opinion'))process.exit(1);
+const {createHash}=require('crypto');
+const guestBuild=createHash('sha256').update(fs.readFileSync('files.json')).digest('hex');
+const first={point:[10,20]},next={key:'Space'};
+const rows=[
+ {steps:[],requestedSteps:[],requestedCompleted:0,completed:0},
+ {steps:[first],requestedSteps:[first],requestedCompleted:1,completed:1},
+ {steps:[first,100,next,next],requestedSteps:[100,next,next],requestedCompleted:2,completed:3},
+ {steps:[first,next],requestedSteps:[next],requestedCompleted:1,completed:2,file:null},
+ {steps:[first],requestedSteps:[first],requestedCompleted:1,completed:1},
+ {steps:[first],requestedSteps:[first],requestedCompleted:1,completed:1,guestBuild:'other'}
+];
+fs.writeFileSync('1.jpg','frame one');
+fs.writeFileSync('2.jpg','frame two');
+fs.writeFileSync('calls.jsonl',rows.map((r,i)=>JSON.stringify({guestBuild,frame:true,file:i?'2.jpg':'1.jpg',...r})).join('\\n'));
+console.log('private opinion');
+`);
+  chmodSync(runner,0o700);
+  const env={GA_LESSON_WORKSPACE:path.join(root,'memory')};
+  const {guests}=studioContext(root,env,{runner,retest:true});
+  t.after(()=>guests.close());
+  const call=async(name,args={})=>JSON.parse((await guests.call(name,args)).content[0].text);
+  assert.equal((await call('fresh_player')).player,1);
+  const report=await call('player_report',{waitSeconds:5,attempt:1});
+  assert.equal(report.status,'reported');
+  assert.equal(report.frameAttempt,1);
+  assert.equal(report.behavior.inputs,3);
+  assert.deepEqual(report.behavior.timeline.map(r=>r.attempt),[1,2,3,5]);
+  assert.deepEqual(report.behavior.timeline[2].actions,[{key:'Space'}]);
+  assert.equal(report.behavior.first.attempt,2);
+  assert.equal(report.behavior.last.attempt,5);
+  assert.deepEqual(report.behavior.repeatedInputBatches,[[2,5]]);
+  assert.equal((await call('player_report',{attempt:4})).frameAttempt,null);
+  assert.equal((await call('player_report',{attempt:6})).frameAttempt,null);
+  assert.equal((await call('player_report',{attempt:7})).status,'no such attempt');
+  assert.equal((await call('fresh_player')).status,'unchanged build');
+  writeFileSync(path.join(root,'game/index.html'),'new');
+  assert.equal((await studioContext(root,env,{runner}).guests.call('fresh_player',{})).content[0].text.includes('no invitation budget'),true);
+  assert.equal((await call('fresh_player')).player,2);
+  const after=await call('player_report',{waitSeconds:5});
+  assert.equal(after.status,'reported');
+  assert.equal(after.baseline.guestBuild,report.guestBuild);
+  assert.notEqual(after.guestBuild,report.guestBuild);
+  assert.deepEqual(after.baseline.behavior,report.behavior);
+  assert.equal((await call('fresh_player')).status,'no invitation budget');
+});
+
+test('turn sessions continue past eight views, preserve explicit waits and disclose omitted idle time',async t=>{
+  const root=mkdtempSync(path.join(tmpdir(),'ga-turn-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const records=path.join(root,'records'),runner=path.join(root,'runner');
+  mkdirSync(path.join(root,'game'));
+  writeFileSync(path.join(root,'game/index.html'),'<button style="width:150px;height:120px" onclick="this.textContent=+this.textContent+1">0</button>');
+  writeFileSync(runner,`#!/usr/bin/env node
+const {command,args,frameBudget}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+if(frameBudget!==16)process.exit(1);
+const child=require('node:child_process').spawn(command,args);
+let id=0;
+function view(steps){child.stdin.write(JSON.stringify({id:++id,method:'tools/call',params:{name:'play_game',arguments:{steps}}})+'\\n')}
+require('node:readline').createInterface({input:child.stdout}).on('line',line=>{
+  const r=JSON.parse(line).result;
+  if(!r.content[1]||/published|gameState/.test(r.content[0].text))process.exit(2);
+  if(id===10){child.stdin.end();console.log('Ten views');return}
+  setTimeout(()=>view(id===1?[150,{point:[40,40]}]:[{point:[40,40]}]),120);
+});
+view([]);
+`,{mode:0o700});
+  assert.throws(()=>guestHost(root,{runner,records,frameBudget:33}),/MAX_FRAMES/);
+  const guest=guestHost(root,{runner,records,timing:'turns',limit:1});
+  t.after(()=>guest.close());
+  await guest.call('fresh_player',{});
+  const report=JSON.parse((await guest.call('player_report',{waitSeconds:25})).content[0].text);
+  assert.equal(report.status,'reported');
+  assert.equal(report.replay_guest.attempt,10);
+  const last=JSON.parse(readFileSync(path.join(records,'guest1/calls.jsonl'),'utf8').trim().split('\n').at(-1));
+  assert.equal(last.steps.length,10);
+  assert.equal(last.steps[0],150);
+  assert.ok(last.interCallWaits.every(g=>g.omitted&&g.milliseconds>=100));
+  const observer=createPlayObserver();
+  t.after(()=>observer.close());
+  const replay=await guest.call('replay_guest',report.replay_guest,async args=>{
+    const {observations,image}=await observer.observe(root,args);
+    return {content:[{type:'text',text:JSON.stringify(observations)},{type:'image',data:image}]};
+  });
+  const out=JSON.parse(replay.content[0].text);
+  assert.equal(out.endpoint,'9');
+  assert.equal(out.timingMode,'turns');
+  assert.match(out.timingNote,/omitted/);
+});
+
+test('a completed replay can end in an earlier chapter despite the same outcome',async()=>{
+  const {replayProgress}=await import('../../../scripts/guest-host.mjs');
+  const previous={level:3,outcome:'playing'},end={state:'{"level":2,"outcome":"playing"}'};
+  assert.deepEqual(replayProgress(previous,end,true).differences,[{key:'level',previous:3,current:2}]);
+  assert.equal(replayProgress(previous,end,false).status,'unknown');
+  assert.equal(replayProgress(previous,{...end,stateTruncated:true},true).status,'unknown');
+  assert.equal(replayProgress(previous,{state:'{"level":3}'},true).status,'unknown');
+  assert.equal(replayProgress(previous,{state:JSON.stringify(previous)},true).status,'matched-fields');
+});
+
+test('a turn player can pass slot 32 and replay the whole uninterrupted attempt',async t=>{
+  const root=mkdtempSync(path.join(tmpdir(),'ga-long-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  mkdirSync(path.join(root,'game'));
+  writeFileSync(path.join(root,'game/index.html'),`<script>let n=0;window.onclick=()=>{document.body.textContent=++n;window.gameState={outcome:n===18?'won':'playing'}}</script><body>0</body>`);
+  const runner=path.join(root,'runner');
+  writeFileSync(runner,`#!/usr/bin/env node
+const {command,args}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+const input=Array.from({length:3},(_,id)=>JSON.stringify({id,method:'tools/call',params:{name:'play_game',arguments:{steps:Array(6).fill([{point:[10,10]},0]).flat()}}})).join('\\n')+'\\n';
+const r=require('node:child_process').spawnSync(command,args,{input,encoding:'utf8',maxBuffer:5e6});
+const last=JSON.parse(r.stdout.trim().split('\\n').at(-1)).result;
+if(JSON.parse(last.content[0].text).completed!==36)process.exit(2);
+console.log('End of attempt');
+`);
+  chmodSync(runner,0o700);
+  const guest=guestHost(root,{runner,records:path.join(root,'records'),timing:'turns',brief:'test',limit:1});
+  const observer=createPlayObserver();
+  t.after(()=>guest.close());t.after(()=>observer.close());
+  await guest.call('fresh_player',{});
+  const info=JSON.parse((await guest.call('player_report',{waitSeconds:24})).content[0].text);
+  assert.equal(info.status,'reported');
+  const result=await guest.call('replay_guest',info.replay_guest,async args=>{
+    const {observations,image}=await observer.observe(root,args);
+    return {content:[{type:'text',text:JSON.stringify(observations)},{type:'image',data:image}]};
+  });
+  const r=JSON.parse(result.content[0].text);
+  assert.equal(r.steps.length,36);
+  assert.equal(r.completed,true);
+  assert.equal(r.inputEvidence.outcome,'won');
+  await assert.rejects(observer.observe(root,{entry:'game/index.html',steps:r.steps,recordedGuest:true}),/32 inputs/);
 });

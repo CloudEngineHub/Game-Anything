@@ -87,6 +87,10 @@
 
 ## 📰 소식
 
+- **2026-12-24** 🎮 **물은 언제 멈출까요?** [유리병 세 개](eval/independent-player/README.md)에서 첫 플레이어는 결과를 추측했습니다. 미리보기를 추가하자 새 플레이어는 물을 붓기 전에 결과를 맞혔습니다. 내 게임에도 [독립 플레이어](integrations/HOSTS.md)를 설정해 보세요.
+
+  **편집 가능한 게임 구성 요소 30개** · [음향, 3D 및 시뮬레이션](eval/code-to-anything/README.md) · [Three.js 모델](eval/three-atelier/README.md) · [인터랙티브 아트](eval/interactive-arts/README.md)
+
 - **2026-12-23** 🚂 **직접 플레이하고 수정할 수 있는 Canvas 장면 20개를 추가했습니다.** [鲸落驿](harness/reuse/community/folio-whalefall)에서 불꽃 세 개를 모으고 신호등을 켠 뒤 야간열차에 올라타 보세요. `find_parts`에서 `鲸落驿`를 검색하면 데모와 소스 코드를 찾을 수 있습니다. [#93](https://github.com/HKUDS/Game-Anything/pull/93)에서 장면 20개를 기여해 주신 [@TAN-Yiyang](https://github.com/TAN-Yiyang) 님께 감사드립니다.
 
 - **2026-12-22** 🧠 **AI가 더 나은 게임을 설계하도록 가르칩니다.** [전문 Skills 38개](integrations/skills)를 하나의 라이브러리로 통합했습니다. [직접 플레이할 수 있는 예제](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)는 핵심 메커니즘, 조작감, 레벨 진행, 적의 행동, 게임 경제의 균형, 반복 플레이의 재미라는 여섯 가지 설계 과제를 다룹니다. 에이전트는 [규칙을 바꿔 가며 같은 조작을 재현하고](integrations/skills/ga-game-design/references/tide-review.md) 결과를 비교해 게임을 다듬을 수 있습니다.

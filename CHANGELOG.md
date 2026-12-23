@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- Game creation and CLI tools share one library of 38 skills. The racing guide includes [Sunset Run](integrations/skills/ga-game-design/examples/cape/index.html), a playable arcade sprint.
+- With a player runner configured, authors can replay a first attempt after an edit and invite a fresh player. Continuous guest history holds 96 inputs including waits, in batches of up to 32. The [Three Glass Jars evaluation build](https://github.com/HKUDS/Game-Anything/blob/main/eval/independent-player/README.md) previews the stopping rule and changes the second target.
+- Optional design checks compare real inputs across situations and flag repeated solutions, dominated tactics and assets with no observed effect. [Recorded failures](https://github.com/HKUDS/Game-Anything/blob/main/eval/independent-player/cases.md) illustrate where these checks fall short.
+- Add Blender and simulation guides plus 30 editable components with demos covering sound, 3D, simulation and interactive art.
+
+- Game creation and CLI tools share one library of 40 skills. The racing guide includes [Sunset Run](integrations/skills/ga-game-design/examples/cape/index.html), a playable arcade sprint.
 - **Known gap · Learning through play**. Sunset Run rewards drifting but does not show whether players understand how speed and grip affect cornering. A later design pass should let players compare runs at different entry speeds, see why they left the road and apply what they learned on an unfamiliar bend. Learning outcomes remain unverified.
 
 ## [0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 2026-12-21

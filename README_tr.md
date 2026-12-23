@@ -87,6 +87,10 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-24** 🎮 **Su ne zaman duracak?** [Üç Cam Kavanoz](eval/independent-player/README.md) oyununda ilk oyuncu tahmin yürüttü. Ön izleme eklendikten sonra yeni bir oyuncu suyu dökmeden sonucu doğru bildi. Kendi oyununuzda da [bağımsız bir oyuncu](integrations/HOSTS.md) yapılandırabilirsiniz.
+
+  **Düzenlenebilir 30 oyun bileşeni** · [Ses, 3D ve simülasyon](eval/code-to-anything/README.md) · [Three.js modelleri](eval/three-atelier/README.md) · [Etkileşimli sanat](eval/interactive-arts/README.md)
+
 - **2026-12-23** 🚂 **Oynayıp düzenleyebileceğiniz 20 yeni Canvas sahnesi.** [鲸落驿](harness/reuse/community/folio-whalefall) oyununda üç kıvılcım toplayın, sinyal ışığını yakın ve gece trenine binin. Demoyu ve kaynak kodunu bulmak için `find_parts` ile `鲸落驿` araması yapın. 20 sahneyi de [#93](https://github.com/HKUDS/Game-Anything/pull/93) ile projeye kazandıran [@TAN-Yiyang](https://github.com/TAN-Yiyang) kullanıcısına teşekkürler.
 
 - **2026-12-22** 🧠 **Yapay zekâya daha iyi oyunlar tasarlamayı öğretiyoruz.** [38 uzmanlık modülünü (Skills)](integrations/skills) ortak bir kütüphanede bir araya getirdik. [Oynanabilir örnekler](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) altı tasarım konusunu ele alıyor. Bunlar temel mekanikler, kontrol hissi, bölüm ilerleyişi, düşman davranışları, oyun ekonomisinin dengesi ve tekrar oynanabilirlik. Ajanınız [aynı hamleleri farklı kurallarla tekrarlayarak](integrations/skills/ga-game-design/references/tide-review.md) sonuçları karşılaştırabilir ve oynanışı iyileştirebilir.

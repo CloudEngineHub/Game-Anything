@@ -17,7 +17,7 @@ const shelf=communityParts();
 const byId=new Map(shelf.map(row=>[row.id,row]));
 const extensionIds=[...byId.keys()];
 const parts=[
-  {name:'find_parts',description:'Optional editable GameHub code. By default, try the skill-designed game first. Search for a specific shortcoming, a comparison candidate or an explicitly requested part. Replay the same inputs before keeping a change. Pass tryPreview to preview_part. Copy import into your entry and follow resolve. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({query:{type:'string',maxLength:120},online:{type:'boolean'}})},
+  {name:'find_parts',description:'Use titles for a compact offline shortlist of named parts in one call, or query for discovery. By default, try the skill-designed game first. Search for a specific shortcoming, a comparison candidate or an explicitly requested part. Replay the same inputs before keeping a change. Pass tryPreview to preview_part. Copy import into your entry and follow resolve. Local search includes a dated GameHub index. Indexed IDs need a download only when selected. online:true sends only query to AGX, optional for offline games.',inputSchema:schema({titles:{type:'array',items:{type:'string',maxLength:120},minItems:1,maxItems:24},query:{type:'string',maxLength:120},online:{type:'boolean'}})},
   {name:'use_part',description:'Install editable source with license, dependencies and imports in game/. Offline Three.js is available as three or scene (with physics). Returns optional GameHub imports resolved locally on play. Only remote IDs require network. Never overwrites files.',
     inputSchema:schema({
       id:{type:'string',maxLength:120,description:'three, scene or an ID from find_parts'},
@@ -192,8 +192,8 @@ async function take(ws,id,expectedHash){
   }finally{if(tmp)rmSync(tmp,{recursive:true,force:true});}
 }
 
-export function creationTools(ws){
-  const context=studioContext(ws);
+export function creationTools(ws,player){
+  const context=studioContext(ws,process.env,player);
   const media=browserMedia(ws);
   const offers=new Map();
   let recentNeeds=new Map();
@@ -202,6 +202,16 @@ export function creationTools(ws){
   // Rank by what the export actually produces. A shared noun like "camera"
   // or "particles" doesn't imply a matching update rule.
   const specializations={
+    'silk-lab':/cloth|tearable|fabric|silk|布料|撕裂|剪切/i,
+    'vortex-ink':/fluid|vort(ex|icity)|incompressible|dye|流体|涡旋|绕流|染料|烟雾/i,
+    'rally-rig':/rally|suspension|tire|torque|悬挂|越野|轮胎|减震|抓地|扭矩/i,
+    'ridge-walker':/tripod|inverse kinematics|multi.leg|\bIK\b|多足|足端|爬坡|越障|逆运动学/i,
+    'fault-frame':/truss|axial|blast|structural failure|桁架|应力|建筑连续坍塌|爆破|结构断裂/i,
+    'watchtower':/watchtower|lighthouse|beacon|blender|灯塔|航标|光束/i,
+    'tidal-docks':/tidal|tide|docks?|berth|draft|潮汐|码头|涨潮|吃水|泊位/i,
+    'harbor-bells':/harbor.bells|foghorn|bronze|船笛|钟声|警报|程序化音效/i,
+    'rescue-line':/rescue.line|rope|winch|tow|绞盘|拖绳|绳索|张力/i,
+    'turn-ledger':/turn.ledger|deadline|forecast|consequence|行动后果|回合|预判|风险提示|决策预览|资源变化/i,
     'shop-interior':/furniture|interior|bakery|café|cafe|aquarium|家具|内景|室内|咖啡馆|甜品|鱼缸/i,
     'hammer-actor':/hammer|worker|builder|挥锤|工人|锤子|敲击/i,
     'miniature-lens':/tilt.shift|depth of field|bokeh|lens blur|vignette|景深|移轴|焦外|微缩|暗角/i,
@@ -345,6 +355,23 @@ export function creationTools(ws){
           }finally{rmSync(scratch,{recursive:true,force:true})}
         }
         if(name==='find_parts'){
+          if(args.titles!==undefined){
+            const {titles}=args;
+            if(Object.keys(args).length!==1||!Array.isArray(titles)||!titles.length||titles.length>24||
+              titles.some(t=>typeof t!=='string'||!t.trim()||t.length>120))throw Error('Supply only titles, 1 to 24 local titles or IDs.');
+            const items=[],missing=[];
+            for(const title of new Set(titles.map(t=>t.trim()))){
+              const matches=shelf.filter(r=>r.id===title||r.sourceName===title);
+              if(!matches.length)missing.push(title);
+              for(const {id,sourceName,description,license,previewSteps} of matches){
+                if(!items.some(item=>item.id===id))items.push({id,title:sourceName,description:description?.slice(0,130),license,
+                  ...(previewSteps&&{tryPreview:{id,steps:previewSteps}})});
+              }
+            }
+            const shortlist={items,missing};
+            try{shortlist.evidence=context.record(name,shortlist);}catch{shortlist.warning='Local evidence unavailable';}
+            return {content:[{type:'text',text:JSON.stringify(shortlist)}]};
+          }
           result=await find(args);
           result.items=result.items.filter(item=>fits(item.id,result.query));
           const hits=needMatches(result.query);

@@ -204,7 +204,7 @@ test('unobserved gaps are marked and the next call cannot overrun replay input l
   assert.notEqual(continued.observations.states.at(-1).observed,false);
   assert.ok(continued.observations.steps.every(step=>step.wait>=0&&step.wait<=5000));
   const before=JSON.stringify(continued.observations);
-  await assert.rejects(player.observe({steps:Array(32).fill(0)}),/32 inputs/);
+  await assert.rejects(player.observe({steps:Array(33).fill(0)}),/32 inputs/);
   assert.equal(JSON.stringify(continued.observations),before);
   const again=await player.observe({steps:[],frame:true});
   assert.equal(again.observations.states.at(-1).text,'Ready');
@@ -268,6 +268,7 @@ test('player gets a recoverable history limit and can restart on the same game',
   const script=fileURLToPath(new URL('../../../scripts/player-view.mjs',import.meta.url));
   const request=(id,args)=>JSON.stringify({id,method:'tools/call',params:{name:'play_game',arguments:args}});
   const input=[request(1,{steps:[{point:[-1,2]}]}),request(2,{steps:Array(32).fill(0)}),
+    request(21,{steps:Array(32).fill(0)}),request(22,{steps:Array(32).fill(0)}),
     request(3,{steps:[{key:'a'}]}),request(4,{restart:true,steps:[{point:[30,30]}]})].join('\n')+'\n';
   const res=spawnSync(process.execPath,[script],{cwd,input,encoding:'utf8',timeout:60000,maxBuffer:6*1024*1024});
   assert.ifError(res.error);
@@ -277,13 +278,15 @@ test('player gets a recoverable history limit and can restart on the same game',
   assert.equal(data[0].status,'INVALID_INPUT');
   assert.equal(data[1].requestedCompleted,32);
   assert.equal(rows[1].content[1].type,'image');
-  assert.equal(data[2].status,'HISTORY_FULL');
-  assert.equal(data[2].restartRequired,true);
-  assert.match(data[2].note,/restart:true/);
-  assert.equal(data[3].continuing,false);
-  assert.equal(data[3].restart,true);
-  assert.equal(data[3].requestedCompleted,1);
-  assert.equal(rows[3].content[1].type,'image');
+  assert.equal(data[2].remainingInputs,32);
+  assert.equal(data[3].remainingInputs,0);
+  assert.equal(data[4].status,'HISTORY_FULL');
+  assert.equal(data[4].restartRequired,true);
+  assert.match(data[4].note,/restart:true/);
+  assert.equal(data[5].continuing,false);
+  assert.equal(data[5].restart,true);
+  assert.equal(data[5].requestedCompleted,1);
+  assert.equal(rows[5].content[1].type,'image');
 });
 
 test('observation failures have a distinct status while host paths stay private',t=>{
@@ -308,15 +311,35 @@ test('a batch too long for the remaining history can be retried on the same page
   mkdirSync(path.join(cwd,'game'));
   writeFileSync(path.join(cwd,'game/index.html'),'<button style="width:150px;height:80px" onclick="this.textContent=1+Number(this.textContent)">0</button>');
   const script=fileURLToPath(new URL('../../../scripts/player-view.mjs',import.meta.url));
-  const input=[[{point:[45,30]}],Array(32).fill({key:'ArrowRight'}),[{point:[45,30]}]]
+  const input=[[{point:[45,30]}],Array(32).fill(0),Array(32).fill(0),Array(32).fill({key:'ArrowRight'}),[{point:[45,30]}]]
     .map((steps,id)=>JSON.stringify({id,method:'tools/call',params:{name:'play_game',arguments:{steps}}})).join('\n')+'\n';
   const res=spawnSync(process.execPath,[script],{cwd,input,encoding:'utf8',timeout:60000,maxBuffer:6*1024*1024});
   assert.equal(res.status,0,res.stderr);
-  const [first,tooLong,last]=res.stdout.trim().split('\n').map(line=>JSON.parse(JSON.parse(line).result.content[0].text));
-  assert.equal(first.remainingInputs,31);
+  const [first,,,tooLong,last]=res.stdout.trim().split('\n').map(line=>JSON.parse(JSON.parse(line).result.content[0].text));
+  assert.equal(first.remainingInputs,95);
   assert.equal(tooLong.status,'BATCH_TOO_LONG');
   assert.ok(tooLong.remainingInputs>0&&!tooLong.restartRequired);
   assert.equal(last.continuing,true);
   assert.equal(last.steps.filter(x=>x.point).length,2);
   assert.equal(last.requestedCompleted,1);
+});
+
+test('a player can inspect hover feedback without committing the click or reading state',async t=>{
+  const cwd=temp(t),entry='game/index.html';
+  mkdirSync(path.join(cwd,'game'));
+  writeFileSync(path.join(cwd,entry),'<button style="width:250px;height:110px" onmouseenter="this.textContent=123" onclick="this.textContent=456">Ready</button>');
+  const args=[{hover:[1100,10]},{hover:[30,30],point:[40,50]},{hover:[42,42]}];
+  const input=args.map((step,id)=>JSON.stringify({id,method:'tools/call',params:{name:'play_game',arguments:{steps:[step]}}})).join('\n')+'\n';
+  const r=spawnSync(process.execPath,[fileURLToPath(new URL('../../../scripts/player-view.mjs',import.meta.url))],
+    {cwd,input,encoding:'utf8',timeout:60000,maxBuffer:6*1024*1024});
+  assert.equal(r.status,0,r.stderr);
+  const [outside,mixed,good]=r.stdout.trim().split('\n').map(s=>JSON.parse(s).result);
+  assert.ok(outside.isError&&mixed.isError);
+  assert.equal(good.content[1].type,'image');
+  const progress=JSON.parse(good.content[0].text);
+  assert.equal(progress.requestedCompleted,1);
+  assert.equal(progress.states,undefined);
+  const {observations}=await observe(cwd,{entry,steps:[...progress.requestedSteps,{point:[42,42]}],frame:false});
+  assert.deepEqual(observations.states.map(s=>s.text.trim()),['Ready','123','456']);
+  await assert.rejects(observe(cwd,{entry,device:'phone',steps:[args[2]]}),/desktop mouse/);
 });
