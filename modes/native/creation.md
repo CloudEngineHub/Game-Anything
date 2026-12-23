@@ -11,7 +11,9 @@ provisional link with device limits. Keep the preview running during deeper
 checks. Leave the original victory conditions intact during tuning. When
 `ga next` reports finalize, stop exploring and disclose any remaining checks.
 
-Once the main action works in `game/index.html`, look for `fresh_player` in the host’s MCP tool search. Use the host to call it, never the shell. Keep working, then check `player_report` before finishing and retest edits with `replay_guest`. If unavailable, try a plausible mistake yourself and label it as author play.
+Once the main action works in `game/index.html`, check the host's `play_game` feedback. An authorized first player may already be playing. Use MCP `player_report` to review the opening and first action by attempt. If needed, invite the first player with `fresh_player` through the host. Without these tools, label your own attempt as author play.
+
+Follow [first-play research](../../integrations/skills/ga-playtest-research/SKILL.md). Find a concrete mismatch, change the game itself and call `replay_guest` on the relevant input. When a second invitation is authorized, call `fresh_player` on the edit and compare reports. Keep the original player, author replay and new player separate. Leave missing checks pending.
 
 Play the real build and improve it. Inspect the opening, a consequential choice, both
 endings and retry on the requested devices. Listen to the mix in context. A clean test
