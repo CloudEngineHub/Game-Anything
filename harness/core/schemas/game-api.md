@@ -60,7 +60,8 @@ function withoutNotifications(run) {
 
 `run` is synchronous. The search restores its starting snapshot before `run` returns, so the
 view stays correct without an extra redraw. The method is optional. Without it the search
-still runs, and `ga verify` and `ga shots` print one notice.
+still runs. `ga shots` then prints one notice, and so does `ga verify` with `--only` or
+`--details`.
 
 ## Optional search model
 
