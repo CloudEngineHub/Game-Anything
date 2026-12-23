@@ -87,6 +87,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-23** 🚂 **20 novas cenas em Canvas para jogar e adaptar.** Em [鲸落驿](harness/reuse/community/folio-whalefall), colete três faíscas, acenda o sinal e embarque no trem noturno. Busque `鲸落驿` com `find_parts` para encontrar a demonstração e o código-fonte. Agradecemos a [@TAN-Yiyang](https://github.com/TAN-Yiyang) pelas 20 cenas enviadas no PR [#93](https://github.com/HKUDS/Game-Anything/pull/93).
+
 - **2026-12-22** 🧠 **Ensinando a IA a criar jogos melhores.** Reunimos [38 Skills especializadas](integrations/skills) em uma única biblioteca. Os [exemplos jogáveis](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) abordam seis desafios de design que envolvem mecânicas centrais, resposta dos controles, progressão das fases, comportamento dos inimigos, equilíbrio da economia e rejogabilidade. Seu agente pode [repetir as mesmas jogadas com regras diferentes](integrations/skills/ga-game-design/references/tide-review.md), comparar resultados e ajustar a jogabilidade.
 
   **🧩 Primeiro crie, depois reutilize o que precisar.** Para dar espaço a ideias originais, o agente agora só recebe sugestões de recursos quando faz uma busca específica. Explore [seis componentes editáveis com prévias interativas](harness/reuse/examples/salvage/README.md) e [sete estudos jogáveis de design de fases](harness/reuse/examples/valley/README.md) criados com 20 módulos de código reutilizáveis. [Conheça a biblioteca de recursos do GameHub](https://agx.cool/#/gamehub/assets)

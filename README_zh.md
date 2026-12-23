@@ -87,6 +87,8 @@
 
 ## 📰 近况
 
+- **2026-12-23** 🚂 **新增 20 个可试玩、可改编的 Canvas 场景。** 在《[鲸落驿](harness/reuse/community/folio-whalefall)》里，收集三点星火，点亮信号灯，搭上夜车。用 `find_parts` 搜索“鲸落驿”，就能找到示例和源码。感谢 [@TAN-Yiyang](https://github.com/TAN-Yiyang) 在 [#93](https://github.com/HKUDS/Game-Anything/pull/93) 中贡献这 20 个场景。
+
 - **2026-12-22** 🧠 **让 AI 更懂游戏设计。** 我们将 [38 个专业 Skills](integrations/skills) 整合为统一的技能库，并围绕核心玩法、操作手感、关卡设计、敌人行为、经济平衡和重玩性六大设计问题，加入了[可试玩的案例](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)。Agent 可以[在不同规则下重放同一组操作](integrations/skills/ga-game-design/references/tide-review.md)，对比结果，逐步打磨游戏体验。
 
   **🧩 先设计，再按需复用。** 只有当 Agent 主动搜索特定素材时，才会看到相关推荐，让创意自由展开。探索 [6 个支持交互预览的可编辑组件](harness/reuse/examples/salvage/README.md)，以及用 20 个可复用代码素材搭建的 [7 组可玩关卡设计案例](harness/reuse/examples/valley/README.md)。[浏览 GameHub 素材库](https://agx.cool/#/gamehub/assets)
