@@ -2,6 +2,8 @@
   "id": "local-folio-vermillion",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-vermillion/index.mjs",
   "sha256": "b077603fafe5331e292ba0a4c17eb31483683a984d4f9b40e4c97278fcc81b1a",
   "files": {

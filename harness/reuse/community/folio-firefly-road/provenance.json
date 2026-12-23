@@ -2,6 +2,8 @@
   "id": "local-folio-firefly-road",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-firefly-road/index.mjs",
   "sha256": "b45fbec392c3026698fc71c288288350a35f94b9bcef9c1aabb90582d3a458eb",
   "files": {

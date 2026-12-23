@@ -2,6 +2,8 @@
   "id": "local-folio-moonwalker",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-moonwalker/index.mjs",
   "sha256": "45b2d192564324fceb9f90dab6298a940688292e766c9c77b0b5126500797fc5",
   "files": {

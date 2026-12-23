@@ -2,6 +2,8 @@
   "id": "local-folio-flume",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-flume/index.mjs",
   "sha256": "e079422a78aaaafd8a069b98528c3e29eedf8143148932f56350737f1223d624",
   "files": {

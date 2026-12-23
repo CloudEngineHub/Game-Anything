@@ -2,6 +2,8 @@
   "id": "local-folio-tilecat",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-tilecat/index.mjs",
   "sha256": "5ba33299df12003009a9336829f46e885a09faba4932977433ba090ebc17f891",
   "files": {

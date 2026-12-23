@@ -2,6 +2,8 @@
   "id": "local-folio-painter",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-painter/index.mjs",
   "sha256": "fa2305203c76c85962ecaf1de1ecc2f1237a2ea0ecb96e6b92ce3f1f1cce6dcf",
   "files": {

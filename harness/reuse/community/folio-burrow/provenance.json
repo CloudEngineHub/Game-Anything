@@ -2,6 +2,8 @@
   "id": "local-folio-burrow",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-burrow/index.mjs",
   "sha256": "fdc3737baa80f640072abd491bf13cbc9e57a585c7f266dca2ca5462d5b72cac",
   "files": {

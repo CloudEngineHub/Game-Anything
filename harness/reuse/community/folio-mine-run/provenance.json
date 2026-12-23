@@ -2,6 +2,8 @@
   "id": "local-folio-mine-run",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-mine-run/index.mjs",
   "sha256": "cc862f6cff4d707a9f0aae8fb5bff2ea7f279b106b7a59055aa67cd238b8ed5a",
   "files": {

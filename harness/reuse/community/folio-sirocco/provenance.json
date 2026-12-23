@@ -2,6 +2,8 @@
   "id": "local-folio-sirocco",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-sirocco/index.mjs",
   "sha256": "b7d98f57fb16eec87e1a425e8c4134961c86c4648f7149002d5cf7fafbbb46a0",
   "files": {

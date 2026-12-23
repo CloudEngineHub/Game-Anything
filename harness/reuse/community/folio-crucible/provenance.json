@@ -2,6 +2,8 @@
   "id": "local-folio-crucible",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-crucible/index.mjs",
   "sha256": "f443c409768f71e9a79abe616b3f361e6b396527bd6fd77ee56802a143c2397d",
   "files": {

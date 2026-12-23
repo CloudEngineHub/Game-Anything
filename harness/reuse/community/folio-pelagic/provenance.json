@@ -2,6 +2,8 @@
   "id": "local-folio-pelagic",
   "version": "1.0.0",
   "license": "MIT",
+  "contributor": "https://github.com/TAN-Yiyang",
+  "contribution": "https://github.com/HKUDS/Game-Anything/pull/93",
   "source": "harness/reuse/community/folio-pelagic/index.mjs",
   "sha256": "d0c3d1f514152e9df8b53ffe10408ffbcfa291bd42165cdcb53ba8b737c19f22",
   "files": {
