@@ -188,3 +188,11 @@ these with `node gamehub/media-pins.mjs`. Direct downloads and one HTTPS
 redirect to a gameanything.cc game asset are supported. Authentication
 never follows a redirect. Revoked files, failed authentication and rate
 limits do not authorize cache fallback. Code discovery is independent.
+
+## AGX desktop downloads
+
+The Pages build with GA_AGX_BUNDLE enabled stages desktop ZIPs in GA_AGX_ARCHIVES. The existing offline route and receipt checks still govern the native download. When no native ZIP is available and the author has not claimed one, AGX packages the original game with its licence, unpacks it and opens index.html offline in Chromium. This checks startup only. A failed launch emits a build warning and no AGX archive.
+
+The catalog binds agxArchive to the playable digest, ZIP SHA-256, entry and size. The edge sync verifies the file from agx/<sha256>.zip before adding the download URL. Unchanged files can be reused across releases.
+
+Authors can provide a Chinese pitch through i18n.copy.zh-CN.pitch. Missing Chinese pitches are translated on the build runner with pinned OPUS-MT English to Chinese weights. The workflow sends no game content to a translation service. The localized AGX catalog marks generated descriptions with pitchSourceZh. Translation is optional and AGX can still use its category-based description if the model is unavailable.

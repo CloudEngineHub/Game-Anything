@@ -12,6 +12,7 @@ import { packageBytes, playableIdentity } from '../harness/cli/lib/blind.mjs';
 import { buildCatalog as buildModCatalog, hubCatalog } from '../harness/cli/lib/mod/catalog.mjs';
 import { fetchStandalone } from '../.github/verify-games.mjs';
 import { GIF_BUDGET } from '../harness/cli/lib/pack-gif.mjs';
+import { agxArchive } from './offline/agx.mjs';
 import { exportOffline, offlineRouteFile } from './offline/export.mjs';
 import { matchesDownloadReceipt } from './strings.mjs';
 import { catalogModule, gameHeaders, hubHeaders, launch, localeConfig, safeHeaders } from './policy.mjs';
@@ -281,7 +282,22 @@ async function build() {
       Object.assign(card, { buildDigest: item.buildDigest, version: item.manifest.version });
       const assets=publishedAssets(path.join(output,'game-origins',card.id),card.contributors);
       if(assets.length) card.assets=assets;
-      await writeDownloads(item, hub, card, async () => browser ??= await chromium.launch({ headless: true, timeout: 30000 }));
+      const openBrowser = async () => browser ??= await chromium.launch({ headless: true, timeout: 30000,
+        args: ['--use-mock-keychain', '--enable-unsafe-swiftshader'] });
+      await writeDownloads(item, hub, card, openBrowser);
+      if (process.env.GA_AGX_ARCHIVES) {
+        card.engine = item.manifest.engine;
+        if (card.download) {
+          card.download.bytes = card.download.receipt.bytes;
+        } else if (!item.manifest.offline?.zip) {
+          try {
+            card.agxArchive = await agxArchive(item, card, process.env.GA_AGX_ARCHIVES, openBrowser);
+            console.log(`${card.id}: AGX desktop ZIP opened offline (${card.agxArchive.bytes} bytes)`);
+          } catch (error) {
+            console.warn(`::warning::${card.id}: no AGX archive: ${error.message.split('\n')[0]}`);
+          }
+        }
+      }
     }
   } finally {
     await browser?.close();

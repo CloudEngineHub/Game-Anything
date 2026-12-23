@@ -132,6 +132,7 @@ jobs:
       - name: Validate registry and build catalog, media and isolated packages
         env:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          AGX_BUNDLE: ${{ vars.GA_AGX_BUNDLE }}
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           case "$DEPLOY_TARGET" in pages|s3) ;; *) exit 2 ;; esac
@@ -140,6 +141,10 @@ jobs:
           fi
           if [[ "$DEPLOY_TARGET" == pages && -n "$GA_HUB_ORIGIN" && "$GA_HUB_ORIGIN" == "$PAGES_ORIGIN" ]]; then
             export GA_HUB_SITE_URL="$PAGES_BASE_URL"
+          fi
+          if [[ "$DEPLOY_TARGET" == pages && "$AGX_BUNDLE" == true ]]; then
+            export GA_AGX_ARCHIVES="$RUNNER_TEMP/agx-downloads"
+            mkdir "$GA_AGX_ARCHIVES"
           fi
           node gamehub/build.mjs "$RUNNER_TEMP/gamehub"
       - uses: actions/upload-artifact@v4
@@ -169,6 +174,15 @@ jobs:
             aws "${args[@]}" s3 cp "$output/site/hub/catalog.json" "s3://$S3_BUCKET/site/hub/catalog.json" \
               --content-type application/json --cache-control no-cache
           fi
+      - name: Translate missing AGX pitches on the runner
+        if: env.DEPLOY_TARGET == 'pages' && vars.GA_AGX_BUNDLE == 'true'
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/agx-translation"
+          python="$RUNNER_TEMP/agx-translation/bin/python"
+          "$python" -m pip install --only-binary=:all: onnxruntime==1.23.2 sentencepiece==0.2.1
+          "$python" gamehub/translate_agx.py "$RUNNER_TEMP/gamehub/site/hub/catalog.json" "$RUNNER_TEMP/opus-mt"
       - name: Pack the AGX bundle (agx/gamehub-manifest.json + agx/gamehub-<n>.tar.gz)
         # AGX pulls this every minute from <Pages site>/agx/ (agx rsi/gamehub_sync.py) and holds no GitHub
         # credential. <n> = commits on main, so it only grows and survives renames or moving the repository.
@@ -186,7 +200,8 @@ jobs:
           # Plain files and folders only, fixed order and owner, so the archive is easy to check on AGX's side.
           tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='@0' \
             -C "$output" -czf "$RUNNER_TEMP/$archive" site game-origins response-headers
-          mkdir "$output/site/agx"
+          # ZIPs are content-addressed siblings, outside the tar and its single-file limit.
+          mv "$RUNNER_TEMP/agx-downloads" "$output/site/agx"
           mv "$RUNNER_TEMP/$archive" "$output/site/agx/$archive"
           sha=$(sha256sum "$output/site/agx/$archive" | cut -d' ' -f1)
           bytes=$(stat -c %s "$output/site/agx/$archive")

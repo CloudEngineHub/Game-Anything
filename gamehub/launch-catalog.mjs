@@ -348,7 +348,7 @@ export function launchGameHeaders(hubOrigin, html) {
 
 // Serialized into the isolated game frame. A UI-only game may have no
 // replay API. Wait for its advertised first control, respecting async startup.
-function playerReady(selector) {
+export function playerReady(selector) {
   if (document.readyState !== 'complete' || window.__GA_READY__ === false) return false;
   if (window.__GA__ != null) return window.__GA__.version === 1;
   if (selector === null) return document.body?.getClientRects().length > 0;
