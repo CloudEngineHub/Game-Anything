@@ -1092,6 +1092,542 @@
       "sourcePage": "harness/reuse/community/salvage-run",
       "provenance": "community/salvage-run/provenance.json",
       "demo": "community/salvage-run/demo.html"
+    },
+    {
+      "id": "folio-whalefall",
+      "kind": "scene",
+      "entry": "community/folio-whalefall/index.mjs",
+      "description": "鲸落驿 · 游境 · 海上车站 飞鲸 夜车 横版像素场景 whale train",
+      "api": "create(canvas) → {draw(dt),walk(u),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(.54); game.draw(1/60); // dt in seconds"
+      ],
+      "effect": "点站台行走，收齐星火后点亮信号灯并登车",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-whalefall",
+      "sourceName": "鲸落驿",
+      "sourcePage": "harness/reuse/community/folio-whalefall",
+      "provenance": "community/folio-whalefall/provenance.json",
+      "demo": "community/folio-whalefall/demo.html"
+    },
+    {
+      "id": "folio-vermillion",
+      "kind": "scene",
+      "entry": "community/folio-vermillion/index.mjs",
+      "description": "枫渡拾灯 · 游境 · 青绿山水 秋江 渡船 ink landscape",
+      "api": "create(canvas) → {draw(dt),walk(u),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(.54); game.draw(1/60); // dt in seconds"
+      ],
+      "effect": "点击水面划船，依次接回三盏河灯",
+      "dependencies": [
+        "Canvas 2D"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-vermillion",
+      "sourceName": "枫渡拾灯",
+      "sourcePage": "harness/reuse/community/folio-vermillion",
+      "provenance": "community/folio-vermillion/provenance.json",
+      "demo": "community/folio-vermillion/demo.html"
+    },
+    {
+      "id": "folio-tilecat",
+      "kind": "scene",
+      "entry": "community/folio-tilecat/index.mjs",
+      "description": "屋脊夜行 · 关卡 · 江南 瓦猫 屋顶跑酷 rooftop cat",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 收齐小鱼",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-tilecat",
+      "sourceName": "屋脊夜行",
+      "sourcePage": "harness/reuse/community/folio-tilecat",
+      "provenance": "community/folio-tilecat/provenance.json",
+      "demo": "community/folio-tilecat/demo.html"
+    },
+    {
+      "id": "folio-mine-run",
+      "kind": "scene",
+      "entry": "community/folio-mine-run/index.mjs",
+      "description": "矿灯不灭 · 关卡 · 晶洞 地底探索 矿井 cave",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 找回矿芯",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-mine-run",
+      "sourceName": "矿灯不灭",
+      "sourcePage": "harness/reuse/community/folio-mine-run",
+      "provenance": "community/folio-mine-run/provenance.json",
+      "demo": "community/folio-mine-run/demo.html"
+    },
+    {
+      "id": "folio-shortcake",
+      "kind": "scene",
+      "entry": "community/folio-shortcake/index.mjs",
+      "description": "草莓夹心岛 · 关卡 · 糕点 烘焙 糖果 玩具 candy cake",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 摘甜樱桃",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-shortcake",
+      "sourceName": "草莓夹心岛",
+      "sourcePage": "harness/reuse/community/folio-shortcake",
+      "provenance": "community/folio-shortcake/provenance.json",
+      "demo": "community/folio-shortcake/demo.html"
+    },
+    {
+      "id": "folio-relay",
+      "kind": "scene",
+      "entry": "community/folio-relay/index.mjs",
+      "description": "雨夜中继站 · 关卡 · 赛博朋克 天台 夜城 cyberpunk rooftops",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 取回芯片",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-relay",
+      "sourceName": "雨夜中继站",
+      "sourcePage": "harness/reuse/community/folio-relay",
+      "provenance": "community/folio-relay/provenance.json",
+      "demo": "community/folio-relay/demo.html"
+    },
+    {
+      "id": "folio-flume",
+      "kind": "scene",
+      "entry": "community/folio-flume/index.mjs",
+      "description": "逆流小水獭 · 关卡 · 激流 木筏 瀑布 水獭 otter waterfall",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 收集贝壳",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-flume",
+      "sourceName": "逆流小水獭",
+      "sourcePage": "harness/reuse/community/folio-flume",
+      "provenance": "community/folio-flume/provenance.json",
+      "demo": "community/folio-flume/demo.html"
+    },
+    {
+      "id": "folio-moonwalker",
+      "kind": "scene",
+      "entry": "community/folio-moonwalker/index.mjs",
+      "description": "星尘回收队 · 关卡 · 太空 月面 失重 陨石 lunar astronaut",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 找回样本",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-moonwalker",
+      "sourceName": "星尘回收队",
+      "sourcePage": "harness/reuse/community/folio-moonwalker",
+      "provenance": "community/folio-moonwalker/provenance.json",
+      "demo": "community/folio-moonwalker/demo.html"
+    },
+    {
+      "id": "folio-firefly-road",
+      "kind": "scene",
+      "entry": "community/folio-firefly-road/index.mjs",
+      "description": "蛛网上的晨露 · 关卡 · 微观 昆虫 露水 叶片 ladybug spiderweb",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 收集露珠",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-firefly-road",
+      "sourceName": "蛛网上的晨露",
+      "sourcePage": "harness/reuse/community/folio-firefly-road",
+      "provenance": "community/folio-firefly-road/provenance.json",
+      "demo": "community/folio-firefly-road/demo.html"
+    },
+    {
+      "id": "folio-sirocco",
+      "kind": "scene",
+      "entry": "community/folio-sirocco/index.mjs",
+      "description": "沙神的密道 · 关卡 · 遗迹 地宫 黄金 desert tomb scarab",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 集齐圣印",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-sirocco",
+      "sourceName": "沙神的密道",
+      "sourcePage": "harness/reuse/community/folio-sirocco",
+      "provenance": "community/folio-sirocco/provenance.json",
+      "demo": "community/folio-sirocco/demo.html"
+    },
+    {
+      "id": "folio-harvest",
+      "kind": "scene",
+      "entry": "community/folio-harvest/index.mjs",
+      "description": "南瓜镇的扫帚 · 关卡 · 万圣节 女巫 南瓜 Halloween witch",
+      "api": "create(canvas) → {draw(dt),walk(axis),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.walk(1); game.action(); game.draw(1/60);"
+      ],
+      "effect": "左右移动、空格跳跃 · 收集星糖",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/traverse.mjs"
+      ],
+      "previewSteps": [
+        "button:first-of-type",
+        450
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-harvest",
+      "sourceName": "南瓜镇的扫帚",
+      "sourcePage": "harness/reuse/community/folio-harvest",
+      "provenance": "community/folio-harvest/provenance.json",
+      "demo": "community/folio-harvest/demo.html"
+    },
+    {
+      "id": "folio-alchemy",
+      "kind": "scene",
+      "entry": "community/folio-alchemy/index.mjs",
+      "description": "黑猫炼金房 · 寻物 · 黑猫 药水 炼金术 alchemy hidden keys",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出金钥匙 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-alchemy",
+      "sourceName": "黑猫炼金房",
+      "sourcePage": "harness/reuse/community/folio-alchemy",
+      "provenance": "community/folio-alchemy/provenance.json",
+      "demo": "community/folio-alchemy/demo.html"
+    },
+    {
+      "id": "folio-saint-malo",
+      "kind": "scene",
+      "entry": "community/folio-saint-malo/index.mjs",
+      "description": "帆船博物馆 · 寻物 · 航海 藏品 陈列馆 maritime museum compass",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出指南针 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-saint-malo",
+      "sourceName": "帆船博物馆",
+      "sourcePage": "harness/reuse/community/folio-saint-malo",
+      "provenance": "community/folio-saint-malo/provenance.json",
+      "demo": "community/folio-saint-malo/demo.html"
+    },
+    {
+      "id": "folio-paper-town",
+      "kind": "scene",
+      "entry": "community/folio-paper-town/index.mjs",
+      "description": "纸城迷邮 · 寻物 · 城市 拼贴 邮递员 letter mail town",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出红信封 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-paper-town",
+      "sourceName": "纸城迷邮",
+      "sourcePage": "harness/reuse/community/folio-paper-town",
+      "provenance": "community/folio-paper-town/provenance.json",
+      "demo": "community/folio-paper-town/demo.html"
+    },
+    {
+      "id": "folio-painter",
+      "kind": "scene",
+      "entry": "community/folio-painter/index.mjs",
+      "description": "失物画室 · 寻物 · 美术 颜料 画室 artist atelier",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出颜料管 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-painter",
+      "sourceName": "失物画室",
+      "sourcePage": "harness/reuse/community/folio-painter",
+      "provenance": "community/folio-painter/provenance.json",
+      "demo": "community/folio-painter/demo.html"
+    },
+    {
+      "id": "folio-burrow",
+      "kind": "scene",
+      "entry": "community/folio-burrow/index.mjs",
+      "description": "兔子面包坊 · 寻物 · 兔子 烘焙 甜点 bakery bunny carrots",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出胡萝卜 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-burrow",
+      "sourceName": "兔子面包坊",
+      "sourcePage": "harness/reuse/community/folio-burrow",
+      "provenance": "community/folio-burrow/provenance.json",
+      "demo": "community/folio-burrow/demo.html"
+    },
+    {
+      "id": "folio-dive-shop",
+      "kind": "scene",
+      "entry": "community/folio-dive-shop/index.mjs",
+      "description": "珊瑚宝库 · 寻物 · 海底 宝箱 珍珠 reef treasure starfish",
+      "api": "create(canvas) → {draw(dt),walk(u,v),pick(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const game=create(canvas); game.pick(.5,.4); game.draw(1/60);"
+      ],
+      "effect": "点击画面找出海星 · 提示或重玩",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/seek.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-dive-shop",
+      "sourceName": "珊瑚宝库",
+      "sourcePage": "harness/reuse/community/folio-dive-shop",
+      "provenance": "community/folio-dive-shop/provenance.json",
+      "demo": "community/folio-dive-shop/demo.html"
+    },
+    {
+      "id": "folio-pelagic",
+      "kind": "scene",
+      "entry": "community/folio-pelagic/index.mjs",
+      "description": "蓝渊神殿 · 游境 · 水下废墟 蝠鲼 水母 水下光束 underwater",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 唤醒守卫 / 潜入深海",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-pelagic",
+      "sourceName": "蓝渊神殿",
+      "sourcePage": "harness/reuse/community/folio-pelagic",
+      "provenance": "community/folio-pelagic/provenance.json",
+      "demo": "community/folio-pelagic/demo.html"
+    },
+    {
+      "id": "folio-crucible",
+      "kind": "scene",
+      "entry": "community/folio-crucible/index.mjs",
+      "description": "熔核铸造厂 · 游境 · 工业 熔岩 齿轮 锻造 furnace foundry",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 启动锻锤 / 紧急制动",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-crucible",
+      "sourceName": "熔核铸造厂",
+      "sourcePage": "harness/reuse/community/folio-crucible",
+      "provenance": "community/folio-crucible/provenance.json",
+      "demo": "community/folio-crucible/demo.html"
+    },
+    {
+      "id": "folio-vespers",
+      "kind": "scene",
+      "entry": "community/folio-vespers/index.mjs",
+      "description": "黄昏礼拜堂 · 游境 · 彩色镶嵌玻璃 玫瑰窗 烛火 stained glass cathedral",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 点亮圣坛 / 熄灯",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-vespers",
+      "sourceName": "黄昏礼拜堂",
+      "sourcePage": "harness/reuse/community/folio-vespers",
+      "provenance": "community/folio-vespers/provenance.json",
+      "demo": "community/folio-vespers/demo.html"
     }
   ]
 }
