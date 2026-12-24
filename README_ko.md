@@ -87,9 +87,7 @@
 
 ## 📰 소식
 
-- **2026-12-24** 🛠️ **기존 게임 개발 과정에 AI를 활용하세요.** 이제 Game-Anything이 Godot, Unity, Unreal Engine과 연동됩니다. 코딩 에이전트가 기존 프로젝트를 살펴보고 변경 사항을 미리 확인한 뒤 적용하거나 되돌릴 수 있습니다. 새로운 [개발 도구](harness/cli/lib/production/README.md)로 플레이 테스트 자동화, 버그 재현, 게임 밸런스 조정, 성능 프로파일링, 빌드 검증을 할 수 있습니다.
-
-- **2026-12-24** 🎮 **물은 언제 멈출까요?** [유리병 세 개](eval/independent-player/README.md)에서 첫 플레이어는 결과를 추측했습니다. 미리보기를 추가하자 새 플레이어는 물을 붓기 전에 결과를 맞혔습니다. 내 게임에도 [독립 플레이어](integrations/HOSTS.md)를 설정해 보세요.
+- **2026-12-24** 🛠️ **AI로 게임을 수정하고 새 플레이어의 반응을 확인하세요.** 코딩 에이전트가 기존 Godot, Unity, Unreal Engine 프로젝트를 살펴보고 변경 사항을 미리 확인한 뒤 적용하거나 되돌릴 수 있습니다. [개발 도구](harness/cli/lib/production/README.md)는 플레이 테스트 자동화, 버그 재현, 게임 밸런스 조정, 성능 분석, 빌드 검증을 지원합니다. [독립 플레이어](integrations/HOSTS.md)의 테스트로 무엇을 알 수 있을까요? [유리병 세 개](eval/independent-player/README.md)에서 첫 플레이어는 물이 언제 멈출지 추측해야 했습니다. 미리보기를 추가하자 새 플레이어는 물을 붓기 전에 결과를 맞혔습니다.
 
   **편집 가능한 게임 구성 요소 30개** · [음향, 3D 및 시뮬레이션](eval/code-to-anything/README.md) · [Three.js 모델](eval/three-atelier/README.md) · [인터랙티브 아트](eval/interactive-arts/README.md)
 

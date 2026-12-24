@@ -87,9 +87,7 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
-- **2026-12-24** 🛠️ **Bring AI into your existing game development workflow.** Game-Anything now connects to Godot, Unity, and Unreal Engine. Your coding agent can inspect existing projects, preview and apply changes, and roll them back. New [production tools](harness/cli/lib/production/README.md) cover automated playtesting, bug reproduction, game balancing, performance profiling, and build verification.
-
-- **2026-12-24** 🎮 **When does the water stop flowing?** In [Three Glass Jars](eval/independent-player/README.md), one player guessed. After a change to the preview, a fresh player predicted the result before pouring. Configure an [independent player](integrations/HOSTS.md) to try this loop in your own game.
+- **2026-12-24** 🛠️ **Edit existing games with AI and see how new players respond.** Your coding agent can inspect Godot, Unity, and Unreal Engine projects, preview changes, apply them, and roll them back. The [production tools](harness/cli/lib/production/README.md) support automated playtesting, bug reproduction, balancing, profiling, and build checks. What can an [independent player](integrations/HOSTS.md) tell you? In [Three Glass Jars](eval/independent-player/README.md), the first player guessed when the water would stop flowing. With a preview, a new player predicted it before pouring.
 
   **30 editable game components** · [Sound, 3D and simulation](eval/code-to-anything/README.md) · [Three.js models](eval/three-atelier/README.md) · [Interactive art](eval/interactive-arts/README.md)
 
