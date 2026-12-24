@@ -8,10 +8,12 @@ class GAClient {
   #id = 0;
   #pending = Promise.resolve();
   constructor(exchange) { this.exchange = exchange; }
-  request(op, params = {}) {
+  async request(op, params = {}) {
     const id = ++this.#id;
+    // Capture the wire payload before the caller can reuse a batch or mutate a move.
+    const message = JSON.stringify({ id, op, params });
     const result = this.#pending.then(async () => {
-      const reply = await this.exchange({ id, op, params });
+      const reply = await this.exchange(message);
       if (reply.id !== id) throw new Error('Environment response id mismatch');
       if (reply.error) throw new Error(reply.error.message);
       return reply.result;
@@ -38,7 +40,7 @@ class GAClient {
 export function connectHTTP(url) {
   return new GAClient(async (message) => {
     const response = await fetch(url, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: message,
     });
     return response.json();
   });
@@ -53,7 +55,7 @@ export function connectStdio(dir, { command = process.execPath, args = [defaultC
   child.stdin.on('error', (error) => { fault = error; });
   const client = new GAClient(async (message) => {
     if (fault) throw fault;
-    child.stdin.write(JSON.stringify(message) + '\n');
+    child.stdin.write(message + '\n');
     const { value, done } = await iterator.next();
     if (done) throw fault || new Error('Environment process exited');
     return JSON.parse(value);
