@@ -8,17 +8,21 @@ class GAClient {
   #id = 0;
   #pending = Promise.resolve();
   constructor(exchange) { this.exchange = exchange; }
-  async request(op, params = {}) {
+  request(op, params = {}) {
     const id = ++this.#id;
-    // Capture the wire payload before the caller can reuse a batch or mutate a move.
-    const message = JSON.stringify({ id, op, params });
+    let message, serializationError;
     const result = this.#pending.then(async () => {
+      if (message === undefined) throw serializationError;
       const reply = await this.exchange(message);
       if (reply.id !== id) throw new Error('Environment response id mismatch');
       if (reply.error) throw new Error(reply.error.message);
       return reply.result;
     });
     this.#pending = result.catch(() => {});
+    // Reserve the queue slot before toJSON can enqueue another request. Snapshot
+    // now, but deliver serialization errors only when this request gets its turn.
+    try { message = JSON.stringify({ id, op, params }); }
+    catch (error) { serializationError = error; }
     return result;
   }
   describe() { return this.request('describe'); }
