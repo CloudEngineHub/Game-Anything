@@ -25,9 +25,14 @@ function measure(pkg, route, warmup, metric) {
   return { ...run, stats, loadMs, thermal, interference, memoryDelta };
 }
 
-export function profile({ baseline, candidate, route, warmup=1, metric='ms', relative=.10, absoluteMs=2, budgetMs }) {
+export function profile({ baseline, candidate, route, warmup=1, metric='ms', relative=.10, absoluteMs=2, budgetMs, zoneBudgets=[] }) {
   requireThat(Number.isSafeInteger(warmup) && warmup >= 0 && ['ms','cpuMs','gpuMs'].includes(metric) &&
     [relative,absoluteMs,budgetMs ?? 0].every(v=>Number.isFinite(v) && v >= 0), 'Invalid performance policy');
+  requireThat(Array.isArray(zoneBudgets) && zoneBudgets.every(b=>typeof b?.zone==='string' && b.zone &&
+    ['p95','p99','peak'].includes(b.stat) && Number.isFinite(b.limitMs) && b.limitMs>=0 &&
+    Object.keys(b).every(k=>['zone','stat','limitMs'].includes(k))) &&
+    new Set(zoneBudgets.map(b=>JSON.stringify([b.zone,b.stat]))).size===zoneBudgets.length,
+    'Expected distinct zone budgets with zone, stat (p95, p99 or peak) and limitMs');
   const a = build(baseline,route.scene), b = build(candidate,route.scene);
   const frozen = scenario(route);
   const pairs = [];
@@ -45,6 +50,18 @@ export function profile({ baseline, candidate, route, warmup=1, metric='ms', rel
   const regression = slower >= 4 && newMs-oldMs >= Math.max(absoluteMs,oldMs*relative);
   const improved = faster >= 4 && oldMs-newMs >= Math.max(absoluteMs,oldMs*relative);
   const overBudget = budgetMs !== undefined && newMs > budgetMs;
+  // Score each route separately so one long run cannot dominate the comparison.
+  const zoneChecks=zoneBudgets.map(({zone,stat,limitMs})=>{
+    const values=side=>pairs.map(pair=>{
+      const samples=pair[side].observed.samples.slice(warmup).filter(s=>s.zone===zone);
+      requireThat(samples.length>0,'Missing post-warmup zone: '+zone,5);
+      return distribution(samples.map(s=>s[metric]))[stat];
+    });
+    const before=values('before'), after=values('after');
+    const baselineMs=distribution(before).p50, candidateMs=distribution(after).p50;
+    return {zone,stat,limitMs,before,after,baselineMs,candidateMs,
+      exceeded:after.filter(ms=>ms>limitMs).length,overBudget:candidateMs>limitMs};
+  });
   const zones = new Map();
   for (const pair of pairs) {
     for (const [i,s] of pair.after.observed.samples.entries()) {
@@ -78,7 +95,9 @@ export function profile({ baseline, candidate, route, warmup=1, metric='ms', rel
     const pressure=!complete?'unknown':gpu.p95>cpu.p95*1.2?'gpu':cpu.p95>gpu.p95*1.2?'cpu':'mixed';
     return {zone,pressure,cpu,gpu,frame:distribution(frames.map(f=>f.ms))};
   }).sort((a,b)=>b.frame.p95-a.frame.p95);
-  return { timing,regions,diagnostics, schema:'ga.profile/1', status:regression || overBudget ? 'failed':'passed', machine:machine(),
+  const zoneOverBudget=zoneChecks.some(check=>check.overBudget);
+  return { timing,regions,diagnostics,zoneChecks,zoneOverBudget, schema:'ga.profile/1',
+    status:regression || overBudget || zoneOverBudget ? 'failed':'passed', machine:machine(),
     route:frozen, warmup, metric, relative, absoluteMs, budgetMs, oldMs, newMs, slower, faster, improved,
     regression, overBudget, hotspots, pairs };
 }
@@ -97,7 +116,7 @@ export function optimize({ candidates, ...request }) {
       return { label, rejected:error.message };
     }
   });
-  const valid = trials.filter(t=>t.report?.improved && !t.report.overBudget &&
+  const valid = trials.filter(t=>t.report?.improved && t.report.status==='passed' &&
     t.report.pairs.every(p=>[p.before,p.after].every(r=>!r.interference && !r.thermal)));
   const best = valid.sort((a,b)=>a.report.newMs-b.report.newMs)[0];
   return { schema:'ga.optimize/1', status:best ? 'passed' :

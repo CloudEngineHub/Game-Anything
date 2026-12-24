@@ -12,10 +12,10 @@ import { balance, simulateGrid } from './balance.mjs';
 export const operations = {
   release: [request=>request.matrix ? releaseMatrix(request) : rehearse(request), 'Build a target matrix or rehearse installation, migration and rollback.', true],
   optimize: [optimize, 'Select a measured improvement that preserves gameplay checkpoints.', true],
-  profile: [profile, 'Alternate five measured build pairs on one recorded route.', true],
+  profile: [profile, 'Compare five build pairs with optional per-zone timing budgets.', true],
   explore: [explore, 'Explore action sequences and report new states, stalls and broken invariants.', true],
   play: [play, 'Run a recorded scenario against a reviewed build.', true],
-  repro: [reproduce, 'Repeat a report, isolate a failing sequence and check a repair.', true],
+  repro: [reproduce, 'Replay a failure, shorten actions and frame holds, and check a repair.', true],
   tune: [tune, 'Benchmark reversible edits. Explicit apply:true writes and rechecks the winner.', true],
   simulate: [simulateGrid, 'Sweep economy settings against route, inventory and combat constraints.'],
   balance: [balance, 'Trace inventory and combat costs and preview reversible balance edits.'],

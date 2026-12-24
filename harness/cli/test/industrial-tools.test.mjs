@@ -160,3 +160,70 @@ test('release refuses a version-only save that ignored progression', {skip:proce
   assert.throws(()=>production('release',{previous:make(1),candidate:make(2),first:route,upgrade:route,
     rollback:route,saveVersions:[1,2],destination,languages:['en'],rights:[{asset:'test',license:'test',owner:'test'}]},trusted),{exit:5});
 });
+
+test('frame reduction keeps an observation and stops at the passing control boundary',native,t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ga-frames-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const root=path.join(dir,'stuck');
+  fs.cpSync(harbor,root,{recursive:true});
+  const script=path.join(root,'walk.gd');
+  fs.writeFileSync(script,fs.readFileSync(script,'utf8').replace('move.y * 4','move.y * 0'));
+  const original={...walk(64),expected:[{key:'x',min:-1.01}]};
+  const control={root:harbor,engine:'godot'};
+  const request={build:{root,engine:'godot'},route:original,report:'Stuck at spawn',
+    control,minimize:true,minimizeFrames:true,destination:dir};
+  const result=production('repro',request,trusted);
+  assert.equal(result.failures,2);
+  assert.equal(result.route.inputs[0].frames,64);
+  assert.deepEqual(result.reducedInputs,walk(15).inputs);
+  assert.ok(result.frameTrials.some(t=>!t.accepted && t.frames===14));
+  const minimal=JSON.parse(fs.readFileSync(path.join(result.folder,'minimal.json')));
+  assert.equal(production('repro',minimal,trusted).failures,2);
+  assert.equal(production('play',{build:control,route:minimal.route},trusted).status,'passed');
+  assert.throws(()=>production('repro',{...request,minimize:false},trusted),/minimizeFrames/);
+  assert.throws(()=>production('repro',{...request,route},trusted),/timed action blocks/);
+});
+
+test('a faster route with an over-budget transition cannot win optimization',native,t=>{
+  const baseline=fixture(t,{delay:8}),candidate=fixture(t,{delay:1});
+  const file=path.join(candidate.root,'driver.gd');
+  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('int(cfg.delay)','20 if action == "move" else int(cfg.delay)'));
+  const inputs=[...Array(30).fill('wait'),'move'];
+  const zoneBudgets=[{zone:'move',stat:'peak',limitMs:12},{zone:'wait',stat:'p99',limitMs:15}];
+  const request={baseline,route:{...route,inputs},zoneBudgets};
+  const r=production('optimize',{...request,candidates:[{label:'hitch',build:candidate}]},trusted);
+  const report=r.trials[0].report;
+  assert.ok(report.improved && !report.overBudget && report.zoneOverBudget);
+  assert.equal(report.zoneChecks[0].exceeded,5);
+  assert.equal(report.zoneChecks[0].after.length,5);
+  assert.equal(report.zoneChecks[1].overBudget,false);
+  assert.equal(r.selected,null);
+  assert.equal(r.status,'failed');
+  t.diagnostic(JSON.stringify({routeP95:report.newMs,checks:report.zoneChecks}));
+  const good=production('profile',{...request,candidate:fixture(t,{delay:1})},trusted);
+  assert.equal(good.status,'passed');
+  assert.equal(good.zoneOverBudget,false);
+  assert.throws(()=>production('profile',{...request,candidate,zoneBudgets:[zoneBudgets[0],zoneBudgets[0]]},trusted),/distinct zone/);
+  assert.throws(()=>production('profile',{...request,candidate,zoneBudgets:[{zone:'absent',stat:'peak',limitMs:3}]},trusted),/Missing post-warmup/);
+});
+
+test('zone limits use the requested metric, exclude warmup and accept equality without an engine',t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'ga-zones-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const build={root,command:[process.execPath,'play.mjs']};
+  fs.writeFileSync(path.join(root,'play.mjs'),`
+    import fs from 'node:fs';
+    const {scene,inputs}=JSON.parse(fs.readFileSync(process.env.GA_PLAY_REQUEST));
+    const samples=inputs.map((zone,i)=>({zone,ms:50,gpuMs:i===0?99:4}));
+    console.log('GA_OBSERVATION '+JSON.stringify({scene,consumed:inputs.length,samples,events:[{key:'x',value:1}]}));`);
+  const request={baseline:build,candidate:build,route:{...route,inputs:['load','move','move']},metric:'gpuMs',
+    zoneBudgets:[{zone:'move',stat:'p95',limitMs:4}]};
+  const result=production('profile',request,trusted);
+  assert.equal(result.status,'passed');
+  assert.equal(result.zoneChecks[0].candidateMs,4);
+  assert.equal(result.zoneChecks[0].exceeded,0);
+  assert.throws(()=>production('profile',{...request,zoneBudgets:[{zone:'load',stat:'p95',limitMs:12}]},trusted),
+    /Missing post-warmup zone: load/);
+  assert.throws(()=>production('repro',{build,route,report:'stuck',minimize:true,minimizeFrames:true},trusted),
+    /timed action blocks/);
+});

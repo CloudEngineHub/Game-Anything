@@ -87,7 +87,7 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
-- **2026-12-25** 🪙 **İskeleyi onardıktan sonra ışığı yakacak kadar enerji kalıyor mu?** [Oyun ekonomisi denetimi örneğinde](harness/cli/lib/project/README.md#audit-a-game-economy) oyuncu 10 birim enerjiyle başlıyor, onarıma 7 birim harcıyor ve ışık için 4 birime ihtiyacı var. Enerjinin ilk kez yetmediği satırı bulun, onarım maliyetini 6 birime indirmenin etkisini önizleyin ve CSV değişikliğini geri alın. ([#100](https://github.com/HKUDS/Game-Anything/pull/100))
+- **2026-12-25** 🪙 **İskeleyi onardıktan sonra ışığı yakacak kadar enerji kalıyor mu?** [Oyun ekonomisi denetimi örneğinde](harness/cli/lib/project/README.md#audit-a-game-economy) oyuncu 10 birim enerjiyle başlıyor, onarıma 7 birim harcıyor ve ışık için 4 birime ihtiyacı var. Enerjinin ilk kez yetmediği satırı bulun, onarım maliyetini 6 birime indirmenin etkisini önizleyin ve CSV değişikliğini geri alın. ([#100](https://github.com/HKUDS/Game-Anything/pull/100)) [Test ve performans araçları](harness/cli/lib/production/README.md#automated-play-and-reproduction) hatayı yeniden üretmek için gereken tuş basma süresini kısaltabilir ve sahne geçişlerini ayrı bir kare süresi bütçesine göre denetleyebilir.
 
 - **2026-12-24** 🛠️ **Mevcut [Godot 4, Unity 6 ve Unreal Engine 5 projelerini](integrations/skills/ga-project/SKILL.md) düzenleyin.** Değişiklikleri önizleyin, uygulayın veya geri alın. Tarayıcı oyunlarında [bağımsız bir yapay zekâ oyuncusunu](integrations/HOSTS.md) davet edip düzenlemeden sonra aynı girdileri yeniden oynatın. Ayrıca [30 düzenlenebilir bileşen](https://agx.cool/#/gamehub/assets) ekledik.
 

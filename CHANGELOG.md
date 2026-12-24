@@ -4,6 +4,8 @@
 
 ### 2026-12-25
 
+- [Production QA](harness/cli/lib/production/README.md#automated-play-and-reproduction) can shorten recorded button holds against a passing control build. Per-zone timing budgets in profile, optimize and tune keep an otherwise faster build from winning when a critical scene misses its target.
+
 - Find the first unaffordable transaction on each route, check recorded closing balances and preview reversible CSV edits with the [economy tools](harness/cli/lib/project/README.md#audit-a-game-economy) ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#100](https://github.com/HKUDS/Game-Anything/pull/100)).
 - Light the Town warns of a wire fire before advancing time when an oversized fuse leaves an overloaded wire unprotected. A correctly rated fuse still gets a fuse warning ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81), [#80](https://github.com/HKUDS/Game-Anything/issues/80)).
 - If a browser dies during `ga verify`, later checks start a fresh one. `ga shots` points to the optional [quiet search API](harness/core/schemas/game-api.md#quiet-search) when simulated moves may redraw the game ([@Hany-R-Mahmoud](https://github.com/Hany-R-Mahmoud), [#92](https://github.com/HKUDS/Game-Anything/pull/92), [#94](https://github.com/HKUDS/Game-Anything/pull/94)).

@@ -87,7 +87,7 @@
 
 ## 📰 近况
 
-- **2026-12-25** 🪙 **修完码头，还够点灯吗？** 在[游戏经济检查示例](harness/cli/lib/project/README.md#audit-a-game-economy)里，玩家有 10 点电量，修码头花掉 7 点，点灯还要 4 点。工具会指出第一次缺电发生在哪一行。你可以预览把维修费改成 6 点的结果，也能撤销 CSV 修改。 ([#100](https://github.com/HKUDS/Game-Anything/pull/100))
+- **2026-12-25** 🪙 **修完码头，还够点灯吗？** 在[游戏经济检查示例](harness/cli/lib/project/README.md#audit-a-game-economy)里，玩家有 10 点电量，修码头花掉 7 点，点灯还要 4 点。工具会指出第一次缺电发生在哪一行。你可以预览把维修费改成 6 点的结果，也能撤销 CSV 修改。 ([#100](https://github.com/HKUDS/Game-Anything/pull/100)) [测试与性能工具](harness/cli/lib/production/README.md#automated-play-and-reproduction)还能缩短复现故障所需的按键时长，单独检查切场时有没有掉帧。
 
 - **2026-12-24** 🛠️ **AI 现在能直接修改已有的 [Godot 4、Unity 6 和 Unreal Engine 5 工程](integrations/skills/ga-project/SKILL.md)。** 先预览改动，再应用或回滚。网页游戏可以请[独立 AI 玩家](integrations/HOSTS.md)试玩，改完再回放同一组操作。另有 [30 个可编辑组件](https://agx.cool/#/gamehub/assets)。
 
