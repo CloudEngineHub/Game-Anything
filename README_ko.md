@@ -87,7 +87,7 @@
 
 ## 📰 소식
 
-- **2026-12-25** 🪙 **부두를 수리하고도 불을 켤 수 있을까요?** [게임 경제 분석 예제](harness/cli/lib/project/README.md#audit-a-game-economy)에서 플레이어는 에너지 10으로 시작해 수리에 7을 쓰고 조명에 4가 더 필요합니다. 에너지가 처음 부족해지는 행을 찾고 수리 비용을 6으로 낮춘 결과를 미리 보세요. CSV 수정도 되돌릴 수 있습니다. ([#100](https://github.com/HKUDS/Game-Anything/pull/100)) [테스트 및 성능 도구](harness/cli/lib/production/README.md#automated-play-and-reproduction)로 오류 재현에 필요한 버튼 입력 시간을 줄이고 장면 전환 구간의 프레임 시간도 따로 확인할 수 있습니다.
+- **2026-12-25** 🎮 **더 짧은 입력으로 버그를 재현하고 순간적인 끊김을 찾아냅니다.** Godot 테스트에서 [재생 도구](harness/cli/lib/production/README.md#automated-play-and-reproduction)는 버튼을 누르는 시간을 64프레임에서 15프레임으로 줄여도 같은 버그를 재현했습니다. [구간별 성능 검사](harness/cli/lib/production/README.md#performance-comparison-and-optimization)는 전체적으로 더 빠르지만 한 동작이 다섯 번 모두 12ms를 넘긴 빌드를 걸러냈습니다. [게임 경제 검사](harness/cli/lib/project/README.md#audit-a-game-economy)로 처음 잔액이 부족해지는 구매를 찾고 CSV 수정을 미리 보거나 되돌릴 수도 있습니다([#100](https://github.com/HKUDS/Game-Anything/pull/100)).
 
 - **2026-12-24** 🛠️ **기존 [Godot 4, Unity 6, Unreal Engine 5 프로젝트](integrations/skills/ga-project/SKILL.md)를 AI로 편집하세요.** 변경 사항을 미리 보고 적용하거나 되돌릴 수 있습니다. 웹 게임은 [독립 AI 플레이어](integrations/HOSTS.md)에게 맡기고 수정 후 같은 입력을 재생해 보세요. [편집 가능한 구성 요소 30개](https://agx.cool/#/gamehub/assets)도 추가했습니다.
 
