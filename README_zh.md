@@ -87,6 +87,8 @@
 
 ## 📰 近况
 
+- **2026-12-24** 🛠️ **让 AI 直接参与现有游戏的研发。** Game-Anything 现已接入 Godot、Unity 和 Unreal Engine。你的编程 Agent 可以直接读取已有工程、预览修改、应用变更并回滚。同时新增[工业化研发工具](harness/cli/lib/production/README.md)，覆盖自动试玩、Bug 复现、数值平衡、性能分析和构建验证。
+
 - **2026-12-24** 🎮 **水会倒到哪儿停？** 在[《三只玻璃瓶》](eval/independent-player/README.md)里，第一位玩家靠猜。加上倒水预览后，新玩家在动手前就说对了结果。给自己的游戏配置[独立玩家](integrations/HOSTS.md)，也能看首玩、回放旧操作，再请新玩家复验。
 
   **新增 30 个可编辑游戏素材** · [音效、3D 与仿真](eval/code-to-anything/README.md) · [Three.js 模型](eval/three-atelier/README.md) · [交互美术](eval/interactive-arts/README.md)

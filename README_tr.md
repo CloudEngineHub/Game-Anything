@@ -87,6 +87,8 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-24** 🛠️ **Yapay zekâyı mevcut oyun geliştirme sürecinize dahil edin.** Game-Anything artık Godot, Unity ve Unreal Engine ile entegre çalışıyor. Kodlama ajanınız mevcut projeleri inceleyebilir, değişiklikleri önceden görüntüleyip uygulayabilir ve geri alabilir. Yeni [üretim araçları](harness/cli/lib/production/README.md) ile oyun testlerini otomatikleştirebilir, hataları yeniden oluşturabilir, oyun dengesini ayarlayabilir, performans profili çıkarabilir ve derlemeleri doğrulayabilirsiniz.
+
 - **2026-12-24** 🎮 **Su ne zaman duracak?** [Üç Cam Kavanoz](eval/independent-player/README.md) oyununda ilk oyuncu tahmin yürüttü. Ön izleme eklendikten sonra yeni bir oyuncu suyu dökmeden sonucu doğru bildi. Kendi oyununuzda da [bağımsız bir oyuncu](integrations/HOSTS.md) yapılandırabilirsiniz.
 
   **Düzenlenebilir 30 oyun bileşeni** · [Ses, 3D ve simülasyon](eval/code-to-anything/README.md) · [Three.js modelleri](eval/three-atelier/README.md) · [Etkileşimli sanat](eval/interactive-arts/README.md)

@@ -87,6 +87,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-24** 🛠️ **Integre a IA ao seu fluxo de desenvolvimento de jogos.** O Game-Anything agora se conecta ao Godot, ao Unity e ao Unreal Engine. Seu agente de programação pode inspecionar projetos existentes, visualizar alterações antes de aplicá-las e revertê-las. As novas [ferramentas de produção](harness/cli/lib/production/README.md) permitem automatizar testes de jogabilidade, reproduzir bugs, balancear o jogo, analisar o desempenho e verificar builds.
+
 - **2026-12-24** 🎮 **Quando a água vai parar de cair?** Em [Três Potes de Vidro](eval/independent-player/README.md), o primeiro jogador deu um palpite. Com a prévia, outro jogador acertou o resultado antes de despejar a água. Configure um [jogador independente](integrations/HOSTS.md) para testar seu jogo.
 
   **30 componentes editáveis** · [Som, 3D e simulação](eval/code-to-anything/README.md) · [Modelos Three.js](eval/three-atelier/README.md) · [Arte interativa](eval/interactive-arts/README.md)
