@@ -622,6 +622,11 @@ async function main() {
     ...(args['lesson-platform'] && {platform:args['lesson-platform']})
   };
   if (cmd === 'help') { console.log(renderHelp('help', STUDIO_ROSTER.map(({ id }) => id), args.all)); return 0; }
+  if (cmd === 'production') return (await import('./lib/production/index.mjs')).productionCommand(args);
+  if (cmd === 'unreal' || cmd === 'unity' || cmd === 'godot' || cmd === 'project' || cmd === 'world') {
+    const { projectCommand } = await import('./lib/project/commands.mjs');
+    return projectCommand(args);
+  }
   if (cmd === 'starter' && dir === 'card') {
     const { writeStarterGuide } = await import('./lib/starter-card.mjs');
     const result = writeStarterGuide(dir2);
