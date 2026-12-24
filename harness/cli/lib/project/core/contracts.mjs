@@ -31,10 +31,15 @@ function validate(schema, value, key) {
       requireThat(Object.hasOwn(value, name), 'Missing ' + name);
       validate(fields[name], value[name], key + '.' + name);
     }
-  } else if (schema.type === 'number') {
+  } else if (schema.type === 'array') {
+    requireThat(Array.isArray(value) && value.length >= schema.minItems && value.length <= schema.maxItems, 'Invalid ' + key);
+    value.forEach((item, index) => validate(schema.items, item, key + '[' + index + ']'));
+  } else if (schema.type === 'integer' || schema.type === 'number') {
+    if (schema.type === 'integer') requireThat(Number.isSafeInteger(value), 'Expected integer ' + key);
     requireThat(Number.isFinite(value) && value >= schema.minimum && value <= schema.maximum, 'Invalid ' + key);
   } else {
-    requireThat(schema.type === 'string' && typeof value === 'string' && value.length, 'Invalid ' + key);
+    requireThat(schema.type === 'string' && typeof value === 'string' && value.length &&
+      (!schema.pattern || new RegExp(schema.pattern).test(value)), 'Invalid ' + key);
   }
 }
 

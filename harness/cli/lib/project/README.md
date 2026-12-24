@@ -108,3 +108,34 @@ The current file backend cannot coordinate unsaved editor buffers, asset creatio
 Exit codes are 0 for success, 2 for invalid input, 3 for an unavailable capability or missing trust,
 4 for conflict, 5 for failed validation, 6 for an incomplete replacement and 7 for timeout.
 Run `node --test harness/cli/test/project.test.mjs` from source. The native case skips without Godot.
+
+## Audit a game economy
+
+From the repository root, run the example with a fresh output directory. No engine is required.
+
+~~~sh
+node harness/cli/ga.mjs project invoke --tool economy --operation audit \
+  --input harness/cli/lib/project/production/examples/economy.json --out economy-review
+~~~
+
+The player starts with 10 charge, spends 7 repairing the pier and needs 4 for the light.
+Open `economy-review/audit.json`. The repair route first runs short by 1 at
+`/ledger/2/amount`. Changing the repair cost to 6 leaves exactly enough for the light.
+The detour still ends with 6. Omit `--out` to receive the files inline as JSON.
+
+- **audit** starts each route and currency at zero. Use integer amounts in the smallest
+  unit. Each row moves funds to or from `player`. Event keys must be unique per route
+  and times must never decrease within a route. Edits use one-based row numbers.
+  The report lists balances and affordable moves after each transaction. The product
+  of ledger rows and combat moves may not exceed 100,000.
+- **replay** takes the same input for one route plus a `capture` such as
+  `{"origin":"playtest","route":"repair","revision":2,"closing":[{"unit":"charge","amount":3}]}`.
+  Use strictly increasing positive action numbers through the revision. The original
+  transactions must be affordable and match every closing balance. The caller supplies
+  the origin (`simulation` or `playtest`).
+- **worksheet** takes `ledgerCsv` and `combatCsv` as strings with the exported headers,
+  plus `patches`. Each patch contains the full original row as `expected` and a new
+  `amount`. The tool locates the event by route and key and rejects stale values.
+  Cells accept identifiers or unsigned integers with optional double quotes.
+  Review `candidate.csv` and the cell addresses in `audit.json`. Run the worksheet
+  operation on `undo.json` in a fresh directory to restore the original CSV bytes.
