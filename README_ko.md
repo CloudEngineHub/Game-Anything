@@ -87,11 +87,11 @@
 
 ## 📰 소식
 
+- **2026-12-25** 🪙 **부두를 수리하고도 불을 켤 수 있을까요?** [게임 경제 분석 예제](harness/cli/lib/project/README.md#audit-a-game-economy)에서 플레이어는 에너지 10으로 시작해 수리에 7을 쓰고 조명에 4가 더 필요합니다. 에너지가 처음 부족해지는 행을 찾고 수리 비용을 6으로 낮춘 결과를 미리 보세요. CSV 수정도 되돌릴 수 있습니다. ([#100](https://github.com/HKUDS/Game-Anything/pull/100))
+
 - **2026-12-24** 🛠️ **기존 [Godot 4, Unity 6, Unreal Engine 5 프로젝트](integrations/skills/ga-project/SKILL.md)를 AI로 편집하세요.** 변경 사항을 미리 보고 적용하거나 되돌릴 수 있습니다. 웹 게임은 [독립 AI 플레이어](integrations/HOSTS.md)에게 맡기고 수정 후 같은 입력을 재생해 보세요. [편집 가능한 구성 요소 30개](https://agx.cool/#/gamehub/assets)도 추가했습니다.
 
 - **2026-12-23** 🚂 **직접 플레이하고 수정할 수 있는 Canvas 장면 20개를 추가했습니다.** [鲸落驿](harness/reuse/community/folio-whalefall)에서 불꽃 세 개를 모으고 신호등을 켠 뒤 야간열차에 올라타 보세요. `find_parts`에서 `鲸落驿`를 검색하면 데모와 소스 코드를 찾을 수 있습니다. [#93](https://github.com/HKUDS/Game-Anything/pull/93)에서 장면 20개를 기여해 주신 [@TAN-Yiyang](https://github.com/TAN-Yiyang) 님께 감사드립니다.
-
-- **2026-12-22** 🧠 **AI가 더 나은 게임을 설계하도록 가르칩니다.** [전문 Skills 38개](integrations/skills)를 하나의 라이브러리로 통합했습니다. [직접 플레이할 수 있는 예제](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)는 핵심 메커니즘, 조작감, 레벨 진행, 적의 행동, 게임 경제의 균형, 반복 플레이의 재미라는 여섯 가지 설계 과제를 다룹니다. 에이전트는 [규칙을 바꿔 가며 같은 조작을 재현하고](integrations/skills/ga-game-design/references/tide-review.md) 결과를 비교해 게임을 다듬을 수 있습니다.
 
 <details>
 <summary>12월 24일 업데이트 상세 내용과 지난 소식</summary>
@@ -101,6 +101,8 @@
 **테스트와 출시.** [제작 도구](harness/cli/lib/production/README.md)로 자동 플레이 테스트, 버그 재현, 밸런스 조정, 성능 비교, 빌드 검증을 할 수 있습니다. [GameHub](gamehub/README.md#community-scenes-in-agx-assets)는 커뮤니티 데모를 오프라인에서 열어 화면이 표시되고 클릭 후 문구가 바뀌는지 확인한 뒤 수록합니다.
 
 **편집 가능한 게임 구성 요소 30개** · [음향, 3D 및 시뮬레이션](eval/code-to-anything/README.md) · [Three.js 모델](eval/three-atelier/README.md) · [인터랙티브 아트](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **AI가 더 나은 게임을 설계하도록 가르칩니다.** [전문 Skills 38개](integrations/skills)를 하나의 라이브러리로 통합했습니다. [직접 플레이할 수 있는 예제](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)는 핵심 메커니즘, 조작감, 레벨 진행, 적의 행동, 게임 경제의 균형, 반복 플레이의 재미라는 여섯 가지 설계 과제를 다룹니다. 에이전트는 [규칙을 바꿔 가며 같은 조작을 재현하고](integrations/skills/ga-game-design/references/tide-review.md) 결과를 비교해 게임을 다듬을 수 있습니다.
 
 **2026-12-22** **🧩 먼저 설계하고 필요할 때 재사용하세요.** 자유롭게 아이디어를 구상할 수 있도록 이제 에이전트가 특정 에셋을 검색할 때만 관련 항목을 추천합니다. [인터랙티브 미리보기를 지원하는 편집 가능한 컴포넌트 6개](harness/reuse/examples/salvage/README.md)와 재사용 가능한 코드 에셋 20개로 만든 [플레이 가능한 레벨 설계 사례 7개](harness/reuse/examples/valley/README.md)를 살펴보세요. [GameHub 에셋 라이브러리 둘러보기](https://agx.cool/#/gamehub/assets)
 

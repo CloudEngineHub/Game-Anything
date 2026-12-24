@@ -87,11 +87,11 @@
 
 ## 📰 近况
 
+- **2026-12-25** 🪙 **修完码头，还够点灯吗？** 在[游戏经济检查示例](harness/cli/lib/project/README.md#audit-a-game-economy)里，玩家有 10 点电量，修码头花掉 7 点，点灯还要 4 点。工具会指出第一次缺电发生在哪一行。你可以预览把维修费改成 6 点的结果，也能撤销 CSV 修改。 ([#100](https://github.com/HKUDS/Game-Anything/pull/100))
+
 - **2026-12-24** 🛠️ **AI 现在能直接修改已有的 [Godot 4、Unity 6 和 Unreal Engine 5 工程](integrations/skills/ga-project/SKILL.md)。** 先预览改动，再应用或回滚。网页游戏可以请[独立 AI 玩家](integrations/HOSTS.md)试玩，改完再回放同一组操作。另有 [30 个可编辑组件](https://agx.cool/#/gamehub/assets)。
 
 - **2026-12-23** 🚂 **新增 20 个可试玩、可改编的 Canvas 场景。** 在《[鲸落驿](harness/reuse/community/folio-whalefall)》里，收集三点星火，点亮信号灯，搭上夜车。用 `find_parts` 搜索“鲸落驿”，就能找到示例和源码。感谢 [@TAN-Yiyang](https://github.com/TAN-Yiyang) 在 [#93](https://github.com/HKUDS/Game-Anything/pull/93) 中贡献这 20 个场景。
-
-- **2026-12-22** 🧠 **让 AI 更懂游戏设计。** 我们将 [38 个专业 Skills](integrations/skills) 整合为统一的技能库，并围绕核心玩法、操作手感、关卡设计、敌人行为、经济平衡和重玩性六大设计问题，加入了[可试玩的案例](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)。Agent 可以[在不同规则下重放同一组操作](integrations/skills/ga-game-design/references/tide-review.md)，对比结果，逐步打磨游戏体验。
 
 <details>
 <summary>展开 12 月 24 日更新详情和往期近况</summary>
@@ -101,6 +101,8 @@
 **测试与发布。** [制作工具](harness/cli/lib/production/README.md)支持自动试玩、复现故障、调整数值平衡、对比性能和验证构建。[GameHub](gamehub/README.md#community-scenes-in-agx-assets) 收录社区场景前会离线打开示例，检查画面能否显示、点击后文字是否变化。
 
 **新增 30 个可编辑游戏素材** · [音效、3D 与仿真](eval/code-to-anything/README.md) · [Three.js 模型](eval/three-atelier/README.md) · [交互美术](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **让 AI 更懂游戏设计。** 我们将 [38 个专业 Skills](integrations/skills) 整合为统一的技能库，并围绕核心玩法、操作手感、关卡设计、敌人行为、经济平衡和重玩性六大设计问题，加入了[可试玩的案例](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)。Agent 可以[在不同规则下重放同一组操作](integrations/skills/ga-game-design/references/tide-review.md)，对比结果，逐步打磨游戏体验。
 
 **2026-12-22** **🧩 先设计，再按需复用。** 只有当 Agent 主动搜索特定素材时，才会看到相关推荐，让创意自由展开。探索 [6 个支持交互预览的可编辑组件](harness/reuse/examples/salvage/README.md)，以及用 20 个可复用代码素材搭建的 [7 组可玩关卡设计案例](harness/reuse/examples/valley/README.md)。[浏览 GameHub 素材库](https://agx.cool/#/gamehub/assets)
 

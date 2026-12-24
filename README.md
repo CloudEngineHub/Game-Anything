@@ -87,11 +87,11 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-25** 🪙 **Can the player afford the light after repairing the pier?** In the [economy audit](harness/cli/lib/project/README.md#audit-a-game-economy) example, the player starts with 10 charge, spends 7 on repairs and needs 4 for the light. Find the first shortfall, preview a repair cost of 6 and undo the CSV edit. ([#100](https://github.com/HKUDS/Game-Anything/pull/100))
+
 - **2026-12-24** 🛠️ **Edit existing [Godot 4, Unity 6 and Unreal Engine 5 projects](integrations/skills/ga-project/SKILL.md).** Preview, apply or roll back changes. For browser games, invite an [independent AI player](integrations/HOSTS.md) and replay the same inputs after an edit. We also added [30 editable components](https://agx.cool/#/gamehub/assets).
 
 - **2026-12-23** 🚂 **20 playable Canvas scenes to remix.** In [鲸落驿](harness/reuse/community/folio-whalefall), collect three sparks, light the signal and board the night train. Thanks to [@TAN-Yiyang](https://github.com/TAN-Yiyang) for contributing all 20 scenes in [#93](https://github.com/HKUDS/Game-Anything/pull/93). Search for `鲸落驿` with `find_parts` to try the demo and edit the code.
-
-- **2026-12-22** 🧠 **Teaching AI to design better games.** We've unified [38 specialist Skills](integrations/skills) in a shared library. [Playable examples](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) cover six design challenges across core mechanics, control feel, level progression, enemy behavior, economy balance and replayability. Your agent can [replay the same moves under different rules](integrations/skills/ga-game-design/references/tide-review.md), compare outcomes and refine the gameplay.
 
 <details>
 <summary>December 24 in detail and earlier news</summary>
@@ -101,6 +101,8 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 **Testing and release.** [Production tools](harness/cli/lib/production/README.md) automate playtests, reproduce bugs, tune balance, compare performance and check builds. [GameHub](gamehub/README.md#community-scenes-in-agx-assets) now opens community demos offline and checks for a visible canvas and a text change after a click before including them.
 
 **30 editable game components** · [Sound, 3D and simulation](eval/code-to-anything/README.md) · [Three.js models](eval/three-atelier/README.md) · [Interactive art](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **Teaching AI to design better games.** We've unified [38 specialist Skills](integrations/skills) in a shared library. [Playable examples](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) cover six design challenges across core mechanics, control feel, level progression, enemy behavior, economy balance and replayability. Your agent can [replay the same moves under different rules](integrations/skills/ga-game-design/references/tide-review.md), compare outcomes and refine the gameplay.
 
 **2026-12-22** **🧩 Design first, remix when needed.** Your agent now sees asset suggestions only when it searches for something specific, giving original ideas room to develop. Explore [six editable components with interactive previews](harness/reuse/examples/salvage/README.md) and [seven playable level design studies](harness/reuse/examples/valley/README.md) built from 20 reusable code assets. [Browse the GameHub asset library](https://agx.cool/#/gamehub/assets)
 
