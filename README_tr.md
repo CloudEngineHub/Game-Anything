@@ -87,11 +87,11 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 
 ## 📰 Haberler
 
+- **2026-12-25** 🎮 **Hataları daha az karede yeniden üretin ve kısa takılmaları yakalayın.** Godot testinde [tekrar oynatma aracı](harness/cli/lib/production/README.md#automated-play-and-reproduction), tuşa basılı tutma süresini 64 kareden 15 kareye indirerek aynı hatayı yeniden üretti. [Bölüm bazında performans denetimi](harness/cli/lib/production/README.md#performance-comparison-and-optimization), genel olarak daha hızlı bir sürümü tek bir hareket beş denemenin tamamında 12 ms sınırını aştığı için eledi. [Ekonomi denetimi](harness/cli/lib/project/README.md#audit-a-game-economy), oyuncunun bakiyesinin yetmediği ilk alışverişi bulur ve CSV değişikliklerini önizleyip geri almanızı sağlar ([#100](https://github.com/HKUDS/Game-Anything/pull/100)).
+
 - **2026-12-24** 🛠️ **Mevcut [Godot 4, Unity 6 ve Unreal Engine 5 projelerini](integrations/skills/ga-project/SKILL.md) düzenleyin.** Değişiklikleri önizleyin, uygulayın veya geri alın. Tarayıcı oyunlarında [bağımsız bir yapay zekâ oyuncusunu](integrations/HOSTS.md) davet edip düzenlemeden sonra aynı girdileri yeniden oynatın. Ayrıca [30 düzenlenebilir bileşen](https://agx.cool/#/gamehub/assets) ekledik.
 
 - **2026-12-23** 🚂 **Oynayıp düzenleyebileceğiniz 20 yeni Canvas sahnesi.** [鲸落驿](harness/reuse/community/folio-whalefall) oyununda üç kıvılcım toplayın, sinyal ışığını yakın ve gece trenine binin. Demoyu ve kaynak kodunu bulmak için `find_parts` ile `鲸落驿` araması yapın. 20 sahneyi de [#93](https://github.com/HKUDS/Game-Anything/pull/93) ile projeye kazandıran [@TAN-Yiyang](https://github.com/TAN-Yiyang) kullanıcısına teşekkürler.
-
-- **2026-12-22** 🧠 **Yapay zekâya daha iyi oyunlar tasarlamayı öğretiyoruz.** [38 uzmanlık modülünü (Skills)](integrations/skills) ortak bir kütüphanede bir araya getirdik. [Oynanabilir örnekler](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) altı tasarım konusunu ele alıyor. Bunlar temel mekanikler, kontrol hissi, bölüm ilerleyişi, düşman davranışları, oyun ekonomisinin dengesi ve tekrar oynanabilirlik. Ajanınız [aynı hamleleri farklı kurallarla tekrarlayarak](integrations/skills/ga-game-design/references/tide-review.md) sonuçları karşılaştırabilir ve oynanışı iyileştirebilir.
 
 <details>
 <summary>24 Aralık güncellemesinin ayrıntıları ve önceki haberler</summary>
@@ -101,6 +101,8 @@ Bu konuları [22 tarayıcı oyununda][gamehub] keşfedin.
 **Test ve sürüm hazırlığı.** [Üretim araçları](harness/cli/lib/production/README.md) oyun testlerini otomatikleştirir, hataları yeniden oluşturur, oyun dengesini ayarlar, performansı karşılaştırır ve derlemeleri doğrular. [GameHub](gamehub/README.md#community-scenes-in-agx-assets), topluluk sahnelerini eklemeden önce demoyu çevrimdışı açıp görüntünün oluştuğunu ve tıklamadan sonra metnin değiştiğini kontrol eder.
 
 **Düzenlenebilir 30 oyun bileşeni** · [Ses, 3D ve simülasyon](eval/code-to-anything/README.md) · [Three.js modelleri](eval/three-atelier/README.md) · [Etkileşimli sanat](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **Yapay zekâya daha iyi oyunlar tasarlamayı öğretiyoruz.** [38 uzmanlık modülünü (Skills)](integrations/skills) ortak bir kütüphanede bir araya getirdik. [Oynanabilir örnekler](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) altı tasarım konusunu ele alıyor. Bunlar temel mekanikler, kontrol hissi, bölüm ilerleyişi, düşman davranışları, oyun ekonomisinin dengesi ve tekrar oynanabilirlik. Ajanınız [aynı hamleleri farklı kurallarla tekrarlayarak](integrations/skills/ga-game-design/references/tide-review.md) sonuçları karşılaştırabilir ve oynanışı iyileştirebilir.
 
 **2026-12-22** **🧩 Önce tasarla, ihtiyaç duyduğunda yeniden kullan.** Özgün fikirlere alan açmak için ajanınız artık yalnızca belirli bir oyun varlığı aradığında öneri görüyor. [Etkileşimli önizleme sunan altı düzenlenebilir bileşeni](harness/reuse/examples/salvage/README.md) ve yeniden kullanılabilir 20 kod parçasıyla hazırlanan [yedi oynanabilir bölüm tasarımı örneğini](harness/reuse/examples/valley/README.md) keşfedin. [GameHub varlık kütüphanesine göz atın](https://agx.cool/#/gamehub/assets)
 

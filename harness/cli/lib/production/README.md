@@ -98,6 +98,15 @@ same failure recurs twice. Without a recording the report stays unreproduced. Us
 failing report as reference when testing the same route on the same machine after repair.
 Retain the original build and save. Reports contain local data and should be reviewed before sharing.
 
+For a timed action route, add `"minimize":true, "minimizeFrames":true` with a passing
+`control` build and at least two attempts on the same seed. After removing redundant
+actions, the reducer shortens holds, including blocks with observations. It keeps
+the observation bindings and tests at most 32 shorter durations across the route.
+Each accepted duration must pass on the control and reproduce the original failure
+twice. Inspect `frameTrials` for the tested frame counts and `reducedInputs` for
+the result. Timing windows can be non-monotonic, so a shorter solution may exist.
+With `--destination`, replay `minimal.json` separately from the original `replay.json`.
+
 ## Performance comparison and optimization
 
 ~~~sh
@@ -115,6 +124,27 @@ Tune relative, absoluteMs, metric and budgetMs for the target device. For optimi
 candidate with candidates, an array of objects containing label and build. Selection requires
 a measured improvement and passing gameplay checks. It does not overwrite the project.
 Treat elapsed script timings separately from GPU or frame timings.
+
+A short transition can stall even when the full route gets faster. Set optional
+`zoneBudgets` on profile, optimize or tune requests to protect specific parts
+of a route. For example, add this field to the request.
+
+~~~json
+{
+  "zoneBudgets": [
+    {"zone":"combat","stat":"p95","limitMs":16.67},
+    {"zone":"transition","stat":"peak","limitMs":33.33}
+  ]
+}
+~~~
+
+Use a unique zone and statistic combination (`p95`, `p99` or `peak`). Each zone
+must have samples after warmup in every run. For the selected timing metric, the
+report lists five values per side, their medians and the number of candidate runs
+over the limit in `zoneChecks`. A candidate median above any limit sets
+`zoneOverBudget`, fails the profile and prevents selection. The whole-route
+`overBudget` flag remains independent. A peak is the worst frame of each run,
+so inspect the individual runs for intermittent stalls.
 
 ## Release rehearsal
 

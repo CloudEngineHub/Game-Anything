@@ -87,11 +87,11 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 
 ## 📰 Novidades
 
+- **2026-12-25** 🎮 **Reproduza falhas em menos quadros e detecte travamentos breves.** Em um teste no Godot, a [ferramenta de reprodução](harness/cli/lib/production/README.md#automated-play-and-reproduction) reduziu de 64 para 15 quadros o tempo de pressão do botão e reproduziu a mesma falha. Os [limites por trecho](harness/cli/lib/production/README.md#performance-comparison-and-optimization) barraram uma versão mais rápida no geral porque uma ação ultrapassou 12 ms nas cinco execuções. A [auditoria da economia](harness/cli/lib/project/README.md#audit-a-game-economy) identifica a primeira compra que o saldo não cobre e permite visualizar e desfazer edições em CSV ([#100](https://github.com/HKUDS/Game-Anything/pull/100)).
+
 - **2026-12-24** 🛠️ **Edite projetos existentes em [Godot 4, Unity 6 e Unreal Engine 5](integrations/skills/ga-project/SKILL.md).** Visualize, aplique ou desfaça alterações. Em jogos de navegador, convide um [jogador de IA independente](integrations/HOSTS.md) e repita os comandos após a edição. Também adicionamos [30 componentes editáveis](https://agx.cool/#/gamehub/assets).
 
 - **2026-12-23** 🚂 **20 novas cenas em Canvas para jogar e adaptar.** Em [鲸落驿](harness/reuse/community/folio-whalefall), colete três faíscas, acenda o sinal e embarque no trem noturno. Busque `鲸落驿` com `find_parts` para encontrar a demonstração e o código-fonte. Agradecemos a [@TAN-Yiyang](https://github.com/TAN-Yiyang) pelas 20 cenas enviadas no PR [#93](https://github.com/HKUDS/Game-Anything/pull/93).
-
-- **2026-12-22** 🧠 **Ensinando a IA a criar jogos melhores.** Reunimos [38 Skills especializadas](integrations/skills) em uma única biblioteca. Os [exemplos jogáveis](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) abordam seis desafios de design que envolvem mecânicas centrais, resposta dos controles, progressão das fases, comportamento dos inimigos, equilíbrio da economia e rejogabilidade. Seu agente pode [repetir as mesmas jogadas com regras diferentes](integrations/skills/ga-game-design/references/tide-review.md), comparar resultados e ajustar a jogabilidade.
 
 <details>
 <summary>Detalhes de 24 de dezembro e novidades anteriores</summary>
@@ -101,6 +101,8 @@ Em [Twelve Months at the Bank][play-monetary], você define os juros. E se compr
 **Testes e lançamento.** As [ferramentas de produção](harness/cli/lib/production/README.md) automatizam testes de jogo, reproduzem bugs, ajustam o equilíbrio, comparam o desempenho e verificam builds. Antes de incluir uma cena da comunidade, o [GameHub](gamehub/README.md#community-scenes-in-agx-assets) abre a demonstração offline e verifica se há uma imagem no canvas e se o texto muda após um clique.
 
 **30 componentes editáveis** · [Som, 3D e simulação](eval/code-to-anything/README.md) · [Modelos Three.js](eval/three-atelier/README.md) · [Arte interativa](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **Ensinando a IA a criar jogos melhores.** Reunimos [38 Skills especializadas](integrations/skills) em uma única biblioteca. Os [exemplos jogáveis](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) abordam seis desafios de design que envolvem mecânicas centrais, resposta dos controles, progressão das fases, comportamento dos inimigos, equilíbrio da economia e rejogabilidade. Seu agente pode [repetir as mesmas jogadas com regras diferentes](integrations/skills/ga-game-design/references/tide-review.md), comparar resultados e ajustar a jogabilidade.
 
 **2026-12-22** **🧩 Primeiro crie, depois reutilize o que precisar.** Para dar espaço a ideias originais, o agente agora só recebe sugestões de recursos quando faz uma busca específica. Explore [seis componentes editáveis com prévias interativas](harness/reuse/examples/salvage/README.md) e [sete estudos jogáveis de design de fases](harness/reuse/examples/valley/README.md) criados com 20 módulos de código reutilizáveis. [Conheça a biblioteca de recursos do GameHub](https://agx.cool/#/gamehub/assets)
 

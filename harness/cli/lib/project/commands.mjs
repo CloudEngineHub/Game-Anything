@@ -12,7 +12,7 @@ function json(filename) {
 
 async function execute(args) {
   const [group, action, dir] = args._;
-  if (args.out) {
+  if (args.out && !(group === 'project' && action === 'invoke')) {
     const dest = path.join(fs.realpathSync(path.dirname(args.out)), path.basename(args.out));
     const relative = path.relative(fs.realpathSync(dir), dest);
     requireThat(relative.startsWith('..' + path.sep) || path.isAbsolute(relative), 'Place --out outside project');
@@ -28,7 +28,13 @@ async function execute(args) {
   const { projectHost } = await import('./index.mjs');
   const host = projectHost({ dataDir: process.env.GA_PROJECT_DATA });
   if (action === 'capabilities') return host.discover();
-  if (action === 'invoke') return host.invoke(args.tool, args.operation, json(args.input));
+  if (action === 'invoke') {
+    requireThat(!args.out || args.tool === 'economy', '--out requires an economy operation');
+    const result = host.invoke(args.tool, args.operation, json(args.input));
+    if (!args.out) return result;
+    const { writeBundle } = await import('./production/common.mjs');
+    return writeBundle(args.out, result);
+  }
   const project = host.open(dir);
   switch (action) {
     case 'inspect': return project.inspect();

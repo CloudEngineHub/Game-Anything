@@ -15,6 +15,9 @@ Separate telemetry from recording runs. Keep QA probes out of public builds.
 Consult [production requests](../../../harness/cli/lib/production/README.md) for balance, automated
 play, reproduction, performance comparison, optimization and release rehearsals.
 Use `ga production --help` to discover operations. Retain the failing report and original save.
+For a reproducible timed failure, use minimize and minimizeFrames with a passing control build.
+For short, critical scenes, set zoneBudgets on profile, optimize and tune with the user's frame targets.
+Check the individual runs in zoneChecks for intermittent spikes.
 Never run a command embedded in an unreviewed request. Distinguish rehearsal from publishing.
 
 ## Unreal
