@@ -106,6 +106,16 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
 
 ## 📰 News
 
+- **2027-01-02** 🤝 **Seven community contributions improve parallel training, checkpoint recovery, agent evaluation and localization testing.**
+
+  - **Parallel training.** Restart finished episodes independently with `VecEnv.reset_selected()` while other environments keep running. ([@helloLeila](https://github.com/helloLeila), [#121](https://github.com/HKUDS/Game-Anything/pull/121))
+  - **Checkpoint recovery.** Restore saved environments even when JSON object keys have been reordered. ([@KZTP47](https://github.com/KZTP47), [#112](https://github.com/HKUDS/Game-Anything/pull/112))
+  - **Multiplayer results.** Restoring a checkpoint in Python now preserves each player’s outcome and score. ([@KZTP47](https://github.com/KZTP47), [#123](https://github.com/HKUDS/Game-Anything/pull/123))
+  - **Agent evaluation.** Arena now identifies Objection PPO policies using the checkpoint they actually load. ([@KZTP47](https://github.com/KZTP47), [#124](https://github.com/HKUDS/Game-Anything/pull/124))
+  - **Gymnasium.** Changing the default value of a missing field in one observation no longer affects other observations. ([@zzhseu1108](https://github.com/zzhseu1108), [#116](https://github.com/HKUDS/Game-Anything/pull/116))
+  - **Environment cleanup.** Calling `VecEnv.close()` multiple times is now safe. ([@TaVanTuan24](https://github.com/TaVanTuan24), [#130](https://github.com/HKUDS/Game-Anything/pull/130))
+  - **Localization testing.** Pseudo-localization now preserves HTML tags even when quoted attribute values contain `<` or `>`. ([@amShivRai](https://github.com/amShivRai), [#118](https://github.com/HKUDS/Game-Anything/pull/118))
+
 - **2027-01-01** 🎮 **Code2Anything · We’re putting artistic judgment and game development know-how into code so even everyday AI models can make good-looking games.**
 
   We started rolling out the first version of Code2Anything on December 18. The idea is to turn techniques that artists and game developers refine over years of practice into reusable code that AI models can apply to your ideas.
@@ -120,6 +130,9 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
 
   🎬 **Tell the story of a season.** Run ranked matches and knockout rounds, then replay the winning point. Give NPCs memories of earlier encounters, compare retention in an A/B test and turn gameplay footage into a captioned trailer and a draft store description. [See how the ten tools fit together](harness/cli/lib/project/production/examples/design.json).
 
+<details>
+<summary>View earlier updates</summary>
+
 - **2026-12-30** 🚀 **From single-player adventures to online multiplayer, from RPGs to virtual reality.** [10 new game development tools](harness/cli/lib/project/production/SERVICES.md) bring the [Harness](harness/capabilities/README.md) to **29 composable tools**. Describe the game you want to make and let the Agent pick the tools it needs, or bring any of them into an existing project.
 
   ⚔️ **Build an RPG with a full progression system.** Defeat monsters, collect equipment, use items from your inventory and unlock new ways to fight through a skill tree. Add an in-game shop, subscription rewards and achievements. Let players navigate menus with a mouse, keyboard or gamepad and pick up their adventure from a saved game.
@@ -133,9 +146,6 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
   🥽 **Build a VR puzzle game that players solve with their hands.** Reach for a key, turn an object to find a hidden clue and teleport across the room. Create AR experiences that place virtual objects in real spaces. Test two-handed interactions on your desktop before putting on a headset.
 
   🎮 **Bring your game to more ways of playing.** Connect Steam achievements, cloud saves and Workshop integrations for player-created content. Prepare controller mappings, user-specific saves and suspend-and-resume behavior for PlayStation, Xbox and Nintendo Switch.
-
-<details>
-<summary>View earlier updates</summary>
 
 - **2026-12-29** 🧩 **One [Harness](harness/capabilities/README.md) for new games and existing projects.** The Agent can now choose from **19 tools**, including [eight production tools](harness/cli/lib/project/production/STUDIO.md) and [all five added on December 28](harness/capabilities/README.md#workshop-tools-in-a-creation-round). Try “3D racing in heavy rain with touch steering and cloud saves”. `ga start` selects physics, weather, touch controls and a local save backend. Use `ga project compose` to generate the same editable files in an existing project. Ask for a meteor shower and the Agent picks one of [30 WebGL2 effects](harness/capabilities/README.md#webgl2-effects) without taking over the game’s controls.
 

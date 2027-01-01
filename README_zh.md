@@ -106,6 +106,16 @@
 
 ## 📰 近况
 
+- **2027-01-02** 🤝 **感谢 5 位社区贡献者带来的 7 项改进，涵盖并行训练、存档恢复、Agent 评测和本地化测试。**
+
+  - **并行训练。** 新增 `VecEnv.reset_selected()`，可以单独重启已结束的对局，其他对局继续运行。（[@helloLeila](https://github.com/helloLeila)，[#121](https://github.com/HKUDS/Game-Anything/pull/121)）
+  - **存档恢复。** 即使 JSON 对象的字段顺序发生变化，也能正常恢复游戏存档。（[@KZTP47](https://github.com/KZTP47)，[#112](https://github.com/HKUDS/Game-Anything/pull/112)）
+  - **多人游戏。** 在 Python 中恢复存档后，保留每位玩家的胜负结果和得分。（[@KZTP47](https://github.com/KZTP47)，[#123](https://github.com/HKUDS/Game-Anything/pull/123)）
+  - **Agent 评测。** Arena 根据 Objection PPO 实际加载的模型权重识别策略，避免将不同模型误认为同一个。（[@KZTP47](https://github.com/KZTP47)，[#124](https://github.com/HKUDS/Game-Anything/pull/124)）
+  - **Gymnasium。** 修改一条观测中缺失字段的默认值，不再影响其他观测。（[@zzhseu1108](https://github.com/zzhseu1108)，[#116](https://github.com/HKUDS/Game-Anything/pull/116)）
+  - **环境管理。** 重复调用 `VecEnv.close()` 不再报错。（[@TaVanTuan24](https://github.com/TaVanTuan24)，[#130](https://github.com/HKUDS/Game-Anything/pull/130)）
+  - **本地化测试。** 即使引号内的属性值含有 `<` 或 `>`，伪本地化处理也能保留完整的 HTML 标签。（[@amShivRai](https://github.com/amShivRai)，[#118](https://github.com/HKUDS/Game-Anything/pull/118)）
+
 - **2027-01-01** 🎮 **Code2Anything · 把审美和游戏制作经验写进代码，让普通模型也能做出好看的游戏。**
 
   12 月 18 日，我们开始推出第一版 Code2Anything。我们希望，即使你不会建模、布光或写动画，也能在创作时用上美术师和游戏开发者积累的经验。
@@ -120,6 +130,9 @@
 
   🎬 **记录一个赛季的故事。** 安排排位赛和淘汰赛，回放关键得分。让 NPC 记住之前的相遇，用 A/B 实验比较玩家留存，再用实机录屏剪出带字幕的预告片，起草商店介绍。[查看十项工具的组合示例](harness/cli/lib/project/production/examples/design.json)
 
+<details>
+<summary>查看往期更新</summary>
+
 - **2026-12-30** 🚀 **从单人冒险到多人联机，从角色扮演到虚拟现实。** [新增 10 项游戏制作工具](harness/cli/lib/project/production/SERVICES.md)，[Harness](harness/capabilities/README.md) 现在拥有 **29 项可组合工具**。告诉 Agent 你想做什么游戏，让它按需选择工具，也可以把其中任何一项接入已有项目。
 
   ⚔️ **做一款有完整成长系统的 RPG。** 击败怪物获得装备，打开背包使用道具，在技能树中解锁新的战斗方式。加入游戏内商店、订阅奖励和成就系统，让玩家的冒险进度随存档一起保留。鼠标、键盘和手柄都能操作游戏菜单。
@@ -133,9 +146,6 @@
   🥽 **做一款需要玩家亲手解谜的 VR 游戏。** 伸手抓起钥匙，转动物件寻找线索，传送到房间另一端。也可以设计 AR 游戏，把虚拟道具摆放在现实空间里。没有头显时，先在桌面上调试双手交互。
 
   🎮 **让同一个游戏适应更多游玩方式。** 接入 Steam 成就、云存档和创意工坊，支持玩家分享自制内容。为 PlayStation、Xbox 和 Nintendo Switch 准备手柄映射、用户存档与暂停恢复逻辑。
-
-<details>
-<summary>查看往期更新</summary>
 
 - **2026-12-29** 🧩 **新建游戏和接手老项目，共用一套 [Harness](harness/capabilities/README.md)。** Agent 现在能按需调用 **19 项工具**，包括[八项专业制作工具](harness/cli/lib/project/production/STUDIO.md)和[12 月 28 日新增的五项工具](harness/capabilities/README.md#workshop-tools-in-a-creation-round)。输入“做一款 3D 赛车游戏，暴雨天气，触控转向，支持云存档”，`ga start` 会选用物理、天气、触控和本地存档后端。在已有项目中，用 `ga project compose` 也能生成相同的可编辑文件。新增的 [30 种 WebGL2 特效](harness/capabilities/README.md#webgl2-effects)也能按需接入。比如给已有游戏加流星雨，Agent 会选中对应特效，保留原有操作。
 
